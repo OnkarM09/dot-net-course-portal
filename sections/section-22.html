@@ -465,55 +465,53 @@ sensitive details and provide a more generic error message.</li>
       <pre><code class="language-csharp">// ExceptionHandlingMiddleware.cs
 public class ExceptionHandlingMiddleware
 {
-private readonly RequestDelegate _next;
-private readonly ILogger&lt;ExceptionHandlingMiddleware&gt; _logger;
-// Injected logger
-private readonly IDiagnosticContext _diagnosticContext; // For enriching Serilog logs
-// Constructor injection
-public ExceptionHandlingMiddleware(RequestDelegate next,
-ILogger&lt;ExceptionHandlingMiddleware&gt; logger, IDiagnosticContext diagnosticContext)
-{
-_next = next; // Represents the next middleware in the pipeline
-_logger = logger;
-_diagnosticContext = diagnosticContext;
-}
-public async Task Invoke(HttpContext httpContext)
-{
-try
-{
-await _next(httpContext);
-// Invoke the next middleware
-}
-catch (Exception ex)
-{
-// Log the inner exception if present, otherwise log the original exception
-if (ex.InnerException != null)
-{
-_logger.LogError(&quot;{ExceptionType} {ExceptionMessage}&quot;,
-ex.InnerException.GetType().ToString(), ex.InnerException.Message);
-}
-else
-{
-_logger.LogError(&quot;{ExceptionType} {ExceptionMessage}&quot;, ex.GetType().ToString(),
-ex.Message);
-}
-// (Optional) You can customize the error response here
-// httpContext.Response.StatusCode = 500
-;
-// await httpContext.Response.WriteAsync(&quot;Error occurred&quot;
-);
-throw; ) // Re-throw the exception for further handling (e.g., by UseExceptionHandler
-}
-}
+    private readonly RequestDelegate _next;
+    private readonly ILogger&lt;ExceptionHandlingMiddleware&gt; _logger;
+  // Injected logger
+    private readonly IDiagnosticContext _diagnosticContext; // For enriching Serilog logs
+    // Constructor injection
+    public ExceptionHandlingMiddleware(RequestDelegate next,
+    ILogger&lt;ExceptionHandlingMiddleware&gt; logger, IDiagnosticContext diagnosticContext)
+    {
+        _next = next; // Represents the next middleware in the pipeline
+        _logger = logger;
+        _diagnosticContext = diagnosticContext;
+    }
+    public async Task Invoke(HttpContext httpContext)
+    {
+        try
+        {
+            await _next(httpContext);
+            // Invoke the next middleware
+        }
+        catch (Exception ex)
+        {
+            // Log the inner exception if present, otherwise log the original exception
+            if (ex.InnerException != null)
+            {
+                _logger.LogError(&quot;{ExceptionType} {ExceptionMessage}&quot;,
+                ex.InnerException.GetType().ToString(), ex.InnerException.Message);
+            }
+            else
+            {
+                _logger.LogError(&quot;{ExceptionType} {ExceptionMessage}&quot;, ex.GetType().ToString(),
+                ex.Message);
+            }
+            // (Optional) You can customize the error response here
+            // httpContext.Response.StatusCode = 500;
+            // await httpContext.Response.WriteAsync(&quot;Error occurred&quot;);
+            throw; // Re-throw the exception for further handling (e.g., by UseExceptionHandler)
+        }
+    }
 }
 // Extension method for easy registration
 public static class ExceptionHandlingMiddlewareExtensions
 {
-public static IApplicationBuilder UseExceptionHandlingMiddleware(this IApplicationBuilder
+    public static IApplicationBuilder UseExceptionHandlingMiddleware(this IApplicationBuilder
 builder)
-{
-return builder.UseMiddleware&lt;ExceptionHandlingMiddleware&gt;();
-}
+    {
+        return builder.UseMiddleware&lt;ExceptionHandlingMiddleware&gt;();
+    }
 }</code></pre>
     </div>
   <ul>
@@ -546,12 +544,12 @@ middleware.</li>
 var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
-app.UseDeveloperExceptionPage(); // Detailed error page in development
+    app.UseDeveloperExceptionPage(); // Detailed error page in development
 }
 else
 {
-app.UseExceptionHandler(&quot;/Error&quot;); // Redirect to a custom error page in other environments
-app.UseExceptionHandlingMiddleware(); // Use the custom exception handling middleware
+    app.UseExceptionHandler(&quot;/Error&quot;); // Redirect to a custom error page in other environments
+    app.UseExceptionHandlingMiddleware(); // Use the custom exception handling middleware
 }
 // ... (other middleware and routing) ...</code></pre>
     </div>
@@ -641,7 +639,7 @@ middleware.</li>
   <p>Essential syntax reference matrices, core definitions, and key takeaways extracted from the companion Cheat Sheet.</p>
   <h3 id="exception-handling-middleware-1">Exception Handling Middleware</h3>
 <p>Handles all errors occurred in filter pipeline (including model binding, controllers and filters). Should be added to the application pipeline, before RoutingMiddleware.</p>
-<p>Custom Exception Handling Middleware</p>
+  <h3 id="custom-exception-handling-middleware">Custom Exception Handling Middleware</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -653,26 +651,27 @@ middleware.</li>
       </div>
       <pre><code class="language-csharp">public class ExceptionHandlingMiddleware
 {
-private readonly RequestDelegate _next; //Stores reference of subsequent middleware
-public ExceptionHandlingMiddleware(RequestDelegate next)
-{
-_next = next;
-}
-public async Task InvokeAsync(HttpContext context)
-{
-try
-{
-await _next(context);
-}
-catch(Exception ex)
-{
-…
-}
-}
+  private readonly RequestDelegate _next; //Stores reference of subsequent middleware
+  public ExceptionHandlingMiddleware(RequestDelegate next)
+  {
+    _next = next;
+  }
+  public async Task InvokeAsync(HttpContext context)
+  {
+    try
+    {
+      await _next(context);
+    }
+    catch(Exception ex)
+    {
+      …
+    }
+  }
 }</code></pre>
     </div>
     <h3 id="custom-exceptions-1">Custom Exceptions</h3>
-<p>A custom exception class is an exception class that inherits from System.Exception class &amp; represents a domain-specific exception Used to represent the domain-specific errors stand-out of system-related (.NET) related exceptions. Custom Exception class</p>
+<p>A custom exception class is an exception class that inherits from System.Exception class &amp; represents a domain-specific exception Used to represent the domain-specific errors stand-out of system-related (.NET) related exceptions.</p>
+  <h3 id="custom-exception-class">Custom Exception class</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -684,16 +683,16 @@ catch(Exception ex)
       </div>
       <pre><code class="language-csharp">public class CustomException : Exception
 {
-public CustomException() : base()
-{
-}
-public CustomException(string? message) : base(message)
-{
-}
-public CustomException(string? message, Exception? innerException) : base(message,
-innerException)
-{
-}
+  public CustomException() : base()
+  {
+  }
+  public CustomException(string? message) : base(message)
+  {
+  }
+  public CustomException(string? message, Exception? innerException) : base(message,
+  innerException)
+  {
+  }
 }</code></pre>
     </div>
     <h3 id="useexceptionhandler">UseExceptionHandler()</h3>

@@ -299,21 +299,21 @@
           "text": "dotnet add package Swashbuckle.AspNetCore"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 1,
           "lines": [
-            "2. Configure Swagger in Program.cs",
-            "In your Program.cs file, you need to add Swagger services and configure the Swagger middleware."
+            "2. Configure Swagger in Program.cs"
           ],
-          "text": "2. Configure Swagger in Program.cs\nIn your Program.cs file, you need to add Swagger services and configure the Swagger middleware."
+          "text": "2. Configure Swagger in Program.cs"
         },
         {
           "type": "prose",
           "page": 1,
           "lines": [
+            "In your Program.cs file, you need to add Swagger services and configure the Swagger middleware.",
             "ConfigureServices Method:"
           ],
-          "text": "ConfigureServices Method:"
+          "text": "In your Program.cs file, you need to add Swagger services and configure the Swagger middleware. ConfigureServices Method:"
         },
         {
           "type": "code",
@@ -321,14 +321,14 @@
           "lines": [
             "public void ConfigureServices(IServiceCollection services)",
             "{",
-            "services.AddControllers();",
-            "// Register Swagger services",
-            "services.AddSwaggerGen(c =>",
-            "{",
-            "c.SwaggerDoc(\"v1\", new OpenApiInfo { Title = \"My API\", Version = \"v1\" });",
-            "// Optionally, include XML comments for richer documentation"
+            "    services.AddControllers();",
+            "    // Register Swagger services",
+            "    services.AddSwaggerGen(c =>",
+            "    {",
+            "        c.SwaggerDoc(\"v1\", new OpenApiInfo { Title = \"My API\", Version = \"v1\" });",
+            "        // Optionally, include XML comments for richer documentation"
           ],
-          "text": "public void ConfigureServices(IServiceCollection services)\n{\nservices.AddControllers();\n// Register Swagger services\nservices.AddSwaggerGen(c =>\n{\nc.SwaggerDoc(\"v1\", new OpenApiInfo { Title = \"My API\", Version = \"v1\" });\n// Optionally, include XML comments for richer documentation"
+          "text": "public void ConfigureServices(IServiceCollection services)\n{\n    services.AddControllers();\n    // Register Swagger services\n    services.AddSwaggerGen(c =>\n    {\n        c.SwaggerDoc(\"v1\", new OpenApiInfo { Title = \"My API\", Version = \"v1\" });\n        // Optionally, include XML comments for richer documentation"
         }
       ],
       "char_count_raw": 1418,
@@ -541,36 +541,50 @@
           "type": "code",
           "page": 2,
           "lines": [
-            "// var xmlFile = $\"{Assembly.GetExecutingAssembly().GetName().Name}.xml\";",
-            "// var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);",
-            "// c.IncludeXmlComments(xmlPath);",
-            "});",
-            "}",
-            "Configure Method:",
+            "        // var xmlFile = $\"{Assembly.GetExecutingAssembly().GetName().Name}.xml\";",
+            "        // var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);",
+            "        // c.IncludeXmlComments(xmlPath);",
+            "    });",
+            "}"
+          ],
+          "text": "        // var xmlFile = $\"{Assembly.GetExecutingAssembly().GetName().Name}.xml\";\n        // var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);\n        // c.IncludeXmlComments(xmlPath);\n    });\n}"
+        },
+        {
+          "type": "prose",
+          "page": 2,
+          "lines": [
+            "Configure Method:"
+          ],
+          "text": "Configure Method:"
+        },
+        {
+          "type": "code",
+          "page": 2,
+          "lines": [
             "public void Configure(IApplicationBuilder app, IWebHostEnvironment env)",
             "{",
-            "if (env.IsDevelopment())",
-            "{",
-            "app.UseDeveloperExceptionPage();",
-            "}",
-            "else",
-            "{",
-            "app.UseExceptionHandler(\"/Home/Error\");",
-            "app.UseHsts();",
-            "}",
-            "app.UseHttpsRedirection();",
-            "app.UseStaticFiles();",
-            "app.UseRouting();",
-            "app.UseAuthorization();",
-            "// Use Swagger",
-            "app.UseSwagger();",
-            "// Use Swagger UI",
-            "app.UseSwaggerUI(c =>",
-            "{",
-            "c.SwaggerEndpoint(\"/swagger/v1/swagger.json\", \"My API V1\");",
-            "c.RoutePrefix = string.Empty; // Set Swagger UI at the app's root (optional)"
+            "    if (env.IsDevelopment())",
+            "    {",
+            "        app.UseDeveloperExceptionPage();",
+            "    }",
+            "    else",
+            "    {",
+            "        app.UseExceptionHandler(\"/Home/Error\");",
+            "        app.UseHsts();",
+            "    }",
+            "    app.UseHttpsRedirection();",
+            "    app.UseStaticFiles();",
+            "    app.UseRouting();",
+            "    app.UseAuthorization();",
+            "    // Use Swagger",
+            "    app.UseSwagger();",
+            "    // Use Swagger UI",
+            "    app.UseSwaggerUI(c =>",
+            "    {",
+            "        c.SwaggerEndpoint(\"/swagger/v1/swagger.json\", \"My API V1\");",
+            "        c.RoutePrefix = string.Empty; // Set Swagger UI at the app's root (optional)"
           ],
-          "text": "// var xmlFile = $\"{Assembly.GetExecutingAssembly().GetName().Name}.xml\";\n// var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);\n// c.IncludeXmlComments(xmlPath);\n});\n}\nConfigure Method:\npublic void Configure(IApplicationBuilder app, IWebHostEnvironment env)\n{\nif (env.IsDevelopment())\n{\napp.UseDeveloperExceptionPage();\n}\nelse\n{\napp.UseExceptionHandler(\"/Home/Error\");\napp.UseHsts();\n}\napp.UseHttpsRedirection();\napp.UseStaticFiles();\napp.UseRouting();\napp.UseAuthorization();\n// Use Swagger\napp.UseSwagger();\n// Use Swagger UI\napp.UseSwaggerUI(c =>\n{\nc.SwaggerEndpoint(\"/swagger/v1/swagger.json\", \"My API V1\");\nc.RoutePrefix = string.Empty; // Set Swagger UI at the app's root (optional)"
+          "text": "public void Configure(IApplicationBuilder app, IWebHostEnvironment env)\n{\n    if (env.IsDevelopment())\n    {\n        app.UseDeveloperExceptionPage();\n    }\n    else\n    {\n        app.UseExceptionHandler(\"/Home/Error\");\n        app.UseHsts();\n    }\n    app.UseHttpsRedirection();\n    app.UseStaticFiles();\n    app.UseRouting();\n    app.UseAuthorization();\n    // Use Swagger\n    app.UseSwagger();\n    // Use Swagger UI\n    app.UseSwaggerUI(c =>\n    {\n        c.SwaggerEndpoint(\"/swagger/v1/swagger.json\", \"My API V1\");\n        c.RoutePrefix = string.Empty; // Set Swagger UI at the app's root (optional)"
         }
       ],
       "char_count_raw": 701,
@@ -762,38 +776,52 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "});",
-            "app.UseEndpoints(endpoints =>",
-            "{",
-            "endpoints.MapControllers();",
-            "});",
+            "    });",
+            "    app.UseEndpoints(endpoints =>",
+            "    {",
+            "        endpoints.MapControllers();",
+            "    });",
             "}"
           ],
-          "text": "});\napp.UseEndpoints(endpoints =>\n{\nendpoints.MapControllers();\n});\n}"
+          "text": "    });\n    app.UseEndpoints(endpoints =>\n    {\n        endpoints.MapControllers();\n    });\n}"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 3,
           "lines": [
-            "3. XML Comments for Enhanced Documentation",
-            "To enhance the documentation, you can include XML comments. This requires enabling XML",
-            "documentation in your project file and configuring Swagger to include these comments."
+            "3. XML Comments for Enhanced Documentation"
           ],
-          "text": "3. XML Comments for Enhanced Documentation\nTo enhance the documentation, you can include XML comments. This requires enabling XML\ndocumentation in your project file and configuring Swagger to include these comments."
+          "text": "3. XML Comments for Enhanced Documentation"
         },
         {
           "type": "prose",
           "page": 3,
           "lines": [
-            "Project File (.csproj):",
+            "To enhance the documentation, you can include XML comments. This requires enabling XML",
+            "documentation in your project file and configuring Swagger to include these comments.",
+            "Project File (.csproj):"
+          ],
+          "text": "To enhance the documentation, you can include XML comments. This requires enabling XML documentation in your project file and configuring Swagger to include these comments. Project File (.csproj):"
+        },
+        {
+          "type": "code",
+          "page": 3,
+          "lines": [
             "<PropertyGroup>",
-            "<GenerateDocumentationFile>true</GenerateDocumentationFile>",
-            "<NoWarn>1591</NoWarn> <!-- Suppress missing XML comment warnings -->",
-            "</PropertyGroup>",
+            "    <GenerateDocumentationFile>true</GenerateDocumentationFile>",
+            "    <NoWarn>1591</NoWarn> <!-- Suppress missing XML comment warnings -->",
+            "</PropertyGroup>"
+          ],
+          "text": "<PropertyGroup>\n    <GenerateDocumentationFile>true</GenerateDocumentationFile>\n    <NoWarn>1591</NoWarn> <!-- Suppress missing XML comment warnings -->\n</PropertyGroup>"
+        },
+        {
+          "type": "prose",
+          "page": 3,
+          "lines": [
             "Update Swagger Configuration:",
             "c.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, \"MyApi.xml\"));"
           ],
-          "text": "Project File (.csproj): <PropertyGroup> <GenerateDocumentationFile>true</GenerateDocumentationFile> <NoWarn>1591</NoWarn> <!-- Suppress missing XML comment warnings --> </PropertyGroup> Update Swagger Configuration: c.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, \"MyApi.xml\"));"
+          "text": "Update Swagger Configuration: c.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, \"MyApi.xml\"));"
         },
         {
           "type": "heading",
@@ -1312,48 +1340,76 @@
           "page": 5,
           "lines": [
             "services.AddControllers()",
-            ".AddJsonOptions(options =>",
-            "{",
-            "options.JsonSerializerOptions.PropertyNamingPolicy = null; // Disable camel casing",
-            "});",
-            "Example Configuration with Newtonsoft.Json:",
-            "First, install the Microsoft.AspNetCore.Mvc.NewtonsoftJson NuGet package:",
-            "dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson",
-            "Then configure it in Program.cs:",
-            "services.AddControllers()",
-            ".AddNewtonsoftJson(options =>",
-            "{",
-            "options.SerializerSettings.ContractResolver = new",
-            "CamelCasePropertyNamesContractResolver();",
-            "});"
+            "    .AddJsonOptions(options =>",
+            "    {",
+            "        options.JsonSerializerOptions.PropertyNamingPolicy = null; // Disable camel casing",
+            "    });"
           ],
-          "text": "services.AddControllers()\n.AddJsonOptions(options =>\n{\noptions.JsonSerializerOptions.PropertyNamingPolicy = null; // Disable camel casing\n});\nExample Configuration with Newtonsoft.Json:\nFirst, install the Microsoft.AspNetCore.Mvc.NewtonsoftJson NuGet package:\ndotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson\nThen configure it in Program.cs:\nservices.AddControllers()\n.AddNewtonsoftJson(options =>\n{\noptions.SerializerSettings.ContractResolver = new\nCamelCasePropertyNamesContractResolver();\n});"
-        },
-        {
-          "type": "list_item",
-          "page": 5,
-          "lines": [
-            "2. XML Formatter",
-            "To enable XML formatting, you need to add the AddXmlSerializerFormatters method."
-          ],
-          "text": "2. XML Formatter\nTo enable XML formatting, you need to add the AddXmlSerializerFormatters method."
+          "text": "services.AddControllers()\n    .AddJsonOptions(options =>\n    {\n        options.JsonSerializerOptions.PropertyNamingPolicy = null; // Disable camel casing\n    });"
         },
         {
           "type": "prose",
           "page": 5,
           "lines": [
+            "Example Configuration with Newtonsoft.Json:",
+            "First, install the Microsoft.AspNetCore.Mvc.NewtonsoftJson NuGet package:"
+          ],
+          "text": "Example Configuration with Newtonsoft.Json: First, install the Microsoft.AspNetCore.Mvc.NewtonsoftJson NuGet package:"
+        },
+        {
+          "type": "code",
+          "page": 5,
+          "lines": [
+            "dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson"
+          ],
+          "text": "dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson"
+        },
+        {
+          "type": "prose",
+          "page": 5,
+          "lines": [
+            "Then configure it in Program.cs:"
+          ],
+          "text": "Then configure it in Program.cs:"
+        },
+        {
+          "type": "code",
+          "page": 5,
+          "lines": [
+            "    services.AddControllers()",
+            "        .AddNewtonsoftJson(options =>",
+            "        {",
+            "            options.SerializerSettings.ContractResolver = new",
+            "CamelCasePropertyNamesContractResolver();",
+            "        });"
+          ],
+          "text": "    services.AddControllers()\n        .AddNewtonsoftJson(options =>\n        {\n            options.SerializerSettings.ContractResolver = new\nCamelCasePropertyNamesContractResolver();\n        });"
+        },
+        {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "2. XML Formatter"
+          ],
+          "text": "2. XML Formatter"
+        },
+        {
+          "type": "prose",
+          "page": 5,
+          "lines": [
+            "To enable XML formatting, you need to add the AddXmlSerializerFormatters method.",
             "Example Configuration:"
           ],
-          "text": "Example Configuration:"
+          "text": "To enable XML formatting, you need to add the AddXmlSerializerFormatters method. Example Configuration:"
         },
         {
           "type": "code",
           "page": 5,
           "lines": [
             "services.AddControllers()",
-            ".AddXmlSerializerFormatters(); // Add XML formatter"
+            "    .AddXmlSerializerFormatters(); // Add XML formatter"
           ],
-          "text": "services.AddControllers()\n.AddXmlSerializerFormatters(); // Add XML formatter"
+          "text": "services.AddControllers()\n    .AddXmlSerializerFormatters(); // Add XML formatter"
         }
       ],
       "char_count_raw": 750,
@@ -1565,27 +1621,41 @@
           "lines": [
             "public class CustomXmlOutputFormatter : TextOutputFormatter",
             "{",
-            "public CustomXmlOutputFormatter()",
-            "{",
-            "SupportedMediaTypes.Add(MediaTypeHeaderValue.Parse(\"application/custom-xml\"));",
-            "}",
-            "public override bool CanWriteResult(OutputFormatterCanWriteContext context)",
-            "{",
-            "return context.ContentType.Equals(MediaTypeHeaderValue.Parse(\"application/custom-xml\"));",
-            "}",
-            "public override Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding",
+            "    public CustomXmlOutputFormatter()",
+            "    {",
+            "        SupportedMediaTypes.Add(MediaTypeHeaderValue.Parse(\"application/custom-xml\"));",
+            "    }",
+            "    public override bool CanWriteResult(OutputFormatterCanWriteContext context)",
+            "    {",
+            "        return context.ContentType.Equals(MediaTypeHeaderValue.Parse(\"application/custom-xml\"));",
+            "    }",
+            "    public override Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding",
             "selectedEncoding)",
-            "{",
-            "// Implement custom XML serialization logic here",
-            "}",
-            "}",
-            "Register the custom formatter:",
+            "    {",
+            "        // Implement custom XML serialization logic here",
+            "    }",
+            "}"
+          ],
+          "text": "public class CustomXmlOutputFormatter : TextOutputFormatter\n{\n    public CustomXmlOutputFormatter()\n    {\n        SupportedMediaTypes.Add(MediaTypeHeaderValue.Parse(\"application/custom-xml\"));\n    }\n    public override bool CanWriteResult(OutputFormatterCanWriteContext context)\n    {\n        return context.ContentType.Equals(MediaTypeHeaderValue.Parse(\"application/custom-xml\"));\n    }\n    public override Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding\nselectedEncoding)\n    {\n        // Implement custom XML serialization logic here\n    }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 6,
+          "lines": [
+            "Register the custom formatter:"
+          ],
+          "text": "Register the custom formatter:"
+        },
+        {
+          "type": "code",
+          "page": 6,
+          "lines": [
             "services.AddControllers(options =>",
             "{",
-            "options.OutputFormatters.Add(new CustomXmlOutputFormatter());",
+            "    options.OutputFormatters.Add(new CustomXmlOutputFormatter());",
             "});"
           ],
-          "text": "public class CustomXmlOutputFormatter : TextOutputFormatter\n{\npublic CustomXmlOutputFormatter()\n{\nSupportedMediaTypes.Add(MediaTypeHeaderValue.Parse(\"application/custom-xml\"));\n}\npublic override bool CanWriteResult(OutputFormatterCanWriteContext context)\n{\nreturn context.ContentType.Equals(MediaTypeHeaderValue.Parse(\"application/custom-xml\"));\n}\npublic override Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding\nselectedEncoding)\n{\n// Implement custom XML serialization logic here\n}\n}\nRegister the custom formatter:\nservices.AddControllers(options =>\n{\noptions.OutputFormatters.Add(new CustomXmlOutputFormatter());\n});"
+          "text": "services.AddControllers(options =>\n{\n    options.OutputFormatters.Add(new CustomXmlOutputFormatter());\n});"
         }
       ],
       "char_count_raw": 806,
@@ -2149,22 +2219,22 @@
           "text": "dotnet add package Asp.Versioning.Mvc"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 8,
           "lines": [
-            "2. Configure API Versioning in Program.cs",
-            "Add and configure the API versioning services using the new package in the ConfigureServices",
-            "method."
+            "2. Configure API Versioning in Program.cs"
           ],
-          "text": "2. Configure API Versioning in Program.cs\nAdd and configure the API versioning services using the new package in the ConfigureServices\nmethod."
+          "text": "2. Configure API Versioning in Program.cs"
         },
         {
           "type": "prose",
           "page": 8,
           "lines": [
+            "Add and configure the API versioning services using the new package in the ConfigureServices",
+            "method.",
             "Example Configuration:"
           ],
-          "text": "Example Configuration:"
+          "text": "Add and configure the API versioning services using the new package in the ConfigureServices method. Example Configuration:"
         },
         {
           "type": "code",
@@ -2174,15 +2244,13 @@
             "// Add API versioning",
             "services.AddApiVersioning(options =>",
             "{",
-            "options.ReportApiVersions = true; // Include API versions in response headers",
-            "options.AssumeDefaultVersionWhenUnspecified = true; // Assume default version if none",
-            "specified",
-            "options.DefaultApiVersion = new ApiVersion(1, 0); // Set default API version",
-            "options.ApiVersionReader = new HeaderApiVersionReader(\"api-version\"); // Read version from",
-            "header",
+            "    options.ReportApiVersions = true; // Include API versions in response headers",
+            "    options.AssumeDefaultVersionWhenUnspecified = true; // Assume default version if none specified",
+            "    options.DefaultApiVersion = new ApiVersion(1, 0); // Set default API version",
+            "    options.ApiVersionReader = new HeaderApiVersionReader(\"api-version\"); // Read version from header",
             "});"
           ],
-          "text": "services.AddControllers();\n// Add API versioning\nservices.AddApiVersioning(options =>\n{\noptions.ReportApiVersions = true; // Include API versions in response headers\noptions.AssumeDefaultVersionWhenUnspecified = true; // Assume default version if none\nspecified\noptions.DefaultApiVersion = new ApiVersion(1, 0); // Set default API version\noptions.ApiVersionReader = new HeaderApiVersionReader(\"api-version\"); // Read version from\nheader\n});"
+          "text": "services.AddControllers();\n// Add API versioning\nservices.AddApiVersioning(options =>\n{\n    options.ReportApiVersions = true; // Include API versions in response headers\n    options.AssumeDefaultVersionWhenUnspecified = true; // Assume default version if none specified\n    options.DefaultApiVersion = new ApiVersion(1, 0); // Set default API version\n    options.ApiVersionReader = new HeaderApiVersionReader(\"api-version\"); // Read version from header\n});"
         }
       ],
       "char_count_raw": 1304,
@@ -2374,22 +2442,22 @@
             "[Route(\"api/[controller]\")]",
             "public class ProductsController : ControllerBase",
             "{",
-            "[HttpGet]",
-            "[ApiVersion(\"1.0\")]",
-            "public IActionResult GetV1()",
-            "{",
-            "return Ok(\"API Version 1.0\");",
-            "}",
-            "[HttpGet]",
-            "[ApiVersion(\"2.0\")]",
-            "[Route(\"v2\")]",
-            "public IActionResult GetV2()",
-            "{",
-            "return Ok(\"API Version 2.0\");",
-            "}",
+            "    [HttpGet]",
+            "    [ApiVersion(\"1.0\")]",
+            "    public IActionResult GetV1()",
+            "    {",
+            "        return Ok(\"API Version 1.0\");",
+            "    }",
+            "    [HttpGet]",
+            "    [ApiVersion(\"2.0\")]",
+            "    [Route(\"v2\")]",
+            "    public IActionResult GetV2()",
+            "    {",
+            "        return Ok(\"API Version 2.0\");",
+            "    }",
             "}"
           ],
-          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n[HttpGet]\n[ApiVersion(\"1.0\")]\npublic IActionResult GetV1()\n{\nreturn Ok(\"API Version 1.0\");\n}\n[HttpGet]\n[ApiVersion(\"2.0\")]\n[Route(\"v2\")]\npublic IActionResult GetV2()\n{\nreturn Ok(\"API Version 2.0\");\n}\n}"
+          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n    [HttpGet]\n    [ApiVersion(\"1.0\")]\n    public IActionResult GetV1()\n    {\n        return Ok(\"API Version 1.0\");\n    }\n    [HttpGet]\n    [ApiVersion(\"2.0\")]\n    [Route(\"v2\")]\n    public IActionResult GetV2()\n    {\n        return Ok(\"API Version 2.0\");\n    }\n}"
         }
       ],
       "char_count_raw": 441,
@@ -2630,32 +2698,32 @@
             "[Route(\"api/v{version:apiVersion}/[controller]\")]",
             "public class ProductsController : ControllerBase",
             "{",
-            "[HttpGet]",
-            "public IActionResult Get()",
-            "{",
-            "// Handle request for the specified API version",
-            "return Ok(\"API Versioned\");",
-            "}",
+            "    [HttpGet]",
+            "    public IActionResult Get()",
+            "    {",
+            "        // Handle request for the specified API version",
+            "        return Ok(\"API Versioned\");",
+            "    }",
             "}"
           ],
-          "text": "[ApiController]\n[Route(\"api/v{version:apiVersion}/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n[HttpGet]\npublic IActionResult Get()\n{\n// Handle request for the specified API version\nreturn Ok(\"API Versioned\");\n}\n}"
+          "text": "[ApiController]\n[Route(\"api/v{version:apiVersion}/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n    [HttpGet]\n    public IActionResult Get()\n    {\n        // Handle request for the specified API version\n        return Ok(\"API Versioned\");\n    }\n}"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 10,
           "lines": [
-            "5. Use URL or Query String Versioning",
-            "Besides headers, you can use URL segments or query strings for versioning."
+            "5. Use URL or Query String Versioning"
           ],
-          "text": "5. Use URL or Query String Versioning\nBesides headers, you can use URL segments or query strings for versioning."
+          "text": "5. Use URL or Query String Versioning"
         },
         {
           "type": "prose",
           "page": 10,
           "lines": [
+            "Besides headers, you can use URL segments or query strings for versioning.",
             "Example of URL Versioning:"
           ],
-          "text": "Example of URL Versioning:"
+          "text": "Besides headers, you can use URL segments or query strings for versioning. Example of URL Versioning:"
         },
         {
           "type": "code",
@@ -2665,15 +2733,15 @@
             "[Route(\"api/v{version:apiVersion}/products\")]",
             "public class ProductsController : ControllerBase",
             "{",
-            "[HttpGet]",
-            "public IActionResult Get()",
-            "{",
-            "// Handle request for the specified API version",
-            "return Ok(\"API Versioned via URL\");",
-            "}",
+            "    [HttpGet]",
+            "    public IActionResult Get()",
+            "    {",
+            "        // Handle request for the specified API version",
+            "        return Ok(\"API Versioned via URL\");",
+            "    }",
             "}"
           ],
-          "text": "[ApiController]\n[Route(\"api/v{version:apiVersion}/products\")]\npublic class ProductsController : ControllerBase\n{\n[HttpGet]\npublic IActionResult Get()\n{\n// Handle request for the specified API version\nreturn Ok(\"API Versioned via URL\");\n}\n}"
+          "text": "[ApiController]\n[Route(\"api/v{version:apiVersion}/products\")]\npublic class ProductsController : ControllerBase\n{\n    [HttpGet]\n    public IActionResult Get()\n    {\n        // Handle request for the specified API version\n        return Ok(\"API Versioned via URL\");\n    }\n}"
         }
       ],
       "char_count_raw": 739,
@@ -2889,28 +2957,27 @@
           "lines": [
             "public void ConfigureServices(IServiceCollection services)",
             "{",
-            "services.AddApiVersioning(options =>",
-            "{",
-            "options.ApiVersionReader = new QueryStringApiVersionReader(\"api-version\"); // Read version",
-            "from query string",
-            "});",
+            "    services.AddApiVersioning(options =>",
+            "    {",
+            "        options.ApiVersionReader = new QueryStringApiVersionReader(\"api-version\"); // Read version from query string",
+            "    });",
             "}",
             "[ApiController]",
             "[Route(\"api/products\")]",
             "public class ProductsController : ControllerBase",
             "{",
-            "[HttpGet]",
-            "public IActionResult Get()",
-            "{",
-            "// Handle request for the specified API version",
-            "return Ok(\"API Versioned via Query String\");",
-            "}",
+            "    [HttpGet]",
+            "    public IActionResult Get()",
+            "    {",
+            "        // Handle request for the specified API version",
+            "        return Ok(\"API Versioned via Query String\");",
+            "    }",
             "}"
           ],
-          "text": "public void ConfigureServices(IServiceCollection services)\n{\nservices.AddApiVersioning(options =>\n{\noptions.ApiVersionReader = new QueryStringApiVersionReader(\"api-version\"); // Read version\nfrom query string\n});\n}\n[ApiController]\n[Route(\"api/products\")]\npublic class ProductsController : ControllerBase\n{\n[HttpGet]\npublic IActionResult Get()\n{\n// Handle request for the specified API version\nreturn Ok(\"API Versioned via Query String\");\n}\n}"
+          "text": "public void ConfigureServices(IServiceCollection services)\n{\n    services.AddApiVersioning(options =>\n    {\n        options.ApiVersionReader = new QueryStringApiVersionReader(\"api-version\"); // Read version from query string\n    });\n}\n[ApiController]\n[Route(\"api/products\")]\npublic class ProductsController : ControllerBase\n{\n    [HttpGet]\n    public IActionResult Get()\n    {\n        // Handle request for the specified API version\n        return Ok(\"API Versioned via Query String\");\n    }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 11,
           "lines": [
             "Detailed Explanation of Code"

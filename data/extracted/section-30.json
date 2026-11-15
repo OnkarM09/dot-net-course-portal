@@ -529,10 +529,10 @@
           "page": 2,
           "lines": [
             "app.MapGroup(\"/api\")",
-            ".MapGet(\"/products\", () => new[] { \"Product1\", \"Product2\" })",
-            ".MapGet(\"/orders\", () => new[] { \"Order1\", \"Order2\" });"
+            "    .MapGet(\"/products\", () => new[] { \"Product1\", \"Product2\" })",
+            "    .MapGet(\"/orders\", () => new[] { \"Order1\", \"Order2\" });"
           ],
-          "text": "app.MapGroup(\"/api\")\n.MapGet(\"/products\", () => new[] { \"Product1\", \"Product2\" })\n.MapGet(\"/orders\", () => new[] { \"Order1\", \"Order2\" });"
+          "text": "app.MapGroup(\"/api\")\n    .MapGet(\"/products\", () => new[] { \"Product1\", \"Product2\" })\n    .MapGet(\"/orders\", () => new[] { \"Order1\", \"Order2\" });"
         },
         {
           "type": "list_item",
@@ -574,10 +574,10 @@
           "lines": [
             "app.MapGet(\"/status\", () =>",
             "{",
-            "return Results.Ok(new { Status = \"Running\" }); // Return 200 OK with JSON response",
+            "    return Results.Ok(new { Status = \"Running\" }); // Return 200 OK with JSON response",
             "});"
           ],
-          "text": "app.MapGet(\"/status\", () =>\n{\nreturn Results.Ok(new { Status = \"Running\" }); // Return 200 OK with JSON response\n});"
+          "text": "app.MapGet(\"/status\", () =>\n{\n    return Results.Ok(new { Status = \"Running\" }); // Return 200 OK with JSON response\n});"
         },
         {
           "type": "list_item",
@@ -788,20 +788,20 @@
           "lines": [
             "public class LoggingFilter : IEndpointFilter",
             "{",
-            "public Task<object?> InvokeAsync(EndpointFilterInvocationContext context,",
-            "EndpointFilterInvocationDelegate next)",
-            "{",
-            "Console.WriteLine(\"Handling request...\");",
-            "return next(context);",
-            "}",
+            "    public Task<object?> InvokeAsync(EndpointFilterInvocationContext context,",
+            "    EndpointFilterInvocationDelegate next)",
+            "    {",
+            "        Console.WriteLine(\"Handling request...\");",
+            "        return next(context);",
+            "    }",
             "}",
             "var builder = WebApplication.CreateBuilder(args);",
             "var app = builder.Build();",
             "app.MapGet(\"/data\", () => \"Some data\")",
-            ".AddEndpointFilter<LoggingFilter>();",
+            "    .AddEndpointFilter<LoggingFilter>();",
             "app.Run();"
           ],
-          "text": "public class LoggingFilter : IEndpointFilter\n{\npublic Task<object?> InvokeAsync(EndpointFilterInvocationContext context,\nEndpointFilterInvocationDelegate next)\n{\nConsole.WriteLine(\"Handling request...\");\nreturn next(context);\n}\n}\nvar builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\napp.MapGet(\"/data\", () => \"Some data\")\n.AddEndpointFilter<LoggingFilter>();\napp.Run();"
+          "text": "public class LoggingFilter : IEndpointFilter\n{\n    public Task<object?> InvokeAsync(EndpointFilterInvocationContext context,\n    EndpointFilterInvocationDelegate next)\n    {\n        Console.WriteLine(\"Handling request...\");\n        return next(context);\n    }\n}\nvar builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\napp.MapGet(\"/data\", () => \"Some data\")\n    .AddEndpointFilter<LoggingFilter>();\napp.Run();"
         },
         {
           "type": "list_item",
@@ -1035,23 +1035,23 @@
           "lines": [
             "public class CustomFilter : IEndpointFilter",
             "{",
-            "public Task<object?> InvokeAsync(EndpointFilterInvocationContext context,",
-            "EndpointFilterInvocationDelegate next)",
-            "{",
-            "// Custom logic before request handling",
-            "Console.WriteLine(\"Custom filter logic before handler.\");",
-            "// Call the next filter or endpoint",
-            "var result = next(context);",
-            "// Custom logic after request handling",
-            "Console.WriteLine(\"Custom filter logic after handler.\");",
-            "return result;",
-            "}",
+            "    public Task<object?> InvokeAsync(EndpointFilterInvocationContext context,",
+            "    EndpointFilterInvocationDelegate next)",
+            "    {",
+            "        // Custom logic before request handling",
+            "        Console.WriteLine(\"Custom filter logic before handler.\");",
+            "        // Call the next filter or endpoint",
+            "        var result = next(context);",
+            "        // Custom logic after request handling",
+            "        Console.WriteLine(\"Custom filter logic after handler.\");",
+            "        return result;",
+            "    }",
             "}"
           ],
-          "text": "public class CustomFilter : IEndpointFilter\n{\npublic Task<object?> InvokeAsync(EndpointFilterInvocationContext context,\nEndpointFilterInvocationDelegate next)\n{\n// Custom logic before request handling\nConsole.WriteLine(\"Custom filter logic before handler.\");\n// Call the next filter or endpoint\nvar result = next(context);\n// Custom logic after request handling\nConsole.WriteLine(\"Custom filter logic after handler.\");\nreturn result;\n}\n}"
+          "text": "public class CustomFilter : IEndpointFilter\n{\n    public Task<object?> InvokeAsync(EndpointFilterInvocationContext context,\n    EndpointFilterInvocationDelegate next)\n    {\n        // Custom logic before request handling\n        Console.WriteLine(\"Custom filter logic before handler.\");\n        // Call the next filter or endpoint\n        var result = next(context);\n        // Custom logic after request handling\n        Console.WriteLine(\"Custom filter logic after handler.\");\n        return result;\n    }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "Detailed Explanation of Code"

@@ -284,7 +284,9 @@ async function auditSite() {
       });
     }
 
-    // Check all code blocks for language class, label, copy button, and balanced braces
+    // Check all code blocks for language class, label, and copy button.
+    // Brace balance is intentionally not enforced: PDF snippets may be partial,
+    // and code is verified verbatim against the PDF extraction elsewhere.
     const codeBlockRegex = /<div class="code-block">([\s\S]*?<\/pre>\s*<\/div>)/gi;
     let cbMatch;
     while ((cbMatch = codeBlockRegex.exec(content)) !== null) {
@@ -303,17 +305,7 @@ async function auditSite() {
         const lang = codeMatch[1];
         const codeText = decodeHtml(codeMatch[2]);
 
-        if (lang === 'csharp' || lang === 'typescript' || lang === 'json') {
-          // Check brace balance
-          const { opens, closes } = countCodeBraces(codeText);
-          if (opens !== closes) {
-            violations.push({
-              file: pagePath,
-              rule: 'Unbalanced Braces',
-              message: `Unbalanced braces in ${lang} code block ({ = ${opens}, } = ${closes}) in ${pagePath}: ${codeText.slice(0, 100).replace(/\s+/g, ' ')}...`
-            });
-          }
-        }
+        // Language class is validated above; no source-rewriting checks here.
       } else {
         violations.push({ file: pagePath, rule: 'Code Tag Class', message: 'Code block missing language class' });
       }

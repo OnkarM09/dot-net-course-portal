@@ -157,7 +157,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 6 – Controllers & IActionResult – Cheat Sheet"
@@ -229,11 +229,18 @@
             "[Controller]",
             "class ClassNameController",
             "{",
-            "//action methods here",
-            "}",
-            "Optional:"
+            "  //action methods here",
+            "}"
           ],
-          "text": "[Controller]\nclass ClassNameController\n{\n//action methods here\n}\nOptional:"
+          "text": "[Controller]\nclass ClassNameController\n{\n  //action methods here\n}"
+        },
+        {
+          "type": "heading",
+          "page": 1,
+          "lines": [
+            "Optional"
+          ],
+          "text": "Optional"
         },
         {
           "type": "list_item",
@@ -417,7 +424,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "Enable 'routing' in controllers"
@@ -425,13 +432,20 @@
           "text": "Enable 'routing' in controllers"
         },
         {
+          "type": "heading",
+          "page": 2,
+          "lines": [
+            "AddControllers( )"
+          ],
+          "text": "AddControllers( )"
+        },
+        {
           "type": "code",
           "page": 2,
           "lines": [
-            "AddControllers( )",
             "builder.Services.AddControllers();"
           ],
-          "text": "AddControllers( )\nbuilder.Services.AddControllers();"
+          "text": "builder.Services.AddControllers();"
         },
         {
           "type": "prose",
@@ -443,13 +457,20 @@
           "text": "Adds all controllers as services in the IServiceCollection. So that, they can be accesed when a specific endpoint needs it."
         },
         {
+          "type": "heading",
+          "page": 2,
+          "lines": [
+            "MapControllers()"
+          ],
+          "text": "MapControllers()"
+        },
+        {
           "type": "code",
           "page": 2,
           "lines": [
-            "MapControllers()",
             "app.MapControllers();"
           ],
-          "text": "MapControllers()\napp.MapControllers();"
+          "text": "app.MapControllers();"
         },
         {
           "type": "prose",
@@ -665,7 +686,7 @@
           "text": "return new ContentResult() { Content = \"content\", ContentType = \"content type\" };"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
             "[or]"
@@ -681,14 +702,21 @@
           "text": "return Content(\"content\", \"content type\");"
         },
         {
+          "type": "heading",
+          "page": 3,
+          "lines": [
+            "JsonResult"
+          ],
+          "text": "JsonResult"
+        },
+        {
           "type": "prose",
           "page": 3,
           "lines": [
-            "JsonResult",
             "JsonResult can represent an object in JavaScript Object Notation (JSON) format.",
             "Eg: { \"firstName\": \"James\", \"lastName\": \"Smith\", \"age\": 25 }"
           ],
-          "text": "JsonResult JsonResult can represent an object in JavaScript Object Notation (JSON) format. Eg: { \"firstName\": \"James\", \"lastName\": \"Smith\", \"age\": 25 }"
+          "text": "JsonResult can represent an object in JavaScript Object Notation (JSON) format. Eg: { \"firstName\": \"James\", \"lastName\": \"Smith\", \"age\": 25 }"
         },
         {
           "type": "code",
@@ -699,7 +727,7 @@
           "text": "return new JsonResult(your_object);"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
             "[or]"
@@ -843,10 +871,17 @@
           "page": 4,
           "lines": [
             "File result sends the content of a file as response.",
-            "Eg: pdf file, txt file, exe file, zip file etc.",
+            "Eg: pdf file, txt file, exe file, zip file etc."
+          ],
+          "text": "File result sends the content of a file as response. Eg: pdf file, txt file, exe file, zip file etc."
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
             "VirtualFileResult"
           ],
-          "text": "File result sends the content of a file as response. Eg: pdf file, txt file, exe file, zip file etc. VirtualFileResult"
+          "text": "VirtualFileResult"
         },
         {
           "type": "code",
@@ -1010,16 +1045,30 @@
           "text": "return new FileContentResult(byte_array, \"content type\");\n//or\nreturn File(byte_array, \"content type\");"
         },
         {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "IActionResult"
+          ],
+          "text": "IActionResult"
+        },
+        {
           "type": "prose",
           "page": 5,
           "lines": [
-            "IActionResult",
             "It is the parent interface for all action result classes such as ContentResult, JsonResult,",
             "RedirectResult, StatusCodeResult, ViewResult etc.",
-            "By mentioning the return type as IActionResult, you can return either of the subtypes of",
+            "By mentioning the return type as IActionResult, you can return either of the subtypes of"
+          ],
+          "text": "It is the parent interface for all action result classes such as ContentResult, JsonResult, RedirectResult, StatusCodeResult, ViewResult etc. By mentioning the return type as IActionResult, you can return either of the subtypes of"
+        },
+        {
+          "type": "heading",
+          "page": 5,
+          "lines": [
             "IActionResult"
           ],
-          "text": "IActionResult It is the parent interface for all action result classes such as ContentResult, JsonResult, RedirectResult, StatusCodeResult, ViewResult etc. By mentioning the return type as IActionResult, you can return either of the subtypes of IActionResult"
+          "text": "IActionResult"
         }
       ],
       "char_count_raw": 508,
@@ -1164,10 +1213,17 @@
           "page": 6,
           "lines": [
             "Status code result sends an empty response with specified status code.",
-            "Eg: 200, 400, 401, 404, 500 etc.",
+            "Eg: 200, 400, 401, 404, 500 etc."
+          ],
+          "text": "Status code result sends an empty response with specified status code. Eg: 200, 400, 401, 404, 500 etc."
+        },
+        {
+          "type": "heading",
+          "page": 6,
+          "lines": [
             "StatusCodeResult"
           ],
-          "text": "Status code result sends an empty response with specified status code. Eg: 200, 400, 401, 404, 500 etc. StatusCodeResult"
+          "text": "StatusCodeResult"
         },
         {
           "type": "code",
@@ -1178,7 +1234,7 @@
           "text": "return new StatusCodeResult(status_code);"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 6,
           "lines": [
             "UnauthorizedResult"
@@ -1194,7 +1250,7 @@
           "text": "return new UnauthorizedResult();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 6,
           "lines": [
             "BadRequestResult"
@@ -1210,7 +1266,7 @@
           "text": "return new BadRequestResult();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 6,
           "lines": [
             "NotFoundResult"
@@ -1226,7 +1282,7 @@
           "text": "return new NotFoundResult();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 6,
           "lines": [
             "StatusCodeResult"
@@ -1431,7 +1487,7 @@
           "text": "return new UnauthorizedResult();\n//or\nreturn Unauthorized();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 7,
           "lines": [
             "BadRequestResult"
@@ -1465,7 +1521,7 @@
           "text": "return new BadRequestResult();\n//or\nreturn BadRequest();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 7,
           "lines": [
             "NotFoundResult"
@@ -1642,10 +1698,17 @@
           "lines": [
             "Redirect result sends either HTTP 302 or 301 response to the browser, in order to redirect to a",
             "specific action or url.",
-            "Eg: redirecting from 'action1' to 'action2'.",
+            "Eg: redirecting from 'action1' to 'action2'."
+          ],
+          "text": "Redirect result sends either HTTP 302 or 301 response to the browser, in order to redirect to a specific action or url. Eg: redirecting from 'action1' to 'action2'."
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
             "RedirectToActionResult"
           ],
-          "text": "Redirect result sends either HTTP 302 or 301 response to the browser, in order to redirect to a specific action or url. Eg: redirecting from 'action1' to 'action2'. RedirectToActionResult"
+          "text": "RedirectToActionResult"
         },
         {
           "type": "code",
@@ -1656,7 +1719,7 @@
           "text": "return new RedirectToActionResult(\"action\", \"controller\", new { route_values }, permanent);"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 8,
           "lines": [
             "LocalRedirectResult"
@@ -1672,7 +1735,7 @@
           "text": "return new LocalRedirectResult(\"local_url\", permanent);"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 8,
           "lines": [
             "RedirectResult"
@@ -1688,15 +1751,29 @@
           "text": "return new RedirectResult(\"url\", permanent);"
         },
         {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "RedirectToActionResult"
+          ],
+          "text": "RedirectToActionResult"
+        },
+        {
           "type": "prose",
           "page": 8,
           "lines": [
-            "RedirectToActionResult",
             "Represents response for redirecting from the current action method to another action method,",
-            "based on action name and controller name.",
+            "based on action name and controller name."
+          ],
+          "text": "Represents response for redirecting from the current action method to another action method, based on action name and controller name."
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
             "302 - Found"
           ],
-          "text": "RedirectToActionResult Represents response for redirecting from the current action method to another action method, based on action name and controller name. 302 - Found"
+          "text": "302 - Found"
         },
         {
           "type": "code",
@@ -1902,7 +1979,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "301 - Moved Permanently"
@@ -1920,15 +1997,29 @@
           "text": "return new RedirectToActionResult(\"action\", \"controller\", new { route_values }, true);\n//or\nreturn RedirectToActionPermanent(\"action\", \"controller\", new { route_values });"
         },
         {
+          "type": "heading",
+          "page": 9,
+          "lines": [
+            "LocalRedirectResult"
+          ],
+          "text": "LocalRedirectResult"
+        },
+        {
           "type": "prose",
           "page": 9,
           "lines": [
-            "LocalRedirectResult",
             "Represents response for redirecting from the current action method to another action method,",
-            "based on the specified url.",
+            "based on the specified url."
+          ],
+          "text": "Represents response for redirecting from the current action method to another action method, based on the specified url."
+        },
+        {
+          "type": "heading",
+          "page": 9,
+          "lines": [
             "302 - Found"
           ],
-          "text": "LocalRedirectResult Represents response for redirecting from the current action method to another action method, based on the specified url. 302 - Found"
+          "text": "302 - Found"
         },
         {
           "type": "code",
@@ -1941,7 +2032,7 @@
           "text": "return new LocalRedirectResult(\"url\");\n//or\nreturn LocalRedirect(\"url);"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "301 - Moved Permanently"
@@ -1959,15 +2050,29 @@
           "text": "return new LocalRedirectResult(\"url\", true);\n//or\nreturn LocalRedirectPermanent(\"url\");"
         },
         {
+          "type": "heading",
+          "page": 9,
+          "lines": [
+            "RedirectResult"
+          ],
+          "text": "RedirectResult"
+        },
+        {
           "type": "prose",
           "page": 9,
           "lines": [
-            "RedirectResult",
             "Represents response for redirecting from the current action method to any other url (either within",
-            "the same web application or other web application).",
+            "the same web application or other web application)."
+          ],
+          "text": "Represents response for redirecting from the current action method to any other url (either within the same web application or other web application)."
+        },
+        {
+          "type": "heading",
+          "page": 9,
+          "lines": [
             "302 - Found"
           ],
-          "text": "RedirectResult Represents response for redirecting from the current action method to any other url (either within the same web application or other web application). 302 - Found"
+          "text": "302 - Found"
         },
         {
           "type": "code",
@@ -1980,7 +2085,7 @@
           "text": "return new RedirectResult(\"url\");\n//or\nreturn Redirect(\"url);"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "301 - Moved Permanently"

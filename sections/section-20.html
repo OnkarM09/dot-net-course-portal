@@ -477,11 +477,11 @@ allows the DI container to provide the correct implementation based on your conf
       </div>
       <pre><code class="language-csharp">public class PersonsController : Controller
 {
-private readonly ILogger&lt;PersonsController&gt; _logger; // Injected logger
-public PersonsController(ILogger&lt;PersonsController&gt; logger)
-{
-_logger = logger;
-}
+    private readonly ILogger&lt;PersonsController&gt; _logger; // Injected logger
+    public PersonsController(ILogger&lt;PersonsController&gt; logger)
+    {
+        _logger = logger;
+    }
 }</code></pre>
     </div>
   <ul>
@@ -508,13 +508,12 @@ different categories and providers.</li>
       </div>
       <pre><code class="language-csharp">// appsettings.json
 {
-&quot;Logging&quot;: {
-&quot;LogLevel&quot;: {
-&quot;Default&quot;: &quot;Information&quot;, // Default log level for most categories
-&quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot; // More specific setting for ASP.NET Core
-logs
-}
-}
+  &quot;Logging&quot;: {
+    &quot;LogLevel&quot;: {
+      &quot;Default&quot;: &quot;Information&quot;, // Default log level for most categories
+      &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot; // More specific setting for ASP.NET Core logs
+    }
+  }
 }</code></pre>
     </div>
   <ul>
@@ -554,7 +553,8 @@ requests.</li>
 status code, headers).</li>
   <li>RequestHeaders, ResponseHeaders: Specify which headers to include.</li>
 </ul>
-<p>Code Example: <code>Program.cs</code></p>
+
+<h2 id="code-example-programcs">Code Example: Program.cs</h2>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -566,7 +566,7 @@ status code, headers).</li>
       </div>
       <pre><code class="language-csharp">if (builder.Environment.IsDevelopment())
 {
-app.UseDeveloperExceptionPage();
+    app.UseDeveloperExceptionPage();
 }
 app.UseHttpLogging(); // Enable HTTP logging
 // ... other middleware and routing ...</code></pre>
@@ -582,11 +582,8 @@ display a detailed error page when exceptions occur.</li>
 <ul>
   <li>ILogger&lt;PersonsController&gt; _logger: The controller receives an ILogger instance through
 constructor injection. The generic type PersonsController sets the category name for the
-logger, allowing you to configure logging behavior specifically for this controller.</li>
-</ul>
-
-<h2 id="appsettingsjson">appsettings.json</h2>
-<ul>
+logger, allowing you to configure logging behavior specifically for this controller.
+<code>appsettings.json</code></li>
   <li>LogLevel Configuration:</li>
   <li>&quot;Default&quot;: &quot;Information&quot;: Sets the default log level for most categories to
 Information.</li>
@@ -642,11 +639,10 @@ included in the logs.</li>
 // ...
 builder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration
 loggerConfiguration) =&gt; {
-loggerConfiguration
-.ReadFrom.Configuration(context.Configuration) 1. github.com
-github.com
-// Extracts logging configuration from appsettings.json
-.ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog&#39;s context
+    loggerConfiguration
+    .ReadFrom.Configuration(context.Configuration)
+  // Extracts logging configuration from appsettings.json
+    .ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog&#39;s context
 for enriching logs
 } );
 // ...
@@ -654,7 +650,7 @@ var app = builder.Build();
 app.UseSerilogRequestLogging(); // Enable Serilog&#39;s request logging middleware
 if (builder.Environment.IsDevelopment())
 {
-app.UseDeveloperExceptionPage();
+    app.UseDeveloperExceptionPage();
 }
 app.UseHttpLogging(); // Enable basic HTTP logging
 // ...</code></pre>
@@ -674,11 +670,8 @@ presenting a detailed error page when exceptions arise, facilitating efficient d
 <ul>
   <li>ILogger&lt;PersonsController&gt; _logger;: An instance of ILogger is gracefully injected into the
 controller via its constructor. The type parameter PersonsController designates the category
-for log messages emitted from this controller, enabling tailored configuration.</li>
-</ul>
-
-<h2 id="appsettingsjson-1">appsettings.json</h2>
-<ul>
+for log messages emitted from this controller, enabling tailored configuration.
+<code>appsettings.json</code></li>
   <li>LogLevel Configuration:</li>
   <li>&quot;Default&quot;: &quot;Information&quot;: Establishes the baseline log level as &quot;Information&quot; for the
 majority of categories.</li>
@@ -737,8 +730,8 @@ IDs).</li>
         </button>
       </div>
       <pre><code class="language-csharp">builder.Host.UseSerilog((ctx, services, config) =&gt; config
-.ReadFrom.Configuration(ctx.Configuration)
-.ReadFrom.Services(services));</code></pre>
+    .ReadFrom.Configuration(ctx.Configuration)
+    .ReadFrom.Services(services));</code></pre>
     </div>
   <ul>
   <li>Logging in a Controller:</li>
@@ -780,8 +773,9 @@ performance optimization in logging.</li>
   <h3 id="error">Error</h3>
 <p>ILogger.LogError(&quot;log_message&quot;); Logs to indicate that flow of execution is stopped due to a failure.</p>
   <h3 id="critical">Critical</h3>
-<p>ILogger.LogCritical(&quot;log_message&quot;); Logs to indicate an unrecoverable application crash. Logging Configuration</p>
-  <h3 id="appsettingsjson-2">appsettings.json</h3>
+<p>ILogger.LogCritical(&quot;log_message&quot;); Logs to indicate an unrecoverable application crash.</p>
+  <h3 id="logging-configuration-1">Logging Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -792,15 +786,15 @@ performance optimization in logging.</li>
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Logging&quot;: {
-&quot;LogLevel&quot;: {
-&quot;Default&quot;: &quot;Debug | Information | Warning | Error| Critical&quot;
-&quot;Microsoft.AspNetCore&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;
-}
-}
+  &quot;Logging&quot;: {
+  &quot;LogLevel&quot;: {
+    &quot;Default&quot;: &quot;Debug | Information | Warning | Error| Critical&quot;
+    &quot;Microsoft.AspNetCore&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;
+  }
+  }
 }</code></pre>
     </div>
-  <p>Controller and other classes</p>
+    <h3 id="controller-and-other-classes">Controller and other classes</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -814,14 +808,15 @@ performance optimization in logging.</li>
 using Microsoft.Extensions.Logging;
 public class ControllerName : Controller
 {
-private readonly ILogger&lt;ClassName&gt; _logger;
-public ControllerName(ILogger&lt;ClassName&gt; logger)
-{
-_logger = logger;
-}
+  private readonly ILogger&lt;ClassName&gt; _logger;
+  public ControllerName(ILogger&lt;ClassName&gt; logger)
+  {
+  _logger = logger;
+  }
 }</code></pre>
     </div>
-  <p>Logging Providers Logging provider specifies where to store / display logs. The built-in logging providers in asp.net core doesn&#39;t support file / database logging providers. in <code>Program.cs</code>:</p>
+    <h3 id="logging-providers-1">Logging Providers</h3>
+<p>Logging provider specifies where to store / display logs. The built-in logging providers in asp.net core doesn&#39;t support file / database logging providers. in <code>Program.cs</code>:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -833,10 +828,10 @@ _logger = logger;
       </div>
       <pre><code class="language-csharp">builder.Host.ConfigureLogging(logging =&gt;
 {
-logging.ClearProviders();
-logging.AddConsole();
-logging.AddDebug();
-logging.AddEventLog();
+  logging.ClearProviders();
+  logging.AddConsole();
+  logging.AddDebug();
+  logging.AddEventLog();
 });</code></pre>
     </div>
     <h3 id="http-logging-2">HTTP Logging</h3>
@@ -856,25 +851,26 @@ logging.AddEventLog();
   <h3 id="requestheaders">RequestHeaders</h3>
 <p>Headers of request. Eg: Connection: keep-alive</p>
   <h3 id="requestpropertiesandheaders">RequestPropertiesAndHeaders</h3>
-<p>Includes all of above (default)</p>
+  <h3 id="includes-all-of-above-default">Includes all of above (default)</h3>
   <h3 id="requestbody">RequestBody</h3>
 <p>Entire request body. [has performance drawbacks; not recommended]</p>
   <h3 id="request">Request</h3>
-<p>Includes all of above &quot;HttpLoggingFields&quot; enum</p>
+  <h3 id="includes-all-of-above">Includes all of above</h3>
+<p>&quot;HttpLoggingFields&quot; enum</p>
   <h3 id="responsestatuscode">ResponseStatusCode</h3>
 <p>Status code of response. Eg: 200</p>
   <h3 id="responseheaders">ResponseHeaders</h3>
 <p>Headers of response. Eg: Content-Length: 20</p>
   <h3 id="responsepropertiesandheaders">ResponsePropertiesAndHeaders</h3>
-<p>Includes all of above (default)</p>
+  <h3 id="includes-all-of-above-default-1">Includes all of above (default)</h3>
   <h3 id="responsebody">ResponseBody</h3>
 <p>Entire response body. [has performance drawbacks; not recommended]</p>
   <h3 id="response">Response</h3>
-<p>Includes all of above</p>
+  <h3 id="includes-all-of-above-1">Includes all of above</h3>
   <h3 id="all">All</h3>
 <p>Includes all from request and response</p>
   <h3 id="http-logging-options-1">HTTP Logging Options</h3>
-<p><code>Program.cs</code>:</p>
+  <h3 id="programcs">Program.cs</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -886,12 +882,13 @@ logging.AddEventLog();
       </div>
       <pre><code class="language-csharp">builder.Serices.AddHttpLogging(options =&gt;
 {
-options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourOption;
+  options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourOption;
 });</code></pre>
     </div>
-  <p>Serilog Serilog is a structured logging library for Asp.Net Core. Supports variety of logging destinations, referred as &quot;Sinks&quot; - starts with Console, Azure, DataDog, ElasticSearch, Amazon CloudWatch, Email and Seq.</p>
-<p>Serilog - Configuration</p>
-  <h3 id="appsettingsjson-3">appsettings.json</h3>
+    <h3 id="serilog">Serilog</h3>
+<p>Serilog is a structured logging library for Asp.Net Core. Supports variety of logging destinations, referred as &quot;Sinks&quot; - starts with Console, Azure, DataDog, ElasticSearch, Amazon CloudWatch, Email and Seq.</p>
+  <h3 id="serilog-configuration">Serilog - Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -902,22 +899,22 @@ options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourO
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Serilog&quot;: {
-&quot;Using&quot;: [
-&quot;Serilog.Sinks.YourSinkHere&quot;
-],
-&quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
-&quot;WriteTo&quot;: [
-{
-&quot;Name&quot;: &quot;YourSinkHere&quot;,
-&quot;Args&quot;: &quot;YourArguments&quot;
-}
-]
-}
+  &quot;Serilog&quot;: {
+  &quot;Using&quot;: [
+  &quot;Serilog.Sinks.YourSinkHere&quot;
+  ],
+  &quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
+  &quot;WriteTo&quot;: [
+  {
+    &quot;Name&quot;: &quot;YourSinkHere&quot;,
+    &quot;Args&quot;: &quot;YourArguments&quot;
+  }
+  ]
+  }
 }</code></pre>
     </div>
     <h3 id="serilog-options">Serilog - Options</h3>
-<p><code>Program.cs</code>:</p>
+  <h3 id="programcs-1">Program.cs</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -930,15 +927,16 @@ options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourO
       <pre><code class="language-csharp">builder.Host.UseSerilog(HostBuilderContext context,
 IServiceProvider services, LoggerConfiguration configuration) =&gt;
 {
-configuration
-.ReadFrom.Configuration(context.Configuration) //read configuration settings from built-in
+  configuration
+  .ReadFrom.Configuration(context.Configuration) //read configuration settings from built-in
 IConfiguration
-.ReadFrom.Services(services); //read services from built-in IServiceProvider
+  .ReadFrom.Services(services); //read services from built-in IServiceProvider
 });</code></pre>
     </div>
-  <p>Serilog - File Sink The &quot;Serilog.Sinks.File&quot; logs into a specified file. You can configure the filename, rolling interval, file size limit etc., using configuration settings.</p>
-<p>Serilog - &quot;File Sink&quot; Configuration</p>
-  <h3 id="appsettingsjson-4">appsettings.json</h3>
+    <h3 id="serilog-file-sink">Serilog - File Sink</h3>
+<p>The &quot;Serilog.Sinks.File&quot; logs into a specified file. You can configure the filename, rolling interval, file size limit etc., using configuration settings.</p>
+  <h3 id="serilog-file-sink-configuration">Serilog - &quot;File Sink&quot; Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -949,24 +947,25 @@ IConfiguration
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Serilog&quot;: {
-&quot;Using&quot;: [ &quot;Serilog.Sinks.File&quot; ],
-&quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
-&quot;WriteTo&quot;: [
-{
-&quot;Name&quot;: &quot;File&quot;,
-&quot;Args&quot;: [
-&quot;path&quot;: &quot;folder/filename.ext&quot;,
-&quot;rollingInterval&quot;: &quot;Minute | Hour | Day | Month | Year | Infinite&quot;,
-]
-}
-]
-}
+  &quot;Serilog&quot;: {
+    &quot;Using&quot;: [ &quot;Serilog.Sinks.File&quot; ],
+    &quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
+    &quot;WriteTo&quot;: [
+    {
+      &quot;Name&quot;: &quot;File&quot;,
+      &quot;Args&quot;: [
+      &quot;path&quot;: &quot;folder/filename.ext&quot;,
+      &quot;rollingInterval&quot;: &quot;Minute | Hour | Day | Month | Year | Infinite&quot;,
+      ]
+    }
+    ]
+  }
 }</code></pre>
     </div>
-  <p>Serilog - Database Sink The &quot;Serilog.Sinks.MSSqlServer&quot; logs into a specified SQL Server database. You can configure the connection string using configuration settings.</p>
-<p>Serilog - &#39;MSSqlServer&#39; Sink Configuration</p>
-  <h3 id="appsettingsjson-5">appsettings.json</h3>
+    <h3 id="serilog-database-sink">Serilog - Database Sink</h3>
+<p>The &quot;Serilog.Sinks.MSSqlServer&quot; logs into a specified SQL Server database. You can configure the connection string using configuration settings.</p>
+  <h3 id="serilog-mssqlserver-sink-configuration">Serilog - &#39;MSSqlServer&#39; Sink Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -977,24 +976,25 @@ IConfiguration
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Serilog&quot;: {
-&quot;Using&quot;: [ &quot;Serilog.Sinks.MSSqlServer&quot; ],
-&quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
-&quot;WriteTo&quot;: [
-{
-&quot;Name&quot;: &quot;MSSqlServer&quot;,
-&quot;Args&quot;: [
-&quot;connectionString&quot;: &quot;your_connection_string_here&quot;,
-&quot;tableName&quot;: &quot;table_name&quot;,
-]
-}
-]
-}
+  &quot;Serilog&quot;: {
+    &quot;Using&quot;: [ &quot;Serilog.Sinks.MSSqlServer&quot; ],
+    &quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
+    &quot;WriteTo&quot;: [
+    {
+      &quot;Name&quot;: &quot;MSSqlServer&quot;,
+      &quot;Args&quot;: [
+      &quot;connectionString&quot;: &quot;your_connection_string_here&quot;,
+      &quot;tableName&quot;: &quot;table_name&quot;,
+      ]
+    }
+    ]
+  }
 }</code></pre>
     </div>
-  <p>Serilog - Seq Sink The &quot;Serilog.Sinks.Seq&quot; is a real-time search and analysis server for structured application log data. Seq server can run on Windows, Linux or Docker.</p>
-<p>Serilog - &#39;Seq&#39; Sink - Configuration</p>
-  <h3 id="appsettingsjson-6">appsettings.json</h3>
+    <h3 id="serilog-seq-sink">Serilog - Seq Sink</h3>
+<p>The &quot;Serilog.Sinks.Seq&quot; is a real-time search and analysis server for structured application log data. Seq server can run on Windows, Linux or Docker.</p>
+  <h3 id="serilog-seq-sink-configuration">Serilog - &#39;Seq&#39; Sink - Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1005,21 +1005,22 @@ IConfiguration
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Serilog&quot;: {
-&quot;Using&quot;: [ &quot;Serilog.Sinks.Seq&quot; ],
-&quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
-&quot;WriteTo&quot;: [
-{
-&quot;Name&quot;: &quot;Seq&quot;,
-&quot;Args&quot;: [
-&quot;serverUrl&quot;: &quot;http://localhost:5341&quot;
-]
-}
-]
-}
+  &quot;Serilog&quot;: {
+    &quot;Using&quot;: [ &quot;Serilog.Sinks.Seq&quot; ],
+    &quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
+    &quot;WriteTo&quot;: [
+    {
+        &quot;Name&quot;: &quot;Seq&quot;,
+        &quot;Args&quot;: [
+        &quot;serverUrl&quot;: &quot;http://localhost:5341&quot;
+        ]
+      }
+    ]
+  }
 }</code></pre>
     </div>
-  <p>Serilog - RequestId &quot;RequestId&quot; is the unique number (guid) of each individual requests, used to identify to which request the log belongs to. RequestId is &quot;TraceIdentifier&quot; internally, that is generated by Asp.Net Core.</p>
+    <h3 id="serilog-requestid">Serilog - RequestId</h3>
+<p>&quot;RequestId&quot; is the unique number (guid) of each individual requests, used to identify to which request the log belongs to. RequestId is &quot;TraceIdentifier&quot; internally, that is generated by Asp.Net Core.</p>
   <h3 id="serilog-enrichers">Serilog - Enrichers</h3>
 <p>Enrichers are additional details that are added to LogContext; so they&#39;re stored in logs. Eg: MachineName[or]Custom Properties.</p>
   <h3 id="serilog-idiagnosticcontext">Serilog - IDiagnosticContext</h3>
@@ -1107,11 +1108,11 @@ IConfiguration
         </li>
       
         <li class="toc-item">
-          <a href="#controller" class="toc-link">Controller</a>
+          <a href="#code-example-programcs" class="toc-link">Code Example: Program.cs</a>
         </li>
       
         <li class="toc-item">
-          <a href="#appsettingsjson" class="toc-link">appsettings.json</a>
+          <a href="#controller" class="toc-link">Controller</a>
         </li>
       
         <li class="toc-item">
@@ -1128,10 +1129,6 @@ IConfiguration
       
         <li class="toc-item">
           <a href="#controller-leveraging-the-injected-logger" class="toc-link">Controller: Leveraging the Injected Logger</a>
-        </li>
-      
-        <li class="toc-item">
-          <a href="#appsettingsjson-1" class="toc-link">appsettings.json</a>
         </li>
       
         <li class="toc-item">

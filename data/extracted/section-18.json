@@ -1403,7 +1403,7 @@
           "text": "o This includes inserts, updates, and deletes to keep your database synchronized with\nyour entity objects."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "EF Core Approaches: Which One to Choose?"
@@ -2041,8 +2041,22 @@
           "type": "code",
           "page": 6,
           "lines": [
-            "context.Persons.Add(newPerson); would add a new Person entity to the database.",
-            "Code Example: PersonsDbContext",
+            "context.Persons.Add(newPerson); would add a new Person entity to the database."
+          ],
+          "text": "context.Persons.Add(newPerson); would add a new Person entity to the database."
+        },
+        {
+          "type": "heading",
+          "page": 6,
+          "lines": [
+            "Code Example: PersonsDbContext"
+          ],
+          "text": "Code Example: PersonsDbContext"
+        },
+        {
+          "type": "code",
+          "page": 6,
+          "lines": [
             "// PersonsDbContext.cs",
             "using System;",
             "using System.Collections.Generic;",
@@ -2050,23 +2064,29 @@
             "using Entities;",
             "namespace Entities",
             "{",
-            "public class PersonsDbContext : DbContext",
-            "{",
-            "public DbSet<Country> Countries { get; set; }",
-            "public DbSet<Person> Persons { get; set; }",
-            "// OnModelCreating is used to customize your model mappings, but for this example we won't",
-            "change anything.",
-            "protected override void OnModelCreating(ModelBuilder modelBuilder)",
-            "{",
-            "base.OnModelCreating(modelBuilder);",
-            "modelBuilder.Entity<Country>().ToTable(\"Countries\");",
-            "modelBuilder.Entity<Person>().ToTable(\"Persons\");",
-            "}",
-            "}",
-            "}",
+            "    public class PersonsDbContext : DbContext",
+            "    {",
+            "        public DbSet<Country> Countries { get; set; }",
+            "        public DbSet<Person> Persons { get; set; }",
+            "        // OnModelCreating is used to customize your model mappings, but for this example we won't change anything.",
+            "        protected override void OnModelCreating(ModelBuilder modelBuilder)",
+            "        {",
+            "            base.OnModelCreating(modelBuilder);",
+            "            modelBuilder.Entity<Country>().ToTable(\"Countries\");",
+            "            modelBuilder.Entity<Person>().ToTable(\"Persons\");",
+            "        }",
+            "    }",
+            "}"
+          ],
+          "text": "// PersonsDbContext.cs\nusing System;\nusing System.Collections.Generic;\nusing Microsoft.EntityFrameworkCore;\nusing Entities;\nnamespace Entities\n{\n    public class PersonsDbContext : DbContext\n    {\n        public DbSet<Country> Countries { get; set; }\n        public DbSet<Person> Persons { get; set; }\n        // OnModelCreating is used to customize your model mappings, but for this example we won't change anything.\n        protected override void OnModelCreating(ModelBuilder modelBuilder)\n        {\n            base.OnModelCreating(modelBuilder);\n            modelBuilder.Entity<Country>().ToTable(\"Countries\");\n            modelBuilder.Entity<Person>().ToTable(\"Persons\");\n        }\n    }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 6,
+          "lines": [
             "In this example:"
           ],
-          "text": "context.Persons.Add(newPerson); would add a new Person entity to the database.\nCode Example: PersonsDbContext\n// PersonsDbContext.cs\nusing System;\nusing System.Collections.Generic;\nusing Microsoft.EntityFrameworkCore;\nusing Entities;\nnamespace Entities\n{\npublic class PersonsDbContext : DbContext\n{\npublic DbSet<Country> Countries { get; set; }\npublic DbSet<Person> Persons { get; set; }\n// OnModelCreating is used to customize your model mappings, but for this example we won't\nchange anything.\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\nbase.OnModelCreating(modelBuilder);\nmodelBuilder.Entity<Country>().ToTable(\"Countries\");\nmodelBuilder.Entity<Person>().ToTable(\"Persons\");\n}\n}\n}\nIn this example:"
+          "text": "In this example:"
         },
         {
           "type": "list_item",
@@ -2817,9 +2837,9 @@
           "page": 8,
           "lines": [
             "{",
-            "\"ConnectionStrings\": {"
+            "  \"ConnectionStrings\": {"
           ],
-          "text": "{\n\"ConnectionStrings\": {"
+          "text": "{\n  \"ConnectionStrings\": {"
         }
       ],
       "char_count_raw": 1693,
@@ -3025,11 +3045,11 @@
           "type": "code",
           "page": 9,
           "lines": [
-            "\"DefaultConnection\": \"...\" // Your connection string here",
-            "}",
+            "    \"DefaultConnection\": \"...\" // Your connection string here",
+            "  }",
             "}"
           ],
-          "text": "\"DefaultConnection\": \"...\" // Your connection string here\n}\n}"
+          "text": "    \"DefaultConnection\": \"...\" // Your connection string here\n  }\n}"
         },
         {
           "type": "list_item",
@@ -3104,10 +3124,10 @@
           "lines": [
             "// Program.cs",
             "builder.Services.AddDbContext<PersonsDbContext>(options => {",
-            "options.UseSqlServer(builder.Configuration.GetConnectionString(\"DefaultConnection\"));",
+            "    options.UseSqlServer(builder.Configuration.GetConnectionString(\"DefaultConnection\"));",
             "});"
           ],
-          "text": "// Program.cs\nbuilder.Services.AddDbContext<PersonsDbContext>(options => {\noptions.UseSqlServer(builder.Configuration.GetConnectionString(\"DefaultConnection\"));\n});"
+          "text": "// Program.cs\nbuilder.Services.AddDbContext<PersonsDbContext>(options => {\n    options.UseSqlServer(builder.Configuration.GetConnectionString(\"DefaultConnection\"));\n});"
         },
         {
           "type": "list_item",
@@ -3699,23 +3719,23 @@
             "using Entities;",
             "namespace Entities",
             "{",
-            "public class PersonsDbContext : DbContext",
-            "{",
-            "public PersonsDbContext(DbContextOptions options) : base(options) { }",
-            "public DbSet<Country> Countries { get; set; }",
-            "public DbSet<Person> Persons { get; set; }",
-            "protected override void OnModelCreating(ModelBuilder modelBuilder)",
-            "{",
-            "base.OnModelCreating(modelBuilder);",
-            "modelBuilder.Entity<Country>().ToTable(\"Countries\");",
-            "modelBuilder.Entity<Person>().ToTable(\"Persons\");",
-            "// Seed Data for Countries",
-            "string countriesJson = System.IO.File.ReadAllText(\"countries.json\"); // Read country data",
-            "List<Country> countries =",
-            "System.Text.Json.JsonSerializer.Deserialize<List<Country>>(countriesJson);",
-            "foreach (Country country in countries)"
+            "    public class PersonsDbContext : DbContext",
+            "    {",
+            "        public PersonsDbContext(DbContextOptions options) : base(options) { }",
+            "        public DbSet<Country> Countries { get; set; }",
+            "        public DbSet<Person> Persons { get; set; }",
+            "        protected override void OnModelCreating(ModelBuilder modelBuilder)",
+            "        {",
+            "            base.OnModelCreating(modelBuilder);",
+            "            modelBuilder.Entity<Country>().ToTable(\"Countries\");",
+            "            modelBuilder.Entity<Person>().ToTable(\"Persons\");",
+            "            // Seed Data for Countries",
+            "            string countriesJson = System.IO.File.ReadAllText(\"countries.json\"); // Read country data",
+            "            List<Country> countries =",
+            "            System.Text.Json.JsonSerializer.Deserialize<List<Country>>(countriesJson);",
+            "            foreach (Country country in countries)"
           ],
-          "text": "// PersonsDbContext.cs\nusing System;\nusing System.Collections.Generic;\nusing Microsoft.EntityFrameworkCore;\nusing Entities;\nnamespace Entities\n{\npublic class PersonsDbContext : DbContext\n{\npublic PersonsDbContext(DbContextOptions options) : base(options) { }\npublic DbSet<Country> Countries { get; set; }\npublic DbSet<Person> Persons { get; set; }\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\nbase.OnModelCreating(modelBuilder);\nmodelBuilder.Entity<Country>().ToTable(\"Countries\");\nmodelBuilder.Entity<Person>().ToTable(\"Persons\");\n// Seed Data for Countries\nstring countriesJson = System.IO.File.ReadAllText(\"countries.json\"); // Read country data\nList<Country> countries =\nSystem.Text.Json.JsonSerializer.Deserialize<List<Country>>(countriesJson);\nforeach (Country country in countries)"
+          "text": "// PersonsDbContext.cs\nusing System;\nusing System.Collections.Generic;\nusing Microsoft.EntityFrameworkCore;\nusing Entities;\nnamespace Entities\n{\n    public class PersonsDbContext : DbContext\n    {\n        public PersonsDbContext(DbContextOptions options) : base(options) { }\n        public DbSet<Country> Countries { get; set; }\n        public DbSet<Person> Persons { get; set; }\n        protected override void OnModelCreating(ModelBuilder modelBuilder)\n        {\n            base.OnModelCreating(modelBuilder);\n            modelBuilder.Entity<Country>().ToTable(\"Countries\");\n            modelBuilder.Entity<Person>().ToTable(\"Persons\");\n            // Seed Data for Countries\n            string countriesJson = System.IO.File.ReadAllText(\"countries.json\"); // Read country data\n            List<Country> countries =\n            System.Text.Json.JsonSerializer.Deserialize<List<Country>>(countriesJson);\n            foreach (Country country in countries)"
         }
       ],
       "char_count_raw": 826,
@@ -3935,22 +3955,22 @@
           "type": "code",
           "page": 12,
           "lines": [
-            "{",
-            "modelBuilder.Entity<Country>().HasData(country); // Add each country as seed data",
-            "}",
-            "// Seed Data for Persons",
-            "string personsJson = System.IO.File.ReadAllText(\"persons.json\"); // Read person data",
-            "List<Person> persons =",
-            "System.Text.Json.JsonSerializer.Deserialize<List<Person>>(personsJson);",
-            "foreach (Person person in persons)",
-            "{",
-            "modelBuilder.Entity<Person>().HasData(person); // Add each person as seed data",
-            "}",
-            "}",
-            "}",
+            "            {",
+            "                modelBuilder.Entity<Country>().HasData(country); // Add each country as seed data",
+            "            }",
+            "            // Seed Data for Persons",
+            "            string personsJson = System.IO.File.ReadAllText(\"persons.json\"); // Read person data",
+            "            List<Person> persons =",
+            "            System.Text.Json.JsonSerializer.Deserialize<List<Person>>(personsJson);",
+            "            foreach (Person person in persons)",
+            "            {",
+            "                modelBuilder.Entity<Person>().HasData(person); // Add each person as seed data",
+            "            }",
+            "        }",
+            "    }",
             "}"
           ],
-          "text": "{\nmodelBuilder.Entity<Country>().HasData(country); // Add each country as seed data\n}\n// Seed Data for Persons\nstring personsJson = System.IO.File.ReadAllText(\"persons.json\"); // Read person data\nList<Person> persons =\nSystem.Text.Json.JsonSerializer.Deserialize<List<Person>>(personsJson);\nforeach (Person person in persons)\n{\nmodelBuilder.Entity<Person>().HasData(person); // Add each person as seed data\n}\n}\n}\n}"
+          "text": "            {\n                modelBuilder.Entity<Country>().HasData(country); // Add each country as seed data\n            }\n            // Seed Data for Persons\n            string personsJson = System.IO.File.ReadAllText(\"persons.json\"); // Read person data\n            List<Person> persons =\n            System.Text.Json.JsonSerializer.Deserialize<List<Person>>(personsJson);\n            foreach (Person person in persons)\n            {\n                modelBuilder.Entity<Person>().HasData(person); // Add each person as seed data\n            }\n        }\n    }\n}"
         },
         {
           "type": "prose",
@@ -4657,12 +4677,12 @@
           "text": "5. Revert a Migration:\nUpdate-Database –TargetMigration <MigrationName>\nRolls back the database to the specified migration."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 14,
           "lines": [
-            "Important Considerations:"
+            "Important Considerations"
           ],
-          "text": "Important Considerations:"
+          "text": "Important Considerations"
         },
         {
           "type": "list_item",
@@ -6113,13 +6133,13 @@
             "// PersonsDbContext.cs",
             "public class PersonsDbContext : DbContext",
             "{",
-            "// ... DbSet properties and OnModelCreating ...",
-            "public List<Person> sp_GetAllPersons()",
-            "{",
-            "return Persons.FromSqlRaw(\"EXECUTE [dbo].[GetAllPersons]\").ToList();",
-            "}"
+            "    // ... DbSet properties and OnModelCreating ...",
+            "    public List<Person> sp_GetAllPersons()",
+            "    {",
+            "        return Persons.FromSqlRaw(\"EXECUTE [dbo].[GetAllPersons]\").ToList();",
+            "    }"
           ],
-          "text": "// PersonsDbContext.cs\npublic class PersonsDbContext : DbContext\n{\n// ... DbSet properties and OnModelCreating ...\npublic List<Person> sp_GetAllPersons()\n{\nreturn Persons.FromSqlRaw(\"EXECUTE [dbo].[GetAllPersons]\").ToList();\n}"
+          "text": "// PersonsDbContext.cs\npublic class PersonsDbContext : DbContext\n{\n    // ... DbSet properties and OnModelCreating ...\n    public List<Person> sp_GetAllPersons()\n    {\n        return Persons.FromSqlRaw(\"EXECUTE [dbo].[GetAllPersons]\").ToList();\n    }"
         }
       ],
       "char_count_raw": 1518,
@@ -6332,19 +6352,19 @@
           "type": "code",
           "page": 19,
           "lines": [
-            "public int sp_InsertPerson(Person person)",
-            "{",
-            "SqlParameter[] parameters = new SqlParameter[]",
-            "{",
-            "new SqlParameter(\"@PersonID\", person.PersonID),",
-            "// ... (Other parameters for PersonName, Email, etc.)",
-            "};",
-            "return Database.ExecuteSqlRaw(\"EXECUTE [dbo].[InsertPerson] @PersonID, @PersonName,",
-            "@Email, @DateOfBirth, @Gender, @CountryID, @Address, @ReceiveNewsLetters\", parameters);",
-            "}",
+            "    public int sp_InsertPerson(Person person)",
+            "    {",
+            "        SqlParameter[] parameters = new SqlParameter[]",
+            "        {",
+            "            new SqlParameter(\"@PersonID\", person.PersonID),",
+            "            // ... (Other parameters for PersonName, Email, etc.)",
+            "        };",
+            "        return Database.ExecuteSqlRaw(\"EXECUTE [dbo].[InsertPerson] @PersonID, @PersonName,",
+            "        @Email, @DateOfBirth, @Gender, @CountryID, @Address, @ReceiveNewsLetters\", parameters);",
+            "    }",
             "}"
           ],
-          "text": "public int sp_InsertPerson(Person person)\n{\nSqlParameter[] parameters = new SqlParameter[]\n{\nnew SqlParameter(\"@PersonID\", person.PersonID),\n// ... (Other parameters for PersonName, Email, etc.)\n};\nreturn Database.ExecuteSqlRaw(\"EXECUTE [dbo].[InsertPerson] @PersonID, @PersonName,\n@Email, @DateOfBirth, @Gender, @CountryID, @Address, @ReceiveNewsLetters\", parameters);\n}\n}"
+          "text": "    public int sp_InsertPerson(Person person)\n    {\n        SqlParameter[] parameters = new SqlParameter[]\n        {\n            new SqlParameter(\"@PersonID\", person.PersonID),\n            // ... (Other parameters for PersonName, Email, etc.)\n        };\n        return Database.ExecuteSqlRaw(\"EXECUTE [dbo].[InsertPerson] @PersonID, @PersonName,\n        @Email, @DateOfBirth, @Gender, @CountryID, @Address, @ReceiveNewsLetters\", parameters);\n    }\n}"
         },
         {
           "type": "prose",
@@ -6724,10 +6744,17 @@
             "In EF Core, the Fluent API provides an alternative to data annotations for configuring your domain",
             "model and how it maps to the database schema. It allows you to define complex relationships,",
             "constraints, and other database-specific details that might not be easily expressed using attributes",
-            "alone.",
+            "alone."
+          ],
+          "text": "In EF Core, the Fluent API provides an alternative to data annotations for configuring your domain model and how it maps to the database schema. It allows you to define complex relationships, constraints, and other database-specific details that might not be easily expressed using attributes alone."
+        },
+        {
+          "type": "heading",
+          "page": 20,
+          "lines": [
             "Why Use the Fluent API?"
           ],
-          "text": "In EF Core, the Fluent API provides an alternative to data annotations for configuring your domain model and how it maps to the database schema. It allows you to define complex relationships, constraints, and other database-specific details that might not be easily expressed using attributes alone. Why Use the Fluent API?"
+          "text": "Why Use the Fluent API?"
         },
         {
           "type": "list_item",
@@ -7395,17 +7422,17 @@
             "// PersonsDbContext.cs",
             "protected override void OnModelCreating(ModelBuilder modelBuilder)",
             "{",
-            "// ... table mappings and seed data ...",
-            "// Fluent API Configuration",
-            "modelBuilder.Entity<Person>()",
-            ".Property(temp => temp.TIN) // Configure the TIN property",
-            ".HasColumnName(\"TaxIdentificationNumber\")",
-            ".HasColumnType(\"varchar(8)\")",
-            ".HasDefaultValue(\"ABC12345\");",
-            "// ... other Fluent API configurations ...",
-            "}"
+            "    // ... table mappings and seed data ...",
+            "    // Fluent API Configuration",
+            "    modelBuilder.Entity<Person>()",
+            "        .Property(temp => temp.TIN) // Configure the TIN property",
+            "        .HasColumnName(\"TaxIdentificationNumber\")",
+            "        .HasColumnType(\"varchar(8)\")",
+            "        .HasDefaultValue(\"ABC12345\");",
+            "    // ... other Fluent API configurations ...",
+            "    }"
           ],
-          "text": "// PersonsDbContext.cs\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n// ... table mappings and seed data ...\n// Fluent API Configuration\nmodelBuilder.Entity<Person>()\n.Property(temp => temp.TIN) // Configure the TIN property\n.HasColumnName(\"TaxIdentificationNumber\")\n.HasColumnType(\"varchar(8)\")\n.HasDefaultValue(\"ABC12345\");\n// ... other Fluent API configurations ...\n}"
+          "text": "// PersonsDbContext.cs\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n    // ... table mappings and seed data ...\n    // Fluent API Configuration\n    modelBuilder.Entity<Person>()\n        .Property(temp => temp.TIN) // Configure the TIN property\n        .HasColumnName(\"TaxIdentificationNumber\")\n        .HasColumnType(\"varchar(8)\")\n        .HasDefaultValue(\"ABC12345\");\n    // ... other Fluent API configurations ...\n    }"
         },
         {
           "type": "prose",
@@ -7845,12 +7872,12 @@
             "// PersonsDbContext.cs",
             "modelBuilder.Entity<Person>(entity =>",
             "{",
-            "entity.HasOne(p => p.Country)",
-            ".WithMany(c => c.Persons)",
-            ".HasForeignKey(p => p.CountryID);",
+            "    entity.HasOne(p => p.Country)",
+            "          .WithMany(c => c.Persons)",
+            "          .HasForeignKey(p => p.CountryID);",
             "});"
           ],
-          "text": "// PersonsDbContext.cs\nmodelBuilder.Entity<Person>(entity =>\n{\nentity.HasOne(p => p.Country)\n.WithMany(c => c.Persons)\n.HasForeignKey(p => p.CountryID);\n});"
+          "text": "// PersonsDbContext.cs\nmodelBuilder.Entity<Person>(entity =>\n{\n    entity.HasOne(p => p.Country)\n          .WithMany(c => c.Persons)\n          .HasForeignKey(p => p.CountryID);\n});"
         },
         {
           "type": "list_item",
@@ -8113,21 +8140,28 @@
           "lines": [
             "// Find all persons from the USA",
             "var peopleFromUSA = _dbContext.Persons",
-            ".Where(p => p.Country.CountryName == \"USA\")",
-            ".ToList();"
+            "    .Where(p => p.Country.CountryName == \"USA\")",
+            "    .ToList();"
           ],
-          "text": "// Find all persons from the USA\nvar peopleFromUSA = _dbContext.Persons\n.Where(p => p.Country.CountryName == \"USA\")\n.ToList();"
+          "text": "// Find all persons from the USA\nvar peopleFromUSA = _dbContext.Persons\n    .Where(p => p.Country.CountryName == \"USA\")\n    .ToList();"
+        },
+        {
+          "type": "heading",
+          "page": 24,
+          "lines": [
+            "Include() Method in LINQ Queries"
+          ],
+          "text": "Include() Method in LINQ Queries"
         },
         {
           "type": "prose",
           "page": 24,
           "lines": [
-            "Include() Method in LINQ Queries",
             "The Include() method allows you to eagerly load related entities in a single query. This avoids the",
             "N+1 query problem, where you would otherwise have to make separate queries to fetch related",
             "data for each entity."
           ],
-          "text": "Include() Method in LINQ Queries The Include() method allows you to eagerly load related entities in a single query. This avoids the N+1 query problem, where you would otherwise have to make separate queries to fetch related data for each entity."
+          "text": "The Include() method allows you to eagerly load related entities in a single query. This avoids the N+1 query problem, where you would otherwise have to make separate queries to fetch related data for each entity."
         },
         {
           "type": "code",
@@ -8135,14 +8169,14 @@
           "lines": [
             "// Find all persons from the USA, including their country details",
             "var peopleFromUSA = _dbContext.Persons",
-            ".Include(p => p.Country) // Eagerly load the Country entity",
-            ".Where(p => p.Country.CountryName == \"USA\")",
-            ".ToList();"
+            "    .Include(p => p.Country) // Eagerly load the Country entity",
+            "    .Where(p => p.Country.CountryName == \"USA\")",
+            "    .ToList();"
           ],
-          "text": "// Find all persons from the USA, including their country details\nvar peopleFromUSA = _dbContext.Persons\n.Include(p => p.Country) // Eagerly load the Country entity\n.Where(p => p.Country.CountryName == \"USA\")\n.ToList();"
+          "text": "// Find all persons from the USA, including their country details\nvar peopleFromUSA = _dbContext.Persons\n    .Include(p => p.Country) // Eagerly load the Country entity\n    .Where(p => p.Country.CountryName == \"USA\")\n    .ToList();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 24,
           "lines": [
             "Best Practices"
@@ -8950,12 +8984,12 @@
           "text": "o Logic (POST): Calls _personsService.DeletePerson and redirects to the Index action."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 26,
           "lines": [
-            "EF Core CRUD Operations (in the PersonsService):"
+            "EF Core CRUD Operations (in the PersonsService)"
           ],
-          "text": "EF Core CRUD Operations (in the PersonsService):"
+          "text": "EF Core CRUD Operations (in the PersonsService)"
         },
         {
           "type": "list_item",
@@ -9237,25 +9271,11 @@
           "type": "list_item",
           "page": 27,
           "lines": [
-            "• Asynchronous Operations: The service methods in your example correctly use async and"
-          ],
-          "text": "• Asynchronous Operations: The service methods in your example correctly use async and"
-        },
-        {
-          "type": "code",
-          "page": 27,
-          "lines": [
-            "await for database operations, which helps to avoid blocking the main thread and improves"
-          ],
-          "text": "await for database operations, which helps to avoid blocking the main thread and improves"
-        },
-        {
-          "type": "prose",
-          "page": 27,
-          "lines": [
+            "• Asynchronous Operations: The service methods in your example correctly use async and",
+            "await for database operations, which helps to avoid blocking the main thread and improves",
             "the responsiveness and scalability of your application."
           ],
-          "text": "the responsiveness and scalability of your application."
+          "text": "• Asynchronous Operations: The service methods in your example correctly use async and\nawait for database operations, which helps to avoid blocking the main thread and improves\nthe responsiveness and scalability of your application."
         },
         {
           "type": "list_item",
@@ -9597,12 +9617,12 @@
           "text": "• Dependency on Wkhtmltopdf: Rotativa depends on the wkhtmltopdf executable, which\nneeds to be installed on your system (or accessible in your deployment environment)."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 28,
           "lines": [
-            "Code Example:"
+            "Code Example"
           ],
-          "text": "Code Example:"
+          "text": "Code Example"
         },
         {
           "type": "heading",
@@ -9619,18 +9639,18 @@
             "[Route(\"PersonsPDF\")]",
             "public async Task<IActionResult> PersonsPDF()",
             "{",
-            "// Get list of persons",
-            "List<PersonResponse> persons = await _personsService.GetAllPersons();",
-            "// Return view as pdf",
-            "return new ViewAsPdf(\"PersonsPDF\", persons, ViewData) // Render the \"PersonsPDF\" view as a",
+            "    // Get list of persons",
+            "    List<PersonResponse> persons = await _personsService.GetAllPersons();",
+            "    // Return view as pdf",
+            "    return new ViewAsPdf(\"PersonsPDF\", persons, ViewData) // Render the \"PersonsPDF\" view as a",
             "PDF",
-            "{",
-            "PageMargins = { Top = 20, Right = 20, Bottom = 20, Left = 20 },",
-            "PageOrientation = Orientation.Landscape // Set landscape orientation",
-            "};",
+            "    {",
+            "        PageMargins = { Top = 20, Right = 20, Bottom = 20, Left = 20 },",
+            "        PageOrientation = Orientation.Landscape // Set landscape orientation",
+            "    };",
             "}"
           ],
-          "text": "[Route(\"PersonsPDF\")]\npublic async Task<IActionResult> PersonsPDF()\n{\n// Get list of persons\nList<PersonResponse> persons = await _personsService.GetAllPersons();\n// Return view as pdf\nreturn new ViewAsPdf(\"PersonsPDF\", persons, ViewData) // Render the \"PersonsPDF\" view as a\nPDF\n{\nPageMargins = { Top = 20, Right = 20, Bottom = 20, Left = 20 },\nPageOrientation = Orientation.Landscape // Set landscape orientation\n};\n}"
+          "text": "[Route(\"PersonsPDF\")]\npublic async Task<IActionResult> PersonsPDF()\n{\n    // Get list of persons\n    List<PersonResponse> persons = await _personsService.GetAllPersons();\n    // Return view as pdf\n    return new ViewAsPdf(\"PersonsPDF\", persons, ViewData) // Render the \"PersonsPDF\" view as a\nPDF\n    {\n        PageMargins = { Top = 20, Right = 20, Bottom = 20, Left = 20 },\n        PageOrientation = Orientation.Landscape // Set landscape orientation\n    };\n}"
         },
         {
           "type": "list_item",
@@ -9894,70 +9914,42 @@
           "lines": [
             "@model IEnumerable<PersonResponse>",
             "@{",
-            "Layout = null; // Disable the layout for this view, since it is rendered as a PDF",
-            "}"
+            "    Layout = null; // Disable the layout for this view, since it is rendered as a PDF",
+            "}",
+            "<link href=\"@(\"http://\" + Context.Request.Host.ToString() + \"/Stylesheet.css\")\" rel=\"stylesheet\" />"
           ],
-          "text": "@model IEnumerable<PersonResponse>\n@{\nLayout = null; // Disable the layout for this view, since it is rendered as a PDF\n}"
+          "text": "@model IEnumerable<PersonResponse>\n@{\n    Layout = null; // Disable the layout for this view, since it is rendered as a PDF\n}\n<link href=\"@(\"http://\" + Context.Request.Host.ToString() + \"/Stylesheet.css\")\" rel=\"stylesheet\" />"
         },
         {
           "type": "prose",
           "page": 29,
           "lines": [
-            "<link href=\"@(\"http://\" + Context.Request.Host.ToString() + \"/Stylesheet.css\")\" rel=\"stylesheet\" />",
             "@* http://localhost:port/StyleSheet.css *@"
           ],
-          "text": "<link href=\"@(\"http://\" + Context.Request.Host.ToString() + \"/Stylesheet.css\")\" rel=\"stylesheet\" /> @* http://localhost:port/StyleSheet.css *@"
+          "text": "@* http://localhost:port/StyleSheet.css *@"
         },
         {
           "type": "code",
           "page": 29,
           "lines": [
             "<h1>Persons</h1>",
-            "<table class=\"table w-100 mt\">"
+            "<table class=\"table w-100 mt\">",
+            "    <thead>",
+            "        <tr>",
+            "            <th>Person Name</th>",
+            "            <th>Email</th>",
+            "            <th>Date of Birth</th>",
+            "            <th>Age</th>",
+            "            <th>Gender</th>",
+            "            <th>Country</th>",
+            "            <th>Address</th>",
+            "            <th>Receive News Letters</th>",
+            "        </tr>",
+            "    </thead>",
+            "    <tbody>",
+            "        @foreach (PersonResponse person in Model)"
           ],
-          "text": "<h1>Persons</h1>\n<table class=\"table w-100 mt\">"
-        },
-        {
-          "type": "prose",
-          "page": 29,
-          "lines": [
-            "<thead>"
-          ],
-          "text": "<thead>"
-        },
-        {
-          "type": "code",
-          "page": 29,
-          "lines": [
-            "<tr>",
-            "<th>Person Name</th>",
-            "<th>Email</th>",
-            "<th>Date of Birth</th>",
-            "<th>Age</th>",
-            "<th>Gender</th>",
-            "<th>Country</th>",
-            "<th>Address</th>",
-            "<th>Receive News Letters</th>",
-            "</tr>"
-          ],
-          "text": "<tr>\n<th>Person Name</th>\n<th>Email</th>\n<th>Date of Birth</th>\n<th>Age</th>\n<th>Gender</th>\n<th>Country</th>\n<th>Address</th>\n<th>Receive News Letters</th>\n</tr>"
-        },
-        {
-          "type": "prose",
-          "page": 29,
-          "lines": [
-            "</thead>",
-            "<tbody>"
-          ],
-          "text": "</thead> <tbody>"
-        },
-        {
-          "type": "code",
-          "page": 29,
-          "lines": [
-            "@foreach (PersonResponse person in Model)"
-          ],
-          "text": "@foreach (PersonResponse person in Model)"
+          "text": "<h1>Persons</h1>\n<table class=\"table w-100 mt\">\n    <thead>\n        <tr>\n            <th>Person Name</th>\n            <th>Email</th>\n            <th>Date of Birth</th>\n            <th>Age</th>\n            <th>Gender</th>\n            <th>Country</th>\n            <th>Address</th>\n            <th>Receive News Letters</th>\n        </tr>\n    </thead>\n    <tbody>\n        @foreach (PersonResponse person in Model)"
         }
       ],
       "char_count_raw": 829,
@@ -10177,36 +10169,22 @@
           "type": "code",
           "page": 30,
           "lines": [
-            "{",
-            "<tr>",
-            "<td style=\"width:15%\">@person.PersonName</td>",
-            "<td style=\"width:20%\">@person.Email</td>",
-            "<td style=\"width:13%\">@person.DateOfBirth?.ToString(\"dd MMM yyyy\")</td>",
-            "<td style=\"width:9%\">@person.Age</td>",
-            "<td style=\"width:9%\">@person.Gender</td>",
-            "<td style=\"width:10%\">@person.Country</td>",
-            "<td style=\"width:15%\">@person.Address</td>",
-            "<td style=\"width:20%\">@person.ReceiveNewsLetters</td>",
-            "</tr>",
-            "}"
-          ],
-          "text": "{\n<tr>\n<td style=\"width:15%\">@person.PersonName</td>\n<td style=\"width:20%\">@person.Email</td>\n<td style=\"width:13%\">@person.DateOfBirth?.ToString(\"dd MMM yyyy\")</td>\n<td style=\"width:9%\">@person.Age</td>\n<td style=\"width:9%\">@person.Gender</td>\n<td style=\"width:10%\">@person.Country</td>\n<td style=\"width:15%\">@person.Address</td>\n<td style=\"width:20%\">@person.ReceiveNewsLetters</td>\n</tr>\n}"
-        },
-        {
-          "type": "prose",
-          "page": 30,
-          "lines": [
-            "</tbody>"
-          ],
-          "text": "</tbody>"
-        },
-        {
-          "type": "code",
-          "page": 30,
-          "lines": [
+            "        {",
+            "            <tr>",
+            "                <td style=\"width:15%\">@person.PersonName</td>",
+            "                <td style=\"width:20%\">@person.Email</td>",
+            "                <td style=\"width:13%\">@person.DateOfBirth?.ToString(\"dd MMM yyyy\")</td>",
+            "                <td style=\"width:9%\">@person.Age</td>",
+            "                <td style=\"width:9%\">@person.Gender</td>",
+            "                <td style=\"width:10%\">@person.Country</td>",
+            "                <td style=\"width:15%\">@person.Address</td>",
+            "                <td style=\"width:20%\">@person.ReceiveNewsLetters</td>",
+            "            </tr>",
+            "        }",
+            "    </tbody>",
             "</table>"
           ],
-          "text": "</table>"
+          "text": "        {\n            <tr>\n                <td style=\"width:15%\">@person.PersonName</td>\n                <td style=\"width:20%\">@person.Email</td>\n                <td style=\"width:13%\">@person.DateOfBirth?.ToString(\"dd MMM yyyy\")</td>\n                <td style=\"width:9%\">@person.Age</td>\n                <td style=\"width:9%\">@person.Gender</td>\n                <td style=\"width:10%\">@person.Country</td>\n                <td style=\"width:15%\">@person.Address</td>\n                <td style=\"width:20%\">@person.ReceiveNewsLetters</td>\n            </tr>\n        }\n    </tbody>\n</table>"
         },
         {
           "type": "list_item",
@@ -10597,12 +10575,12 @@
           "text": "• Flexibility: CsvHelper supports various CSV formats, delimiters, and encoding options."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 31,
           "lines": [
-            "Code Example:"
+            "Code Example"
           ],
-          "text": "Code Example:"
+          "text": "Code Example"
         },
         {
           "type": "heading",
@@ -10619,11 +10597,10 @@
             "[Route(\"PersonsCSV\")]",
             "public async Task<IActionResult> PersonsCSV()",
             "{",
-            "MemoryStream memoryStream = await _personsService.GetPersonsCSV(); // Get CSV data from",
-            "the service",
-            "return File(memoryStream, \"application/octet-stream\", \"persons.csv\");"
+            "    MemoryStream memoryStream = await _personsService.GetPersonsCSV(); // Get CSV data from the service",
+            "    return File(memoryStream, \"application/octet-stream\", \"persons.csv\");"
           ],
-          "text": "[Route(\"PersonsCSV\")]\npublic async Task<IActionResult> PersonsCSV()\n{\nMemoryStream memoryStream = await _personsService.GetPersonsCSV(); // Get CSV data from\nthe service\nreturn File(memoryStream, \"application/octet-stream\", \"persons.csv\");"
+          "text": "[Route(\"PersonsCSV\")]\npublic async Task<IActionResult> PersonsCSV()\n{\n    MemoryStream memoryStream = await _personsService.GetPersonsCSV(); // Get CSV data from the service\n    return File(memoryStream, \"application/octet-stream\", \"persons.csv\");"
         }
       ],
       "char_count_raw": 1484,
@@ -10877,7 +10854,7 @@
           "text": "o \"persons.csv\": The suggested filename for the downloaded file."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 32,
           "lines": [
             "Service Method (PersonsService.GetPersonsCSV())"
@@ -10890,22 +10867,22 @@
           "lines": [
             "public async Task<MemoryStream> GetPersonsCSV()",
             "{",
-            "MemoryStream memoryStream = new MemoryStream();",
-            "StreamWriter streamWriter = new StreamWriter(memoryStream);",
-            "CsvWriter csvWriter = new CsvWriter(streamWriter, CultureInfo.InvariantCulture, leaveOpen:",
+            "    MemoryStream memoryStream = new MemoryStream();",
+            "    StreamWriter streamWriter = new StreamWriter(memoryStream);",
+            "    CsvWriter csvWriter = new CsvWriter(streamWriter, CultureInfo.InvariantCulture, leaveOpen:",
             "true);",
-            "csvWriter.WriteHeader<PersonResponse>(); // Write CSV headers based on the PersonResponse",
+            "    csvWriter.WriteHeader<PersonResponse>(); // Write CSV headers based on the PersonResponse",
             "class",
-            "csvWriter.NextRecord();",
-            "List<PersonResponse> persons = _db.Persons // Query persons from the database",
-            ".Include(\"Country\")",
-            ".Select(temp => temp.ToPersonResponse()).ToList();",
-            "await csvWriter.WriteRecordsAsync(persons); // Write person data as CSV rows",
-            "memoryStream.Position = 0; // Reset the stream position",
-            "return memoryStream;",
+            "    csvWriter.NextRecord();",
+            "    List<PersonResponse> persons = _db.Persons // Query persons from the database",
+            "        .Include(\"Country\")",
+            "        .Select(temp => temp.ToPersonResponse()).ToList();",
+            "    await csvWriter.WriteRecordsAsync(persons); // Write person data as CSV rows",
+            "    memoryStream.Position = 0; // Reset the stream position",
+            "    return memoryStream;",
             "}"
           ],
-          "text": "public async Task<MemoryStream> GetPersonsCSV()\n{\nMemoryStream memoryStream = new MemoryStream();\nStreamWriter streamWriter = new StreamWriter(memoryStream);\nCsvWriter csvWriter = new CsvWriter(streamWriter, CultureInfo.InvariantCulture, leaveOpen:\ntrue);\ncsvWriter.WriteHeader<PersonResponse>(); // Write CSV headers based on the PersonResponse\nclass\ncsvWriter.NextRecord();\nList<PersonResponse> persons = _db.Persons // Query persons from the database\n.Include(\"Country\")\n.Select(temp => temp.ToPersonResponse()).ToList();\nawait csvWriter.WriteRecordsAsync(persons); // Write person data as CSV rows\nmemoryStream.Position = 0; // Reset the stream position\nreturn memoryStream;\n}"
+          "text": "public async Task<MemoryStream> GetPersonsCSV()\n{\n    MemoryStream memoryStream = new MemoryStream();\n    StreamWriter streamWriter = new StreamWriter(memoryStream);\n    CsvWriter csvWriter = new CsvWriter(streamWriter, CultureInfo.InvariantCulture, leaveOpen:\ntrue);\n    csvWriter.WriteHeader<PersonResponse>(); // Write CSV headers based on the PersonResponse\nclass\n    csvWriter.NextRecord();\n    List<PersonResponse> persons = _db.Persons // Query persons from the database\n        .Include(\"Country\")\n        .Select(temp => temp.ToPersonResponse()).ToList();\n    await csvWriter.WriteRecordsAsync(persons); // Write person data as CSV rows\n    memoryStream.Position = 0; // Reset the stream position\n    return memoryStream;\n}"
         },
         {
           "type": "list_item",

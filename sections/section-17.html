@@ -542,14 +542,48 @@ type.</li>
   <ul>
   <li>Generates a label for the ProductName input field, automatically setting the for
 attribute to match the input&#39;s ID.</li>
-  <li>6. Cache Tag Helper (&lt;cache&gt;):
-&lt;cache expires-after=&quot;@TimeSpan.FromMinutes(10)&quot;&gt;
-Content to cache
-&lt;/cache&gt;</li>
+  <li>6. Cache Tag Helper (&lt;cache&gt;):</li>
+</ul>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">&lt;cache expires-after=&quot;@TimeSpan.FromMinutes(10)&quot;&gt;</code></pre>
+    </div>
+  <p>Content to cache</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;/cache&gt;</code></pre>
+    </div>
+  <ul>
   <li>Caches the enclosed content for the specified duration.</li>
   <li>Improves performance for content that doesn&#39;t change frequently.</li>
-  <li>7. Environment Tag Helper (&lt;environment&gt;):
-&lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/site.css&quot; asp-append-version=&quot;true&quot; /&gt;</li>
+  <li>7. Environment Tag Helper (&lt;environment&gt;):</li>
+</ul>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/site.css&quot; asp-append-version=&quot;true&quot; /&gt;</code></pre>
+    </div>
+  <ul>
   <li>The asp-append-version attribute automatically adds a version query string to the
 URL in non-development environments, which helps with cache busting when you
 deploy updates.</li>
@@ -720,11 +754,12 @@ page (e.g., the &quot;Index&quot; view) to prevent accidental re-submissions.</l
         </button>
       </div>
       <pre><code class="language-razor">&lt;form asp-action=&quot;Index&quot; method=&quot;get&quot;&gt;
-&lt;input type=&quot;text&quot; name=&quot;searchString&quot; /&gt;
-&lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+    &lt;input type=&quot;text&quot; name=&quot;searchString&quot; /&gt;
+    &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
 &lt;/form&gt;</code></pre>
     </div>
-  <p>Create &amp; Edit</p>
+  
+<h2 id="create-edit">Create &amp; Edit</h2>
 <ul>
   <li>form: Create the form for submitting data.</li>
 </ul>
@@ -752,19 +787,9 @@ page (e.g., the &quot;Index&quot; view) to prevent accidental re-submissions.</l
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;input asp-for=&quot;Name&quot; /&gt;</code></pre>
-    </div>
-  <p>&lt;textarea asp-for=&quot;Description&quot;&gt;&lt;/textarea&gt;</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;select asp-for=&quot;CategoryId&quot; asp-items=&quot;ViewBag.Categories&quot;&gt;&lt;/select&gt;</code></pre>
+      <pre><code class="language-razor">&lt;input asp-for=&quot;Name&quot; /&gt;
+&lt;textarea asp-for=&quot;Description&quot;&gt;&lt;/textarea&gt;
+&lt;select asp-for=&quot;CategoryId&quot; asp-items=&quot;ViewBag.Categories&quot;&gt;&lt;/select&gt;</code></pre>
     </div>
   <ul>
   <li>label: Generate labels for input fields.</li>
@@ -823,10 +848,11 @@ page (e.g., the &quot;Index&quot; view) to prevent accidental re-submissions.</l
         </button>
       </div>
       <pre><code class="language-razor">&lt;form asp-action=&quot;Delete&quot; asp-route-id=&quot;@Model.Id&quot; method=&quot;post&quot;&gt;
-&lt;button type=&quot;submit&quot;&gt;Delete&lt;/button&gt;
+    &lt;button type=&quot;submit&quot;&gt;Delete&lt;/button&gt;
 &lt;/form&gt;</code></pre>
     </div>
-  <p>Key</p>
+  
+<h2 id="key">Key</h2>
 <ul>
   <li>Understanding: Explain the benefits of tag helpers over traditional HTML helpers.</li>
   <li>Usage: Demonstrate how to use common tag helpers in CRUD scenarios.</li>
@@ -858,34 +884,45 @@ vulnerabilities.</li>
       <pre><code class="language-razor">&lt;input asp-for=&quot;ModelProperty&quot;&gt;
 &lt;input type=&quot;text&quot; name=&quot;ModelProperty&quot; id=&quot;ModelProperty&quot; value=&quot;ModelValue&quot; /&gt;</code></pre>
     </div>
-  <p>Tag Helpers for <code>&lt;a&gt;</code>, <code>&lt;form&gt;</code></p>
+    <h3 id="tag-helpers-for-a-form">Tag Helpers for &lt;a&gt;, &lt;form&gt;</h3>
 <ul>
   <li>asp-controller</li>
   <li>asp-action</li>
   <li>asp-route-x</li>
   <li>asp-route</li>
-  <li>asp-area
-Tag Helpers for <code>&lt;input&gt;</code>, &lt;textarea&gt;, &lt;label&gt;</li>
-  <li>asp-for
-Tag Helpers for &lt;select&gt;</li>
+  <li>asp-area</li>
+</ul>
+  <h3 id="tag-helpers-for-input-textarea-label">Tag Helpers for &lt;input&gt;, &lt;textarea&gt;, &lt;label&gt;</h3>
+<ul>
+  <li>asp-for</li>
+</ul>
+  <h3 id="tag-helpers-for-select">Tag Helpers for &lt;select&gt;</h3>
+<ul>
   <li>asp-for</li>
   <li>asp-items</li>
 </ul>
   <h3 id="binding">Binding</h3>
 <p>The form tags such as <code>&lt;input&gt;</code>, &lt;label&gt;, &lt;textarea&gt;, &lt;select&gt; can be bound with specific model properties. It applies model property name to &quot;name&quot; and &quot;id&quot; attributes of <code>&lt;input&gt;</code> tag.</p>
   <h3 id="url-generation">Url Generation</h3>
-<p>Route URLs&#39; will be re-generated for <code>&lt;a&gt;</code> and <code>&lt;form&gt;</code> tags; It generates the url as &quot;controller/action&quot; pattern. Tag Helpers for &lt;img&gt;</p>
+<p>Route URLs&#39; will be re-generated for <code>&lt;a&gt;</code> and <code>&lt;form&gt;</code> tags; It generates the url as &quot;controller/action&quot; pattern.</p>
+  <h3 id="tag-helpers-for-img">Tag Helpers for &lt;img&gt;</h3>
 <ul>
-  <li>asp-append-version
-Tag Helpers for <span></li>
-  <li>asp-validation-for
-Tag Helpers for &lt;script&gt;</li>
-  <li>asp-fallback-src</li>
-  <li>asp-fallback-test
-Tag Helpers for <code>&lt;div&gt;</code></li>
-  <li>asp-validation-summary
-Tag Helpers for <code>&lt;form&gt;</code></li>
+  <li>asp-append-version</li>
 </ul>
+  <h3 id="tag-helpers-for-span">Tag Helpers for &lt;span&gt;</h3>
+<ul>
+  <li>asp-validation-for</li>
+</ul>
+  <h3 id="tag-helpers-for-script">Tag Helpers for &lt;script&gt;</h3>
+<ul>
+  <li>asp-fallback-src</li>
+  <li>asp-fallback-test</li>
+</ul>
+  <h3 id="tag-helpers-for-div">Tag Helpers for &lt;div&gt;</h3>
+<ul>
+  <li>asp-validation-summary</li>
+</ul>
+  <h3 id="tag-helpers-for-form">Tag Helpers for &lt;form&gt;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -896,13 +933,23 @@ Tag Helpers for <code>&lt;form&gt;</code></li>
         </button>
       </div>
       <pre><code class="language-razor">&lt;form asp-controller=&quot;ControllerName&quot; asp-action=&quot;ActionName&quot;&gt;
-&lt;/form&gt;
-will be converted as:
-&lt;form action=&quot;~/ControllerName/ActionName&quot;&gt;
+&lt;/form&gt;</code></pre>
+    </div>
+  <p>Will be converted as:</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;form action=&quot;~/ControllerName/ActionName&quot;&gt;
 &lt;/form&gt;</code></pre>
     </div>
   <p>Asp-controller and asp-action Generates route url for the specified action method with &quot;controller/action&quot; route pattern.</p>
-<p>Tag Helpers for <code>&lt;a&gt;</code></p>
+  <h3 id="tag-helpers-for-a">Tag Helpers for &lt;a&gt;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -912,11 +959,9 @@ will be converted as:
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;a asp-controller=&quot;ControllerName&quot; asp-action=&quot;ActionName&quot;&gt; &lt;/a&gt;
-will be converted as:
-&lt;a href=&quot;~/ControllerName/ActionName&quot;&gt; &lt;/a&gt;</code></pre>
+      <pre><code class="language-razor">&lt;a asp-controller=&quot;ControllerName&quot; asp-action=&quot;ActionName&quot;&gt; &lt;/a&gt;</code></pre>
     </div>
-  <p>Asp-controller and asp-action Generates route url for the specified action method with &quot;controller/action&quot; route pattern. Tag Helpers for <code>&lt;a&gt;</code> and <code>&lt;form&gt;</code></p>
+  <p>Will be converted as:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -926,11 +971,10 @@ will be converted as:
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;a asp-controller=&quot;ControllerName&quot; asp-action=&quot;ActionName&quot; asp-route-parameter=&quot;value&quot; &gt; &lt;/a&gt;
-will be converted as:
-&lt;a href=&quot;~/ControllerName/ActionName/value-of-parameter&quot;&gt; &lt;/a&gt;</code></pre>
+      <pre><code class="language-razor">&lt;a href=&quot;~/ControllerName/ActionName&quot;&gt; &lt;/a&gt;</code></pre>
     </div>
-  <p>Asp-route-x Specifies value for a route parameter, which can be a part of the route url. Tag Helpers for <code>&lt;input&gt;</code>, &lt;textarea&gt;, &lt;select&gt;</p>
+  <p>Asp-controller and asp-action Generates route url for the specified action method with &quot;controller/action&quot; route pattern.</p>
+  <h3 id="tag-helpers-for-a-and-form">Tag Helpers for &lt;a&gt; and &lt;form&gt;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -940,12 +984,9 @@ will be converted as:
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;input asp-for=&quot;ModelProperty&quot; /&gt;
-will be converted as:
-&lt;input type=&quot;text&quot; name=&quot;ModelProperty&quot; id=&quot;ModelProperty&quot; value=&quot;ModelValue&quot; data-val-
-rule=&quot;ErrorMessage&quot; /&gt;</code></pre>
+      <pre><code class="language-razor">&lt;a asp-controller=&quot;ControllerName&quot; asp-action=&quot;ActionName&quot; asp-route-parameter=&quot;value&quot; &gt; &lt;/a&gt;</code></pre>
     </div>
-  <p>Asp-for Generates &quot;type&quot;, &quot;name&quot;, &quot;id&quot;, &quot;data-validation&quot; attributes for the <code>&lt;input&gt;</code>, &lt;textarea&gt;, &lt;select&gt; tags. Tag Helpers for &lt;label&gt;</p>
+  <p>Will be converted as:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -955,9 +996,57 @@ rule=&quot;ErrorMessage&quot; /&gt;</code></pre>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;label asp-for=&quot;ModelProperty&quot;&gt; &lt;/label&gt;
-will be converted as:
-&lt;label for=&quot;ModelProperty&quot;&gt; &lt;/label&gt;</code></pre>
+      <pre><code class="language-razor">&lt;a href=&quot;~/ControllerName/ActionName/value-of-parameter&quot;&gt; &lt;/a&gt;</code></pre>
+    </div>
+  <p>Asp-route-x Specifies value for a route parameter, which can be a part of the route url.</p>
+  <h3 id="tag-helpers-for-input-textarea-select">Tag Helpers for &lt;input&gt;, &lt;textarea&gt;, &lt;select&gt;</h3>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;input asp-for=&quot;ModelProperty&quot; /&gt;</code></pre>
+    </div>
+  <p>Will be converted as: &lt;input type=&quot;text&quot; name=&quot;ModelProperty&quot; id=&quot;ModelProperty&quot; value=&quot;ModelValue&quot; data-val-</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">rule=&quot;ErrorMessage&quot; /&gt;</code></pre>
+    </div>
+  <p>Asp-for Generates &quot;type&quot;, &quot;name&quot;, &quot;id&quot;, &quot;data-validation&quot; attributes for the <code>&lt;input&gt;</code>, &lt;textarea&gt;, &lt;select&gt; tags.</p>
+  <h3 id="tag-helpers-for-label">Tag Helpers for &lt;label&gt;</h3>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;label asp-for=&quot;ModelProperty&quot;&gt; &lt;/label&gt;</code></pre>
+    </div>
+  <p>Will be converted as:</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;label for=&quot;ModelProperty&quot;&gt; &lt;/label&gt;</code></pre>
     </div>
   <p>Asp-for Generates &quot;for&quot; attribute for the &lt;label&gt;.</p>
   <h3 id="client-side-validations-1">Client Side Validations</h3>
@@ -986,7 +1075,9 @@ publicDataTypePropertyName { get; set; }</code></pre>
       </div>
       <pre><code class="language-razor">&lt;input data-val=&quot;true&quot; data-required=&quot;ErrorMessage&quot; /&gt;</code></pre>
     </div>
-  <p>Import jQuery Validation Scripts https://cdnjs.cloudflare.com/ajax/libs/ jquery/3.6.0/jquery.min.js https://cdnjs.cloudflare.com/ajax/libs/ jquery-validate/1.19.3/jquery.validate.min.js https://cdnjs.cloudflare.com/ajax/libs/ jquery-validation-unobtrusive/3.2.12/ jquery.validate.unobtrusive.min.js Tag Helpers for &lt;img&gt;</p>
+    <h3 id="import-jquery-validation-scripts">Import jQuery Validation Scripts</h3>
+<p>https://cdnjs.cloudflare.com/ajax/libs/ jquery/3.6.0/jquery.min.js https://cdnjs.cloudflare.com/ajax/libs/ jquery-validate/1.19.3/jquery.validate.min.js https://cdnjs.cloudflare.com/ajax/libs/ jquery-validation-unobtrusive/3.2.12/ jquery.validate.unobtrusive.min.js</p>
+  <h3 id="tag-helpers-for-img-1">Tag Helpers for &lt;img&gt;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1006,8 +1097,21 @@ path.</li>
   <li>It REGENERATES a new hash every time when the file is changed on the server. If the same
 file is requested multiple times, file hash will NOT be regenerated.</li>
 </ul>
-<p>Tag Helpers for &lt;script&gt; &lt;script src=&quot;CDNUrl&quot; asp-fallback-src=&quot;~/LocalUrl&quot; asp-fallback-test=&quot;object&quot;&gt; &lt;/script&gt; &lt;script src=&quot;CDNUrl&quot;&gt; &lt;/script&gt; &lt;script&gt; object || document.write(&quot;&lt;script src=&#39;/LocalUrl&#39;&gt;&lt;/script&gt;&quot;); &lt;/script&gt;</p>
-  <h3 id="asp-fallback-src">asp-fallback-src</h3>
+  <h3 id="tag-helpers-for-script-1">Tag Helpers for &lt;script&gt;</h3>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;script src=&quot;CDNUrl&quot; asp-fallback-src=&quot;~/LocalUrl&quot; asp-fallback-test=&quot;object&quot;&gt; &lt;/script&gt;
+&lt;script src=&quot;CDNUrl&quot;&gt; &lt;/script&gt;
+&lt;script&gt; object || document.write(&quot;&lt;script src=&#39;/LocalUrl&#39;&gt;&lt;/script&gt;&quot;); &lt;/script&gt;</code></pre>
+    </div>
+  <p>Asp-fallback-src</p>
 <ul>
   <li>It makes a request to the specified CDNUrl at the &quot;src&quot; attribute.</li>
   <li>It checks the value of the specified object at the &quot;asp-fallback-test&quot; tag helper.</li>
@@ -1115,7 +1219,15 @@ another request to the LocalUrl through another script tag.</li>
         </li>
       
         <li class="toc-item">
+          <a href="#create-edit" class="toc-link">Create &amp; Edit</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#delete" class="toc-link">Delete</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#key" class="toc-link">Key</a>
         </li>
       
         <li class="toc-item">

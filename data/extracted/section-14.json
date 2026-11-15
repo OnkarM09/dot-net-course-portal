@@ -748,7 +748,7 @@
           "text": "o Cons: Not intended for production environments."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "Adding and Managing Configuration Sources in Program.cs"
@@ -1734,19 +1734,19 @@
           "lines": [
             "public class HomeController : Controller",
             "{",
-            "private readonly IConfiguration _configuration; // Field to store IConfiguration",
-            "public HomeController(IConfiguration configuration)",
-            "{",
-            "_configuration = configuration;",
-            "}",
-            "public IActionResult Index()",
-            "{",
-            "var myKeyValue = _configuration[\"MyKey\"]; // Access configuration value",
-            "return View();",
-            "}",
+            "    private readonly IConfiguration _configuration; // Field to store IConfiguration",
+            "    public HomeController(IConfiguration configuration)",
+            "    {",
+            "        _configuration = configuration;",
+            "    }",
+            "    public IActionResult Index()",
+            "    {",
+            "        var myKeyValue = _configuration[\"MyKey\"]; // Access configuration value",
+            "        return View();",
+            "    }",
             "}"
           ],
-          "text": "public class HomeController : Controller\n{\nprivate readonly IConfiguration _configuration; // Field to store IConfiguration\npublic HomeController(IConfiguration configuration)\n{\n_configuration = configuration;\n}\npublic IActionResult Index()\n{\nvar myKeyValue = _configuration[\"MyKey\"]; // Access configuration value\nreturn View();\n}\n}"
+          "text": "public class HomeController : Controller\n{\n    private readonly IConfiguration _configuration; // Field to store IConfiguration\n    public HomeController(IConfiguration configuration)\n    {\n        _configuration = configuration;\n    }\n    public IActionResult Index()\n    {\n        var myKeyValue = _configuration[\"MyKey\"]; // Access configuration value\n        return View();\n    }\n}"
         },
         {
           "type": "list_item",
@@ -1762,15 +1762,15 @@
           "lines": [
             "public class EmailService : IEmailService",
             "{",
-            "private readonly IConfiguration _configuration;",
-            "public EmailService(IConfiguration configuration)",
-            "{",
-            "_configuration = configuration;",
-            "}",
-            "public void SendEmail(string to, string subject, string body)",
-            "{"
+            "    private readonly IConfiguration _configuration;",
+            "    public EmailService(IConfiguration configuration)",
+            "    {",
+            "        _configuration = configuration;",
+            "    }",
+            "    public void SendEmail(string to, string subject, string body)",
+            "    {"
           ],
-          "text": "public class EmailService : IEmailService\n{\nprivate readonly IConfiguration _configuration;\npublic EmailService(IConfiguration configuration)\n{\n_configuration = configuration;\n}\npublic void SendEmail(string to, string subject, string body)\n{"
+          "text": "public class EmailService : IEmailService\n{\n    private readonly IConfiguration _configuration;\n    public EmailService(IConfiguration configuration)\n    {\n        _configuration = configuration;\n    }\n    public void SendEmail(string to, string subject, string body)\n    {"
         }
       ],
       "char_count_raw": 634,
@@ -1976,12 +1976,12 @@
           "type": "code",
           "page": 6,
           "lines": [
-            "var smtpServer = _configuration[\"Email:SmtpServer\"]; // Use configuration for email settings",
-            "// ... (email sending logic)",
-            "}",
+            "        var smtpServer = _configuration[\"Email:SmtpServer\"]; // Use configuration for email settings",
+            "        // ... (email sending logic)",
+            "    }",
             "}"
           ],
-          "text": "var smtpServer = _configuration[\"Email:SmtpServer\"]; // Use configuration for email settings\n// ... (email sending logic)\n}\n}"
+          "text": "        var smtpServer = _configuration[\"Email:SmtpServer\"]; // Use configuration for email settings\n        // ... (email sending logic)\n    }\n}"
         },
         {
           "type": "prose",
@@ -2061,13 +2061,13 @@
             "// MyOptions.cs",
             "public class MyOptions",
             "{",
-            "public string Option1 { get; set; }",
-            "public int Option2 { get; set; }",
+            "    public string Option1 { get; set; }",
+            "    public int Option2 { get; set; }",
             "}",
             "// Program.cs (or Startup.cs)",
             "builder.Services.Configure<MyOptions>(builder.Configuration.GetSection(\"MyOptions\"));"
           ],
-          "text": "// MyOptions.cs\npublic class MyOptions\n{\npublic string Option1 { get; set; }\npublic int Option2 { get; set; }\n}\n// Program.cs (or Startup.cs)\nbuilder.Services.Configure<MyOptions>(builder.Configuration.GetSection(\"MyOptions\"));"
+          "text": "// MyOptions.cs\npublic class MyOptions\n{\n    public string Option1 { get; set; }\n    public int Option2 { get; set; }\n}\n// Program.cs (or Startup.cs)\nbuilder.Services.Configure<MyOptions>(builder.Configuration.GetSection(\"MyOptions\"));"
         }
       ],
       "char_count_raw": 1291,
@@ -2227,19 +2227,19 @@
             "// MyService.cs",
             "public class MyService : IMyService",
             "{",
-            "private readonly IOptions<MyOptions> _options;",
-            "public MyService(IOptions<MyOptions> options)",
-            "{",
-            "_options = options;",
-            "}",
-            "public void DoSomething()",
-            "{",
-            "var option1Value = _options.Value.Option1;",
-            "// ...",
-            "}",
+            "    private readonly IOptions<MyOptions> _options;",
+            "    public MyService(IOptions<MyOptions> options)",
+            "    {",
+            "        _options = options;",
+            "    }",
+            "    public void DoSomething()",
+            "    {",
+            "        var option1Value = _options.Value.Option1;",
+            "        // ...",
+            "        }",
             "}"
           ],
-          "text": "// MyService.cs\npublic class MyService : IMyService\n{\nprivate readonly IOptions<MyOptions> _options;\npublic MyService(IOptions<MyOptions> options)\n{\n_options = options;\n}\npublic void DoSomething()\n{\nvar option1Value = _options.Value.Option1;\n// ...\n}\n}"
+          "text": "// MyService.cs\npublic class MyService : IMyService\n{\n    private readonly IOptions<MyOptions> _options;\n    public MyService(IOptions<MyOptions> options)\n    {\n        _options = options;\n    }\n    public void DoSomething()\n    {\n        var option1Value = _options.Value.Option1;\n        // ...\n        }\n}"
         },
         {
           "type": "prose",
@@ -2489,38 +2489,52 @@
           "lines": [
             "In ASP.NET Core, you can organize your configuration settings into a hierarchical structure using",
             "JSON, XML, or INI files. This hierarchical structure allows you to group related settings under sections",
-            "and subsections, making your configuration more readable, maintainable, and scalable.",
-            "JSON-Based Hierarchical Configuration (appsettings.json):"
+            "and subsections, making your configuration more readable, maintainable, and scalable."
           ],
-          "text": "In ASP.NET Core, you can organize your configuration settings into a hierarchical structure using JSON, XML, or INI files. This hierarchical structure allows you to group related settings under sections and subsections, making your configuration more readable, maintainable, and scalable. JSON-Based Hierarchical Configuration (appsettings.json):"
+          "text": "In ASP.NET Core, you can organize your configuration settings into a hierarchical structure using JSON, XML, or INI files. This hierarchical structure allows you to group related settings under sections and subsections, making your configuration more readable, maintainable, and scalable."
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "JSON-Based Hierarchical Configuration (appsettings.json)"
+          ],
+          "text": "JSON-Based Hierarchical Configuration (appsettings.json)"
         },
         {
           "type": "code",
           "page": 8,
           "lines": [
             "{",
-            "\"ConnectionStrings\": {",
-            "\"DefaultConnection\":",
+            "  \"ConnectionStrings\": {",
+            "    \"DefaultConnection\":",
             "\"Server=(localdb)\\\\mssqllocaldb;Database=MyDatabase;Trusted_Connection=True;\"",
-            "},",
-            "\"Logging\": {",
-            "\"LogLevel\": {",
-            "\"Default\": \"Information\",",
-            "\"Microsoft.AspNetCore\": \"Warning\"",
-            "}",
-            "},",
-            "\"Inventory\": {",
-            "\"StockAlertThreshold\": 20,",
-            "\"WarehouseLocations\": [",
-            "\"New York\",",
-            "\"London\",",
-            "\"Tokyo\"",
-            "]",
-            "}",
-            "}",
+            "  },",
+            "  \"Logging\": {",
+            "    \"LogLevel\": {",
+            "      \"Default\": \"Information\",",
+            "      \"Microsoft.AspNetCore\": \"Warning\"",
+            "    }",
+            "  },",
+            "  \"Inventory\": {",
+            "    \"StockAlertThreshold\": 20,",
+            "    \"WarehouseLocations\": [",
+            "    \"New York\",",
+            "    \"London\",",
+            "    \"Tokyo\"",
+            "    ]",
+            "  }",
+            "}"
+          ],
+          "text": "{\n  \"ConnectionStrings\": {\n    \"DefaultConnection\":\n\"Server=(localdb)\\\\mssqllocaldb;Database=MyDatabase;Trusted_Connection=True;\"\n  },\n  \"Logging\": {\n    \"LogLevel\": {\n      \"Default\": \"Information\",\n      \"Microsoft.AspNetCore\": \"Warning\"\n    }\n  },\n  \"Inventory\": {\n    \"StockAlertThreshold\": 20,\n    \"WarehouseLocations\": [\n    \"New York\",\n    \"London\",\n    \"Tokyo\"\n    ]\n  }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 8,
+          "lines": [
             "In this example:"
           ],
-          "text": "{\n\"ConnectionStrings\": {\n\"DefaultConnection\":\n\"Server=(localdb)\\\\mssqllocaldb;Database=MyDatabase;Trusted_Connection=True;\"\n},\n\"Logging\": {\n\"LogLevel\": {\n\"Default\": \"Information\",\n\"Microsoft.AspNetCore\": \"Warning\"\n}\n},\n\"Inventory\": {\n\"StockAlertThreshold\": 20,\n\"WarehouseLocations\": [\n\"New York\",\n\"London\",\n\"Tokyo\"\n]\n}\n}\nIn this example:"
+          "text": "In this example:"
         },
         {
           "type": "list_item",
@@ -2831,7 +2845,7 @@
           "text": "o Works like the GetValue<string>() method."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "Code Examples"
@@ -2853,7 +2867,7 @@
           "text": "var connectionString = _configuration.GetConnectionString(\"DefaultConnection\");\nvar logLevel = _configuration.GetValue<string>(\"Logging:LogLevel:Default\");\n// Using IConfigurationSection:\nvar inventorySection = _configuration.GetSection(\"Inventory\");\nvar stockAlertThreshold = inventorySection.GetValue<int>(\"StockAlertThreshold\");\n// Get an array\nvar warehouseLocations = inventorySection.GetSection(\"WarehouseLocations\").Get<string[]>();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "Best Practices"
@@ -3122,23 +3136,23 @@
             "// InventoryOptions.cs",
             "public class InventoryOptions",
             "{",
-            "public int StockAlertThreshold { get; set; }",
-            "public string[] WarehouseLocations { get; set; }",
+            "    public int StockAlertThreshold { get; set; }",
+            "    public string[] WarehouseLocations { get; set; }",
             "}",
             "// Program.cs (or Startup.cs)",
             "builder.Services.Configure<InventoryOptions>(builder.Configuration.GetSection(\"Inventory\"));",
             "// In your service or controller",
             "public class InventoryService : IInventoryService",
             "{",
-            "private readonly InventoryOptions _options;",
-            "public InventoryService(IOptions<InventoryOptions> options)",
-            "{",
-            "_options = options.Value;",
-            "}",
-            "// ... use _options.StockAlertThreshold and _options.WarehouseLocations",
+            "    private readonly InventoryOptions _options;",
+            "    public InventoryService(IOptions<InventoryOptions> options)",
+            "    {",
+            "        _options = options.Value;",
+            "    }",
+            "    // ... use _options.StockAlertThreshold and _options.WarehouseLocations",
             "}"
           ],
-          "text": "// InventoryOptions.cs\npublic class InventoryOptions\n{\npublic int StockAlertThreshold { get; set; }\npublic string[] WarehouseLocations { get; set; }\n}\n// Program.cs (or Startup.cs)\nbuilder.Services.Configure<InventoryOptions>(builder.Configuration.GetSection(\"Inventory\"));\n// In your service or controller\npublic class InventoryService : IInventoryService\n{\nprivate readonly InventoryOptions _options;\npublic InventoryService(IOptions<InventoryOptions> options)\n{\n_options = options.Value;\n}\n// ... use _options.StockAlertThreshold and _options.WarehouseLocations\n}"
+          "text": "// InventoryOptions.cs\npublic class InventoryOptions\n{\n    public int StockAlertThreshold { get; set; }\n    public string[] WarehouseLocations { get; set; }\n}\n// Program.cs (or Startup.cs)\nbuilder.Services.Configure<InventoryOptions>(builder.Configuration.GetSection(\"Inventory\"));\n// In your service or controller\npublic class InventoryService : IInventoryService\n{\n    private readonly InventoryOptions _options;\n    public InventoryService(IOptions<InventoryOptions> options)\n    {\n        _options = options.Value;\n    }\n    // ... use _options.StockAlertThreshold and _options.WarehouseLocations\n}"
         }
       ],
       "char_count_raw": 1132,
@@ -3484,10 +3498,10 @@
           "lines": [
             "public class EmailOptions",
             "{",
-            "public string SmtpServer { get; set; } = string.Empty;",
-            "public int SmtpPort { get; set; } = 25;"
+            "    public string SmtpServer { get; set; } = string.Empty;",
+            "    public int SmtpPort { get; set; } = 25;"
           ],
-          "text": "public class EmailOptions\n{\npublic string SmtpServer { get; set; } = string.Empty;\npublic int SmtpPort { get; set; } = 25;"
+          "text": "public class EmailOptions\n{\n    public string SmtpServer { get; set; } = string.Empty;\n    public int SmtpPort { get; set; } = 25;"
         }
       ],
       "char_count_raw": 1836,
@@ -3686,11 +3700,11 @@
           "type": "code",
           "page": 12,
           "lines": [
-            "public string SenderEmail { get; set; } = string.Empty;",
-            "public string SenderPassword { get; set; } = string.Empty;",
+            "    public string SenderEmail { get; set; } = string.Empty;",
+            "    public string SenderPassword { get; set; } = string.Empty;",
             "}"
           ],
-          "text": "public string SenderEmail { get; set; } = string.Empty;\npublic string SenderPassword { get; set; } = string.Empty;\n}"
+          "text": "    public string SenderEmail { get; set; } = string.Empty;\n    public string SenderPassword { get; set; } = string.Empty;\n}"
         },
         {
           "type": "list_item",
@@ -3733,18 +3747,18 @@
           "lines": [
             "public class EmailService : IEmailService",
             "{",
-            "private readonly EmailOptions _options;",
-            "public EmailService(IOptions<EmailOptions> options)",
-            "{",
-            "_options = options.Value;",
-            "}",
-            "// ... use _options.SmtpServer, _options.SmtpPort, etc. ...",
-            "}"
+            "    private readonly EmailOptions _options;",
+            "    public EmailService(IOptions<EmailOptions> options)",
+            "    {",
+            "        _options = options.Value;",
+            "    }",
+            "    // ... use _options.SmtpServer, _options.SmtpPort, etc. ...",
+            "    }"
           ],
-          "text": "public class EmailService : IEmailService\n{\nprivate readonly EmailOptions _options;\npublic EmailService(IOptions<EmailOptions> options)\n{\n_options = options.Value;\n}\n// ... use _options.SmtpServer, _options.SmtpPort, etc. ...\n}"
+          "text": "public class EmailService : IEmailService\n{\n    private readonly EmailOptions _options;\n    public EmailService(IOptions<EmailOptions> options)\n    {\n        _options = options.Value;\n    }\n    // ... use _options.SmtpServer, _options.SmtpPort, etc. ...\n    }"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 12,
           "lines": [
             "Related Methods for Configuration Access"
@@ -4012,17 +4026,31 @@
           "text": "// Program.cs (or Startup.cs)\nvar emailOptions = new EmailOptions();\nbuilder.Configuration.GetSection(\"Email\").Bind(emailOptions);\nbuilder.Services.AddSingleton(emailOptions); // Add the bound object as a singleton"
         },
         {
+          "type": "heading",
+          "page": 13,
+          "lines": [
+            "Environment-Specific Configuration Files"
+          ],
+          "text": "Environment-Specific Configuration Files"
+        },
+        {
           "type": "prose",
           "page": 13,
           "lines": [
-            "Environment-Specific Configuration Files",
             "ASP.NET Core allows you to create configuration files that are specific to different environments. By",
             "convention, these files are named appsettings.{Environment}.json, where {Environment} is replaced",
             "with the name of the environment (e.g., appsettings.Development.json,",
-            "appsettings.Production.json).",
-            "Purpose:"
+            "appsettings.Production.json)."
           ],
-          "text": "Environment-Specific Configuration Files ASP.NET Core allows you to create configuration files that are specific to different environments. By convention, these files are named appsettings.{Environment}.json, where {Environment} is replaced with the name of the environment (e.g., appsettings.Development.json, appsettings.Production.json). Purpose:"
+          "text": "ASP.NET Core allows you to create configuration files that are specific to different environments. By convention, these files are named appsettings.{Environment}.json, where {Environment} is replaced with the name of the environment (e.g., appsettings.Development.json, appsettings.Production.json)."
+        },
+        {
+          "type": "heading",
+          "page": 13,
+          "lines": [
+            "Purpose"
+          ],
+          "text": "Purpose"
         },
         {
           "type": "list_item",
@@ -4045,15 +4073,22 @@
           "text": "• Customization: You can tailor your application's behavior for development, testing, staging,\nand production environments without having to manually modify configuration settings\nevery time you deploy."
         },
         {
+          "type": "heading",
+          "page": 13,
+          "lines": [
+            "Order of Precedence"
+          ],
+          "text": "Order of Precedence"
+        },
+        {
           "type": "prose",
           "page": 13,
           "lines": [
-            "Order of Precedence:",
             "ASP.NET Core loads configuration from multiple sources, and the order in which they are loaded",
             "determines which values take precedence in case of conflicts. The general order of precedence",
             "(from highest to lowest) is:"
           ],
-          "text": "Order of Precedence: ASP.NET Core loads configuration from multiple sources, and the order in which they are loaded determines which values take precedence in case of conflicts. The general order of precedence (from highest to lowest) is:"
+          "text": "ASP.NET Core loads configuration from multiple sources, and the order in which they are loaded determines which values take precedence in case of conflicts. The general order of precedence (from highest to lowest) is:"
         },
         {
           "type": "list_item",
@@ -4341,30 +4376,37 @@
           "lines": [
             "// appsettings.json",
             "{",
-            "\"ConnectionStrings\": {",
-            "\"DefaultConnection\":",
+            "  \"ConnectionStrings\": {",
+            "    \"DefaultConnection\":",
             "\"Server=(localdb)\\\\mssqllocaldb;Database=MyDatabaseDev;Trusted_Connection=True;\"",
-            "}",
+            "  }",
             "}",
             "// appsettings.Production.json",
             "{",
-            "\"ConnectionStrings\": {",
-            "\"DefaultConnection\": \"Server=myprodserver;Database=MyDatabaseProd;User",
+            "  \"ConnectionStrings\": {",
+            "    \"DefaultConnection\": \"Server=myprodserver;Database=MyDatabaseProd;User",
             "Id=myuser;Password=mypassword;\"",
-            "}",
+            "  }",
             "}"
           ],
-          "text": "// appsettings.json\n{\n\"ConnectionStrings\": {\n\"DefaultConnection\":\n\"Server=(localdb)\\\\mssqllocaldb;Database=MyDatabaseDev;Trusted_Connection=True;\"\n}\n}\n// appsettings.Production.json\n{\n\"ConnectionStrings\": {\n\"DefaultConnection\": \"Server=myprodserver;Database=MyDatabaseProd;User\nId=myuser;Password=mypassword;\"\n}\n}"
+          "text": "// appsettings.json\n{\n  \"ConnectionStrings\": {\n    \"DefaultConnection\":\n\"Server=(localdb)\\\\mssqllocaldb;Database=MyDatabaseDev;Trusted_Connection=True;\"\n  }\n}\n// appsettings.Production.json\n{\n  \"ConnectionStrings\": {\n    \"DefaultConnection\": \"Server=myprodserver;Database=MyDatabaseProd;User\nId=myuser;Password=mypassword;\"\n  }\n}"
         },
         {
           "type": "prose",
           "page": 14,
           "lines": [
             "If the ASPNETCORE_ENVIRONMENT variable is set to \"Production\", the connection string from",
-            "appsettings.Production.json will be used.",
+            "appsettings.Production.json will be used."
+          ],
+          "text": "If the ASPNETCORE_ENVIRONMENT variable is set to \"Production\", the connection string from appsettings.Production.json will be used."
+        },
+        {
+          "type": "heading",
+          "page": 14,
+          "lines": [
             "Code Example: GetSection() and GetValue()"
           ],
-          "text": "If the ASPNETCORE_ENVIRONMENT variable is set to \"Production\", the connection string from appsettings.Production.json will be used. Code Example: GetSection() and GetValue()"
+          "text": "Code Example: GetSection() and GetValue()"
         },
         {
           "type": "code",
@@ -5029,7 +5071,7 @@
           "text": "dotnet user-secrets remove \"MySecretName\""
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 16,
           "lines": [
             "Accessing User Secrets in Your Code"
@@ -5045,10 +5087,10 @@
             "// In Program.cs (or Startup.cs):",
             "if (builder.Environment.IsDevelopment())",
             "{",
-            "configuration.AddUserSecrets<Program>();",
+            "    configuration.AddUserSecrets<Program>();",
             "}"
           ],
-          "text": "var builder = WebApplication.CreateBuilder(args);\nvar configuration = builder.Configuration;\n// In Program.cs (or Startup.cs):\nif (builder.Environment.IsDevelopment())\n{\nconfiguration.AddUserSecrets<Program>();\n}"
+          "text": "var builder = WebApplication.CreateBuilder(args);\nvar configuration = builder.Configuration;\n// In Program.cs (or Startup.cs):\nif (builder.Environment.IsDevelopment())\n{\n    configuration.AddUserSecrets<Program>();\n}"
         },
         {
           "type": "prose",
@@ -5070,7 +5112,7 @@
           "text": "var mySecret = configuration[\"MySecretName\"];"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 16,
           "lines": [
             "Best Practices for Secrets Management"
@@ -5333,10 +5375,17 @@
           "type": "list_item",
           "page": 17,
           "lines": [
-            "2. Set Secret: dotnet user-secrets set \"StripeApiKey\" \"sk_test_1234567890\"",
-            "Accessing in Your Code (Example):"
+            "2. Set Secret: dotnet user-secrets set \"StripeApiKey\" \"sk_test_1234567890\""
           ],
-          "text": "2. Set Secret: dotnet user-secrets set \"StripeApiKey\" \"sk_test_1234567890\"\nAccessing in Your Code (Example):"
+          "text": "2. Set Secret: dotnet user-secrets set \"StripeApiKey\" \"sk_test_1234567890\""
+        },
+        {
+          "type": "heading",
+          "page": 17,
+          "lines": [
+            "Accessing in Your Code (Example)"
+          ],
+          "text": "Accessing in Your Code (Example)"
         },
         {
           "type": "code",
@@ -5347,7 +5396,7 @@
           "text": "var stripeApiKey = configuration[\"StripeApiKey\"];"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 17,
           "lines": [
             "Caveats"
@@ -5708,15 +5757,43 @@
           "lines": [
             "$env:ASPNETCORE_MyKey = \"myvalue\" # Simple key-value",
             "$env:ASPNETCORE_Logging__LogLevel__Default = \"Debug\" # Hierarchical key",
-            "In PowerShell, use the $env: prefix to set environment variables within the current session.",
-            "Command Prompt (Windows)",
+            "In PowerShell, use the $env: prefix to set environment variables within the current session."
+          ],
+          "text": "$env:ASPNETCORE_MyKey = \"myvalue\" # Simple key-value $env:ASPNETCORE_Logging__LogLevel__Default = \"Debug\" # Hierarchical key In PowerShell, use the $env: prefix to set environment variables within the current session."
+        },
+        {
+          "type": "heading",
+          "page": 18,
+          "lines": [
+            "Command Prompt (Windows)"
+          ],
+          "text": "Command Prompt (Windows)"
+        },
+        {
+          "type": "prose",
+          "page": 18,
+          "lines": [
             "set ASPNETCORE_MyKey=myvalue # Simple key-value",
-            "set ASPNETCORE_Logging__LogLevel__Default=Debug # Hierarchical key",
-            "Bash (macOS, Linux)",
+            "set ASPNETCORE_Logging__LogLevel__Default=Debug # Hierarchical key"
+          ],
+          "text": "set ASPNETCORE_MyKey=myvalue # Simple key-value set ASPNETCORE_Logging__LogLevel__Default=Debug # Hierarchical key"
+        },
+        {
+          "type": "heading",
+          "page": 18,
+          "lines": [
+            "Bash (macOS, Linux)"
+          ],
+          "text": "Bash (macOS, Linux)"
+        },
+        {
+          "type": "prose",
+          "page": 18,
+          "lines": [
             "export ASPNETCORE_MyKey=\"myvalue\" # Simple key-value",
             "export ASPNETCORE_Logging__LogLevel__Default=\"Debug\" # Hierarchical key"
           ],
-          "text": "$env:ASPNETCORE_MyKey = \"myvalue\" # Simple key-value $env:ASPNETCORE_Logging__LogLevel__Default = \"Debug\" # Hierarchical key In PowerShell, use the $env: prefix to set environment variables within the current session. Command Prompt (Windows) set ASPNETCORE_MyKey=myvalue # Simple key-value set ASPNETCORE_Logging__LogLevel__Default=Debug # Hierarchical key Bash (macOS, Linux) export ASPNETCORE_MyKey=\"myvalue\" # Simple key-value export ASPNETCORE_Logging__LogLevel__Default=\"Debug\" # Hierarchical key"
+          "text": "export ASPNETCORE_MyKey=\"myvalue\" # Simple key-value export ASPNETCORE_Logging__LogLevel__Default=\"Debug\" # Hierarchical key"
         },
         {
           "type": "heading",
@@ -5945,7 +6022,7 @@
           "text": "var connectionString = _configuration.GetConnectionString(\"DefaultConnection\");"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 19,
           "lines": [
             "Notes"
@@ -6260,15 +6337,43 @@
           "page": 20,
           "lines": [
             "$env:ASPNETCORE_MyKey = \"myvalue\" # Simple key-value",
-            "$env:ASPNETCORE_Logging__LogLevel__Default = \"Debug\" # Hierarchical key",
-            "Command Prompt (Windows)",
+            "$env:ASPNETCORE_Logging__LogLevel__Default = \"Debug\" # Hierarchical key"
+          ],
+          "text": "$env:ASPNETCORE_MyKey = \"myvalue\" # Simple key-value $env:ASPNETCORE_Logging__LogLevel__Default = \"Debug\" # Hierarchical key"
+        },
+        {
+          "type": "heading",
+          "page": 20,
+          "lines": [
+            "Command Prompt (Windows)"
+          ],
+          "text": "Command Prompt (Windows)"
+        },
+        {
+          "type": "prose",
+          "page": 20,
+          "lines": [
             "set ASPNETCORE_MyKey=myvalue # Simple key-value",
-            "set ASPNETCORE_Logging__LogLevel__Default=Debug # Hierarchical key",
-            "Bash (macOS, Linux)",
+            "set ASPNETCORE_Logging__LogLevel__Default=Debug # Hierarchical key"
+          ],
+          "text": "set ASPNETCORE_MyKey=myvalue # Simple key-value set ASPNETCORE_Logging__LogLevel__Default=Debug # Hierarchical key"
+        },
+        {
+          "type": "heading",
+          "page": 20,
+          "lines": [
+            "Bash (macOS, Linux)"
+          ],
+          "text": "Bash (macOS, Linux)"
+        },
+        {
+          "type": "prose",
+          "page": 20,
+          "lines": [
             "export ASPNETCORE_MyKey=\"myvalue\" # Simple key-value",
             "export ASPNETCORE_Logging__LogLevel__Default=\"Debug\" # Hierarchical key"
           ],
-          "text": "$env:ASPNETCORE_MyKey = \"myvalue\" # Simple key-value $env:ASPNETCORE_Logging__LogLevel__Default = \"Debug\" # Hierarchical key Command Prompt (Windows) set ASPNETCORE_MyKey=myvalue # Simple key-value set ASPNETCORE_Logging__LogLevel__Default=Debug # Hierarchical key Bash (macOS, Linux) export ASPNETCORE_MyKey=\"myvalue\" # Simple key-value export ASPNETCORE_Logging__LogLevel__Default=\"Debug\" # Hierarchical key"
+          "text": "export ASPNETCORE_MyKey=\"myvalue\" # Simple key-value export ASPNETCORE_Logging__LogLevel__Default=\"Debug\" # Hierarchical key"
         }
       ],
       "char_count_raw": 1621,
@@ -6506,7 +6611,7 @@
           "text": "var connectionString = _configuration.GetConnectionString(\"DefaultConnection\");"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 21,
           "lines": [
             "Important Considerations"
@@ -6830,17 +6935,17 @@
           "page": 22,
           "lines": [
             "{",
-            "\"CustomSettings\": {",
-            "\"APIKey\": \"your_api_key\",",
-            "\"FeatureEnabled\": true,",
-            "\"NotificationSettings\": {",
-            "\"EmailEnabled\": true,",
-            "\"SMSEnabled\": false",
-            "}",
-            "}",
+            "  \"CustomSettings\": {",
+            "    \"APIKey\": \"your_api_key\",",
+            "    \"FeatureEnabled\": true,",
+            "    \"NotificationSettings\": {",
+            "      \"EmailEnabled\": true,",
+            "      \"SMSEnabled\": false",
+            "    }",
+            "  }",
             "}"
           ],
-          "text": "{\n\"CustomSettings\": {\n\"APIKey\": \"your_api_key\",\n\"FeatureEnabled\": true,\n\"NotificationSettings\": {\n\"EmailEnabled\": true,\n\"SMSEnabled\": false\n}\n}\n}"
+          "text": "{\n  \"CustomSettings\": {\n    \"APIKey\": \"your_api_key\",\n    \"FeatureEnabled\": true,\n    \"NotificationSettings\": {\n      \"EmailEnabled\": true,\n      \"SMSEnabled\": false\n    }\n  }\n}"
         },
         {
           "type": "list_item",
@@ -7105,7 +7210,7 @@
           "text": "// Option 1: Directly using IConfiguration\nvar apiKey = configuration[\"CustomSettings:APIKey\"];\nvar featureEnabled = configuration.GetValue<bool>(\"CustomSettings:FeatureEnabled\");\n// Option 2: Options Pattern\nvar notificationSettings =\nconfiguration.GetSection(\"CustomSettings:NotificationSettings\").Get<NotificationSettings>();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 23,
           "lines": [
             "Best Practices"
@@ -7331,9 +7436,9 @@
             "// CustomSettings.cs (Options Class)",
             "public class CustomSettings",
             "{",
-            "public string APIKey { get; set; }",
-            "public bool FeatureEnabled { get; set; }",
-            "public NotificationSettings NotificationSettings { get; set; }",
+            "    public string APIKey { get; set; }",
+            "    public bool FeatureEnabled { get; set; }",
+            "    public NotificationSettings NotificationSettings { get; set; }",
             "}",
             "// ... (other options classes if needed) ...",
             "// Program.cs",
@@ -7341,14 +7446,14 @@
             "// In your controller or service",
             "public class MyController : Controller",
             "{",
-            "private readonly CustomSettings _settings;",
-            "public MyController(IOptions<CustomSettings> settings)",
-            "{",
-            "_settings = settings.Value;",
-            "}",
+            "    private readonly CustomSettings _settings;",
+            "    public MyController(IOptions<CustomSettings> settings)",
+            "    {",
+            "        _settings = settings.Value;",
+            "    }",
             "}"
           ],
-          "text": "// CustomSettings.cs (Options Class)\npublic class CustomSettings\n{\npublic string APIKey { get; set; }\npublic bool FeatureEnabled { get; set; }\npublic NotificationSettings NotificationSettings { get; set; }\n}\n// ... (other options classes if needed) ...\n// Program.cs\nbuilder.Services.Configure<CustomSettings>(configuration.GetSection(\"CustomSettings\"));\n// In your controller or service\npublic class MyController : Controller\n{\nprivate readonly CustomSettings _settings;\npublic MyController(IOptions<CustomSettings> settings)\n{\n_settings = settings.Value;\n}\n}"
+          "text": "// CustomSettings.cs (Options Class)\npublic class CustomSettings\n{\n    public string APIKey { get; set; }\n    public bool FeatureEnabled { get; set; }\n    public NotificationSettings NotificationSettings { get; set; }\n}\n// ... (other options classes if needed) ...\n// Program.cs\nbuilder.Services.Configure<CustomSettings>(configuration.GetSection(\"CustomSettings\"));\n// In your controller or service\npublic class MyController : Controller\n{\n    private readonly CustomSettings _settings;\n    public MyController(IOptions<CustomSettings> settings)\n    {\n        _settings = settings.Value;\n    }\n}"
         }
       ],
       "char_count_raw": 608,
@@ -8388,10 +8493,10 @@
             "private readonly IWebHostEnvironment _env;",
             "public MyController(IWebHostEnvironment env)",
             "{",
-            "_env = env;",
+            "    _env = env;",
             "}"
           ],
-          "text": "private readonly IWebHostEnvironment _env;\npublic MyController(IWebHostEnvironment env)\n{\n_env = env;\n}"
+          "text": "private readonly IWebHostEnvironment _env;\npublic MyController(IWebHostEnvironment env)\n{\n    _env = env;\n}"
         },
         {
           "type": "list_item",
@@ -8648,10 +8753,10 @@
           "lines": [
             "if (app.Environment.IsDevelopment())",
             "{",
-            "app.UseDeveloperExceptionPage();",
+            "    app.UseDeveloperExceptionPage();",
             "}"
           ],
-          "text": "if (app.Environment.IsDevelopment())\n{\napp.UseDeveloperExceptionPage();\n}"
+          "text": "if (app.Environment.IsDevelopment())\n{\n    app.UseDeveloperExceptionPage();\n}"
         },
         {
           "type": "list_item",

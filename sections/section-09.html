@@ -416,7 +416,9 @@
       <article class="docs-content">
         
 <h2 id="layout-views">Layout Views</h2>
-<p>In ASP.NET Core MVC, a layout view is a master template that defines the common structure and elements that you want to share across multiple pages within your application. This could include headers, navigation bars, footers, sidebars, and other common UI components. Why Use Layout Views?</p>
+<p>In ASP.NET Core MVC, a layout view is a master template that defines the common structure and elements that you want to share across multiple pages within your application. This could include headers, navigation bars, footers, sidebars, and other common UI components.</p>
+
+<h2 id="why-use-layout-views">Why Use Layout Views?</h2>
 <ul>
   <li>Reusability: Avoid repeating common HTML, CSS, and JavaScript code in every view.</li>
   <li>Consistency: Maintain a uniform look and feel across your entire application.</li>
@@ -449,13 +451,11 @@ MVC automatically uses the _Layout.cshtml file in the Views/Shared folder.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp"></code></pre>
+      <pre><code class="language-csharp">}</code></pre>
     </div>
   
 <h2 id="code-example">Code Example</h2>
-
-<h2 id="_layoutcshtml-layout-view">_Layout.cshtml (Layout View)</h2>
-<p>&lt;!DOCTYPE html&gt; &lt;html&gt; &lt;head&gt; &lt;title&gt;@ViewData[&quot;Title&quot;]&lt;/title&gt; &lt;link href=&quot;~/StyleSheet.css&quot; rel=&quot;stylesheet&quot; /&gt; &lt;/head&gt; &lt;body&gt;</p>
+<p>_Layout.cshtml (Layout View) &lt;!DOCTYPE html&gt;</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -465,14 +465,20 @@ MVC automatically uses the _Layout.cshtml file in the Views/Shared folder.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;div class=&quot;container&quot;&gt;
-&lt;div class=&quot;navbar&quot;&gt;
-&lt;div class=&quot;navbar-brand&quot;&gt;AspNet Core App&lt;/div&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/div&gt;
-&lt;div class=&quot;page-content&quot;&gt;</code></pre>
+      <pre><code class="language-razor">&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;@ViewData[&quot;Title&quot;]&lt;/title&gt;
+    &lt;link href=&quot;~/StyleSheet.css&quot; rel=&quot;stylesheet&quot; /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;navbar&quot;&gt;
+            &lt;div class=&quot;navbar-brand&quot;&gt;AspNet Core App&lt;/div&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;page-content&quot;&gt;</code></pre>
     </div>
   <p>@RenderBody()</p>
 
@@ -485,10 +491,11 @@ MVC automatically uses the _Layout.cshtml file in the Views/Shared folder.</li>
         </button>
       </div>
       <pre><code class="language-razor">&lt;/div&gt;
-&lt;/div&gt;</code></pre>
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
     </div>
-  <p>&lt;/body&gt; &lt;/html&gt;</p>
-<ul>
+  <ul>
   <li>@ViewData[&quot;Title&quot;]: Dynamically sets the title of the page. This value will be provided by
 the individual views.</li>
   <li>RenderBody(): This placeholder will be replaced by the content of the specific view being
@@ -506,8 +513,8 @@ rendered.</li>
         </button>
       </div>
       <pre><code class="language-csharp">@{
-Layout = &quot;~/Views/Shared/_Layout.cshtml&quot;; // Explicitly specifies the layout
-ViewData[&quot;Title&quot;] = &quot;Home&quot;;
+    Layout = &quot;~/Views/Shared/_Layout.cshtml&quot;; // Explicitly specifies the layout
+    ViewData[&quot;Title&quot;] = &quot;Home&quot;;
 }
 &lt;h1&gt;Home&lt;/h1&gt;
 &lt;p&gt;Welcome to home page&lt;/p&gt;</code></pre>
@@ -529,8 +536,8 @@ view.</li>
         </button>
       </div>
       <pre><code class="language-csharp">@{
-Layout = &quot;~/Views/Shared/_Layout.cshtml&quot;;
-ViewData[&quot;Title&quot;] = &quot;About&quot;;
+    Layout = &quot;~/Views/Shared/_Layout.cshtml&quot;;
+    ViewData[&quot;Title&quot;] = &quot;About&quot;;
 }
 &lt;h1&gt;About&lt;/h1&gt;
 &lt;p&gt;About company&lt;/p&gt;</code></pre>
@@ -554,9 +561,10 @@ into reusable components.</li>
   <li>Sections: The RenderSection method allows you to define placeholders in the layout view
 and have individual views provide content for them.</li>
 </ul>
+<p>_ViewStart.cshtml The _ViewStart.cshtml file is a special file in ASP.NET Core MVC that allows you to configure common settings that apply to all views within a specific directory and its subdirectories. This file typically resides in the same folder as your views, but its effects cascade down to child folders.</p>
 
-<h2 id="_viewstartcshtml">_ViewStart.cshtml</h2>
-<p>The _ViewStart.cshtml file is a special file in ASP.NET Core MVC that allows you to configure common settings that apply to all views within a specific directory and its subdirectories. This file typically resides in the same folder as your views, but its effects cascade down to child folders. What Can You Put in _ViewStart.cshtml? The primary purpose of _ViewStart.cshtml is to specify the default layout for your views. You can also use it to set other common properties for your views, but using it for the layout is the most common practice.</p>
+<h2 id="what-can-you-put-in-_viewstartcshtml">What Can You Put in _ViewStart.cshtml?</h2>
+<p>The primary purpose of _ViewStart.cshtml is to specify the default layout for your views. You can also use it to set other common properties for your views, but using it for the layout is the most common practice.</p>
 <ul>
   <li>Layout Property: Sets the default layout for all views in the directory and its subdirectories.</li>
   <li>@{</li>
@@ -571,7 +579,7 @@ and have individual views provide content for them.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp"></code></pre>
+      <pre><code class="language-csharp">}</code></pre>
     </div>
   <p>You can specify the full path to the layout view if needed.</p>
 <ul>
@@ -591,7 +599,9 @@ the root Views folder.</li>
 layout is specified there, it will be used as the default for any view that hasn&#39;t had a layout
 explicitly set.</li>
 </ol>
-<p>Code Example: Imagine you have the following file structure: Views/ _ViewStart.cshtml (Layout = &quot;_Layout&quot;) Home/ Index.cshtml About.cshtml Products/ _ViewStart.cshtml (Layout = &quot;_ProductLayout&quot;) Index.cshtml Details.cshtml</p>
+
+<h2 id="code-example-1">Code Example</h2>
+<p>Imagine you have the following file structure: Views/ _ViewStart.cshtml (Layout = &quot;_Layout&quot;) Home/ Index.cshtml About.cshtml Products/ _ViewStart.cshtml (Layout = &quot;_ProductLayout&quot;) Index.cshtml Details.cshtml</p>
 <ul>
   <li>The Home/Index.cshtml and Home/About.cshtml views will use _Layout.cshtml as their
 layout (inherited from the root Views folder&#39;s _ViewStart.cshtml).</li>
@@ -646,16 +656,17 @@ the final page.</li>
       </div>
       <pre><code class="language-csharp">// Views/Products/Search.cshtml
 @{
-ViewData[&quot;Title&quot;] = &quot;Search Products&quot;;
-if (ViewBag.ProductID != null)
-{
-Layout = &quot;~/Views/Shared/_ProductsLayout.cshtml&quot;;
-}
+    ViewData[&quot;Title&quot;] = &quot;Search Products&quot;;
+    if (ViewBag.ProductID != null)
+    {
+        Layout = &quot;~/Views/Shared/_ProductsLayout.cshtml&quot;;
+    }
 }
 &lt;h1&gt;Search Products&lt;/h1&gt;
 &lt;p&gt;search details here&lt;/p&gt;</code></pre>
     </div>
-  <p>Explanation</p>
+  
+<h2 id="explanation">Explanation</h2>
 <ol>
   <li>Checking Condition: The code first checks if ViewBag.ProductID is not null. This suggests that
 the view is being rendered in the context of a specific product (since the product ID is
@@ -688,7 +699,8 @@ used with care.</li>
 could be null when you expect it to have a value. This could help avoid unexpected runtime
 errors.</li>
 </ul>
-<p>Example Usage in Controller (ProductsController.cs)</p>
+
+<h3 id="example-usage-in-controller-productscontrollercs">Example Usage in Controller (ProductsController.cs)</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -700,9 +712,9 @@ errors.</li>
       </div>
       <pre><code class="language-csharp">public IActionResult Search(int? productId)
 {
-// ... (retrieve search results and potentially set ViewBag.ProductID)...
-ViewBag.ProductID = productId;
-return View();
+    // ... (retrieve search results and potentially set ViewBag.ProductID)...
+    ViewBag.ProductID = productId;
+    return View();
 }</code></pre>
     </div>
   <p>By dynamically applying different layouts, you can create a more tailored and engaging user experience, adapting the structure and presentation of your views to match the specific context of each request. Let me know if you have any other questions!</p>
@@ -732,9 +744,8 @@ o</li>
 ... }</li>
 </ul>
 
-<h2 id="code-example-1">Code Example</h2>
-
-<h2 id="_layoutcshtml-layout-view-1">_Layout.cshtml (Layout View)</h2>
+<h2 id="code-example-2">Code Example</h2>
+<p>_Layout.cshtml (Layout View)</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -772,7 +783,7 @@ o</li>
       </div>
       <pre><code class="language-csharp">@section footer_section
 {
-&lt;p&gt;Contact support: 98348734873984734&lt;/p&gt;
+    &lt;p&gt;Contact support: 98348734873984734&lt;/p&gt;
 }</code></pre>
     </div>
   <p>@section footer_section { ... }: This code block defines the content that will be rendered in the footer_section of the layout view.</p>
@@ -802,7 +813,9 @@ layout view, which will be rendered if the content view doesn&#39;t override it.
 </ul>
 
 <h2 id="nested-layout-views">Nested Layout Views</h2>
-<p>In ASP.NET Core MVC, nested layout views allow you to create hierarchical layouts where one layout view inherits from another. This creates a structure where a child layout can define additional content or override specific sections of its parent layout, while still inheriting the overall structure and common elements. Why Use Nested Layouts?</p>
+<p>In ASP.NET Core MVC, nested layout views allow you to create hierarchical layouts where one layout view inherits from another. This creates a structure where a child layout can define additional content or override specific sections of its parent layout, while still inheriting the overall structure and common elements.</p>
+
+<h2 id="why-use-nested-layouts">Why Use Nested Layouts?</h2>
 <ul>
   <li>Enhanced Reusability: Achieve even greater reusability by creating multiple layers of layout
 views. This is particularly useful for large applications with distinct sections or modules that
@@ -828,20 +841,22 @@ will automatically inherit from the parent layout if you don&#39;t set a Layout 
 </ul>
 
 <h2 id="code-example-in-depth">Code Example: In-Depth</h2>
-
-<h2 id="_masterlayoutcshtml-parent-layout">_MasterLayout.cshtml (Parent Layout)</h2>
-<p>&lt;!DOCTYPE html&gt; &lt;html&gt; &lt;head&gt; &lt;/head&gt; &lt;body&gt;</p>
+<p>_MasterLayout.cshtml (Parent Layout) &lt;!DOCTYPE html&gt;</p>
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">C#</span>
+        <span class="language-label">Razor / HTML</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">&lt;div class=&quot;container&quot;&gt;
-&lt;div class=&quot;header&quot;&gt;</code></pre>
+      <pre><code class="language-razor">&lt;html&gt;
+&lt;head&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;header&quot;&gt;</code></pre>
     </div>
   <p>ASP.NET Core Demo App</p>
 
@@ -867,11 +882,11 @@ will automatically inherit from the parent layout if you don&#39;t set a Layout 
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;/div&gt;</code></pre>
+      <pre><code class="language-razor">&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
     </div>
-  <p>&lt;/body&gt; &lt;/html&gt; RenderBody(): The key placeholder where the child layout&#39;s content will be inserted.</p>
-
-<h2 id="_layoutcshtml-child-layout">_Layout.cshtml (Child Layout)</h2>
+  <p>RenderBody(): The key placeholder where the child layout&#39;s content will be inserted. _Layout.cshtml (Child Layout)</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -882,10 +897,10 @@ will automatically inherit from the parent layout if you don&#39;t set a Layout 
         </button>
       </div>
       <pre><code class="language-csharp">@{
-Layout = &quot;~/Views/Shared/_MasterLayout.cshtml&quot;; // Inherit from _MasterLayout.cshtml
+    Layout = &quot;~/Views/Shared/_MasterLayout.cshtml&quot;; // Inherit from _MasterLayout.cshtml
 }</code></pre>
     </div>
-  <p>&lt;!DOCTYPE html&gt; &lt;html&gt; &lt;head&gt; &lt;/head&gt; &lt;body&gt;</p>
+  <p>&lt;!DOCTYPE html&gt;</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -895,10 +910,14 @@ Layout = &quot;~/Views/Shared/_MasterLayout.cshtml&quot;; // Inherit from _Maste
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;div class=&quot;container&quot;&gt;
-&lt;div class=&quot;navbar&quot;&gt;
-&lt;/div&gt;
-&lt;div class=&quot;page-content&quot;&gt;</code></pre>
+      <pre><code class="language-razor">&lt;html&gt;
+&lt;head&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;navbar&quot;&gt;
+            &lt;/div&gt;
+        &lt;div class=&quot;page-content&quot;&gt;</code></pre>
     </div>
   <p>@RenderBody()</p>
 
@@ -924,17 +943,17 @@ Layout = &quot;~/Views/Shared/_MasterLayout.cshtml&quot;; // Inherit from _Maste
         </button>
       </div>
       <pre><code class="language-razor">&lt;/div&gt;
-&lt;/div&gt;</code></pre>
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
     </div>
-  <p>&lt;/body&gt; &lt;/html&gt;</p>
-<ul>
+  <ul>
   <li>Layout = &quot;~/Views/Shared/_MasterLayout.cshtml&quot;: Specifies the parent layout.</li>
   <li>Additional Content: The child layout adds the navbar, page content area, and footer section.</li>
   <li>RenderBody(): Inherits this placeholder from the parent layout, so the content view&#39;s
 content will ultimately be rendered here.</li>
 </ul>
-
-<h2 id="_viewstartcshtml-1">_ViewStart.cshtml</h2>
+<p>_ViewStart.cshtml</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -945,7 +964,7 @@ content will ultimately be rendered here.</li>
         </button>
       </div>
       <pre><code class="language-csharp">@{
-Layout = &quot;~/Views/Shared/_Layout.cshtml&quot;;
+    Layout = &quot;~/Views/Shared/_Layout.cshtml&quot;;
 }</code></pre>
     </div>
   <p>This sets the default layout for all views in the application to be _Layout.cshtml.</p>
@@ -1004,8 +1023,7 @@ required flag.</li>
   <li>Set the Layout property in the child layout to point to the parent layout.</li>
   <li>Use @RenderBody() in both layouts.</li>
 </ul>
-
-<h2 id="_viewstartcshtml-2">_ViewStart.cshtml</h2>
+<p>_ViewStart.cshtml</p>
 <ul>
   <li>Purpose: Set the default layout for all views in a directory and its subdirectories.</li>
   <li>Location: Typically placed in the Views folder or in specific subfolders.</li>
@@ -1037,7 +1055,8 @@ incorrect layout rendering).</li>
   <h2 id="cheat-sheet-quick-reference">Cheat Sheet &amp; Quick Reference</h2>
   <p>Essential syntax reference matrices, core definitions, and key takeaways extracted from the companion Cheat Sheet.</p>
   <h3 id="layout-views-1">Layout Views</h3>
-<p>Layout View is a web page (.cshtml) that is responsible for containing presentation logic template (commonly the html template with header, sidebar, footer etc.) Order of Views Execution</p>
+<p>Layout View is a web page (.cshtml) that is responsible for containing presentation logic template (commonly the html template with header, sidebar, footer etc.)</p>
+  <h3 id="order-of-views-execution">Order of Views Execution</h3>
   <h3 id="layout-views-2">Layout Views</h3>
 <ul>
   <li>The @RenderBody() method presents only in layout view to represent the place where
@@ -1098,15 +1117,15 @@ content of view will be merged into the layout view at run time.</li>
         </li>
       
         <li class="toc-item">
+          <a href="#why-use-layout-views" class="toc-link">Why Use Layout Views?</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#how-layout-views-work" class="toc-link">How Layout Views Work</a>
         </li>
       
         <li class="toc-item">
           <a href="#code-example" class="toc-link">Code Example</a>
-        </li>
-      
-        <li class="toc-item">
-          <a href="#_layoutcshtml-layout-view" class="toc-link">_Layout.cshtml (Layout View)</a>
         </li>
       
         <li class="toc-item">
@@ -1126,11 +1145,15 @@ content of view will be merged into the layout view at run time.</li>
         </li>
       
         <li class="toc-item">
-          <a href="#_viewstartcshtml" class="toc-link">_ViewStart.cshtml</a>
+          <a href="#what-can-you-put-in-_viewstartcshtml" class="toc-link">What Can You Put in _ViewStart.cshtml?</a>
         </li>
       
         <li class="toc-item">
           <a href="#how-it-works" class="toc-link">How It Works</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#code-example-1" class="toc-link">Code Example</a>
         </li>
       
         <li class="toc-item">
@@ -1158,11 +1181,19 @@ content of view will be merged into the layout view at run time.</li>
         </li>
       
         <li class="toc-item">
+          <a href="#explanation" class="toc-link">Explanation</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#additional-considerations" class="toc-link">Additional Considerations</a>
         </li>
       
         <li class="toc-item">
           <a href="#important-considerations-1" class="toc-link">Important Considerations</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#example-usage-in-controller-productscontrollercs" class="toc-link toc-sub">Example Usage in Controller (ProductsController.cs)</a>
         </li>
       
         <li class="toc-item">
@@ -1174,11 +1205,7 @@ content of view will be merged into the layout view at run time.</li>
         </li>
       
         <li class="toc-item">
-          <a href="#code-example-1" class="toc-link">Code Example</a>
-        </li>
-      
-        <li class="toc-item">
-          <a href="#_layoutcshtml-layout-view-1" class="toc-link">_Layout.cshtml (Layout View)</a>
+          <a href="#code-example-2" class="toc-link">Code Example</a>
         </li>
       
         <li class="toc-item">
@@ -1198,23 +1225,15 @@ content of view will be merged into the layout view at run time.</li>
         </li>
       
         <li class="toc-item">
+          <a href="#why-use-nested-layouts" class="toc-link">Why Use Nested Layouts?</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#implementing-nested-layouts" class="toc-link">Implementing Nested Layouts</a>
         </li>
       
         <li class="toc-item">
           <a href="#code-example-in-depth" class="toc-link">Code Example: In-Depth</a>
-        </li>
-      
-        <li class="toc-item">
-          <a href="#_masterlayoutcshtml-parent-layout" class="toc-link">_MasterLayout.cshtml (Parent Layout)</a>
-        </li>
-      
-        <li class="toc-item">
-          <a href="#_layoutcshtml-child-layout" class="toc-link">_Layout.cshtml (Child Layout)</a>
-        </li>
-      
-        <li class="toc-item">
-          <a href="#_viewstartcshtml-1" class="toc-link">_ViewStart.cshtml</a>
         </li>
       
         <li class="toc-item">
@@ -1239,10 +1258,6 @@ content of view will be merged into the layout view at run time.</li>
       
         <li class="toc-item">
           <a href="#nested-layouts" class="toc-link">Nested Layouts</a>
-        </li>
-      
-        <li class="toc-item">
-          <a href="#_viewstartcshtml-2" class="toc-link">_ViewStart.cshtml</a>
         </li>
       
         <li class="toc-item">

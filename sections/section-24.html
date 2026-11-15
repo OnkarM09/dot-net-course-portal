@@ -420,10 +420,10 @@
 
 <h2 id="core-layers">Core Layers</h2>
 <ul>
-  <li>1. Domain Layer (Core)</li>
-  <li>Purpose: The heart of your application, containing your business rules and domain
-models.</li>
-  <li>Contents:</li>
+  <li>1. Domain Layer (Core)
+â€¢  Purpose: The heart of your application, containing your business rules and domain
+models.
+â€¢  Contents:</li>
   <li>Entities: Represent the core concepts of your domain (e.g., Person, Order,
 Product).</li>
   <li>Value Objects: Immutable objects representing concepts like Money,
@@ -431,46 +431,47 @@ Address, or EmailAddress.</li>
   <li>Domain Services: Encapsulate complex business logic or operations that
 involve multiple entities.</li>
   <li>Interfaces (Contracts): Define the contracts for repositories and other
-dependencies.</li>
-  <li>Dependencies: None. The domain layer is independent of any external
+dependencies.
+â€¢  Dependencies: None. The domain layer is independent of any external
 infrastructure or frameworks.</li>
-  <li>2. Application Layer</li>
-  <li>Purpose: Orchestrates the use cases of your application.</li>
-  <li>Contents:</li>
+  <li>2. Application Layer
+â€¢  Purpose: Orchestrates the use cases of your application.
+â€¢  Contents:</li>
   <li>Use Cases (Application Services): Implement the high-level use cases or
 operations of your system (e.g., CreatePerson, GetPersonById).</li>
   <li>DTOs (Data Transfer Objects): Represent data structures used for
 communication between layers.</li>
   <li>Interfaces (Contracts): Define the contracts for infrastructure services (e.g.,
-repositories, email services).</li>
-  <li>Dependencies: Depends on the Domain Layer.</li>
-  <li>3. Infrastructure Layer</li>
-  <li>Purpose: Implements the technical details of how your application interacts with
-external systems (databases, file systems, email services, etc.).</li>
-  <li>Contents:</li>
+repositories, email services).
+â€¢  Dependencies: Depends on the Domain Layer.</li>
+  <li>3. Infrastructure Layer
+â€¢  Purpose: Implements the technical details of how your application interacts with
+external systems (databases, file systems, email services, etc.).
+â€¢  Contents:</li>
   <li>Repositories: Implement the data access logic for your entities.</li>
   <li>Services: Implement the interfaces defined in the application layer for
-interacting with external systems (e.g., EmailService, FileStorageService).</li>
-  <li>Dependencies: Depends on the Application Layer and any external libraries or
+interacting with external systems (e.g., EmailService, FileStorageService).
+â€¢  Dependencies: Depends on the Application Layer and any external libraries or
 frameworks needed for infrastructure tasks.</li>
-  <li>4. Presentation Layer (UI)</li>
-  <li>Purpose: Handles user interaction and presentation logic.</li>
-  <li>Contents:</li>
+  <li>4. Presentation Layer (UI)
+â€¢  Purpose: Handles user interaction and presentation logic.
+â€¢  Contents:</li>
   <li>Controllers: Handle HTTP requests, interact with use cases, and return views
 or API responses.</li>
   <li>Views: Render the user interface.</li>
-  <li>View Models: Shape data for presentation in views.</li>
-  <li>Dependencies: Depends on the Application Layer.</li>
-  <li>5. Tests</li>
-  <li>Purpose: Ensures the correctness of your application&#39;s behavior.</li>
-  <li>Contents:</li>
+  <li>View Models: Shape data for presentation in views.
+â€¢  Dependencies: Depends on the Application Layer.</li>
+  <li>5. Tests
+â€¢  Purpose: Ensures the correctness of your application&#39;s behavior.
+â€¢  Contents:</li>
   <li>Unit Tests: Test individual units of code (e.g., domain models, services) in
 isolation.</li>
   <li>Integration Tests: Test the interaction between multiple components.</li>
   <li>End-to-End Tests: Test the entire application flow from the user&#39;s
 perspective.</li>
 </ul>
-<p>Dependency Direction:</p>
+
+<h2 id="dependency-direction">Dependency Direction</h2>
 <ul>
   <li>Inner Layers to Outer Layers: Dependencies flow from the inner layers (Domain) to the
 outer layers (Presentation).</li>
@@ -490,101 +491,89 @@ business logic.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// Domain Layer (Core
-)
+      <pre><code class="language-csharp">// Domain Layer (Core)
 public class Person
 {
-public Guid PersonId { get; set; }
-public string Name { get; set; }
-// ... other properties
+    public Guid PersonId { get; set; }
+    public string Name { get; set; }
+    // ... other properties
 }
 public interface IPersonsRepository
 {
-Task&lt;Person&gt; AddPerson(Person person);
-Task&lt;List&lt;Person&gt;&gt; GetAllPersons();
-// ... other CRUD operations ...
-}
+    Task&lt;Person&gt; AddPerson(Person person);
+    Task&lt;List&lt;Person&gt;&gt; GetAllPersons();
+    // ... other CRUD operations ...
+    }
 // Application Layer
 public class PersonDto { /* ... */ } // DTO for transferring person data
 public interface IPersonsService
 {
-Task&lt;PersonDto&gt; CreatePerson(PersonDto personDto);
-Task&lt;List&lt;PersonDto&gt;&gt; GetAllPersons();
-// ... other operations ...
-}
+    Task&lt;PersonDto&gt; CreatePerson(PersonDto personDto);
+    Task&lt;List&lt;PersonDto&gt;&gt; GetAllPersons();
+    // ... other operations ...
+    }
 public class PersonsService : IPersonsService
 {
-private readonly IPersonsRepository _personsRepository;
-public PersonsService(IPersonsRepository personsRepository)
-{
-_personsRepository = personsRepository;
-}
-public async Task&lt;PersonDto&gt; CreatePerson(PersonDto personDto)
-{
-// Validation, mapping, etc.
-var person = new Person { /* ... map from DTO ... */ };
-var createdPerson = await _personsRepository.AddPerson(person);
-return createdPerson.ToDto(); // Map back to DTO
-}
-// ... other methods ...
-}
+    private readonly IPersonsRepository _personsRepository;
+    public PersonsService(IPersonsRepository personsRepository)
+    {
+        _personsRepository = personsRepository;
+    }
+    public async Task&lt;PersonDto&gt; CreatePerson(PersonDto personDto)
+    {
+        // Validation, mapping, etc.
+        var person = new Person { /* ... map from DTO ... */ };
+        var createdPerson = await _personsRepository.AddPerson(person);
+        return createdPerson.ToDto(); // Map back to DTO
+    }
+    // ... other methods ...
+    }
 // Infrastructure Layer
 public class PersonsRepository : IPersonsRepository
 {
-private readonly MyDbContext _dbContext;
-public PersonsRepository(MyDbContext dbContext)
-{
-_dbContext = dbContext;
-}
-public async Task&lt;Person&gt; AddPerson(Person person)
-{
-_dbContext.Persons.Add(person);
-await _dbContext.SaveChangesAsync();
-return person;
-}
-// ... other methods ...
-}
+    private readonly MyDbContext _dbContext;
+    public PersonsRepository(MyDbContext dbContext)
+    {
+        _dbContext = dbContext;
+    }
+    public async Task&lt;Person&gt; AddPerson(Person person)
+    {
+        _dbContext.Persons.Add(person);
+        await _dbContext.SaveChangesAsync();
+        return person;
+    }
+    // ... other methods ...
+    }
 // Presentation Layer (UI) - Controller
 public class PersonsController : Controller
 {
-private readonly IPersonsService _personsService;
-public PersonsController(IPersonsService personsService)
-{
-_personsService = personsService;
-}
-[HttpPost]
-public async Task&lt;IActionResult&gt; Create(PersonDto personDto)
-{
-if (!ModelState.IsValid)
-{
-return BadRequest(ModelState);
-}
-var createdPerson = await _personsService.CreatePerson(personDto);
-return CreatedAtAction(nameof(GetPersonById), new { id = createdPerson.PersonId },
-createdPerson);
-}
-// ... other actions ...
-}</code></pre>
+    private readonly IPersonsService _personsService;
+    public PersonsController(IPersonsService personsService)
+    {
+        _personsService = personsService;
+    }
+    [HttpPost]
+    public async Task&lt;IActionResult&gt; Create(PersonDto personDto)
+    {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+        var createdPerson = await _personsService.CreatePerson(personDto);
+        return CreatedAtAction(nameof(GetPersonById), new { id = createdPerson.PersonId },
+        createdPerson);
+    }
+    // ... other actions ...
+    }</code></pre>
     </div>
-  <p>Explanation:</p>
+  
+<h2 id="explanation">Explanation</h2>
 <ul>
   <li>The Domain layer defines the core Person entity and the IPersonsRepository interface.</li>
   <li>The Application layer defines the IPersonsService interface and the PersonsService
 implementation that uses the repository to perform CRUD operations.</li>
-  <li>The Infrastructure layer contains the PersonsRepository that implements the repository</li>
-</ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">interface and interacts with the database.</code></pre>
-    </div>
-  <ul>
+  <li>The Infrastructure layer contains the PersonsRepository that implements the repository
+interface and interacts with the database.</li>
   <li>The Presentation layer has the PersonsController that handles requests, uses the
 PersonsService, and returns appropriate responses.</li>
 </ul>
@@ -615,28 +604,28 @@ business logic.</li>
 </ul>
 
 <h2 id="layers">Layers</h2>
-<ul>
-  <li>1. Domain (Core):</li>
-  <li>Contains entities, value objects, and domain services.</li>
-  <li>Defines interfaces for repositories and other dependencies.</li>
-  <li>No external dependencies.</li>
-  <li>2. Application:</li>
-  <li>Contains use cases (application services) that orchestrate business logic.</li>
-  <li>Defines DTOs (Data Transfer Objects) for communication between layers.</li>
-  <li>Defines interfaces for infrastructure services (e.g., repositories).</li>
-  <li>Depends on the Domain layer.</li>
-  <li>3. Infrastructure:</li>
-  <li>Contains implementations of repositories, services for interacting with external
-systems (e.g., email, database).</li>
-  <li>Depends on the Application layer and external libraries/frameworks.</li>
-  <li>4. Presentation (UI):</li>
-  <li>Contains controllers, views, and view models.</li>
-  <li>Handles user interaction and presentation logic.</li>
-  <li>Depends on the Application layer.</li>
-  <li>5. Tests:</li>
-  <li>Contains unit tests, integration tests, and end-to-end tests.</li>
-  <li>Ensures the correctness of each layer and the entire application.</li>
-</ul>
+<ol>
+  <li>Domain (Core):
+â€¢  Contains entities, value objects, and domain services.
+â€¢  Defines interfaces for repositories and other dependencies.
+â€¢  No external dependencies.</li>
+  <li>Application:
+â€¢  Contains use cases (application services) that orchestrate business logic.
+â€¢  Defines DTOs (Data Transfer Objects) for communication between layers.
+â€¢  Defines interfaces for infrastructure services (e.g., repositories).
+â€¢  Depends on the Domain layer.</li>
+  <li>Infrastructure:
+â€¢  Contains implementations of repositories, services for interacting with external
+systems (e.g., email, database).
+â€¢  Depends on the Application layer and external libraries/frameworks.</li>
+  <li>Presentation (UI):
+â€¢  Contains controllers, views, and view models.
+â€¢  Handles user interaction and presentation logic.
+â€¢  Depends on the Application layer.</li>
+  <li>Tests:
+â€¢  Contains unit tests, integration tests, and end-to-end tests.
+â€¢  Ensures the correctness of each layer and the entire application.</li>
+</ol>
 
 <h2 id="benefits">Benefits</h2>
 <ul>
@@ -658,7 +647,8 @@ layer.</li>
   <li>Benefits: Articulate the advantages of Clean Architecture in terms of maintainability,
 testability, and flexibility.</li>
 </ul>
-<p>Remember:</p>
+
+<h2 id="remember">Remember</h2>
 <ul>
   <li>Trade-offs: Clean Architecture adds some complexity, so consider if it&#39;s appropriate for your
 project&#39;s size and requirements.</li>
@@ -766,7 +756,15 @@ separation of concerns and keep your code clean.</li>
         </li>
       
         <li class="toc-item">
+          <a href="#dependency-direction" class="toc-link">Dependency Direction</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#sample-code-implementation-persons-records-management" class="toc-link">Sample Code Implementation (Persons Records Management)</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#explanation" class="toc-link">Explanation</a>
         </li>
       
         <li class="toc-item">
@@ -791,6 +789,10 @@ separation of concerns and keep your code clean.</li>
       
         <li class="toc-item">
           <a href="#interview-tips" class="toc-link">Interview Tips</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#remember" class="toc-link">Remember</a>
         </li>
       
         <li class="toc-item">

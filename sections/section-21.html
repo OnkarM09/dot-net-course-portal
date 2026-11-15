@@ -490,27 +490,26 @@ structured data (key-value pairs).</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// PersonsListActionFilter.cs (Action Filter
-)
+      <pre><code class="language-csharp">// PersonsListActionFilter.cs (Action Filter)
 public class PersonsListActionFilter : IActionFilter
 {
-private readonly ILogger&lt;PersonsListActionFilter&gt; _logger; // Injected logger
-public PersonsListActionFilter(ILogger&lt;PersonsListActionFilter&gt; logger)
-{
-_logger = logger;
-}
-public void OnActionExecuted(ActionExecutedContext context)
-{
-_logger.LogInformation(&quot;PersonsListActionFilter.OnActionExecuted method&quot;);
-}
-public void OnActionExecuting(ActionExecutingContext context)
-{
-_logger.LogInformation(&quot;PersonsListActionFilter.OnActionExecuting method&quot;);
-}
-}
-In this action filter:</code></pre>
+    private readonly ILogger&lt;PersonsListActionFilter&gt; _logger; // Injected logger
+    public PersonsListActionFilter(ILogger&lt;PersonsListActionFilter&gt; logger)
+    {
+        _logger = logger;
+    }
+    public void OnActionExecuted(ActionExecutedContext context)
+    {
+        _logger.LogInformation(&quot;PersonsListActionFilter.OnActionExecuted method&quot;);
+    }
+    public void OnActionExecuting(ActionExecutingContext context)
+    {
+        _logger.LogInformation(&quot;PersonsListActionFilter.OnActionExecuting method&quot;);
+    }
+}</code></pre>
     </div>
-  <ul>
+  <p>In this action filter:</p>
+<ul>
   <li>1. ILogger Injection: The constructor receives an ILogger instance through dependency
 injection. The generic type parameter PersonsListActionFilter specifies the category name
 for the logger, allowing for targeted configuration.</li>
@@ -542,22 +541,12 @@ only those actions.</li>
         </button>
       </div>
       <pre><code class="language-csharp">// PersonsController.cs
-[Route(&quot;[controller]&quot;)]</code></pre>
-    </div>
-  <p>[PersonsListActionFilter] // Apply the filter to the entire controller</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">public class PersonsController : Controller
+[Route(&quot;[controller]&quot;)]
+[PersonsListActionFilter] // Apply the filter to the entire controller
+public class PersonsController : Controller
 {
-// ... your actions ...
-}</code></pre>
+    // ... your actions ...
+    }</code></pre>
     </div>
   <p>In this scenario, the PersonsListActionFilter will be executed before and after every action method within the PersonsController. Remember that you can enhance this action filter by adding more meaningful logic to the OnActionExecuting and OnActionExecuted methods, such as:</p>
 <ul>
@@ -579,7 +568,19 @@ only those actions.</li>
 specify an Arguments property, which takes an array of objects.</li>
   <li>Example:</li>
 </ul>
-<p>[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { &quot;My-Key-From-Action&quot;, &quot;My-Value-From-Action&quot;, 1 })] In this example, the ResponseHeaderActionFilter receives three arguments: a key, a value, and an order number.</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { &quot;My-Key-From-Action&quot;,
+&quot;My-Value-From-Action&quot;, 1 })]</code></pre>
+    </div>
+  <p>In this example, the ResponseHeaderActionFilter receives three arguments: a key, a value, and an order number.</p>
 
 <h2 id="global-filters">Global Filters</h2>
 <p>Global filters are applied to all controllers and actions in your ASP.NET Core MVC application. They are useful for implementing cross-cutting concerns that need to be enforced consistently throughout your application.</p>
@@ -602,7 +603,7 @@ Value-From-Global&quot;, 2));</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp"></code></pre>
+      <pre><code class="language-csharp">});</code></pre>
     </div>
   <ul>
   <li>Example:</li>
@@ -619,20 +620,8 @@ except those explicitly marked with [AllowAnonymous].</li>
 can use to specify the execution order of your filter.</li>
   <li>Filters with lower Order values are executed first.</li>
   <li>IOrderedFilter Interface:</li>
-  <li>For more fine-grained control over filter ordering, implement the IOrderedFilter</li>
-</ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">interface in your filter class.</code></pre>
-    </div>
-  <ul>
+  <li>For more fine-grained control over filter ordering, implement the IOrderedFilter
+interface in your filter class.</li>
   <li>This interface requires you to implement the Order property, which returns an
 integer value representing the filter&#39;s order.</li>
 </ul>
@@ -653,29 +642,28 @@ integer value representing the filter&#39;s order.</li>
       <pre><code class="language-csharp">// ...
 public void OnActionExecuting(ActionExecutingContext context)
 {
-// ...
-if (context.ActionArguments.ContainsKey(&quot;searchBy&quot;))
-{
-string? searchBy = Convert.ToString(context.ActionArguments[&quot;searchBy&quot;]);
-if (!string.IsNullOrEmpty(searchBy))
-{
-// ... (validation logic to ensure &#39;searchBy&#39; is valid) ...
-}
-}
+    // ...
+    if (context.ActionArguments.ContainsKey(&quot;searchBy&quot;))
+    {
+        string? searchBy = Convert.ToString(context.ActionArguments[&quot;searchBy&quot;]);
+        if (!string.IsNullOrEmpty(searchBy))
+        {
+            // ... (validation logic to ensure &#39;searchBy&#39; is valid) ...
+            }
+    }
 }
 public void OnActionExecuted(ActionExecutedContext context)
 {
-// ...
-// Accessing arguments passed to the action method using HttpContext.Items
-IDictionary&lt;string, object?&gt;? parameters = (IDictionary&lt;string,
-object?&gt;?)context.HttpContext.Items[&quot;arguments&quot;];
-if (parameters != null)
-{
-// ... (logic to populate ViewData with the action arguments
-)
-}
-// ... (populating ViewBag.SearchFields) ...
-}</code></pre>
+    // ...
+    // Accessing arguments passed to the action method using HttpContext.Items
+    IDictionary&lt;string, object?&gt;? parameters = (IDictionary&lt;string,
+    object?&gt;?)context.HttpContext.Items[&quot;arguments&quot;];
+    if (parameters != null)
+    {
+        // ... (logic to populate ViewData with the action arguments)
+    }
+    // ... (populating ViewBag.SearchFields) ...
+    }</code></pre>
     </div>
   <ul>
   <li>OnActionExecuting:</li>
@@ -687,7 +675,8 @@ HttpContext.Items so they can be accessed later in OnActionExecuted.</li>
   <li>Populates ViewData with the values of the action arguments (if present).</li>
   <li>Sets up ViewBag.SearchFields with a dictionary of search options.</li>
 </ul>
-<p>ResponseHeaderActionFilter</p>
+
+<h2 id="responseheaderactionfilter">ResponseHeaderActionFilter</h2>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -699,10 +688,9 @@ HttpContext.Items so they can be accessed later in OnActionExecuted.</li>
       </div>
       <pre><code class="language-csharp">public class ResponseHeaderActionFilter : IActionFilter, IOrderedFilter
 {
-// ...
-public int Order { get; } // Implementing IOrderedFilter
-public ResponseHeaderActionFilter(ILogger&lt;ResponseHeaderActionFilter&gt; logger, string key, string
-}</code></pre>
+    // ...
+    public int Order { get; } // Implementing IOrderedFilter
+public ResponseHeaderActionFilter(ILogger&lt;ResponseHeaderActionFilter&gt; logger, string key, string</code></pre>
     </div>
   <p>Value, int order)</p>
 
@@ -715,11 +703,11 @@ public ResponseHeaderActionFilter(ILogger&lt;ResponseHeaderActionFilter&gt; logg
         </button>
       </div>
       <pre><code class="language-csharp">{
-// ...
-Order = order; // Set the order of the filter
-}
-// ... (OnActionExecuting and OnActionExecuted methods
-)</code></pre>
+        // ...
+        Order = order; // Set the order of the filter
+    }
+    // ... (OnActionExecuting and OnActionExecuted methods)
+}</code></pre>
     </div>
   <ul>
   <li>IOrderedFilter Implementation: This filter implements IOrderedFilter, allowing you to
@@ -738,49 +726,28 @@ position in the execution sequence.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">[Route(&quot;[controller]&quot;)]</code></pre>
-    </div>
-  <p>[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { &quot;My-Key-From- Controller&quot;, &quot;My-Value-From-Controller&quot;, 3 }, Order = 3)]</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">public class PersonsController : Controller
+      <pre><code class="language-csharp">[Route(&quot;[controller]&quot;)]
+[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { &quot;My-Key-From-
+Controller&quot;, &quot;My-Value-From-Controller&quot;, 3 }, Order = 3)]
+public class PersonsController : Controller
 {
-// ...
-[Route(&quot;[action]&quot;)]
-[Route(&quot;/&quot;)]
-[TypeFilter(typeof(PersonsListActionFilter), Order = 4)] // Applied to Index action with Order = 4
-[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { &quot;MyKey-
+    // ...
+    [Route(&quot;[action]&quot;)]
+    [Route(&quot;/&quot;)]
+    [TypeFilter(typeof(PersonsListActionFilter), Order = 4)] // Applied to Index action with Order = 4
+    [TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { &quot;MyKey-
 FromAction&quot;, &quot;MyValue-From-Action&quot;, 1 }, Order = 1)]
-public async Task&lt;IActionResult&gt; Index(string searchBy, string? searchString, string sortBy =
-nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)
-{
-// ...
-}
-// ... (other actions) ...
-}</code></pre>
+    public async Task&lt;IActionResult&gt; Index(string searchBy, string? searchString, string sortBy =
+    nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)
+    {
+        // ...
+    }
+    // ... (other actions) ...
+    }</code></pre>
     </div>
   <ul>
-  <li>Controller-level filter: The ResponseHeaderActionFilter is applied at the controller level with</li>
-</ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">Order = 3. It will be executed for all actions in this controller.</code></pre>
-    </div>
-  <ul>
+  <li>Controller-level filter: The ResponseHeaderActionFilter is applied at the controller level with
+Order = 3. It will be executed for all actions in this controller.</li>
   <li>Action-level filters: The Index action has two filters applied:</li>
   <li>PersonsListActionFilter with Order = 4.</li>
   <li>Another instance of ResponseHeaderActionFilter with Order = 1.</li>
@@ -842,8 +809,11 @@ circuit and return an appropriate response.</li>
   <li>Caching: If a cached response is available, you can short-circuit and return it directly.</li>
   <li>How to Short-Circuit:</li>
   <li>In an IActionFilter, set the context.Result property to an <code>IActionResult</code>.</li>
-  <li>In an IAsyncResultFilter, set the context.Cancel property to true and provide a new</li>
+  <li>In an IAsyncResultFilter, set the context.Cancel property to true and provide a new
+context.Result.</li>
 </ul>
+
+<h2 id="code-explanation-personcreateandeditpostactionfilter">Code Explanation: PersonCreateAndEditPostActionFilter</h2>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -853,40 +823,34 @@ circuit and return an appropriate response.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">context.Result.
-Code Explanation: PersonCreateAndEditPostActionFilter
-// PersonCreateAndEditPostActionFilter.cs (Async Action Filter
-)
+      <pre><code class="language-csharp">// PersonCreateAndEditPostActionFilter.cs (Async Action Filter)
 public class PersonCreateAndEditPostActionFilter : IAsyncActionFilter
 {
-// ... (_countriesService injection
-)
-public async Task OnActionExecutionAsync(ActionExecutingContext context,
-ActionExecutionDelegate next)
-{
-// ... (potential before logic, not shown in this example
-)
-if (context.Controller is PersonsController personsController)
-{
-if (!personsController.ModelState.IsValid)
-{
-// ... (Prepare countries for ViewBag) ...
-// ... (Populate ViewBag.Errors with validation errors) ...
-var personRequest = context.ActionArguments[&quot;personRequest&quot;];
-context.Result = personsController.View(personRequest); // Short-circuit
-}
-else
-{
-await next(); // Continue the pipeline if model is valid
-}
-}
-else
-{
-await next();
-}
-// ... (potential after logic, not shown in this example
-)
-}
+    // ... (_countriesService injection)
+    public async Task OnActionExecutionAsync(ActionExecutingContext context,
+    ActionExecutionDelegate next)
+    {
+        // ... (potential before logic, not shown in this example)
+        if (context.Controller is PersonsController personsController)
+        {
+            if (!personsController.ModelState.IsValid)
+            {
+                // ... (Prepare countries for ViewBag) ...
+                // ... (Populate ViewBag.Errors with validation errors) ...
+                var personRequest = context.ActionArguments[&quot;personRequest&quot;];
+                context.Result = personsController.View(personRequest); // Short-circuit
+            }
+            else
+            {
+                await next(); // Continue the pipeline if model is valid
+            }
+        }
+        else
+        {
+            await next();
+        }
+        // ... (potential after logic, not shown in this example)
+    }
 }</code></pre>
     </div>
   <p>In this code:</p>
@@ -897,20 +861,8 @@ for asynchronous operation.</li>
 pipeline.</li>
   <li>Controller Check: It checks if the controller is of type PersonsController.</li>
   <li>Model State Validation: If the ModelState is invalid, it prepares the necessary data for the
-view (ViewBag.Countries, ViewBag.Errors) and short-circuits the pipeline by setting</li>
-</ol>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">context.Result to the View result with the original request data (personRequest).</code></pre>
-    </div>
-  <ol>
+view (ViewBag.Countries, ViewBag.Errors) and short-circuits the pipeline by setting
+context.Result to the View result with the original request data (personRequest).</li>
   <li>Continue Pipeline: If the model state is valid or the controller is not PersonsController, it
 calls await next() to proceed with the action method and subsequent filters.</li>
 </ol>
@@ -978,20 +930,10 @@ result (e.g., 401 Unauthorized or a redirect to the login page).</li>
   <li>Method: OnException(ExceptionContext context)</li>
   <li>Purpose: Log exceptions, create custom error responses, or perform other error-handling
 tasks.</li>
-  <li>Short-Circuiting: By setting context.ExceptionHandled = true and providing a new</li>
+  <li>Short-Circuiting: By setting context.ExceptionHandled = true and providing a new
+context.Result, you can prevent the exception from propagating further and control the
+error response sent to the client.</li>
 </ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">context.Result, you can prevent the exception from propagating further and control the</code></pre>
-    </div>
-  <p>Error response sent to the client.</p>
 
 <h2 id="impact-of-short-circuiting">Impact of Short-Circuiting</h2>
 <ul>
@@ -1042,7 +984,9 @@ using the Order property or IOrderedFilter.</li>
 </ul>
 
 <h2 id="ialwaysrunresultfilter">IAlwaysRunResultFilter</h2>
-<p>The IAlwaysRunResultFilter interface inherits from the standard IResultFilter interface and introduces a crucial distinction: its methods (OnResultExecuting and OnResultExecuted) are guaranteed to execute even if another filter in the pipeline short-circuits the result. This makes it an indispensable tool for scenarios where you need to perform actions or modifications on the response regardless of whether the action method or other filters completed successfully. Notes:</p>
+<p>The IAlwaysRunResultFilter interface inherits from the standard IResultFilter interface and introduces a crucial distinction: its methods (OnResultExecuting and OnResultExecuted) are guaranteed to execute even if another filter in the pipeline short-circuits the result. This makes it an indispensable tool for scenarios where you need to perform actions or modifications on the response regardless of whether the action method or other filters completed successfully.</p>
+
+<h2 id="notes-3">Notes</h2>
 <ul>
   <li>Inheritance: IAlwaysRunResultFilter extends IResultFilter, inheriting its two methods:</li>
   <li>OnResultExecuting(ResultExecutingContext context): Called before the action result
@@ -1091,17 +1035,15 @@ action&#39;s success or failure.</li>
       <pre><code class="language-csharp">// PersonAlwaysRunResultFilter.cs
 public class PersonAlwaysRunResultFilter : IAlwaysRunResultFilter
 {
-// (You might inject dependencies here if needed
-)
-public void OnResultExecuted(ResultExecutedContext context)
-{
-// Logic to execute after the result has been executed (sent to the client
-)
-}
-public void OnResultExecuting(ResultExecutingContext context)
-{
-// Logic to execute before the result is executed
-}
+    // (You might inject dependencies here if needed)
+    public void OnResultExecuted(ResultExecutedContext context)
+    {
+        // Logic to execute after the result has been executed (sent to the client)
+    }
+    public void OnResultExecuting(ResultExecutingContext context)
+    {
+        // Logic to execute before the result is executed
+    }
 }</code></pre>
     </div>
   <ul>
@@ -1119,26 +1061,17 @@ methods are empty. You would replace these placeholders with your actual filter 
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// PersonsController.cs (HttpPost Edit action
-)
+      <pre><code class="language-csharp">// PersonsController.cs (HttpPost Edit action)
 [HttpPost]
-[Route(&quot;[action]/{personID}&quot;)]</code></pre>
-    </div>
-  <p>[TypeFilter(typeof(PersonCreateAndEditPostActionFilter))] [TypeFilter(typeof(TokenAuthorizationFilter))] [TypeFilter(typeof(PersonAlwaysRunResultFilter))]</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">// Apply the filter
+[Route(&quot;[action]/{personID}&quot;)]
+[TypeFilter(typeof(PersonCreateAndEditPostActionFilter))]
+[TypeFilter(typeof(TokenAuthorizationFilter))]
+[TypeFilter(typeof(PersonAlwaysRunResultFilter))]
+// Apply the filter
 public async Task&lt;IActionResult&gt; Edit(PersonUpdateRequest personRequest)
 {
-// ...
-}</code></pre>
+    // ...
+    }</code></pre>
     </div>
   <p>The PersonAlwaysRunResultFilter is applied to the Edit (POST) action method using the [TypeFilter] attribute.</p>
 
@@ -1222,15 +1155,15 @@ public class SkipFilter : Attribute, IFilterMetadata
       <pre><code class="language-csharp">// PersonAlwaysRunResultFilter.cs
 public void OnResultExecuting(ResultExecutingContext context)
 {
-if (context.Filters.OfType&lt;SkipFilter&gt;().Any())
-{
-return; // Skip this filter if the SkipFilter attribute is present
-}
-// ... Your filter logic here ...
-}
-In this modified filter:</code></pre>
+    if (context.Filters.OfType&lt;SkipFilter&gt;().Any())
+    {
+        return; // Skip this filter if the SkipFilter attribute is present
+    }
+    // ... Your filter logic here ...
+    }</code></pre>
     </div>
-  <ol>
+  <p>In this modified filter:</p>
+<ol>
   <li>Check for SkipFilter: The OnResultExecuting method checks if the context.Filters collection
 contains any instances of the SkipFilter attribute.</li>
   <li>Skip if Present: If SkipFilter is found, the filter&#39;s logic is bypassed by simply returning from
@@ -1248,26 +1181,16 @@ the method.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// In your controller</code></pre>
-    </div>
-  <p>[SkipFilter] // Skip specific filters for this action</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">public IActionResult SomeAction()
+      <pre><code class="language-csharp">// In your controller
+[SkipFilter] // Skip specific filters for this action
+public IActionResult SomeAction()
 {
-// ...
-}</code></pre>
+    // ...
+    }</code></pre>
     </div>
   <p>By applying the SkipFilter attribute to an action method, you instruct any filters that check for this attribute (like the modified PersonAlwaysRunResultFilter) to bypass their logic for that specific action.</p>
 
-<h2 id="notes-3">Notes</h2>
+<h2 id="notes-4">Notes</h2>
 <ul>
   <li>[NonAction]: Use to completely exclude a method from being treated as an action.</li>
   <li>Custom Attributes: Create custom attributes like SkipFilter to provide more fine-grained
@@ -1313,13 +1236,14 @@ properties.</li>
       </div>
       <pre><code class="language-csharp">public class MyActionFilterAttribute : Attribute, IActionFilter
 {
-// Filter properties (e.g., configuration settings
-)
-public string SomeSetting { get; set; }
-// ... implementation of IActionFilter methods ...
-}</code></pre>
+    // Filter properties (e.g., configuration settings)
+    public string SomeSetting { get; set; }
+    // ... implementation of IActionFilter methods ...
+    }</code></pre>
     </div>
-  <p>IFilterFactory Interface The IFilterFactory interface allows you to create filter instances dynamically at runtime, offering flexibility and customization beyond what&#39;s possible with simple attribute classes.</p>
+  
+<h2 id="ifilterfactory-interface">IFilterFactory Interface</h2>
+<p>The IFilterFactory interface allows you to create filter instances dynamically at runtime, offering flexibility and customization beyond what&#39;s possible with simple attribute classes.</p>
 <ul>
   <li>IsReusable Property: Indicates whether the created filter instance can be reused across
 multiple requests (if true) or should be a new instance for each request (if false).</li>
@@ -1368,26 +1292,19 @@ ResponseHeaderFilterFactoryAttribute.</li>
         </button>
       </div>
       <pre><code class="language-csharp">[Route(&quot;[action]&quot;)]
-[Route(&quot;/&quot;)]</code></pre>
-    </div>
-  <p>[ServiceFilter(typeof(PersonsListActionFilter), Order = 4)] [ResponseHeaderFilterFactory(&quot;MyKey-FromAction&quot;, &quot;MyValue-FromAction&quot;, 1)] // Using the filter factory [TypeFilter(typeof(PersonsListResultFilter))] [SkipFilter]</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">public async Task&lt;IActionResult&gt; Index(string searchBy, string? searchString, string sortBy =
+[Route(&quot;/&quot;)]
+[ServiceFilter(typeof(PersonsListActionFilter), Order = 4)]
+[ResponseHeaderFilterFactory(&quot;MyKey-FromAction&quot;, &quot;MyValue-FromAction&quot;, 1)] // Using the filter factory
+[TypeFilter(typeof(PersonsListResultFilter))]
+[SkipFilter]
+public async Task&lt;IActionResult&gt; Index(string searchBy, string? searchString, string sortBy =
 nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)
 {
-// ...
-}
-In the Index action:</code></pre>
+    // ...
+    }</code></pre>
     </div>
-  <ul>
+  <p>In the Index action:</p>
+<ul>
   <li>[ServiceFilter(typeof(PersonsListActionFilter))]: Applies the PersonsListActionFilter, resolving
 it from the DI container.</li>
   <li>[ResponseHeaderFilterFactory(...)]: Uses the filter factory to create and apply an instance of
@@ -1396,7 +1313,7 @@ ResponseHeaderActionFilter with the specified arguments.</li>
 demonstrated in a previous example).</li>
 </ul>
 
-<h2 id="notes-4">Notes</h2>
+<h2 id="notes-5">Notes</h2>
 <ul>
   <li>ServiceFilter: Use for filters that require dependencies from the DI container.</li>
   <li>Filter Attribute Classes: A convenient way to encapsulate filter metadata and apply filters
@@ -1490,7 +1407,8 @@ how you would implement them.</li>
   <h3 id="authorization-filter">Authorization Filter</h3>
 <p>Determines whether the user is authorized to access the action method.</p>
   <h3 id="resource-filter">Resource Filter</h3>
-<p>Invoking custom model binder explicitly Caching the response.</p>
+  <h3 id="invoking-custom-model-binder-explicitly">Invoking custom model binder explicitly</h3>
+<p>Caching the response.</p>
   <h3 id="action-filter">Action Filter</h3>
 <p>Manipulating &amp; validating the action method parameters. Manipulating the ViewData. Overriding the <code>IActionResult</code> provided by action method.</p>
   <h3 id="exception-filter">Exception Filter</h3>
@@ -1513,7 +1431,9 @@ them.</li>
   <h3 id="filter-arguments-1">Filter Arguments</h3>
   <h3 id="global-filters-1">Global Filters</h3>
   <h3 id="filter-scopes">Filter Scopes</h3>
-<p>What are global filters? Global filters are applied to all action methods of all controllers in the project. How to add global filters in <code>Program.cs</code>?</p>
+  <h3 id="what-are-global-filters">What are global filters?</h3>
+<p>Global filters are applied to all action methods of all controllers in the project.</p>
+  <h3 id="how-to-add-global-filters-in-programcs">How to add global filters in Program.cs?</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1524,16 +1444,17 @@ them.</li>
         </button>
       </div>
       <pre><code class="language-csharp">builder.Services.AddControllersWithViews(options =&gt; {
-options.Filters.Add&lt;FilterClassName&gt;(); //add by type
-//or
-options.Filters.Add(new FilterClassName()); //add filter instance
+  options.Filters.Add&lt;FilterClassName&gt;(); //add by type
+  //or
+  options.Filters.Add(new FilterClassName()); //add filter instance
 });</code></pre>
     </div>
-  <p>Default Order of Filter Execution Custom Order of Filters</p>
+    <h3 id="default-order-of-filter-execution">Default Order of Filter Execution</h3>
+  <h3 id="custom-order-of-filters">Custom Order of Filters</h3>
   <h3 id="iorderedfilter">IOrderedFilter</h3>
   <h3 id="example">Example</h3>
   <h3 id="iorderedfilter-1">IOrderedFilter</h3>
-<p>Action filter with IOrderedFilter</p>
+  <h3 id="action-filter-with-iorderedfilter">Action filter with IOrderedFilter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1545,22 +1466,23 @@ options.Filters.Add(new FilterClassName()); //add filter instance
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IActionFilter, IOrderedFilter
 {
-public int Order { get; set; } //Defines sequence of execution
-public FilterClassName(int order)
-{
-Order = order;
-}
-public void OnActionExecuting(ActionExecutingContext context)
-{
-//TO DO: before logic here
-}
-public void OnActionExecuted(ActionExecutedContext context)
-{
-//TO DO: after logic here
-}
+  public int Order { get; set; } //Defines sequence of execution
+  public FilterClassName(int order)
+  {
+    Order = order;
+  }
+  public void OnActionExecuting(ActionExecutingContext context)
+  {
+    //TO DO: before logic here
+  }
+  public void OnActionExecuted(ActionExecutedContext context)
+  {
+    //TO DO: after logic here
+  }
 }</code></pre>
     </div>
-  <p>Async Filters Asynchronous Action Filter</p>
+    <h3 id="async-filters">Async Filters</h3>
+  <h3 id="asynchronous-action-filter">Asynchronous Action Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1572,18 +1494,18 @@ public void OnActionExecuted(ActionExecutedContext context)
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAsyncActionFilter, IOrderedFilter
 {
-public int Order { get; set; } //Defines sequence of execution
-public FilterClassName(int order)
-{
-Order = order;
-}
-public async Task OnActionExecutionAsync(ActionExecutingContext context,
-ActionExecutionDelegate next)
-{
-//TO DO: before logic here
-await next();
-//TO DO: after logic here
-}
+  public int Order { get; set; } //Defines sequence of execution
+  public FilterClassName(int order)
+  {
+    Order = order;
+  }
+  public async Task OnActionExecutionAsync(ActionExecutingContext context,
+  ActionExecutionDelegate next)
+  {
+    //TO DO: before logic here
+    await next();
+    //TO DO: after logic here
+  }
 }</code></pre>
     </div>
     <h3 id="short-circuiting-filters">Short-circuiting Filters</h3>
@@ -1599,20 +1521,10 @@ them.</li>
 &#39;OnActionExecuted&#39; method</li>
   <li>It can manipulate the ViewData.</li>
   <li>It can change the result returned from the action method.</li>
-  <li>It can throw exceptions to either return the exception to the exception filter (if exists); or</li>
+  <li>It can throw exceptions to either return the exception to the exception filter (if exists); or
+return the error response to the browser.</li>
 </ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">return the error response to the browser.</code></pre>
-    </div>
-  <p>Short-Circuiting Action Filter</p>
+  <h3 id="short-circuiting-action-filter">Short-Circuiting Action Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1624,21 +1536,21 @@ them.</li>
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAsyncActionFilter, IOrderedFilter
 {
-public int Order { get; set; } //Defines sequence of execution
-public FilterClassName(int order)
-{
-Order = order;
-}
-public async Task OnActionExecutionAsync(ActionExecutingContext context,
-ActionExecutionDelegate next)
-{
-//TO DO: before logic here
-context.Result = some_action_result; //you can return any type of IActionResult
-//Not calling next(). So it leads remaining filters &amp; action method short-circuited.
-}
+  public int Order { get; set; } //Defines sequence of execution
+  public FilterClassName(int order)
+  {
+  Order = order;
+  }
+  public async Task OnActionExecutionAsync(ActionExecutingContext context,
+  ActionExecutionDelegate next)
+  {
+  //TO DO: before logic here
+  context.Result = some_action_result; //you can return any type of IActionResult
+  //Not calling next(). So it leads remaining filters &amp; action method short-circuited.
+  }
 }</code></pre>
     </div>
-  <p>Short-Circuiting (exit) the filters</p>
+    <h3 id="short-circuiting-exit-the-filters">Short-Circuiting (exit) the filters</h3>
   <h3 id="result-filter-1">Result Filter</h3>
   <h3 id="when-it-runs-2">When it runs</h3>
 <ul>
@@ -1655,7 +1567,7 @@ response headers.</li>
   <li>It should not throw exceptions because, exceptions raised in result filters would not be
 caught by the exception filter.</li>
 </ul>
-<p>Synchronous Result Filter</p>
+  <h3 id="synchronous-result-filter">Synchronous Result Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1667,22 +1579,22 @@ caught by the exception filter.</li>
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IResultFilter, IOrderedFilter
 {
-public int Order { get; set; } //Defines sequence of execution
-public FilterClassName(int order)
-{
-Order = order;
-}
-public void OnResultExecuting(ResultExecutingContext context)
-{
-//TO DO: before logic here
-}
-public void OnResultExecuted(ResultExecutedContext context)
-{
-//TO DO: after logic here
-}
+  public int Order { get; set; } //Defines sequence of execution
+  public FilterClassName(int order)
+  {
+    Order = order;
+  }
+  public void OnResultExecuting(ResultExecutingContext context)
+  {
+    //TO DO: before logic here
+  }
+  public void OnResultExecuted(ResultExecutedContext context)
+  {
+    //TO DO: after logic here
+  }
 }</code></pre>
     </div>
-  <p>Asynchronous Result Filter</p>
+    <h3 id="asynchronous-result-filter">Asynchronous Result Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1694,21 +1606,21 @@ public void OnResultExecuted(ResultExecutedContext context)
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAsyncResultFilter, IOrderedFilter
 {
-public int Order { get; set; } //Defines sequence of execution
-public FilterClassName(int order)
-{
-Order = order;
-}
-public async Task OnResultExecutionAsync(ResultExecutingContext context,
-ResultExecutionDelegate next)
-{
-//TO DO: before logic here
-await next();
-//TO DO: after logic here
-}
+  public int Order { get; set; } //Defines sequence of execution
+  public FilterClassName(int order)
+  {
+    Order = order;
+  }
+  public async Task OnResultExecutionAsync(ResultExecutingContext context,
+  ResultExecutionDelegate next)
+  {
+  //TO DO: before logic here
+  await next();
+  //TO DO: after logic here
+  }
 }</code></pre>
     </div>
-  <p>Resource Filter</p>
+    <h3 id="resource-filter-1">Resource Filter</h3>
   <h3 id="when-it-runs-3">When it runs</h3>
 <p>Runs immediately after Authorize Filter and after Result Filter executes. &#39;OnResourceExecuting&#39; method</p>
 <ul>
@@ -1721,7 +1633,7 @@ await next();
 <ul>
   <li>It can read the response body and store it in cache.</li>
 </ul>
-<p>Synchronous Resource Filter</p>
+  <h3 id="synchronous-resource-filter">Synchronous Resource Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1733,22 +1645,22 @@ await next();
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IResourceFilter, IOrderedFilter
 {
-public int Order { get; set; } //Defines sequence of execution
-public FilterClassName(int order)
-{
-Order = order;
-}
-public void OnResourceExecuting(ResourceExecutingContext context)
-{
-//TO DO: before logic here
-}
-public void OnResourceExecuted(ResourceExecutedContext context)
-{
-//TO DO: after logic here
-}
+  public int Order { get; set; } //Defines sequence of execution
+  public FilterClassName(int order)
+  {
+    Order = order;
+  }
+  public void OnResourceExecuting(ResourceExecutingContext context)
+  {
+    //TO DO: before logic here
+  }
+  public void OnResourceExecuted(ResourceExecutedContext context)
+  {
+    //TO DO: after logic here
+  }
 }</code></pre>
     </div>
-  <p>Asynchronous Resource Filter</p>
+    <h3 id="asynchronous-resource-filter">Asynchronous Resource Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1760,21 +1672,21 @@ public void OnResourceExecuted(ResourceExecutedContext context)
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAsyncResourceFilter, IOrderedFilter
 {
-public int Order { get; set; } //Defines sequence of execution
-public FilterClassName(int order)
-{
-Order = order;
-}
-public async Task OnResourceExecutionAsync(ResourceExecutingContext context,
-ResourceExecutionDelegate next)
-{
-//TO DO: before logic here
-await next();
-//TO DO: after logic here
-}
+  public int Order { get; set; } //Defines sequence of execution
+  public FilterClassName(int order)
+  {
+    Order = order;
+  }
+  public async Task OnResourceExecutionAsync(ResourceExecutingContext context,
+  ResourceExecutionDelegate next)
+  {
+    //TO DO: before logic here
+    await next();
+    //TO DO: after logic here
+  }
 }</code></pre>
     </div>
-  <p>Authorization Filter</p>
+    <h3 id="authorization-filter-1">Authorization Filter</h3>
   <h3 id="authorization-filters">Authorization Filters</h3>
 <p>Runs before any other filters in the filter pipeline. &#39;OnAuthorize&#39; method</p>
 <ul>
@@ -1783,7 +1695,7 @@ await next();
   <li>Don&#39;t throw exceptions in OnAuthorize method, as they will not be handled by exception
 filters.</li>
 </ul>
-<p>Synchronous Authorization Filter</p>
+  <h3 id="synchronous-authorization-filter">Synchronous Authorization Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1795,13 +1707,13 @@ filters.</li>
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAuthorizationFilter
 {
-public void OnAuthorization(AuthorizationFilterContext context)
-{
-//TO DO: authorization logic here
-}
+  public void OnAuthorization(AuthorizationFilterContext context)
+  {
+    //TO DO: authorization logic here
+  }
 }</code></pre>
     </div>
-  <p>Asynchronous Authorization Filter</p>
+    <h3 id="asynchronous-authorization-filter">Asynchronous Authorization Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1813,10 +1725,10 @@ public void OnAuthorization(AuthorizationFilterContext context)
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAsyncAuthorizationFilter
 {
-public async Task OnAuthorizationAsync(AuthorizationFilterContext context)
-{
-//TO DO: authorization logic here
-}
+  public async Task OnAuthorizationAsync(AuthorizationFilterContext context)
+  {
+    //TO DO: authorization logic here
+  }
 }</code></pre>
     </div>
     <h3 id="exception-filter-1">Exception Filter</h3>
@@ -1831,7 +1743,7 @@ result filters or <code>IActionResult</code> execution.</li>
 different result for specific controllers; otherwise, ErrorHandlingMiddleware is
 recommended over Exception Filters.</li>
 </ul>
-<p>Synchronous Exception Filter</p>
+  <h3 id="synchronous-exception-filter">Synchronous Exception Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1843,17 +1755,17 @@ recommended over Exception Filters.</li>
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAsyncExceptionFilter
 {
-public async Task OnExceptionAsync(ExceptionFilterContext context)
-{
-//TO DO: exception handling logic here, as follows
-context.Result = some_action_result;
-//or
-context.ExceptionHandled = true;
-return Task.CompletedTask;
-}
+  public async Task OnExceptionAsync(ExceptionFilterContext context)
+  {
+    //TO DO: exception handling logic here, as follows
+    context.Result = some_action_result;
+    //or
+    context.ExceptionHandled = true;
+    return Task.CompletedTask;
+  }
 }</code></pre>
     </div>
-  <p>Asynchronous Exception Filter</p>
+    <h3 id="asynchronous-exception-filter">Asynchronous Exception Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1865,20 +1777,39 @@ return Task.CompletedTask;
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAsyncExceptionFilter
 {
-public async Task OnExceptionAsync(ExceptionFilterContext context)
-{
-//TO DO: exception handling logic here, as follows
-context.Result = some_action_result;
-//or
-context.ExceptionHandled = true;
-return Task.CompletedTask;
-}
+  public async Task OnExceptionAsync(ExceptionFilterContext context)
+  {
+    //TO DO: exception handling logic here, as follows
+    context.Result = some_action_result;
+    //or
+    context.ExceptionHandled = true;
+    return Task.CompletedTask;
+  }
 }</code></pre>
     </div>
-  <p>Impact of Short-Circuiting Short-circuiting Authorization Filter Short-circuiting Resource Filter Short-circuiting Action Filter Short-circuiting Exception Filter Short-circuiting Result Filter Short-circuiting the filters AlwaysRun Result Filter Short-circuiting Authorization Filter Short-circuiting Resource Filter Short-circuiting Action Filter Short-circuiting Exception Filter</p>
+    <h3 id="impact-of-short-circuiting-1">Impact of Short-Circuiting</h3>
+  <h3 id="short-circuiting-authorization-filter">Short-circuiting Authorization Filter</h3>
+  <h3 id="short-circuiting-resource-filter">Short-circuiting Resource Filter</h3>
+  <h3 id="short-circuiting-action-filter-1">Short-circuiting Action Filter</h3>
+  <h3 id="short-circuiting-exception-filter">Short-circuiting Exception Filter</h3>
   <h3 id="short-circuiting-result-filter">Short-circuiting Result Filter</h3>
+  <h3 id="short-circuiting-the-filters">Short-circuiting the filters</h3>
+  <h3 id="alwaysrun-result-filter">AlwaysRun Result Filter</h3>
+  <h3 id="short-circuiting-authorization-filter-1">Short-circuiting Authorization Filter</h3>
+  <h3 id="short-circuiting-resource-filter-1">Short-circuiting Resource Filter</h3>
+  <h3 id="short-circuiting-action-filter-2">Short-circuiting Action Filter</h3>
+  <h3 id="short-circuiting-exception-filter-1">Short-circuiting Exception Filter</h3>
+  <h3 id="short-circuiting-result-filter-1">Short-circuiting Result Filter</h3>
   <h3 id="when-alwaysrunresultfilter-runs">When AlwaysRunResultFilter runs</h3>
-<p>Runs immediately before and after result filters. Result filters: Doesn&#39;t execute when authorization filter, resource filter or exception filter short-circuits. AlwaysRunResult filter: Execute always even when authorization filter, resource filter or exception filter short-circuits. &#39;OnResultExecuting&#39; method Same as Result filter &#39;OnResultExecuted&#39; method Same as Result filter Synchronous Always Run Result Filter</p>
+<p>Runs immediately before and after result filters.</p>
+  <h3 id="result-filters-1">Result filters</h3>
+<p>Doesn&#39;t execute when authorization filter, resource filter or exception filter short-circuits.</p>
+  <h3 id="alwaysrunresult-filter">AlwaysRunResult filter</h3>
+<p>Execute always even when authorization filter, resource filter or exception filter short-circuits. &#39;OnResultExecuting&#39; method</p>
+  <h3 id="same-as-result-filter">Same as Result filter</h3>
+<p>&#39;OnResultExecuted&#39; method</p>
+  <h3 id="same-as-result-filter-1">Same as Result filter</h3>
+  <h3 id="synchronous-always-run-result-filter">Synchronous Always Run Result Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1890,17 +1821,17 @@ return Task.CompletedTask;
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAlwaysRunResultFilter
 {
-public void OnResultExecuting(ResultExecutingContext context)
-{
-//TO DO: before logic here
-}
-public void OnResultExecuted(ResultExecutedContext context)
-{
-//TO DO: after logic here
-}
+  public void OnResultExecuting(ResultExecutingContext context)
+  {
+    //TO DO: before logic here
+  }
+  public void OnResultExecuted(ResultExecutedContext context)
+  {
+    //TO DO: after logic here
+  }
 }</code></pre>
     </div>
-  <p>Asynchronous Always Run Result Filter</p>
+    <h3 id="asynchronous-always-run-result-filter">Asynchronous Always Run Result Filter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1912,17 +1843,16 @@ public void OnResultExecuted(ResultExecutedContext context)
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IAsyncAlwaysRunResultFilter
 {
-public async Task OnResultExecutionAsync(ResultExecutingContext context,
-ResultExecutionDelegate next)
-{
-//TO DO: before logic here
-await next();
-//TO DO: after logic here
-}
+  public async Task OnResultExecutionAsync(ResultExecutingContext context,
+  ResultExecutionDelegate next)
+  {
+    //TO DO: before logic here
+    await next();
+    //TO DO: after logic here
+  }
 }</code></pre>
     </div>
     <h3 id="filter-overrides-2">Filter Overrides</h3>
-<p>[TypeFilter(typeof(FilterClassName))] //filter applied at controller level</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1932,17 +1862,18 @@ await next();
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">public class ControllerName : Controller
+      <pre><code class="language-csharp">[TypeFilter(typeof(FilterClassName))] //filter applied at controller level
+public class ControllerName : Controller
 {
-public IActionResult Action1() //requirement: The filter SHOULD execute
-{
-}
-public IActionResult Action2() //requirement: The filter SHOULD NOT execute. But how??
-{
-}
+  public IActionResult Action1() //requirement: The filter SHOULD execute
+  {
+  }
+  public IActionResult Action2() //requirement: The filter SHOULD NOT execute. But how??
+  {
+  }
 }</code></pre>
     </div>
-  <p>Attribute to be applied to desired action method</p>
+    <h3 id="attribute-to-be-applied-to-desired-action-method">Attribute to be applied to desired action method</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1956,7 +1887,7 @@ public IActionResult Action2() //requirement: The filter SHOULD NOT execute. But
 {
 }</code></pre>
     </div>
-  <p>Action method [SkipFilter]</p>
+    <h3 id="action-method">Action method</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1966,11 +1897,12 @@ public IActionResult Action2() //requirement: The filter SHOULD NOT execute. But
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">public IActionResult ActionMethod()
+      <pre><code class="language-csharp">[SkipFilter]
+public IActionResult ActionMethod()
 {
 }</code></pre>
     </div>
-  <p>Filter that respects &#39;SkipFilterAttribute&#39;</p>
+    <h3 id="filter-that-respects-skipfilterattribute">Filter that respects &#39;SkipFilterAttribute&#39;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1982,22 +1914,23 @@ public IActionResult Action2() //requirement: The filter SHOULD NOT execute. But
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IActionFilter //or any other filter interface
 {
-public void OnActionExecuting(ActionExecutingContext context)
-{
-//get list of filters applied to the current working action method
-if (context.Filters.OfType&lt;SkipResultFilter&gt;().Any())
-{
-return;
-}
-//TO DO: before logic here
-}
-public void OnActionExecuted(ActionExecutedContext context)
-{
-//TO DO: after logic here
-}
+  public void OnActionExecuting(ActionExecutingContext context)
+  {
+    //get list of filters applied to the current working action method
+    if (context.Filters.OfType&lt;SkipResultFilter&gt;().Any())
+    {
+      return;
+    }
+    //TO DO: before logic here
+  }
+  public void OnActionExecuted(ActionExecutedContext context)
+  {
+    //TO DO: after logic here
+  }
 }</code></pre>
     </div>
-  <p>It skips execution of code of a filter, for specific action methods. [ServiceFilter]</p>
+  <p>It skips execution of code of a filter, for specific action methods.</p>
+  <h3 id="servicefilter">[ServiceFilter]</h3>
   <h3 id="common-purpose">Common purpose</h3>
 <p>Both are used to apply a filter a controller or action method.</p>
   <h3 id="type-filter-attribute">Type Filter Attribute</h3>
@@ -2010,24 +1943,14 @@ public void OnActionExecuted(ActionExecutedContext context)
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">//can supply arguments to filter</code></pre>
-    </div>
-  <p>[TypeFilter(typeof(FilterClassName), Arguments = new object[] { arg1, arg2 })]</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">public IActionResult ActionMethod()
+      <pre><code class="language-csharp">//can supply arguments to filter
+[TypeFilter(typeof(FilterClassName), Arguments = new object[] { arg1, arg2 })]
+public IActionResult ActionMethod()
 {
-…
+  …
 }</code></pre>
     </div>
-  <p>Service Filter Attribute</p>
+    <h3 id="service-filter-attribute">Service Filter Attribute</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2037,24 +1960,14 @@ public void OnActionExecuted(ActionExecutedContext context)
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">//can&#39;t supply arguments to filter</code></pre>
-    </div>
-  <p>[ServiceFilter(typeof(FilterClassName))]</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">public IActionResult ActionMethod()
+      <pre><code class="language-csharp">//can&#39;t supply arguments to filter
+[ServiceFilter(typeof(FilterClassName))]
+public IActionResult ActionMethod()
 {
-…
+  …
 }</code></pre>
     </div>
-  <p>Type Filter</p>
+    <h3 id="type-filter">Type Filter</h3>
 <ul>
   <li>Can supply arguments to the filter.</li>
   <li>Filter instances are created by using Microsoft.Extensions.DependencyInjection.
@@ -2079,7 +1992,9 @@ instances are scoped.</li>
   <li>Filter classes CAN inject services using both constructor injection or method injection.</li>
 </ul>
   <h3 id="filter-attribtute-classes">Filter attribtute classes</h3>
-<p>IActionFilter [vs] ActionFilterAttribute [versus] Action filter that implements &#39;IActionFilter&#39;</p>
+  <h3 id="iactionfilter-vs-actionfilterattribute">IActionFilter [vs] ActionFilterAttribute</h3>
+  <h3 id="versus">[versus]</h3>
+  <h3 id="action-filter-that-implements-iactionfilter">Action filter that implements &#39;IActionFilter&#39;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2091,10 +2006,10 @@ instances are scoped.</li>
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IActionFilter, IOrderedFilter
 {
-//supports constructor DI
+  //supports constructor DI
 }</code></pre>
     </div>
-  <p>Action filter that inherits &#39;ActionFilterAttribute&#39;</p>
+    <h3 id="action-filter-that-inherits-actionfilterattribute">Action filter that inherits &#39;ActionFilterAttribute&#39;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2106,10 +2021,10 @@ instances are scoped.</li>
       </div>
       <pre><code class="language-csharp">public class FilterClassName : ActionFilterAttribute
 {
-//doesn&#39;t support constructor DI
+  //doesn&#39;t support constructor DI
 }</code></pre>
     </div>
-  <p>Filter interfaces:</p>
+    <h3 id="filter-interfaces">Filter interfaces</h3>
 <ul>
   <li>IAuthorizationFilter</li>
   <li>IResourceFilter</li>
@@ -2120,13 +2035,15 @@ instances are scoped.</li>
   <li>IAsyncResourceFilter</li>
   <li>IAsyncActionFilter</li>
   <li>IAsyncExceptionFilter</li>
-  <li>IAsyncResultFilter
-Filter attributes:</li>
+  <li>IAsyncResultFilter</li>
+</ul>
+  <h3 id="filter-attributes">Filter attributes</h3>
+<ul>
   <li>ActionFilterAttribute</li>
   <li>ExceptionFilterAttribute</li>
   <li>ResultFilterAttribute</li>
 </ul>
-<p>Action filter that implements &#39;IActionFilter&#39;</p>
+  <h3 id="action-filter-that-implements-iactionfilter-1">Action filter that implements &#39;IActionFilter&#39;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2138,21 +2055,21 @@ Filter attributes:</li>
       </div>
       <pre><code class="language-csharp">public class FilterClassName : IActionFilter, IOrderedFilter
 {
-public int Order { get; set; }
-public FilterClassName(IService service, type arg)
-{
-}
-public void OnActionExecuting(ActionExecutingContext context)
-{
-}
-public void OnActionExecuted(ActionExecutedContext context)
-{
-}
+  public int Order { get; set; }
+  public FilterClassName(IService service, type arg)
+  {
+  }
+  public void OnActionExecuting(ActionExecutingContext context)
+  {
+  }
+  public void OnActionExecuted(ActionExecutedContext context)
+  {
+  }
 }
 [TypeFilter(typeof(FilterClassName),
 Arguments = new object[] { arg1, … })]</code></pre>
     </div>
-  <p>Action filter that inherits &#39;ActionFilterAttribute&#39;</p>
+    <h3 id="action-filter-that-inherits-actionfilterattribute-1">Action filter that inherits &#39;ActionFilterAttribute&#39;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2164,20 +2081,20 @@ Arguments = new object[] { arg1, … })]</code></pre>
       </div>
       <pre><code class="language-csharp">public class FilterClassName : ActionFilterAttribute
 {
-public FilterClassName(type arg)
-{
-}
-public override void OnActionExecuting(ActionExecutingContext context)
-{
-}
-public override void OnActionExecuted(ActionExecutedContext context)
-{
-}
+  public FilterClassName(type arg)
+  {
+  }
+  public override void OnActionExecuting(ActionExecutingContext context)
+  {
+  }
+  public override void OnActionExecuted(ActionExecutedContext context)
+  {
+  }
 }</code></pre>
     </div>
-  <p>[FilterClassName(arg1, … )]</p>
+    <h3 id="filterclassnamearg1">[FilterClassName(arg1, … )]</h3>
   <h3 id="internal-definitions-of-iactionfilter-and-actionfilterattribute">Internal definitions of IActionFilter and ActionFilterAttribute</h3>
-<p>IActionFilter</p>
+  <h3 id="iactionfilter">IActionFilter</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2189,14 +2106,14 @@ public override void OnActionExecuted(ActionExecutedContext context)
       </div>
       <pre><code class="language-csharp">namespace Microsoft.AspNetCore.Mvc.Filters
 {
-public interface IActionFilter : IFilterMetadata
-{
-void OnActionExecuting(ActionExecutingContext context);
-void OnActionExecuted(ActionExecutedContext context);
-}
+  public interface IActionFilter : IFilterMetadata
+  {
+    void OnActionExecuting(ActionExecutingContext context);
+    void OnActionExecuted(ActionExecutedContext context);
+  }
 }</code></pre>
     </div>
-  <p>ActionFilterAttribute</p>
+    <h3 id="actionfilterattribute">ActionFilterAttribute</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2208,35 +2125,56 @@ void OnActionExecuted(ActionExecutedContext context);
       </div>
       <pre><code class="language-csharp">namespace Microsoft.AspNetCore.Mvc.Filters
 {
-public class ActionFilterAttribute : Attribute, IActionFilter, IAsyncActionFilter, IOrderedFilter,
-IResultFilter, IAsyncResultFilter
-{
-public virtual void OnActionExecuting(ActionExecutingContext context) { }
-public virtual void OnActionExecuted(ActionExecutedContext context) { }
-public virtual void OnResultExecuting(ActionExecutingContext context) { }
-public virtual void OnResultExecuted(ActionExecutedContext context) { }
-public virtual Task OnActionExecutionAsync(ActionExecutingContext context,
-ActionExecutionDelegate next) { }
-public virtual Task OnResultExecutionAsync(ResultExecutingContext context,
-ResultExecutionDelegate next) { }
-public int Order { get; set; }
-}
+  public class ActionFilterAttribute : Attribute, IActionFilter, IAsyncActionFilter, IOrderedFilter,
+  IResultFilter, IAsyncResultFilter
+  {
+    public virtual void OnActionExecuting(ActionExecutingContext context) { }
+    public virtual void OnActionExecuted(ActionExecutedContext context) { }
+    public virtual void OnResultExecuting(ActionExecutingContext context) { }
+    public virtual void OnResultExecuted(ActionExecutedContext context) { }
+    public virtual Task OnActionExecutionAsync(ActionExecutingContext context,
+    ActionExecutionDelegate next) { }
+    public virtual Task OnResultExecutionAsync(ResultExecutingContext context,
+    ResultExecutionDelegate next) { }
+    public int Order { get; set; }
+  }
 }</code></pre>
     </div>
-  <p>Filter interface [vs] FilterAttribute class Filter interface [such as IActionFilter, IResultFilter etc.]</p>
+    <h3 id="filter-interface-vs-filterattribute-class">Filter interface [vs] FilterAttribute class</h3>
+  <h3 id="filter-interface-such-as-iactionfilter-iresultfilter-etc">Filter interface [such as IActionFilter, IResultFilter etc.]</h3>
 <ul>
   <li>Filter class MUST implement all methods - both &quot;Executing&quot; and &quot;Executed&quot; methods.</li>
   <li>Filter class CAN have DI with either constructor injection or method injection.</li>
   <li>Doesn&#39;t implement &quot;Attribute&quot; class.</li>
-  <li>Filter should be applied to controller or action methods by using [ServiceFilter] or
-[TypeFilter] attributes; otherwise can be applied as global filter in the <code>Program.cs</code>.</li>
+  <li>Filter should be applied to controller or action methods by using [ServiceFilter] or</li>
 </ul>
-<p>Eg: [TypeFilter(typeof(FilterClassName))] //lengthy</p>
-<ul>
-  <li>Filter class can receive arguments only through constructor parameters; but only with
-[TypeFilter] attribute; not with [ServiceFilter] attribute.</li>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">[TypeFilter] attributes; otherwise can be applied as global filter in the Program.cs.
+              Eg: [TypeFilter(typeof(FilterClassName))] //lengthy</code></pre>
+    </div>
+  <ul>
+  <li>Filter class can receive arguments only through constructor parameters; but only with</li>
 </ul>
-<p>FilterAttribute class [such as ActionFilterAttribute etc.]</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">[TypeFilter] attribute; not with [ServiceFilter] attribute.</code></pre>
+    </div>
+    <h3 id="filterattribute-class-such-as-actionfilterattribute-etc">FilterAttribute class [such as ActionFilterAttribute etc.]</h3>
 <ul>
   <li>Filter class MAY override desired (either or both methods - &quot;Executing&quot; and &quot;Executed&quot;)
 methods.</li>
@@ -2250,7 +2188,7 @@ global filter in the <code>Program.cs</code>.</li>
 properties.</li>
 </ul>
   <h3 id="ifilterfactory">IFilterFactory</h3>
-<p>Filter factory that inherits &#39;IFilterFactory&#39;</p>
+  <h3 id="filter-factory-that-inherits-ifilterfactory">Filter factory that inherits &#39;IFilterFactory&#39;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2260,25 +2198,35 @@ properties.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">public class FilterClassNameAttribute : Attribute,
-IFilterFactory
-{
-public type Prop1 { get; set; }
-public FilterClassName(type arg1, type arg2)
-{
-this.Prop1 = arg1; this.Prop2 = arg2;
-}
-public IFilterMetadata CreateInstance(IServiceProvider serviceProvider)
-{
-FilterClassName filter = serviceProvider.GetRequiredService&lt;FilterClassName&gt;(); //instantiate the
-filter
-filter.Property1 = Prop1;
-…
-return filter;
-}
+      <pre><code class="language-csharp">public class FilterClassNameAttribute : Attribute,</code></pre>
+    </div>
+    <h3 id="ifilterfactory-1">IFilterFactory</h3>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">{
+  public type Prop1 { get; set; }
+  public FilterClassName(type arg1, type arg2)
+  {
+    this.Prop1 = arg1; this.Prop2 = arg2;
+  }
+  public IFilterMetadata CreateInstance(IServiceProvider serviceProvider)
+  {
+    FilterClassName filter = serviceProvider.GetRequiredService&lt;FilterClassName&gt;(); //instantiate the filter
+    filter.Property1 = Prop1;
+    …
+    return filter;
+  }
 }</code></pre>
     </div>
-  <p>[FilterClassName(arg1, arg2, … )] Action filter that inherits &#39;ActionFilterAttribute&#39;</p>
+    <h3 id="filterclassnamearg1-arg2">[FilterClassName(arg1, arg2, … )]</h3>
+  <h3 id="action-filter-that-inherits-actionfilterattribute-2">Action filter that inherits &#39;ActionFilterAttribute&#39;</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2290,18 +2238,19 @@ return filter;
       </div>
       <pre><code class="language-csharp">public class FilterClassName : ActionFilterAttribute
 {
-public FilterClassName(type arg1, type arg2)
-{
-}
-public override void OnActionExecuting(ActionExecutingContext context)
-{
-}
-public override void OnActionExecuted(ActionExecutedContext context)
-{
-}
+  public FilterClassName(type arg1, type arg2)
+  {
+  }
+  public override void OnActionExecuting(ActionExecutingContext context)
+  {
+  }
+  public override void OnActionExecuted(ActionExecutedContext context)
+  {
+  }
 }</code></pre>
     </div>
-  <p>[FilterClassName(arg1, arg2, … )] IFilterFactory</p>
+    <h3 id="filterclassnamearg1-arg2-1">[FilterClassName(arg1, arg2, … )]</h3>
+  <h3 id="ifilterfactory-2">IFilterFactory</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2313,30 +2262,55 @@ public override void OnActionExecuted(ActionExecutedContext context)
       </div>
       <pre><code class="language-csharp">namespace Microsoft.AspNetCore.Mvc.Filters
 {
-public interface IFilterFactory : IFilterMetadata
-{
-IFilterMetadata CreateInstance(IServiceProvider serviceProvider);
-bool IsReusable { get; }
-}
+  public interface IFilterFactory : IFilterMetadata
+  {
+      IFilterMetadata CreateInstance(IServiceProvider serviceProvider);
+      bool IsReusable { get; }
+  }
 }</code></pre>
     </div>
-  <p>FilterAttribute class [such as ActionFilterAttribute etc.]</p>
+    <h3 id="filterattribute-class-such-as-actionfilterattribute-etc-1">FilterAttribute class [such as ActionFilterAttribute etc.]</h3>
 <ul>
-  <li>Filter CAN be applied as an attribute to the controller or action method. Eg:
-[FilterClassName]</li>
+  <li>Filter CAN be applied as an attribute to the controller or action method. Eg:</li>
+</ul>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">[FilterClassName]</code></pre>
+    </div>
+  <ul>
   <li>Filter class CAN&#39;T have DI with neither constructor injection nor method injection.</li>
   <li>Filter class CAN receive arguments either through constructor parameters or filter class&#39;s
 properties.</li>
 </ul>
-  <h3 id="ifilterfactory-1">IFilterFactory</h3>
+  <h3 id="ifilterfactory-3">IFilterFactory</h3>
 <ul>
-  <li>Filter CAN be applied as an attribute to the controller or action method. Eg:
-[FilterClassName]</li>
+  <li>Filter CAN be applied as an attribute to the controller or action method. Eg:</li>
+</ul>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">[FilterClassName]</code></pre>
+    </div>
+  <ul>
   <li>Filter class CAN have DI with either constructor injection or method injection.</li>
   <li>Filter class CAN receive arguments only through filter class&#39;s properties, if it is instantiated
 through ServiceProvider (using DI).</li>
 </ul>
-<p>Alternatively, if you don&#39;t need to inject services using DI in the filter class; you can instantiate the filter class with &#39;new&#39; keyword, in the CreateInstance() method of IFilterFactory; then the filter class can receive arguments either as constructor parameters or properties. Filters [vs] Middleware</p>
+<p>Alternatively, if you don&#39;t need to inject services using DI in the filter class; you can instantiate the filter class with &#39;new&#39; keyword, in the CreateInstance() method of IFilterFactory; then the filter class can receive arguments either as constructor parameters or properties.</p>
+  <h3 id="filters-vs-middleware">Filters [vs] Middleware</h3>
   <h3 id="middleware">Middleware</h3>
 <p>Middleware pipeline is a superset of Filter pipeline, which contains the full-set of all middlewares added to the ApplicationBuilder in the application&#39;s startup code (<code>Program.cs</code>). Middleware pipeline execute for all requests. Middleware handles application-level functionality such as Logging, HTTPS redirection, Performance profiling, Exception handling, Static files, Authentication etc., by accessing low-level abstractions such as HttpContext.</p>
   <h3 id="filter">Filter</h3>
@@ -2443,6 +2417,10 @@ through ServiceProvider (using DI).</li>
         </li>
       
         <li class="toc-item">
+          <a href="#responseheaderactionfilter" class="toc-link">ResponseHeaderActionFilter</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#personscontroller" class="toc-link">PersonsController</a>
         </li>
       
@@ -2460,6 +2438,10 @@ through ServiceProvider (using DI).</li>
       
         <li class="toc-item">
           <a href="#short-circuiting-action-filters" class="toc-link">Short-Circuiting Action Filters</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#code-explanation-personcreateandeditpostactionfilter" class="toc-link">Code Explanation: PersonCreateAndEditPostActionFilter</a>
         </li>
       
         <li class="toc-item">
@@ -2496,6 +2478,10 @@ through ServiceProvider (using DI).</li>
       
         <li class="toc-item">
           <a href="#ialwaysrunresultfilter" class="toc-link">IAlwaysRunResultFilter</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#notes-3" class="toc-link">Notes</a>
         </li>
       
         <li class="toc-item">
@@ -2539,7 +2525,7 @@ through ServiceProvider (using DI).</li>
         </li>
       
         <li class="toc-item">
-          <a href="#notes-3" class="toc-link">Notes</a>
+          <a href="#notes-4" class="toc-link">Notes</a>
         </li>
       
         <li class="toc-item">
@@ -2548,6 +2534,10 @@ through ServiceProvider (using DI).</li>
       
         <li class="toc-item">
           <a href="#filter-attribute-classes-encapsulating-filter-metadata" class="toc-link">Filter Attribute Classes: Encapsulating Filter Metadata</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#ifilterfactory-interface" class="toc-link">IFilterFactory Interface</a>
         </li>
       
         <li class="toc-item">
@@ -2567,7 +2557,7 @@ through ServiceProvider (using DI).</li>
         </li>
       
         <li class="toc-item">
-          <a href="#notes-4" class="toc-link">Notes</a>
+          <a href="#notes-5" class="toc-link">Notes</a>
         </li>
       
         <li class="toc-item">

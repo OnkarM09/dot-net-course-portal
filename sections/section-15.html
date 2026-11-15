@@ -423,10 +423,12 @@
 if you break something.</li>
   <li>Improve Design: Guide you towards writing modular and loosely coupled code.</li>
   <li>Document Behavior: Tests serve as living documentation, illustrating how your code is
-intended to be used.
-xUnit
-xUnit is a popular open-source unit testing framework for .NET. It provides attributes and assertions
-to write and organize your tests easily. Some reasons to choose xUnit:</li>
+intended to be used.</li>
+</ul>
+
+<h2 id="xunit">xUnit</h2>
+<p>XUnit is a popular open-source unit testing framework for .NET. It provides attributes and assertions to write and organize your tests easily. Some reasons to choose xUnit:</p>
+<ul>
   <li>Extensibility: It&#39;s highly extensible, allowing you to create custom attributes and assertions.</li>
   <li>Community: It has a large and active community, offering support and resources.</li>
   <li>Integration: It seamlessly integrates with popular tools like Visual Studio, ReSharper, and
@@ -467,7 +469,8 @@ to understand and maintain.</li>
   <li>Testing Trivial Things: Don&#39;t waste time writing tests for trivial code that&#39;s unlikely to break
 (e.g., simple property getters/setters).</li>
 </ul>
-<p>Example Test Class (Conceptual)</p>
+
+<h3 id="example-test-class-conceptual">Example Test Class (Conceptual)</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -479,16 +482,14 @@ to understand and maintain.</li>
       </div>
       <pre><code class="language-csharp">public class CalculatorTests
 {
-[Fact] // Test attribute
-public void Add_ShouldReturnCorrectSum()
-{
-// Arrange
-var calculator = new Calculator();
-// Act
-var result = calculator.Add(2, 3);
-// Assert
-}
-}</code></pre>
+    [Fact] // Test attribute
+    public void Add_ShouldReturnCorrectSum()
+    {
+        // Arrange
+        var calculator = new Calculator();
+        // Act
+        var result = calculator.Add(2, 3);
+        // Assert</code></pre>
     </div>
   <p>Assert.Equal(5, result); // xUnit assertion</p>
 
@@ -500,15 +501,27 @@ var result = calculator.Add(2, 3);
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp"></code></pre>
+      <pre><code class="language-csharp">}
+}</code></pre>
     </div>
-  <p>XUnit Attributes</p>
+  
+<h2 id="xunit-attributes">xUnit Attributes</h2>
 <ul>
   <li>[Fact]: Marks a method as a test that should always pass.</li>
-  <li>[Theory]: Marks a method as a test that should be run with multiple data sets (using
-[InlineData], etc.).</li>
+  <li>[Theory]: Marks a method as a test that should be run with multiple data sets (using</li>
 </ul>
 
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">[InlineData], etc.).</code></pre>
+    </div>
+  
 <h2 id="xunit-assertions">xUnit Assertions</h2>
 <ul>
   <li>Assert.Equal, Assert.NotEqual, Assert.True, Assert.False, Assert.Throws, etc.</li>
@@ -531,7 +544,8 @@ specific input values.</li>
   <li>xUnit provides a rich set of assertions (e.g., Assert.Equal, Assert.True, Assert.Throws)
 to check various conditions.</li>
 </ul>
-<p>Code Example</p>
+
+<h2 id="code-example">Code Example</h2>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -544,21 +558,21 @@ to check various conditions.</li>
       <pre><code class="language-csharp">using Xunit;
 namespace CRUDTests
 {
-public class UnitTest1
-{
-[Fact] // Test attribute
-public void Test1()
-{
-// Arrange
-MyMath mm = new MyMath(); // Create an instance of MyMath
-int input1 = 10, input2 = 5;
-int expected = 15; // Define the expected result
-// Act
-int actual = mm.Add(input1, input2); // Call the method under test
-// Assert
-Assert.Equal(expected, actual); // Verify the result
-}
-}
+    public class UnitTest1
+    {
+        [Fact] // Test attribute
+        public void Test1()
+        {
+            // Arrange
+            MyMath mm = new MyMath(); // Create an instance of MyMath
+            int input1 = 10, input2 = 5;
+            int expected = 15; // Define the expected result
+            // Act
+            int actual = mm.Add(input1, input2); // Call the method under test
+            // Assert
+            Assert.Equal(expected, actual); // Verify the result
+        }
+    }
 }</code></pre>
     </div>
   
@@ -673,13 +687,13 @@ Paste the following JSON data:</li>
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;PersonName&quot;: &quot;John Doe&quot;,
-&quot;Email&quot;: &quot;john.doe@example.com&quot;,
-&quot;DateOfBirth&quot;: &quot;1990-01-01&quot;,
-&quot;Gender&quot;: &quot;Male&quot;,
-&quot;CountryID&quot;: &quot;c366d10d-622e-402c-a35e-2e02662f0049&quot;,
-&quot;Address&quot;: &quot;123 Main Street&quot;,
-&quot;ReceiveNewsLetters&quot;: true
+  &quot;PersonName&quot;: &quot;John Doe&quot;,
+  &quot;Email&quot;: &quot;john.doe@example.com&quot;,
+  &quot;DateOfBirth&quot;: &quot;1990-01-01&quot;,
+  &quot;Gender&quot;: &quot;Male&quot;,
+  &quot;CountryID&quot;: &quot;c366d10d-622e-402c-a35e-2e02662f0049&quot;,
+  &quot;Address&quot;: &quot;123 Main Street&quot;,
+  &quot;ReceiveNewsLetters&quot;: true
 }</code></pre>
     </div>
   <ol>
@@ -688,7 +702,9 @@ Paste the following JSON data:</li>
 <p>By following these guidelines, you&#39;ll be well-equipped to build robust and maintainable applications that can efficiently handle CRUD operations and manage complex business logic. Please let me know if you have any other questions.</p>
 
 <h2 id="unit-testing-1">Unit Testing</h2>
-<p>Unit testing is a software development practice where you write tests to verify the behavior of individual units or components of your application in isolation. In ASP.NET Core MVC, these units are often your service classes, which encapsulate the core business logic related to data manipulation and other operations. Why Unit Test CRUD Operations and Business Logic?</p>
+<p>Unit testing is a software development practice where you write tests to verify the behavior of individual units or components of your application in isolation. In ASP.NET Core MVC, these units are often your service classes, which encapsulate the core business logic related to data manipulation and other operations.</p>
+
+<h2 id="why-unit-test-crud-operations-and-business-logic">Why Unit Test CRUD Operations and Business Logic?</h2>
 <ul>
   <li>Find Errors Early: Unit tests help you catch bugs and logical errors early in the development
 cycle before they cause problems in your application.</li>
@@ -711,7 +727,7 @@ behave under different scenarios.</li>
 process.</li>
 </ul>
 
-<h2 id="code-example">Code Example</h2>
+<h2 id="code-example-1">Code Example</h2>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -724,45 +740,34 @@ process.</li>
       <pre><code class="language-csharp">// CountriesServiceTest.cs
 public class CountriesServiceTest
 {
-// ... (Constructor and setup) ...
-#region AddCountry
-// ... (Other test cases) ...
-[Fact]
-public void AddCountry_ProperCountryDetails()
-{
-// Arrange
-CountryAddRequest? request = new CountryAddRequest() { CountryName = &quot;Japan&quot; };
-// Act
-CountryResponse response = _countriesService.AddCountry(request);
-List&lt;CountryResponse&gt; countries_from_GetAllCountries = _countriesService.GetAllCountries();
-// Assert
-Assert.True(response.CountryID != Guid.Empty);
-Assert.Contains(response, countries_from_GetAllCountries);
-}
-#endregion
-// ... (Tests for GetAllCountries and GetCountryByCountryID) ...
-}</code></pre>
+    // ... (Constructor and setup) ...
+    #region AddCountry
+    // ... (Other test cases) ...
+    [Fact]
+    public void AddCountry_ProperCountryDetails()
+    {
+        // Arrange
+        CountryAddRequest? request = new CountryAddRequest() { CountryName = &quot;Japan&quot; };
+        // Act
+        CountryResponse response = _countriesService.AddCountry(request);
+        List&lt;CountryResponse&gt; countries_from_GetAllCountries = _countriesService.GetAllCountries();
+        // Assert
+        Assert.True(response.CountryID != Guid.Empty);
+        Assert.Contains(response, countries_from_GetAllCountries);
+    }
+    #endregion
+    // ... (Tests for GetAllCountries and GetCountryByCountryID) ...
+    }</code></pre>
     </div>
-  <p>Explanation of the Test Case AddCountry_ProperCountryDetails</p>
+  
+<h2 id="explanation-of-the-test-case-addcountry_propercountrydetails">Explanation of the Test Case AddCountry_ProperCountryDetails</h2>
 <ul>
   <li>1. Arrange: A valid CountryAddRequest object with the country name &quot;Japan&quot; is created.</li>
   <li>2. Act: The AddCountry method of the CountriesService is called with the request object. The
 GetAllCountries method is also called to get the updated list of countries.</li>
   <li>3. Assert:</li>
-  <li>It checks if the CountryID in the response is not an empty GUID, indicating that a</li>
-</ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">new country was added successfully.</code></pre>
-    </div>
-  <ul>
+  <li>It checks if the CountryID in the response is not an empty GUID, indicating that a
+new country was added successfully.</li>
   <li>It verifies that the newly added country (response) is included in the list returned by
 GetAllCountries.</li>
 </ul>
@@ -797,7 +802,7 @@ dependencies).</li>
   <li>Assert: Verify the outcome against expected results using assertions.</li>
 </ol>
 
-<h2 id="xunit-attributes">xUnit Attributes</h2>
+<h2 id="xunit-attributes-1">xUnit Attributes</h2>
 <ul>
   <li>[Fact]: Marks a method as a simple test case.</li>
   <li>[Theory]: Marks a method for data-driven testing (multiple inputs).</li>
@@ -864,11 +869,13 @@ and preventing regressions.</li>
 <section class="cheatsheet-section" aria-labelledby="cheat-sheet-quick-reference">
   <h2 id="cheat-sheet-quick-reference">Cheat Sheet &amp; Quick Reference</h2>
   <p>Essential syntax reference matrices, core definitions, and key takeaways extracted from the companion Cheat Sheet.</p>
+  <h3 id="introduction-to-xunit">Introduction to xUnit</h3>
+<p>XUnit is the free, open source unit testing tool for .NET Framework.</p>
 <ul>
   <li>Easy and extensible.</li>
   <li>Best to use with a mocking framework called &quot;Moq&quot;.</li>
 </ul>
-<p>Add Country - xUnit Test</p>
+  <h3 id="add-country-xunit-test">Add Country - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -880,15 +887,15 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public CountryResponse AddCountry(CountryAddRequest? countryAddRequest)
 {
-//Check if &quot;countryAddRequest&quot; is not null.
-//Validate all properties of &quot;countryAddRequest&quot;
-//Convert &quot;countryAddRequest&quot; from &quot;CountryAddRequest&quot; type to &quot;Country&quot;.
-//Generate a new CountryID
-//Then add it into List&lt;Country&gt;
-//Return CountryResponse object with generated CountryID
+  //Check if &quot;countryAddRequest&quot; is not null.
+  //Validate all properties of &quot;countryAddRequest&quot;
+  //Convert &quot;countryAddRequest&quot; from &quot;CountryAddRequest&quot; type to &quot;Country&quot;.
+  //Generate a new CountryID
+  //Then add it into List&lt;Country&gt;
+  //Return CountryResponse object with generated CountryID
 }</code></pre>
     </div>
-  <p>Get All Countries - xUnit Test</p>
+    <h3 id="get-all-countries-xunit-test">Get All Countries - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -900,11 +907,11 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public List&lt;CountryResponse&gt; GetAllCountries()
 {
-//Convert all countries from &quot;Country&quot; type to &quot;CountryResponse&quot; type.
-//Return all CountryResponse objects
+  //Convert all countries from &quot;Country&quot; type to &quot;CountryResponse&quot; type.
+  //Return all CountryResponse objects
 }</code></pre>
     </div>
-  <p>Get Country by Country ID - xUnit Test</p>
+    <h3 id="get-country-by-country-id-xunit-test">Get Country by Country ID - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -916,13 +923,13 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public CountryResponse? GetCountryByCountryID(Guid? countryID)
 {
-//Check if &quot;countryID&quot; is not null.
-//Get matching country from List&lt;Country&gt; based countryID.
-//Convert matching country object from &quot;Country&quot; to &quot;CountryResponse&quot; type.
-//Return CountryResponse object
+  //Check if &quot;countryID&quot; is not null.
+  //Get matching country from List&lt;Country&gt; based countryID.
+  //Convert matching country object from &quot;Country&quot; to &quot;CountryResponse&quot; type.
+  //Return CountryResponse object
 }</code></pre>
     </div>
-  <p>Add Person - xUnit Test</p>
+    <h3 id="add-person-xunit-test">Add Person - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -934,15 +941,15 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public PersonResponse AddPerson(PersonAddRequest? personAddRequest)
 {
-//Check if &quot;personAddRequest&quot; is not null.
-//Validate all properties of &quot;personAddRequest&quot;.
-//Convert &quot;personAddRequest&quot; from &quot;PersonAddRequest&quot; type to &quot;Person&quot;.
-//Generate a new PersonID.
-//Then add it into List&lt;Person&gt;.
-//Return PersonResponse object with generated PersonID.
-}</code></pre>
+  //Check if &quot;personAddRequest&quot; is not null.
+  //Validate all properties of &quot;personAddRequest&quot;.
+  //Convert &quot;personAddRequest&quot; from &quot;PersonAddRequest&quot; type to &quot;Person&quot;.
+  //Generate a new PersonID.
+  //Then add it into List&lt;Person&gt;.
+  //Return PersonResponse object with generated PersonID.
+  }</code></pre>
     </div>
-  <p>Get Person by Person ID - xUnit Test</p>
+    <h3 id="get-person-by-person-id-xunit-test">Get Person by Person ID - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -954,13 +961,13 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public PersonResponse GetPersonByPersonID(Guid? personID)
 {
-//Check if &quot;personID&quot; is not null.
-//Get matching person from List&lt;Person&gt; based personID.
-//Convert matching person object from &quot;Person&quot; to &quot;PersonResponse&quot; type.
-//Return PersonResponse object
+  //Check if &quot;personID&quot; is not null.
+  //Get matching person from List&lt;Person&gt; based personID.
+  //Convert matching person object from &quot;Person&quot; to &quot;PersonResponse&quot; type.
+  //Return PersonResponse object
 }</code></pre>
     </div>
-  <p>Get All Persons - xUnit Test</p>
+    <h3 id="get-all-persons-xunit-test">Get All Persons - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -972,11 +979,11 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public List&lt;PersonResponse&gt; GetAllPersons()
 {
-//Convert all persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
-//Return all PersonResponse objects
+  //Convert all persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
+  //Return all PersonResponse objects
 }</code></pre>
     </div>
-  <p>Get Filtered Persons - xUnit Test</p>
+    <h3 id="get-filtered-persons-xunit-test">Get Filtered Persons - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -988,13 +995,13 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public List&lt;PersonResponse&gt; GetFilteredPersons(string searchBy, string? searchString)
 {
-//Check if &quot;searchBy&quot; is not null.
-//Get matching persons from List&lt;Person&gt; based on given searchBy and searchString.
-//Convert the matching persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
-//Return all matching PersonResponse objects
+  //Check if &quot;searchBy&quot; is not null.
+  //Get matching persons from List&lt;Person&gt; based on given searchBy and searchString.
+  //Convert the matching persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
+  //Return all matching PersonResponse objects
 }</code></pre>
     </div>
-  <p>Get Sorted Persons - xUnit Test</p>
+    <h3 id="get-sorted-persons-xunit-test">Get Sorted Persons - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1007,13 +1014,13 @@ and preventing regressions.</li>
       <pre><code class="language-csharp">public List&lt;PersonResponse&gt; GetSortedPersons(List&lt;PersonResponse&gt; allPersons,
 string sortBy, SortOrderEnum sortOrder)
 {
-//Check if &quot;sortBy&quot; is not null.
-//Get sorted persons from &quot;allPersons&quot; based on given &quot;sortBy&quot; and &quot;sortOrder&quot;.
-//Convert the sorted persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
-//Return all sorted PersonResponse objects
+  //Check if &quot;sortBy&quot; is not null.
+  //Get sorted persons from &quot;allPersons&quot; based on given &quot;sortBy&quot; and &quot;sortOrder&quot;.
+  //Convert the sorted persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
+  //Return all sorted PersonResponse objects
 }</code></pre>
     </div>
-  <p>Update Person - xUnit Test</p>
+    <h3 id="update-person-xunit-test">Update Person - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1025,16 +1032,16 @@ string sortBy, SortOrderEnum sortOrder)
       </div>
       <pre><code class="language-csharp">public PersonResponse UpdatePerson(PersonUpdateRequest? personUpdateRequest)
 {
-//Check if &quot;personUpdateRequest&quot; is not null.
-//Validate all properties of &quot;personUpdateRequest&quot;
-//Get the matching &quot;Person&quot; object from List&lt;Person&gt; based on PersonID.
-//Check if matching &quot;Person&quot; object is not null
-//Update all details from &quot;PersonUpdateRequest&quot; object to &quot;Person&quot; object
-//Convert the person object from &quot;Person&quot; to &quot;PersonResponse&quot; type
-//Return PersonResponse object with updated details
+  //Check if &quot;personUpdateRequest&quot; is not null.
+  //Validate all properties of &quot;personUpdateRequest&quot;
+  //Get the matching &quot;Person&quot; object from List&lt;Person&gt; based on PersonID.
+  //Check if matching &quot;Person&quot; object is not null
+  //Update all details from &quot;PersonUpdateRequest&quot; object to &quot;Person&quot; object
+  //Convert the person object from &quot;Person&quot; to &quot;PersonResponse&quot; type
+  //Return PersonResponse object with updated details
 }</code></pre>
     </div>
-  <p>Delete Person - xUnit Test</p>
+    <h3 id="delete-person-xunit-test">Delete Person - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1046,11 +1053,11 @@ string sortBy, SortOrderEnum sortOrder)
       </div>
       <pre><code class="language-csharp">public bool DeletePerson(Guid? personID)
 {
-//Check if &quot;personID&quot; is not null.
-//Get the matching &quot;Person&quot; object from List&lt;Person&gt; based on PersonID.
-//Check if matching &quot;Person&quot; object is not null
-//Delete the matching &quot;Person&quot; object from List&lt;Person&gt;
-//Return Boolean value indicating whether person object was deleted or not
+  //Check if &quot;personID&quot; is not null.
+  //Get the matching &quot;Person&quot; object from List&lt;Person&gt; based on PersonID.
+  //Check if matching &quot;Person&quot; object is not null
+  //Delete the matching &quot;Person&quot; object from List&lt;Person&gt;
+  //Return Boolean value indicating whether person object was deleted or not
 }</code></pre>
     </div>
   </section>
@@ -1102,6 +1109,10 @@ string sortBy, SortOrderEnum sortOrder)
         </li>
       
         <li class="toc-item">
+          <a href="#xunit" class="toc-link">xUnit</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#best-practices-for-unit-testing" class="toc-link toc-sub">Best Practices for Unit Testing</a>
         </li>
       
@@ -1110,11 +1121,23 @@ string sortBy, SortOrderEnum sortOrder)
         </li>
       
         <li class="toc-item">
+          <a href="#example-test-class-conceptual" class="toc-link toc-sub">Example Test Class (Conceptual)</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#xunit-attributes" class="toc-link">xUnit Attributes</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#xunit-assertions" class="toc-link">xUnit Assertions</a>
         </li>
       
         <li class="toc-item">
           <a href="#unit-testing" class="toc-link">Unit Testing</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#code-example" class="toc-link">Code Example</a>
         </li>
       
         <li class="toc-item">
@@ -1154,11 +1177,19 @@ string sortBy, SortOrderEnum sortOrder)
         </li>
       
         <li class="toc-item">
+          <a href="#why-unit-test-crud-operations-and-business-logic" class="toc-link">Why Unit Test CRUD Operations and Business Logic?</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#key-principles" class="toc-link">Key Principles</a>
         </li>
       
         <li class="toc-item">
-          <a href="#code-example" class="toc-link">Code Example</a>
+          <a href="#code-example-1" class="toc-link">Code Example</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#explanation-of-the-test-case-addcountry_propercountrydetails" class="toc-link">Explanation of the Test Case AddCountry_ProperCountryDetails</a>
         </li>
       
         <li class="toc-item">
@@ -1178,7 +1209,7 @@ string sortBy, SortOrderEnum sortOrder)
         </li>
       
         <li class="toc-item">
-          <a href="#xunit-attributes" class="toc-link">xUnit Attributes</a>
+          <a href="#xunit-attributes-1" class="toc-link">xUnit Attributes</a>
         </li>
       
         <li class="toc-item">

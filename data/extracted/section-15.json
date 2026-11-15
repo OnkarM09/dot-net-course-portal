@@ -281,12 +281,26 @@
           "page": 1,
           "lines": [
             "• Document Behavior: Tests serve as living documentation, illustrating how your code is",
-            "intended to be used.",
-            "xUnit",
+            "intended to be used."
+          ],
+          "text": "• Document Behavior: Tests serve as living documentation, illustrating how your code is\nintended to be used."
+        },
+        {
+          "type": "heading",
+          "page": 1,
+          "lines": [
+            "xUnit"
+          ],
+          "text": "xUnit"
+        },
+        {
+          "type": "prose",
+          "page": 1,
+          "lines": [
             "xUnit is a popular open-source unit testing framework for .NET. It provides attributes and assertions",
             "to write and organize your tests easily. Some reasons to choose xUnit:"
           ],
-          "text": "• Document Behavior: Tests serve as living documentation, illustrating how your code is\nintended to be used.\nxUnit\nxUnit is a popular open-source unit testing framework for .NET. It provides attributes and assertions\nto write and organize your tests easily. Some reasons to choose xUnit:"
+          "text": "xUnit is a popular open-source unit testing framework for .NET. It provides attributes and assertions to write and organize your tests easily. Some reasons to choose xUnit:"
         },
         {
           "type": "list_item",
@@ -690,7 +704,7 @@
           "text": "• Testing Trivial Things: Don't waste time writing tests for trivial code that's unlikely to break\n(e.g., simple property getters/setters)."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "Example Test Class (Conceptual)"
@@ -703,16 +717,16 @@
           "lines": [
             "public class CalculatorTests",
             "{",
-            "[Fact] // Test attribute",
-            "public void Add_ShouldReturnCorrectSum()",
-            "{",
-            "// Arrange",
-            "var calculator = new Calculator();",
-            "// Act",
-            "var result = calculator.Add(2, 3);",
-            "// Assert"
+            "    [Fact] // Test attribute",
+            "    public void Add_ShouldReturnCorrectSum()",
+            "    {",
+            "        // Arrange",
+            "        var calculator = new Calculator();",
+            "        // Act",
+            "        var result = calculator.Add(2, 3);",
+            "        // Assert"
           ],
-          "text": "public class CalculatorTests\n{\n[Fact] // Test attribute\npublic void Add_ShouldReturnCorrectSum()\n{\n// Arrange\nvar calculator = new Calculator();\n// Act\nvar result = calculator.Add(2, 3);\n// Assert"
+          "text": "public class CalculatorTests\n{\n    [Fact] // Test attribute\n    public void Add_ShouldReturnCorrectSum()\n    {\n        // Arrange\n        var calculator = new Calculator();\n        // Act\n        var result = calculator.Add(2, 3);\n        // Assert"
         }
       ],
       "char_count_raw": 1384,
@@ -877,13 +891,13 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "}",
+            "    }",
             "}"
           ],
-          "text": "}\n}"
+          "text": "    }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
             "xUnit Attributes"
@@ -902,10 +916,17 @@
           "type": "list_item",
           "page": 3,
           "lines": [
-            "• [Theory]: Marks a method as a test that should be run with multiple data sets (using",
+            "• [Theory]: Marks a method as a test that should be run with multiple data sets (using"
+          ],
+          "text": "• [Theory]: Marks a method as a test that should be run with multiple data sets (using"
+        },
+        {
+          "type": "code",
+          "page": 3,
+          "lines": [
             "[InlineData], etc.)."
           ],
-          "text": "• [Theory]: Marks a method as a test that should be run with multiple data sets (using\n[InlineData], etc.)."
+          "text": "[InlineData], etc.)."
         },
         {
           "type": "heading",
@@ -1217,7 +1238,7 @@
           "text": "o xUnit provides a rich set of assertions (e.g., Assert.Equal, Assert.True, Assert.Throws)\nto check various conditions."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "Code Example"
@@ -1231,24 +1252,24 @@
             "using Xunit;",
             "namespace CRUDTests",
             "{",
-            "public class UnitTest1",
-            "{",
-            "[Fact] // Test attribute",
-            "public void Test1()",
-            "{",
-            "// Arrange",
-            "MyMath mm = new MyMath(); // Create an instance of MyMath",
-            "int input1 = 10, input2 = 5;",
-            "int expected = 15; // Define the expected result",
-            "// Act",
-            "int actual = mm.Add(input1, input2); // Call the method under test",
-            "// Assert",
-            "Assert.Equal(expected, actual); // Verify the result",
-            "}",
-            "}",
+            "    public class UnitTest1",
+            "    {",
+            "        [Fact] // Test attribute",
+            "        public void Test1()",
+            "        {",
+            "            // Arrange",
+            "            MyMath mm = new MyMath(); // Create an instance of MyMath",
+            "            int input1 = 10, input2 = 5;",
+            "            int expected = 15; // Define the expected result",
+            "            // Act",
+            "            int actual = mm.Add(input1, input2); // Call the method under test",
+            "            // Assert",
+            "            Assert.Equal(expected, actual); // Verify the result",
+            "        }",
+            "    }",
             "}"
           ],
-          "text": "using Xunit;\nnamespace CRUDTests\n{\npublic class UnitTest1\n{\n[Fact] // Test attribute\npublic void Test1()\n{\n// Arrange\nMyMath mm = new MyMath(); // Create an instance of MyMath\nint input1 = 10, input2 = 5;\nint expected = 15; // Define the expected result\n// Act\nint actual = mm.Add(input1, input2); // Call the method under test\n// Assert\nAssert.Equal(expected, actual); // Verify the result\n}\n}\n}"
+          "text": "using Xunit;\nnamespace CRUDTests\n{\n    public class UnitTest1\n    {\n        [Fact] // Test attribute\n        public void Test1()\n        {\n            // Arrange\n            MyMath mm = new MyMath(); // Create an instance of MyMath\n            int input1 = 10, input2 = 5;\n            int expected = 15; // Define the expected result\n            // Act\n            int actual = mm.Add(input1, input2); // Call the method under test\n            // Assert\n            Assert.Equal(expected, actual); // Verify the result\n        }\n    }\n}"
         }
       ],
       "char_count_raw": 676,
@@ -2334,16 +2355,16 @@
           "page": 7,
           "lines": [
             "{",
-            "\"PersonName\": \"John Doe\",",
-            "\"Email\": \"john.doe@example.com\",",
-            "\"DateOfBirth\": \"1990-01-01\",",
-            "\"Gender\": \"Male\",",
-            "\"CountryID\": \"c366d10d-622e-402c-a35e-2e02662f0049\",",
-            "\"Address\": \"123 Main Street\",",
-            "\"ReceiveNewsLetters\": true",
+            "  \"PersonName\": \"John Doe\",",
+            "  \"Email\": \"john.doe@example.com\",",
+            "  \"DateOfBirth\": \"1990-01-01\",",
+            "  \"Gender\": \"Male\",",
+            "  \"CountryID\": \"c366d10d-622e-402c-a35e-2e02662f0049\",",
+            "  \"Address\": \"123 Main Street\",",
+            "  \"ReceiveNewsLetters\": true",
             "}"
           ],
-          "text": "{\n\"PersonName\": \"John Doe\",\n\"Email\": \"john.doe@example.com\",\n\"DateOfBirth\": \"1990-01-01\",\n\"Gender\": \"Male\",\n\"CountryID\": \"c366d10d-622e-402c-a35e-2e02662f0049\",\n\"Address\": \"123 Main Street\",\n\"ReceiveNewsLetters\": true\n}"
+          "text": "{\n  \"PersonName\": \"John Doe\",\n  \"Email\": \"john.doe@example.com\",\n  \"DateOfBirth\": \"1990-01-01\",\n  \"Gender\": \"Male\",\n  \"CountryID\": \"c366d10d-622e-402c-a35e-2e02662f0049\",\n  \"Address\": \"123 Main Street\",\n  \"ReceiveNewsLetters\": true\n}"
         },
         {
           "type": "list_item",
@@ -2578,10 +2599,17 @@
             "Unit testing is a software development practice where you write tests to verify the behavior of",
             "individual units or components of your application in isolation. In ASP.NET Core MVC, these units are",
             "often your service classes, which encapsulate the core business logic related to data manipulation",
-            "and other operations.",
+            "and other operations."
+          ],
+          "text": "Unit testing is a software development practice where you write tests to verify the behavior of individual units or components of your application in isolation. In ASP.NET Core MVC, these units are often your service classes, which encapsulate the core business logic related to data manipulation and other operations."
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
             "Why Unit Test CRUD Operations and Business Logic?"
           ],
-          "text": "Unit testing is a software development practice where you write tests to verify the behavior of individual units or components of your application in isolation. In ASP.NET Core MVC, these units are often your service classes, which encapsulate the core business logic related to data manipulation and other operations. Why Unit Test CRUD Operations and Business Logic?"
+          "text": "Why Unit Test CRUD Operations and Business Logic?"
         },
         {
           "type": "list_item",
@@ -2863,29 +2891,29 @@
           "lines": [
             "public class CountriesServiceTest",
             "{",
-            "// ... (Constructor and setup) ...",
-            "#region AddCountry",
-            "// ... (Other test cases) ...",
-            "[Fact]",
-            "public void AddCountry_ProperCountryDetails()",
-            "{",
-            "// Arrange",
-            "CountryAddRequest? request = new CountryAddRequest() { CountryName = \"Japan\" };",
-            "// Act",
-            "CountryResponse response = _countriesService.AddCountry(request);",
-            "List<CountryResponse> countries_from_GetAllCountries = _countriesService.GetAllCountries();",
-            "// Assert",
-            "Assert.True(response.CountryID != Guid.Empty);",
-            "Assert.Contains(response, countries_from_GetAllCountries);",
-            "}",
-            "#endregion",
-            "// ... (Tests for GetAllCountries and GetCountryByCountryID) ...",
-            "}"
+            "    // ... (Constructor and setup) ...",
+            "    #region AddCountry",
+            "    // ... (Other test cases) ...",
+            "    [Fact]",
+            "    public void AddCountry_ProperCountryDetails()",
+            "    {",
+            "        // Arrange",
+            "        CountryAddRequest? request = new CountryAddRequest() { CountryName = \"Japan\" };",
+            "        // Act",
+            "        CountryResponse response = _countriesService.AddCountry(request);",
+            "        List<CountryResponse> countries_from_GetAllCountries = _countriesService.GetAllCountries();",
+            "        // Assert",
+            "        Assert.True(response.CountryID != Guid.Empty);",
+            "        Assert.Contains(response, countries_from_GetAllCountries);",
+            "    }",
+            "    #endregion",
+            "    // ... (Tests for GetAllCountries and GetCountryByCountryID) ...",
+            "    }"
           ],
-          "text": "public class CountriesServiceTest\n{\n// ... (Constructor and setup) ...\n#region AddCountry\n// ... (Other test cases) ...\n[Fact]\npublic void AddCountry_ProperCountryDetails()\n{\n// Arrange\nCountryAddRequest? request = new CountryAddRequest() { CountryName = \"Japan\" };\n// Act\nCountryResponse response = _countriesService.AddCountry(request);\nList<CountryResponse> countries_from_GetAllCountries = _countriesService.GetAllCountries();\n// Assert\nAssert.True(response.CountryID != Guid.Empty);\nAssert.Contains(response, countries_from_GetAllCountries);\n}\n#endregion\n// ... (Tests for GetAllCountries and GetCountryByCountryID) ...\n}"
+          "text": "public class CountriesServiceTest\n{\n    // ... (Constructor and setup) ...\n    #region AddCountry\n    // ... (Other test cases) ...\n    [Fact]\n    public void AddCountry_ProperCountryDetails()\n    {\n        // Arrange\n        CountryAddRequest? request = new CountryAddRequest() { CountryName = \"Japan\" };\n        // Act\n        CountryResponse response = _countriesService.AddCountry(request);\n        List<CountryResponse> countries_from_GetAllCountries = _countriesService.GetAllCountries();\n        // Assert\n        Assert.True(response.CountryID != Guid.Empty);\n        Assert.Contains(response, countries_from_GetAllCountries);\n    }\n    #endregion\n    // ... (Tests for GetAllCountries and GetCountryByCountryID) ...\n    }"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "Explanation of the Test Case AddCountry_ProperCountryDetails"
@@ -3121,17 +3149,10 @@
           "type": "list_item",
           "page": 10,
           "lines": [
-            "o It checks if the CountryID in the response is not an empty GUID, indicating that a"
-          ],
-          "text": "o It checks if the CountryID in the response is not an empty GUID, indicating that a"
-        },
-        {
-          "type": "code",
-          "page": 10,
-          "lines": [
+            "o It checks if the CountryID in the response is not an empty GUID, indicating that a",
             "new country was added successfully."
           ],
-          "text": "new country was added successfully."
+          "text": "o It checks if the CountryID in the response is not an empty GUID, indicating that a\nnew country was added successfully."
         },
         {
           "type": "list_item",

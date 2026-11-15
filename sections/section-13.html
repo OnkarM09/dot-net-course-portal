@@ -484,11 +484,11 @@ configure different settings or middleware.</li>
       </div>
       <pre><code class="language-csharp">if (app.Environment.IsDevelopment())
 {
-app.UseDeveloperExceptionPage(); // Use a detailed error page in development
+    app.UseDeveloperExceptionPage(); // Use a detailed error page in development
 }
 else
 {
-app.UseExceptionHandler(&quot;/Error&quot;); // Use a generic error page in production
+    app.UseExceptionHandler(&quot;/Error&quot;); // Use a generic error page in production
 }</code></pre>
     </div>
   <ul>
@@ -515,7 +515,8 @@ verbose logging in development).</li>
   <li>Feature Flags: Use environment variables or configuration values to toggle features on or off
 depending on the environment.</li>
 </ul>
-<p>Example (<code>Program.cs</code>)</p>
+
+<h3 id="example-programcs">Example (Program.cs)</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -529,15 +530,15 @@ depending on the environment.</li>
 var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
-// Development-specific configuration
+    // Development-specific configuration
 }
 else if (app.Environment.IsStaging())
 {
-// Staging-specific configuration
+    // Staging-specific configuration
 }
 else // Production
 {
-// Production-specific configuration
+    // Production-specific configuration
 }
 // ... Rest of your application setup ...</code></pre>
     </div>
@@ -569,22 +570,24 @@ process and optimal behavior in each environment.</li>
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;iisSettings&quot;: { ... }, ) // Settings for IIS Express (if used
-&quot;profiles&quot;: {
-&quot;IIS Express&quot;: { ... }, // Configuration for IIS Express profile
-&quot;YourProjectName&quot;: { // Configuration for running the project directly
-&quot;commandName&quot;: &quot;Project&quot;,
-&quot;dotnetRunMessages&quot;: &quot;true&quot;,
-&quot;launchBrowser&quot;: true,
-&quot;applicationUrl&quot;: &quot;https://localhost:7272;http://localhost:5248&quot;, // URLs to launch
-&quot;environmentVariables&quot;: {
-&quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot; // Setting the environment
-}
-}
-}
+  &quot;iisSettings&quot;: { ... }, // Settings for IIS Express (if used)
+  &quot;profiles&quot;: {
+    &quot;IIS Express&quot;: { ... }, // Configuration for IIS Express profile
+    &quot;YourProjectName&quot;: { // Configuration for running the project directly
+      &quot;commandName&quot;: &quot;Project&quot;,
+      &quot;dotnetRunMessages&quot;: &quot;true&quot;,
+      &quot;launchBrowser&quot;: true,
+      &quot;applicationUrl&quot;: &quot;https://localhost:7272;http://localhost:5248&quot;, // URLs to launch
+      &quot;environmentVariables&quot;: {
+        &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot; // Setting the environment
+      }
+    }
+  }
 }</code></pre>
     </div>
-  <p>Setting the ASPNETCORE_ENVIRONMENT Variable Within the environmentVariables section of the desired profile (e.g., &quot;YourProjectName&quot;), you can set the ASPNETCORE_ENVIRONMENT variable to one of the standard values:</p>
+  
+<h2 id="setting-the-aspnetcore_environment-variable">Setting the ASPNETCORE_ENVIRONMENT Variable</h2>
+<p>Within the environmentVariables section of the desired profile (e.g., &quot;YourProjectName&quot;), you can set the ASPNETCORE_ENVIRONMENT variable to one of the standard values:</p>
 <ul>
   <li>Development: For local development and debugging.</li>
   <li>Staging: For pre-production testing.</li>
@@ -603,10 +606,12 @@ process and optimal behavior in each environment.</li>
         </button>
       </div>
       <pre><code class="language-csharp">&quot;environmentVariables&quot;: {
-&quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;
+  &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;
 }</code></pre>
     </div>
-  <p>How It Works When you launch your application from Visual Studio using a specific profile, the environmentVariables settings are applied to the running process. This ensures that your application reads the correct value for ASPNETCORE_ENVIRONMENT, which in turn influences which configuration settings are loaded (from <code>appsettings.json</code>, appsettings.Development.json, etc.) and which middleware pipelines are used.</p>
+  
+<h2 id="how-it-works">How It Works</h2>
+<p>When you launch your application from Visual Studio using a specific profile, the environmentVariables settings are applied to the running process. This ensures that your application reads the correct value for ASPNETCORE_ENVIRONMENT, which in turn influences which configuration settings are loaded (from <code>appsettings.json</code>, appsettings.Development.json, etc.) and which middleware pipelines are used.</p>
 
 <h2 id="important-considerations">Important Considerations</h2>
 <ul>
@@ -666,17 +671,17 @@ Production, or a custom name).</li>
       <pre><code class="language-csharp">// HomeController.cs
 public class HomeController : Controller
 {
-private readonly IWebHostEnvironment _webHostEnvironment; // Injected
-public HomeController(IWebHostEnvironment webHostEnvironment)
-{
-_webHostEnvironment = webHostEnvironment;
-}
-[Route(&quot;/&quot;)]
-public IActionResult Index()
-{
-ViewBag.CurrentEnviornment = _webHostEnvironment.EnvironmentName;
-return View();
-}
+    private readonly IWebHostEnvironment _webHostEnvironment; // Injected
+    public HomeController(IWebHostEnvironment webHostEnvironment)
+    {
+        _webHostEnvironment = webHostEnvironment;
+    }
+    [Route(&quot;/&quot;)]
+    public IActionResult Index()
+    {
+        ViewBag.CurrentEnviornment = _webHostEnvironment.EnvironmentName;
+        return View();
+    }
 }</code></pre>
     </div>
   <p>In this code, the IWebHostEnvironment is injected into the HomeController. The current environment name (_webHostEnvironment.EnvironmentName) is then assigned to ViewBag.CurrentEnvironment and sent to the view to display.</p>
@@ -695,23 +700,10 @@ return View();
 if (app.Environment.IsDevelopment() || app.Environment.IsStaging() ||
 app.Environment.IsEnvironment(&quot;Beta&quot;))
 {
-app.UseDeveloperExceptionPage();
+    app.UseDeveloperExceptionPage();
 }</code></pre>
     </div>
-  <p>In this code snippet, the Developer Exception Page is only enabled if the environment is Development, Staging, or a custom environment named &quot;Beta&quot;. You can use</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">app.Environment.IsDevelopment() etc. because they are just shorthands for
-app.Environment.EnvironmentName == &quot;Development&quot;. This can be helpful in scenarios where you</code></pre>
-    </div>
-  <p>Want to include staging in your development processes.</p>
+  <p>In this code snippet, the Developer Exception Page is only enabled if the environment is Development, Staging, or a custom environment named &quot;Beta&quot;. You can use app.Environment.IsDevelopment() etc. because they are just shorthands for app.Environment.EnvironmentName == &quot;Development&quot;. This can be helpful in scenarios where you want to include staging in your development processes.</p>
 
 <h2 id="notes-1">Notes</h2>
 <ul>
@@ -726,7 +718,9 @@ sensitive details.</li>
   <li>Custom Error Pages: For production, use app.UseExceptionHandler to create custom error
 pages that provide a user-friendly message without revealing internal information.</li>
 </ul>
-<p>&lt;environment&gt; Tag Helper The &lt;environment&gt; tag helper is a versatile tool that allows you to include or exclude specific content in your views depending on the current environment your ASP.NET Core application is running in. This is particularly useful for scenarios where you want to:</p>
+
+<h2 id="environment-tag-helper">&lt;environment&gt; Tag Helper</h2>
+<p>The &lt;environment&gt; tag helper is a versatile tool that allows you to include or exclude specific content in your views depending on the current environment your ASP.NET Core application is running in. This is particularly useful for scenarios where you want to:</p>
 <ul>
   <li>Include Development Resources: Load unminified CSS or JavaScript files during
 development to facilitate debugging and testing.</li>
@@ -737,8 +731,43 @@ based on the environment.</li>
 </ul>
 
 <h2 id="syntax">Syntax</h2>
-<p>&lt;environment include=&quot;Environment1,Environment2,...&quot;&gt; Content to render if the environment matches any of the included environments &lt;/environment&gt; &lt;environment exclude=&quot;Environment1,Environment2,...&quot;&gt; Content to render if the environment does NOT match any of the excluded environments &lt;/environment&gt;</p>
-<ul>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">&lt;environment include=&quot;Environment1,Environment2,...&quot;&gt;</code></pre>
+    </div>
+  <p>Content to render if the environment matches any of the included environments</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;/environment&gt;
+&lt;environment exclude=&quot;Environment1,Environment2,...&quot;&gt;</code></pre>
+    </div>
+  <p>Content to render if the environment does NOT match any of the excluded environments</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;/environment&gt;</code></pre>
+    </div>
+  <ul>
   <li>include: A comma-separated list of environment names for which the content should be
 rendered.</li>
   <li>exclude: A comma-separated list of environment names for which the content should not be
@@ -751,7 +780,7 @@ rendered.</li>
   <li>Custom: You can also define and use your own custom environment names.</li>
 </ul>
 
-<h2 id="how-it-works">How It Works</h2>
+<h2 id="how-it-works-1">How It Works</h2>
 <ol>
   <li>Environment Check: The &lt;environment&gt; tag helper reads the value of the
 ASPNETCORE_ENVIRONMENT environment variable to determine the current environment.</li>
@@ -760,7 +789,23 @@ environment, it either renders or skips the content within the tag helper.</li>
 </ol>
 
 <h2 id="code-examples">Code Examples</h2>
-<p>&lt;environment include=&quot;Development&quot;&gt; &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/site.css&quot; /&gt; &lt;/environment&gt; &lt;environment exclude=&quot;Development&quot;&gt; &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/site.min.css&quot; /&gt; &lt;/environment&gt; In this example:</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;environment include=&quot;Development&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/site.css&quot; /&gt;
+&lt;/environment&gt;
+&lt;environment exclude=&quot;Development&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;~/css/site.min.css&quot; /&gt;
+&lt;/environment&gt;</code></pre>
+    </div>
+  <p>In this example:</p>
 <ul>
   <li>The unminified site.css file is loaded only in the Development environment.</li>
   <li>The minified site.min.css file is loaded in all other environments.</li>
@@ -887,7 +932,8 @@ load the correct settings for that environment.</li>
       </div>
       <pre><code class="language-bash">dotnet run</code></pre>
     </div>
-  <h3>Key Points to Remember</h3>
+  
+<h3 id="key-points-to-remember">Key Points to Remember</h3>
 <ul>
   <li>Purpose: Provide named configurations to tailor your app&#39;s behavior for different scenarios
 (development, staging, production, etc.).</li>
@@ -917,7 +963,7 @@ WebRootPath).</li>
       <pre><code class="language-csharp">private readonly IWebHostEnvironment _env;
 public MyController(IWebHostEnvironment env)
 {
-_env = env;
+    _env = env;
 }</code></pre>
     </div>
   <ul>
@@ -940,7 +986,7 @@ middleware based on the environment.</li>
       </div>
       <pre><code class="language-csharp">if (app.Environment.IsDevelopment())
 {
-app.UseDeveloperExceptionPage();
+    app.UseDeveloperExceptionPage();
 }</code></pre>
     </div>
   <ul>
@@ -982,7 +1028,8 @@ different servers.</li>
   <h3 id="production">Production</h3>
 <p>The environment, where the real end-users access the application. Shortly, it&#39;s where the application &quot;live&quot; to the audience.</p>
   <h3 id="environment-setting">Environment Setting</h3>
-<p>Set Environment in <code>launchSettings.json</code> in <code>launchSettings.json</code></p>
+  <h3 id="set-environment-in-launchsettingsjson">Set Environment in launchSettings.json</h3>
+<p>In <code>launchSettings.json</code></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -993,32 +1040,22 @@ different servers.</li>
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;profiles&quot;:
-{
-&quot;profileName&quot;:
-{
-&quot;environmentVariables&quot;:
-{
-&quot;DOTNET_ENVIRONMENT&quot;: &quot;EnvironmentNameHere&quot;,
-&quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;EnvironmentNameHere&quot;
-}
-}
-}
+  &quot;profiles&quot;:
+  {
+  &quot;profileName&quot;:
+  {
+    &quot;environmentVariables&quot;:
+    {
+    &quot;DOTNET_ENVIRONMENT&quot;: &quot;EnvironmentNameHere&quot;,
+    &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;EnvironmentNameHere&quot;
+    }
+  }
+  }
 }</code></pre>
     </div>
-  <p>Access Environment in <code>Program.cs</code></p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">app.Environment</code></pre>
-    </div>
-  <p>IWebHostEnvironment</p>
+    <h3 id="access-environment-in-programcs">Access Environment in Program.cs</h3>
+<p>App.Environment</p>
+  <h3 id="iwebhostenvironment">IWebHostEnvironment</h3>
   <h3 id="environmentname">EnvironmentName</h3>
 <p>Gets or sets name of the environment. By default it reads the value from either DOTNET_ENVIRONMENT or ASPNETCORE_ENVIRONMENT.</p>
   <h3 id="contentrootpath">ContentRootPath</h3>
@@ -1031,7 +1068,7 @@ different servers.</li>
 <p>Returns Boolean true, if the current environment name is &quot;Production&quot;.</p>
   <h3 id="isenvironmentstring-environmentname">IsEnvironment(string environmentName)</h3>
 <p>Returns Boolean true, if the current environment name matches with the specified environment.</p>
-<p>Access Environment in Controller and other classes</p>
+  <h3 id="access-environment-in-controller-and-other-classes">Access Environment in Controller and other classes</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1045,14 +1082,16 @@ different servers.</li>
 using Microsoft.AspNetCore.Hosting;
 public class ControllerName : Controller
 {
-private readonly IWebHostEnvironment _webHost;
-public ControllerName(IWebHostEnvironment webHost)
-{
-_webHost = webHost;
-}
+  private readonly IWebHostEnvironment _webHost;
+  public ControllerName(IWebHostEnvironment webHost)
+  {
+  _webHost = webHost;
+  }
 }</code></pre>
     </div>
-  <p>Developer Exception Page Enable developer exception page in <code>Program.cs</code></p>
+    <h3 id="developer-exception-page-1">Developer Exception Page</h3>
+  <h3 id="enable-developer-exception-page">Enable developer exception page</h3>
+<p>In <code>Program.cs</code></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1064,11 +1103,13 @@ _webHost = webHost;
       </div>
       <pre><code class="language-csharp">if (app.Environment.IsDevelopment()
 {
-app.UseDeveloperExceptionPage();
+  app.UseDeveloperExceptionPage();
 }</code></pre>
     </div>
-  <p>Process-Level Environment The environment variables are stored &amp; accessible within the same process only.</p>
-<p>Setting Environment Variables in Process in &quot;Windows PowerShell&quot; / &quot;Developer PowerShell in VS&quot; $Env:Environment=&quot;EnvironmentName&quot;</p>
+    <h3 id="process-level-environment">Process-Level Environment</h3>
+<p>The environment variables are stored &amp; accessible within the same process only.</p>
+  <h3 id="setting-environment-variables-in-process">Setting Environment Variables in Process</h3>
+<p>In &quot;Windows PowerShell&quot; / &quot;Developer PowerShell in VS&quot; $Env:Environment=&quot;EnvironmentName&quot;</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1080,11 +1121,56 @@ app.UseDeveloperExceptionPage();
       </div>
       <pre><code class="language-bash">dotnet run --no-launch-profile</code></pre>
     </div>
-  <p>&lt;environment&gt; tag helper</p>
-  <h3 id="include">include</h3>
-<p>&lt;environment include=&quot;Environment1,Environment2&quot;&gt; html content here &lt;/environment&gt; It renders the content only when the current environment name matches with either of the specified environment names in the &quot;include&quot; property.</p>
-  <h3 id="exclude">exclude</h3>
-<p>&lt;environment exclude=&quot;Environment1,Environment2&quot;&gt; html content here &lt;/environment&gt; It renders the content only when the current environment name doesn&#39;t match with either of the specified environment names in the &quot;exclude&quot; property.</p>
+    <h3 id="environment-tag-helper-1">&lt;environment&gt; tag helper</h3>
+<p>Include</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">&lt;environment include=&quot;Environment1,Environment2&quot;&gt;</code></pre>
+    </div>
+  <p>Html content here</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;/environment&gt;</code></pre>
+    </div>
+  <p>It renders the content only when the current environment name matches with either of the specified environment names in the &quot;include&quot; property. exclude</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">&lt;environment exclude=&quot;Environment1,Environment2&quot;&gt;</code></pre>
+    </div>
+  <p>Html content here</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;/environment&gt;</code></pre>
+    </div>
+  <p>It renders the content only when the current environment name doesn&#39;t match with either of the specified environment names in the &quot;exclude&quot; property.</p>
 </section>
 
       </article>
@@ -1154,6 +1240,10 @@ app.UseDeveloperExceptionPage();
         </li>
       
         <li class="toc-item">
+          <a href="#example-programcs" class="toc-link toc-sub">Example (Program.cs)</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#notes" class="toc-link">Notes</a>
         </li>
       
@@ -1170,7 +1260,15 @@ app.UseDeveloperExceptionPage();
         </li>
       
         <li class="toc-item">
+          <a href="#setting-the-aspnetcore_environment-variable" class="toc-link">Setting the ASPNETCORE_ENVIRONMENT Variable</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#example-setting-the-development-environment" class="toc-link toc-sub">Example: Setting the Development Environment</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#how-it-works" class="toc-link">How It Works</a>
         </li>
       
         <li class="toc-item">
@@ -1202,6 +1300,10 @@ app.UseDeveloperExceptionPage();
         </li>
       
         <li class="toc-item">
+          <a href="#environment-tag-helper" class="toc-link">&lt;environment&gt; Tag Helper</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#syntax" class="toc-link">Syntax</a>
         </li>
       
@@ -1210,7 +1312,7 @@ app.UseDeveloperExceptionPage();
         </li>
       
         <li class="toc-item">
-          <a href="#how-it-works" class="toc-link">How It Works</a>
+          <a href="#how-it-works-1" class="toc-link">How It Works</a>
         </li>
       
         <li class="toc-item">
@@ -1247,6 +1349,10 @@ app.UseDeveloperExceptionPage();
       
         <li class="toc-item">
           <a href="#example-running-your-app-with-different-environments" class="toc-link toc-sub">Example: Running Your App with Different Environments</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#key-points-to-remember" class="toc-link toc-sub">Key Points to Remember</a>
         </li>
       
         <li class="toc-item">

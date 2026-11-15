@@ -445,7 +445,8 @@ finding, updating).</li>
 </ul>
 
 <h2 id="detailed-code-explanation">Detailed Code Explanation</h2>
-<p>AccountController:</p>
+
+<h2 id="accountcontroller">AccountController</h2>
 <ul>
   <li>Constructor: The constructor injects the UserManager, SignInManager, and RoleManager
 services.</li>
@@ -483,7 +484,8 @@ the given email already exists.</li>
   <li>Returns JSON: Returns true if the email is available (no user found) and false
 otherwise.</li>
 </ul>
-<p><code>Program.cs</code>:</p>
+
+<h2 id="programcs">Program.cs</h2>
 <ul>
   <li>AddControllersWithViews(): Enables MVC controllers and views.</li>
   <li>AddIdentity&lt;ApplicationUser, ApplicationRole&gt;: Configures ASP.NET Core Identity with
@@ -501,7 +503,8 @@ and two-factor authentication.</li>
 login path.</li>
   <li>AddHttpLogging(): Enables HTTP logging with specified fields.</li>
 </ul>
-<p>Notes:</p>
+
+<h2 id="notes">Notes</h2>
 <ul>
   <li>IdentityUser and IdentityRole: Extend these base classes for your custom user and role
 models.</li>
@@ -631,7 +634,8 @@ isPersistent: false, lockoutOnFailure: false);</code></pre>
       </div>
       <pre><code class="language-csharp">if (await _userManager.IsInRoleAsync(user, &quot;Admin&quot;)) { /* ... */ }</code></pre>
     </div>
-  <p>Interview Tips</p>
+  
+<h2 id="interview-tips">Interview Tips</h2>
 <ul>
   <li>Concepts: Explain authentication vs. authorization, role-based vs. claims-based
 authorization.</li>
@@ -647,7 +651,10 @@ creating custom authorization policies).</li>
   <h2 id="cheat-sheet-quick-reference">Cheat Sheet &amp; Quick Reference</h2>
   <p>Essential syntax reference matrices, core definitions, and key takeaways extracted from the companion Cheat Sheet.</p>
   <h3 id="introduction-to-identity">Introduction to Identity</h3>
-<p>It is an API that manages users, passwords, profile data, roles, tokens, email confirmation, external logins etc. It is by default built on top of EntityFrameworkCore; you can also create custom data stores. IdentityUser&lt;T&gt; Acts as a base class for ApplicationUser class that acts as model class to store user details. You can add additional properties to the ApplicationUser class. Built-in Properties:</p>
+<p>It is an API that manages users, passwords, profile data, roles, tokens, email confirmation, external logins etc. It is by default built on top of EntityFrameworkCore; you can also create custom data stores.</p>
+  <h3 id="identityusert">IdentityUser&lt;T&gt;</h3>
+<p>Acts as a base class for ApplicationUser class that acts as model class to store user details. You can add additional properties to the ApplicationUser class.</p>
+  <h3 id="built-in-properties">Built-in Properties</h3>
 <ol>
   <li>Id</li>
   <li>UserName</li>
@@ -655,7 +662,9 @@ creating custom authorization policies).</li>
   <li>Email</li>
   <li>PhoneNumber</li>
 </ol>
-<p>IdentityRole&lt;T&gt; Acts as a base class for ApplicationRole class that acts as model class to store role details. Eg: &quot;admin&quot; You can add additional properties to the ApplicationRole class. Built-in Properties:</p>
+  <h3 id="identityrolet">IdentityRole&lt;T&gt;</h3>
+<p>Acts as a base class for ApplicationRole class that acts as model class to store role details. Eg: &quot;admin&quot; You can add additional properties to the ApplicationRole class.</p>
+  <h3 id="built-in-properties-1">Built-in Properties</h3>
 <ol>
   <li>Id</li>
   <li>Name</li>
@@ -663,7 +672,8 @@ creating custom authorization policies).</li>
   <h3 id="register-view">Register View</h3>
   <h3 id="managers">Managers</h3>
   <h3 id="usermanager">UserManager</h3>
-<p>Provides business logic methods for managing users. It provides methods for creating, searching, updating and deleting users. Methods:</p>
+<p>Provides business logic methods for managing users. It provides methods for creating, searching, updating and deleting users.</p>
+  <h3 id="methods">Methods</h3>
 <ul>
   <li>CreateAsync()</li>
   <li>DeleteAsync()</li>
@@ -673,7 +683,13 @@ creating custom authorization policies).</li>
   <li>FindByNameAsync()</li>
 </ul>
   <h3 id="signinmanager">SignInManager</h3>
-<p>Provides business logic methods for sign-in and sign-in functionality of the users. It provides methods for creating, searching, updating and deleting users. Methods: SignInAsync() PasswordSignInAsync() SignOutAsync() IsSignedIn() Password Complexity Configuration</p>
+<p>Provides business logic methods for sign-in and sign-in functionality of the users. It provides methods for creating, searching, updating and deleting users.</p>
+  <h3 id="methods-1">Methods</h3>
+  <h3 id="signinasync">SignInAsync()</h3>
+  <h3 id="passwordsigninasync">PasswordSignInAsync()</h3>
+  <h3 id="signoutasync">SignOutAsync()</h3>
+  <h3 id="issignedin">IsSignedIn()</h3>
+  <h3 id="password-complexity-configuration">Password Complexity Configuration</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -684,15 +700,12 @@ creating custom authorization policies).</li>
         </button>
       </div>
       <pre><code class="language-csharp">services.AddIdentity&lt;ApplicationUser, ApplicationRole&gt;(options =&gt; {
-options.Password.RequiredLength = 6; //number of characters required in password
-options.Password.RequireNonAlphanumeric = true; ) //is non-alphanumeric characters (symbols
-required in password
-options.Password.RequireUppercase = true; //is at least one upper case character required in
-password
-options.Password.RequireLowercase = true; //is at least one lower case character required in
-password
-options.Password.RequireDigit = true; //is at least one digit required in password
-options.Password.RequiredUniqueChars = 1; //number of distinct characters required in password
+  options.Password.RequiredLength = 6; //number of characters required in password
+  options.Password.RequireNonAlphanumeric = true; //is non-alphanumeric characters (symbols) required in password
+  options.Password.RequireUppercase = true; //is at least one upper case character required in password
+  options.Password.RequireLowercase = true; //is at least one lower case character required in password
+  options.Password.RequireDigit = true; //is at least one digit required in password
+  options.Password.RequiredUniqueChars = 1; //number of distinct characters required in password
 })</code></pre>
     </div>
   <p>.AddEntityFrameworkStores&lt;ApplicationDbContext&gt;()</p>
@@ -710,7 +723,7 @@ options.Password.RequiredUniqueChars = 1; //number of distinct characters requir
   <p>.AddUserStore&lt;UserStore&lt;ApplicationUser, ApplicationRole, ApplicationDbContext, Guid&gt;&gt;() .AddRoleStore&lt;RoleStore&lt;ApplicationRole, ApplicationDbContext, Guid&gt;&gt;();</p>
   <h3 id="loginlogout-buttons">Login/Logout Buttons</h3>
   <h3 id="login-view">Login View</h3>
-<p>Authorization Policy</p>
+  <h3 id="authorization-policy">Authorization Policy</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -722,13 +735,13 @@ options.Password.RequiredUniqueChars = 1; //number of distinct characters requir
       </div>
       <pre><code class="language-csharp">services.AddAuthorization(options =&gt;
 {
-var policy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build();
-options.FallbackPolicy = policy;
+  var policy = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build();
+  options.FallbackPolicy = policy;
 });</code></pre>
     </div>
-  <p>ReturnUrl</p>
+    <h3 id="returnurl">ReturnUrl</h3>
   <h3 id="remote-validation">Remote Validation</h3>
-<p>Model class</p>
+  <h3 id="model-class">Model class</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -740,11 +753,12 @@ options.FallbackPolicy = policy;
       </div>
       <pre><code class="language-csharp">public class ModelClassName
 {
-[Remote(action: &quot;action name&quot;, controller: &quot;controller name&quot;, ErrorMessage = &quot;error message&quot;)]
-public type PropertyName { get; set; }
+  [Remote(action: &quot;action name&quot;, controller: &quot;controller name&quot;, ErrorMessage = &quot;error message&quot;)]
+  public type PropertyName { get; set; }
 }</code></pre>
     </div>
-  <p>Conventional Routing Conventional routing is a type of routing system in asp.net core that defines route templates applied on all controllers in the entire application. You can override this using attribute routing on a specific action method.</p>
+    <h3 id="conventional-routing">Conventional Routing</h3>
+<p>Conventional routing is a type of routing system in asp.net core that defines route templates applied on all controllers in the entire application. You can override this using attribute routing on a specific action method.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -764,9 +778,12 @@ pattern: &quot;{controller=Persons}/{action=Index}/{id?}&quot;
   <h3 id="user-roles">User Roles</h3>
   <h3 id="role-based-authentication">Role Based Authentication</h3>
 <p>User-role defines type of the user that has access to specific resources of the application. Examples: Administrator role, Customer role etc.</p>
-<p>HTTPS</p>
+  <h3 id="https">HTTPS</h3>
   <h3 id="xsrf">XSRF</h3>
-<p>XSRF (Cross Site Request Forgery - CSRF) is a process of making a request to a web server from another domain, using an existing authentication of the same web server. Eg: attacker.com creates a form that sends malicious request to original.com. Attacker&#39;s request without AntiForgeryToken Attacker&#39;s request Legit request [No attacker.com]</p>
+<p>XSRF (Cross Site Request Forgery - CSRF) is a process of making a request to a web server from another domain, using an existing authentication of the same web server. Eg: attacker.com creates a form that sends malicious request to original.com.</p>
+  <h3 id="attackers-request-without-antiforgerytoken">Attacker&#39;s request without AntiForgeryToken</h3>
+  <h3 id="attackers-request">Attacker&#39;s request</h3>
+  <h3 id="legit-request-no-attackercom">Legit request [No attacker.com]</h3>
 </section>
 
       </article>
@@ -828,6 +845,18 @@ pattern: &quot;{controller=Persons}/{action=Index}/{id?}&quot;
         </li>
       
         <li class="toc-item">
+          <a href="#accountcontroller" class="toc-link">AccountController</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#programcs" class="toc-link">Program.cs</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#notes" class="toc-link">Notes</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#key-points-to-remember" class="toc-link toc-sub">Key Points to Remember</a>
         </li>
       
@@ -857,6 +886,10 @@ pattern: &quot;{controller=Persons}/{action=Index}/{id?}&quot;
       
         <li class="toc-item">
           <a href="#code-snippets" class="toc-link">Code Snippets</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#interview-tips" class="toc-link">Interview Tips</a>
         </li>
       
         <li class="toc-item">

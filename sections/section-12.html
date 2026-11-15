@@ -450,46 +450,40 @@ validation, calculations, transformations).</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// CitiesService.cs (Service
-)
-namespace Services
+      <pre><code class="language-csharp">// CitiesService.cs (Service) namespace Services
 {
-public class CitiesService
-{
-private List&lt;string&gt; _cities;
-// Constructor
-public CitiesService()
-{
-_cities = new List&lt;string&gt;() { &quot;London&quot;, &quot;Paris&quot;, &quot;New York&quot;, &quot;Tokyo&quot;, &quot;Rome&quot; };
+    public class CitiesService
+    {
+        private List&lt;string&gt; _cities;
+        // Constructor
+        public CitiesService()
+        {
+            _cities = new List&lt;string&gt;() { &quot;London&quot;, &quot;Paris&quot;, &quot;New York&quot;, &quot;Tokyo&quot;, &quot;Rome&quot; };
+        }
+        public List&lt;string&gt; GetCities()
+        {
+            return _cities;
+        }
+    }
 }
-public List&lt;string&gt; GetCities()
-{
-return _cities;
-}
-}
-}
-// HomeController.cs (Controller
-)
+// HomeController.cs (Controller)
 public class HomeController : Controller
 {
-private readonly CitiesService _citiesService;
-// Constructor (injecting the service
-)
-public HomeController()
-{
-_citiesService = new CitiesService();
-}
-[Route(&quot;/&quot;)]
-public IActionResult Index()
-{
-List&lt;string&gt; cities = _citiesService.GetCities();
-return View(cities); // Pass the data to the view
-}
-}
-Note that in this code example, there is no dependency injection being used. In real-world projects,
-it&#39;s good practice to register your services with ASP.NET Core&#39;s built-in dependency injection</code></pre>
+    private readonly CitiesService _citiesService;
+    // Constructor (injecting the service)
+    public HomeController()
+    {
+        _citiesService = new CitiesService();
+    }
+    [Route(&quot;/&quot;)]
+    public IActionResult Index()
+    {
+        List&lt;string&gt; cities = _citiesService.GetCities();
+        return View(cities); // Pass the data to the view
+    }
+}</code></pre>
     </div>
-  <p>Container and then have them injected into your controllers (or other components) through the constructor.</p>
+  <p>Note that in this code example, there is no dependency injection being used. In real-world projects, it&#39;s good practice to register your services with ASP.NET Core&#39;s built-in dependency injection container and then have them injected into your controllers (or other components) through the constructor.</p>
 
 <h2 id="explanation">Explanation</h2>
 <ul>
@@ -568,26 +562,22 @@ ripple effects from changes.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// ServiceContracts (Interface
-)
-namespace ServiceContracts
+      <pre><code class="language-csharp">// ServiceContracts (Interface) namespace ServiceContracts
 {
-public interface ICitiesService // Abstraction of CitiesService
-{
-List&lt;string&gt; GetCities();
+    public interface ICitiesService // Abstraction of CitiesService
+    {
+        List&lt;string&gt; GetCities();
+    }
 }
-}
-// Services (Implementation
-)
-namespace Services
+// Services (Implementation) namespace Services
 {
-public class CitiesService : ICitiesService // CitiesService depends on the ICitiesService abstraction
-{
-// ... (Implementation of GetCities) ...
-}
+    public class CitiesService : ICitiesService // CitiesService depends on the ICitiesService abstraction
+    {
+        // ... (Implementation of GetCities) ...
+        }
 }</code></pre>
     </div>
-  <p>The interface ICitiesService defines the abstraction for a service that can retrieve a list of cities. The</p>
+  <p>The interface ICitiesService defines the abstraction for a service that can retrieve a list of cities. The class CitiesService provides the concrete implementation, but it depends on the ICitiesService interface, not on a concrete class. Code</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -597,20 +587,7 @@ public class CitiesService : ICitiesService // CitiesService depends on the ICit
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">class CitiesService provides the concrete implementation, but it depends on the ICitiesService</code></pre>
-    </div>
-  <p>Interface, not on a concrete class. Code</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">// Program.cs (or Startup.cs
-)
+      <pre><code class="language-csharp">// Program.cs (or Startup.cs)
 builder.Services.Add(new ServiceDescriptor(
 typeof(ICitiesService), // Interface to register
 typeof(CitiesService), // Concrete implementation</code></pre>
@@ -625,18 +602,17 @@ typeof(CitiesService), // Concrete implementation</code></pre>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// HomeController.cs (Controller
-)
+      <pre><code class="language-csharp">// HomeController.cs (Controller)
 public class HomeController : Controller
 {
-private readonly ICitiesService _citiesService; // Dependency on the interface
-// Constructor injection
-public HomeController(ICitiesService citiesService)
-{
-_citiesService = citiesService;
-}
-// ... (Action methods) ...
-}</code></pre>
+    private readonly ICitiesService _citiesService; // Dependency on the interface
+    // Constructor injection
+    public HomeController(ICitiesService citiesService)
+    {
+        _citiesService = citiesService;
+    }
+    // ... (Action methods) ...
+    }</code></pre>
     </div>
   <p>In this code:</p>
 <ul>
@@ -681,11 +657,9 @@ classes depend directly on specific implementations of other classes.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">interface (an abstraction), while the plug represents a class that implements this
-interface. You can plug any compatible device (light bulb, fan, etc.) into the outlet,
-and it will work. This is the essence of DIP - depending on abstractions, not concrete</code></pre>
+      <pre><code class="language-csharp">interface (an abstraction), while the plug represents a class that implements this</code></pre>
     </div>
-  <p>Implementations.</p>
+  <p>Interface. You can plug any compatible device (light bulb, fan, etc.) into the outlet, and it will work. This is the essence of DIP - depending on abstractions, not concrete implementations.</p>
 <ul>
   <li>The &quot;inversion of control&quot; comes in because the outlet (interface) dictates the shape
 of the plug (implementation), not the other way around.</li>
@@ -709,33 +683,33 @@ doesn&#39;t create the device; it simply receives it and allows it to function.<
       <pre><code class="language-csharp">// Without DIP
 class LightSwitch
 {
-private SpecificLightBulb _bulb = new SpecificLightBulb();
-public void TurnOn()
-{
-_bulb.Illuminate();
-}
+    private SpecificLightBulb _bulb = new SpecificLightBulb();
+    public void TurnOn()
+    {
+        _bulb.Illuminate();
+    }
 }
 // With DIP
 interface ILight
 {
-void Illuminate();
+    void Illuminate();
 }
 class LightBulb : ILight { /* ... */ }
 class LightSwitch
 {
-private ILight _light;
-public LightSwitch(ILight light) // Dependency injection
-{
-_light = light;
-}
-public void TurnOn()
-{
-_light.Illuminate();
-}
-}
-In the DIP version:</code></pre>
+    private ILight _light;
+    public LightSwitch(ILight light) // Dependency injection
+    {
+        _light = light;
+    }
+    public void TurnOn()
+    {
+        _light.Illuminate();
+    }
+}</code></pre>
     </div>
-  <ul>
+  <p>In the DIP version:</p>
+<ul>
   <li>LightSwitch depends on the ILight interface, not a specific bulb.</li>
   <li>The LightBulb class implements ILight.</li>
   <li>The LightSwitch constructor takes an ILight parameter (dependency injection). Now, you can
@@ -802,13 +776,13 @@ threaded environments.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// Startup.cs (or Program.cs
-)
+      <pre><code class="language-csharp">// Startup.cs (or Program.cs)
 builder.Services.AddTransient&lt;ITransientService, TransientService&gt;();
 builder.Services.AddScoped&lt;IScopedService, ScopedService&gt;();
 builder.Services.AddSingleton&lt;ISingletonService, SingletonService&gt;();</code></pre>
     </div>
-  <p>Lifetime Best Practices</p>
+  
+<h2 id="lifetime-best-practices">Lifetime Best Practices</h2>
 <ul>
   <li>Prefer Scoped for Web Apps: In most cases, Scoped is the recommended lifetime for
 services in web applications.</li>
@@ -840,11 +814,11 @@ accessed concurrently.</li>
       </div>
       <pre><code class="language-csharp">public class ProductsController : Controller
 {
-private readonly IProductService _productService;
-public ProductsController(IProductService productService)
-{
-_productService = productService;
-}
+    private readonly IProductService _productService;
+    public ProductsController(IProductService productService)
+    {
+        _productService = productService;
+    }
 }</code></pre>
     </div>
   <ul>
@@ -868,8 +842,8 @@ constructor clutter.</li>
       </div>
       <pre><code class="language-csharp">public class MyMiddleware
 {
-[FromServices]
-public ILogger&lt;MyMiddleware&gt; Logger { get; set; }
+            [FromServices]
+            public ILogger&lt;MyMiddleware&gt; Logger { get; set; }
 }</code></pre>
     </div>
   <ul>
@@ -892,7 +866,7 @@ method.</li>
       </div>
       <pre><code class="language-csharp">public IActionResult Index([FromServices] IUserService userService)
 {
-// ... use the userService within this method
+    // ... use the userService within this method
 }</code></pre>
     </div>
   <ul>
@@ -916,7 +890,7 @@ method.</li>
       </div>
       <pre><code class="language-csharp">public IActionResult MyAction([FromServices] IMyService service)
 {
-// ... use the service within this action
+    // ... use the service within this action
 }</code></pre>
     </div>
   
@@ -964,17 +938,18 @@ promoting object validity.</li>
       </div>
       <pre><code class="language-csharp">public class ProductService : IProductService
 {
-private readonly IProductRepository _productRepository;
-private readonly ILogger&lt;ProductService&gt; _logger;
-public ProductService(IProductRepository productRepository, ILogger&lt;ProductService&gt; logger)
-{
-_productRepository = productRepository;
-_logger = logger;
-}
+    private readonly IProductRepository _productRepository;
+    private readonly ILogger&lt;ProductService&gt; _logger;
+    public ProductService(IProductRepository productRepository, ILogger&lt;ProductService&gt; logger)
+    {
+        _productRepository = productRepository;
+        _logger = logger;
+    }
 }</code></pre>
     </div>
-  <ul>
-  <li>2. Use Interfaces for Dependencies</li>
+  
+<h3 id="2-use-interfaces-for-dependencies">2. Use Interfaces for Dependencies</h3>
+<ul>
   <li>Why: Interfaces promote loose coupling, enabling you to easily swap implementations
 during testing or when using different environments.</li>
   <li>How: Define interfaces for your services and have your classes depend on the interfaces, not
@@ -993,8 +968,9 @@ concrete implementations.</li>
       <pre><code class="language-csharp">public interface IProductRepository { /* ... */ }
 public class ProductRepository : IProductRepository { /* ... */ }</code></pre>
     </div>
-  <ul>
-  <li>3. Avoid Service Locator Anti-Pattern</li>
+  
+<h3 id="3-avoid-service-locator-anti-pattern">3. Avoid Service Locator Anti-Pattern</h3>
+<ul>
   <li>Why: The Service Locator pattern involves directly accessing the DI container from within
 your classes (e.g., using IServiceProvider.GetService()). This tightly couples your code to the
 DI container and makes testing harder.</li>
@@ -1040,21 +1016,12 @@ original service into the decorator.</li>
 <ul>
   <li>Why: The Options pattern provides a strongly typed way to access configuration settings in
 your services.</li>
-  <li>How: Create classes that represent your configuration sections and use the IOptions</li>
+  <li>How: Create classes that represent your configuration sections and use the IOptions
+interface to inject them.</li>
 </ul>
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">interface to inject them.</code></pre>
-    </div>
-  <ul>
-  <li>9. Consider Pure DI for Testability</li>
+<h3 id="9-consider-pure-di-for-testability">9. Consider Pure DI for Testability</h3>
+<ul>
   <li>Why: Pure DI (avoiding the IServiceProvider altogether) makes your classes more testable,
 as you can easily provide mock dependencies during unit testing.</li>
   <li>How: Design your classes so that all their dependencies are passed through the constructor
@@ -1117,7 +1084,7 @@ access Autofac&#39;s ContainerBuilder and register your services: C#</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp"></code></pre>
+      <pre><code class="language-csharp">});</code></pre>
     </div>
   <p>Code</p>
 
@@ -1135,7 +1102,7 @@ builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory()); // 
 builder.Services.AddControllersWithViews(); // Add MVC services
 builder.Host.ConfigureContainer&lt;ContainerBuilder&gt;(containerBuilder =&gt;
 {
-containerBuilder.RegisterType&lt;CitiesService&gt;().As&lt;ICitiesService&gt;().InstancePerLifetimeScope(); //
+    containerBuilder.RegisterType&lt;CitiesService&gt;().As&lt;ICitiesService&gt;().InstancePerLifetimeScope(); //
 Register CitiesService as Scoped
 });
 var app = builder.Build();
@@ -1202,8 +1169,8 @@ IServiceProvider.CreateScope() method.</li>
       </div>
       <pre><code class="language-csharp">using (var scope = provider.CreateScope())
 {
-var scopedService = scope.ServiceProvider.GetRequiredService&lt;IScopedService&gt;();
-// Use the scopedService within this scope
+    var scopedService = scope.ServiceProvider.GetRequiredService&lt;IScopedService&gt;();
+    // Use the scopedService within this scope
 }</code></pre>
     </div>
   
@@ -1362,9 +1329,9 @@ injection etc.</li>
         </button>
       </div>
       <pre><code class="language-csharp">builder.Services.Add(
-new ServiceDescriptor(
-typeof (Interface),
-typeof (Service)</code></pre>
+  new ServiceDescriptor(
+  typeof (Interface),
+  typeof (Service)</code></pre>
     </div>
   <p>ServiceLifetime.LifeTime //Transient, Scoped, Singleton ) );</p>
   <h3 id="dependency-injection-di-1">Dependency Injection (DI)</h3>
@@ -1376,7 +1343,7 @@ into a high-level component.</li>
   <li>The client class receives the dependency object as a parameter either in the constructor or
 in a method.</li>
 </ul>
-<p>Method Injection</p>
+  <h3 id="method-injection">Method Injection</h3>
   <h3 id="service-lifetime">Service Lifetime</h3>
 <p>(Transient, Scoped, Singleton) A service lifetime indicates when a new object of the service has to be created by the IoC / DI container.</p>
 <ol>
@@ -1389,7 +1356,8 @@ in a method.</li>
   <h3 id="scoped">Scoped</h3>
 <p>Scoped lifetime service objects are created once per a scope (usually, a browser request). Service instances are disposed at the end of the scope (usually, a browser request).</p>
   <h3 id="singleton">Singleton</h3>
-<p>Singleton lifetime service objects are created for the first time when the are requested. Service instances are disposed at application shutdown. Transient</p>
+<p>Singleton lifetime service objects are created for the first time when the are requested. Service instances are disposed at application shutdown.</p>
+  <h3 id="transient-1">Transient</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1401,7 +1369,7 @@ in a method.</li>
       </div>
       <pre><code class="language-csharp">builder.Services.AddTransient&lt;IService, Service&gt;(); //Transient Service</code></pre>
     </div>
-  <p>Scoped</p>
+    <h3 id="scoped-1">Scoped</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1413,7 +1381,7 @@ in a method.</li>
       </div>
       <pre><code class="language-csharp">builder.Services.AddScoped&lt;IService, Service&gt;(); //Scoped Service</code></pre>
     </div>
-  <p>Singleton</p>
+    <h3 id="singleton-1">Singleton</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1425,7 +1393,7 @@ in a method.</li>
       </div>
       <pre><code class="language-csharp">builder.Services.AddSingleton&lt;IService, Service&gt;(); //Singleton Service</code></pre>
     </div>
-  <p>Service Scope</p>
+    <h3 id="service-scope-1">Service Scope</h3>
   <h3 id="view-injection">View Injection</h3>
   <h3 id="best-practices-in-di">Best Practices in DI</h3>
   <h3 id="global-state-in-services">Global state in services</h3>
@@ -1583,6 +1551,10 @@ InstancePerOwned, InstancePerMatchingLifetimeScope</li>
         </li>
       
         <li class="toc-item">
+          <a href="#lifetime-best-practices" class="toc-link">Lifetime Best Practices</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#dependency-injection-techniques-in-aspnet-core" class="toc-link">Dependency Injection Techniques in ASP.NET Core</a>
         </li>
       
@@ -1603,6 +1575,14 @@ InstancePerOwned, InstancePerMatchingLifetimeScope</li>
         </li>
       
         <li class="toc-item">
+          <a href="#2-use-interfaces-for-dependencies" class="toc-link toc-sub">2. Use Interfaces for Dependencies</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#3-avoid-service-locator-anti-pattern" class="toc-link toc-sub">3. Avoid Service Locator Anti-Pattern</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#4-register-dependencies-at-the-composition-root" class="toc-link toc-sub">4. Register Dependencies at the Composition Root</a>
         </li>
       
@@ -1620,6 +1600,10 @@ InstancePerOwned, InstancePerMatchingLifetimeScope</li>
       
         <li class="toc-item">
           <a href="#8-leverage-options-pattern-for-configuration" class="toc-link toc-sub">8. Leverage Options Pattern for Configuration</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#9-consider-pure-di-for-testability" class="toc-link toc-sub">9. Consider Pure DI for Testability</a>
         </li>
       
         <li class="toc-item">

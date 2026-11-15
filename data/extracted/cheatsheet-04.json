@@ -136,7 +136,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 4 – Middleware – Cheat Sheet"
@@ -158,22 +158,36 @@
             "Middleware is a component that is assembled into the application pipeline to handle requests and",
             "responses.",
             "Middlewares are chained one-after-other and execute in the same sequence how they're added.",
-            "Middleware can be a request delegate (anonymous method or lambda expression) [or] a class.",
+            "Middleware can be a request delegate (anonymous method or lambda expression) [or] a class."
+          ],
+          "text": "Middleware is a component that is assembled into the application pipeline to handle requests and responses. Middlewares are chained one-after-other and execute in the same sequence how they're added. Middleware can be a request delegate (anonymous method or lambda expression) [or] a class."
+        },
+        {
+          "type": "heading",
+          "page": 1,
+          "lines": [
             "Middleware - Run"
           ],
-          "text": "Middleware is a component that is assembled into the application pipeline to handle requests and responses. Middlewares are chained one-after-other and execute in the same sequence how they're added. Middleware can be a request delegate (anonymous method or lambda expression) [or] a class. Middleware - Run"
+          "text": "Middleware - Run"
+        },
+        {
+          "type": "heading",
+          "page": 1,
+          "lines": [
+            "app.Run( )"
+          ],
+          "text": "app.Run( )"
         },
         {
           "type": "code",
           "page": 1,
           "lines": [
-            "app.Run( )",
             "app.Run(async (HttpContext context) =>",
             "{",
             "//code",
             "});"
           ],
-          "text": "app.Run( )\napp.Run(async (HttpContext context) =>\n{\n//code\n});"
+          "text": "app.Run(async (HttpContext context) =>\n{\n//code\n});"
         },
         {
           "type": "prose",
@@ -337,18 +351,25 @@
       ],
       "blocks": [
         {
+          "type": "heading",
+          "page": 2,
+          "lines": [
+            "app.Use( )"
+          ],
+          "text": "app.Use( )"
+        },
+        {
           "type": "code",
           "page": 2,
           "lines": [
-            "app.Use( )",
             "app.Use(async (HttpContext context, RequestDelegate next) =>",
             "{",
-            "//before logic",
-            "await next(context);",
-            "//after logic",
+            "  //before logic",
+            "  await next(context);",
+            "  //after logic",
             "});"
           ],
-          "text": "app.Use( )\napp.Use(async (HttpContext context, RequestDelegate next) =>\n{\n//before logic\nawait next(context);\n//after logic\n});"
+          "text": "app.Use(async (HttpContext context, RequestDelegate next) =>\n{\n  //before logic\n  await next(context);\n  //after logic\n});"
         },
         {
           "type": "prose",
@@ -382,13 +403,13 @@
           "lines": [
             "class MiddlewareClassName : IMiddleware",
             "{",
-            "public async Task InvokeAsync(HttpContext context, RequestDelegate next)",
-            "{",
-            "//before logic",
-            "await next(context);",
-            "//after logic"
+            "  public async Task InvokeAsync(HttpContext context, RequestDelegate next)",
+            "  {",
+            "    //before logic",
+            "    await next(context);",
+            "    //after logic"
           ],
-          "text": "class MiddlewareClassName : IMiddleware\n{\npublic async Task InvokeAsync(HttpContext context, RequestDelegate next)\n{\n//before logic\nawait next(context);\n//after logic"
+          "text": "class MiddlewareClassName : IMiddleware\n{\n  public async Task InvokeAsync(HttpContext context, RequestDelegate next)\n  {\n    //before logic\n    await next(context);\n    //after logic"
         }
       ],
       "char_count_raw": 591,
@@ -594,14 +615,14 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "}",
+            "  }",
             "}",
             "app.UseMiddleware<MiddlewareClassName>();"
           ],
-          "text": "}\n}\napp.UseMiddleware<MiddlewareClassName>();"
+          "text": "  }\n}\napp.UseMiddleware<MiddlewareClassName>();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
             "Middleware Extensions"
@@ -614,15 +635,15 @@
           "lines": [
             "class MiddlewareClassName : IMiddleware",
             "{",
-            "public async Task InvokeAsync(HttpContext context,RequestDelegate next)",
-            "{",
-            "//before logic",
-            "await next(context);",
-            "//after logic",
-            "}",
+            "  public async Task InvokeAsync(HttpContext context,RequestDelegate next)",
+            "  {",
+            "    //before logic",
+            "    await next(context);",
+            "    //after logic",
+            "  }",
             "});"
           ],
-          "text": "class MiddlewareClassName : IMiddleware\n{\npublic async Task InvokeAsync(HttpContext context,RequestDelegate next)\n{\n//before logic\nawait next(context);\n//after logic\n}\n});"
+          "text": "class MiddlewareClassName : IMiddleware\n{\n  public async Task InvokeAsync(HttpContext context,RequestDelegate next)\n  {\n    //before logic\n    await next(context);\n    //after logic\n  }\n});"
         },
         {
           "type": "prose",
@@ -638,17 +659,17 @@
           "lines": [
             "static class ClassName",
             "{",
-            "public static IApplicationBuilder ExtensionMethodName(this IApplicationBuilder app)",
-            "{",
-            "return app.UseMiddleware<MiddlewareClassName>();",
-            "}",
+            "  public static IApplicationBuilder ExtensionMethodName(this IApplicationBuilder app)",
+            "  {",
+            "    return app.UseMiddleware<MiddlewareClassName>();",
+            "  }",
             "}",
             "app.ExtensionMethodName();"
           ],
-          "text": "static class ClassName\n{\npublic static IApplicationBuilder ExtensionMethodName(this IApplicationBuilder app)\n{\nreturn app.UseMiddleware<MiddlewareClassName>();\n}\n}\napp.ExtensionMethodName();"
+          "text": "static class ClassName\n{\n  public static IApplicationBuilder ExtensionMethodName(this IApplicationBuilder app)\n  {\n    return app.UseMiddleware<MiddlewareClassName>();\n  }\n}\napp.ExtensionMethodName();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
             "Conventional Middleware"
@@ -661,10 +682,10 @@
           "lines": [
             "class MiddlewareClassName",
             "{",
-            "private readonly RequestDelegate _next;",
-            "public MiddlewareClassName(RequestDelegate next)"
+            "  private readonly RequestDelegate _next;",
+            "  public MiddlewareClassName(RequestDelegate next)"
           ],
-          "text": "class MiddlewareClassName\n{\nprivate readonly RequestDelegate _next;\npublic MiddlewareClassName(RequestDelegate next)"
+          "text": "class MiddlewareClassName\n{\n  private readonly RequestDelegate _next;\n  public MiddlewareClassName(RequestDelegate next)"
         }
       ],
       "char_count_raw": 660,
@@ -814,29 +835,29 @@
           "type": "code",
           "page": 4,
           "lines": [
-            "{",
-            "_next = next;",
-            "}",
-            "public async Task InvokeAsync(HttpContext context)",
-            "{",
-            "//before logic",
-            "await _next(context);",
-            "//after logic",
-            "}",
+            "  {",
+            "    _next = next;",
+            "  }",
+            "  public async Task InvokeAsync(HttpContext context)",
+            "  {",
+            "    //before logic",
+            "    await _next(context);",
+            "    //after logic",
+            "  }",
             "});",
             "static class ClassName",
             "{",
-            "public static IApplicationBuilder ExtensionMethodName(this IApplicationBuilder app)",
-            "{",
-            "return app.UseMiddleware<MiddlewareClassName>();",
-            "}",
+            "  public static IApplicationBuilder ExtensionMethodName(this IApplicationBuilder app)",
+            "  {",
+            "    return app.UseMiddleware<MiddlewareClassName>();",
+            "  }",
             "}",
             "app.ExtensionMethodName();"
           ],
-          "text": "{\n_next = next;\n}\npublic async Task InvokeAsync(HttpContext context)\n{\n//before logic\nawait _next(context);\n//after logic\n}\n});\nstatic class ClassName\n{\npublic static IApplicationBuilder ExtensionMethodName(this IApplicationBuilder app)\n{\nreturn app.UseMiddleware<MiddlewareClassName>();\n}\n}\napp.ExtensionMethodName();"
+          "text": "  {\n    _next = next;\n  }\n  public async Task InvokeAsync(HttpContext context)\n  {\n    //before logic\n    await _next(context);\n    //after logic\n  }\n});\nstatic class ClassName\n{\n  public static IApplicationBuilder ExtensionMethodName(this IApplicationBuilder app)\n  {\n    return app.UseMiddleware<MiddlewareClassName>();\n  }\n}\napp.ExtensionMethodName();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "The Right Order of Middleware"
@@ -965,7 +986,7 @@
           "text": "app.UseExceptionHandler(\"/Error\");\napp.UseHsts();\napp.UseHttpsRedirection();\napp.UseStaticFiles();\napp.UseRouting();\napp.UseCors();\napp.UseAuthentication();\napp.UseAuthorization();\napp.UseSession();\napp.MapControllers();\n//add your custom middlewares\napp.Run();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
             "Middleware - UseWhen"
@@ -1054,19 +1075,26 @@
       ],
       "blocks": [
         {
+          "type": "heading",
+          "page": 6,
+          "lines": [
+            "app.UseWhen( )"
+          ],
+          "text": "app.UseWhen( )"
+        },
+        {
           "type": "code",
           "page": 6,
           "lines": [
-            "app.UseWhen( )",
             "app.UseWhen(",
             "context => { return boolean; },",
             "app =>",
             "{",
-            "//add your middlewares",
-            "}",
+            "    //add your middlewares",
+            "  }",
             ");"
           ],
-          "text": "app.UseWhen( )\napp.UseWhen(\ncontext => { return boolean; },\napp =>\n{\n//add your middlewares\n}\n);"
+          "text": "app.UseWhen(\ncontext => { return boolean; },\napp =>\n{\n    //add your middlewares\n  }\n);"
         },
         {
           "type": "prose",

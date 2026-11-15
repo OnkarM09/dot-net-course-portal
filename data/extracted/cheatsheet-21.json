@@ -66,7 +66,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 21 – Filters – Cheat Sheet"
@@ -254,13 +254,20 @@
           "text": "Resource Filter"
         },
         {
+          "type": "heading",
+          "page": 2,
+          "lines": [
+            "Invoking custom model binder explicitly"
+          ],
+          "text": "Invoking custom model binder explicitly"
+        },
+        {
           "type": "prose",
           "page": 2,
           "lines": [
-            "Invoking custom model binder explicitly",
             "Caching the response."
           ],
-          "text": "Invoking custom model binder explicitly Caching the response."
+          "text": "Caching the response."
         },
         {
           "type": "heading",
@@ -582,26 +589,40 @@
           "text": "Filter Scopes"
         },
         {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "What are global filters?"
+          ],
+          "text": "What are global filters?"
+        },
+        {
           "type": "prose",
           "page": 4,
           "lines": [
-            "What are global filters?",
-            "Global filters are applied to all action methods of all controllers in the project.",
+            "Global filters are applied to all action methods of all controllers in the project."
+          ],
+          "text": "Global filters are applied to all action methods of all controllers in the project."
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
             "How to add global filters in Program.cs?"
           ],
-          "text": "What are global filters? Global filters are applied to all action methods of all controllers in the project. How to add global filters in Program.cs?"
+          "text": "How to add global filters in Program.cs?"
         },
         {
           "type": "code",
           "page": 4,
           "lines": [
             "builder.Services.AddControllersWithViews(options => {",
-            "options.Filters.Add<FilterClassName>(); //add by type",
-            "//or",
-            "options.Filters.Add(new FilterClassName()); //add filter instance",
+            "  options.Filters.Add<FilterClassName>(); //add by type",
+            "  //or",
+            "  options.Filters.Add(new FilterClassName()); //add filter instance",
             "});"
           ],
-          "text": "builder.Services.AddControllersWithViews(options => {\noptions.Filters.Add<FilterClassName>(); //add by type\n//or\noptions.Filters.Add(new FilterClassName()); //add filter instance\n});"
+          "text": "builder.Services.AddControllersWithViews(options => {\n  options.Filters.Add<FilterClassName>(); //add by type\n  //or\n  options.Filters.Add(new FilterClassName()); //add filter instance\n});"
         }
       ],
       "char_count_raw": 362,
@@ -629,13 +650,20 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
-            "Default Order of Filter Execution",
+            "Default Order of Filter Execution"
+          ],
+          "text": "Default Order of Filter Execution"
+        },
+        {
+          "type": "heading",
+          "page": 5,
+          "lines": [
             "Custom Order of Filters"
           ],
-          "text": "Default Order of Filter Execution Custom Order of Filters"
+          "text": "Custom Order of Filters"
         }
       ],
       "char_count_raw": 58,
@@ -778,7 +806,7 @@
           "text": "IOrderedFilter"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 6,
           "lines": [
             "Action filter with IOrderedFilter"
@@ -791,17 +819,17 @@
           "lines": [
             "public class FilterClassName : IActionFilter, IOrderedFilter",
             "{",
-            "public int Order { get; set; } //Defines sequence of execution",
-            "public FilterClassName(int order)",
-            "{",
-            "Order = order;",
-            "}",
-            "public void OnActionExecuting(ActionExecutingContext context)",
-            "{",
-            "//TO DO: before logic here",
-            "}"
+            "  public int Order { get; set; } //Defines sequence of execution",
+            "  public FilterClassName(int order)",
+            "  {",
+            "    Order = order;",
+            "  }",
+            "  public void OnActionExecuting(ActionExecutingContext context)",
+            "  {",
+            "    //TO DO: before logic here",
+            "  }"
           ],
-          "text": "public class FilterClassName : IActionFilter, IOrderedFilter\n{\npublic int Order { get; set; } //Defines sequence of execution\npublic FilterClassName(int order)\n{\nOrder = order;\n}\npublic void OnActionExecuting(ActionExecutingContext context)\n{\n//TO DO: before logic here\n}"
+          "text": "public class FilterClassName : IActionFilter, IOrderedFilter\n{\n  public int Order { get; set; } //Defines sequence of execution\n  public FilterClassName(int order)\n  {\n    Order = order;\n  }\n  public void OnActionExecuting(ActionExecutingContext context)\n  {\n    //TO DO: before logic here\n  }"
         }
       ],
       "char_count_raw": 344,
@@ -972,22 +1000,29 @@
           "type": "code",
           "page": 7,
           "lines": [
-            "public void OnActionExecuted(ActionExecutedContext context)",
-            "{",
-            "//TO DO: after logic here",
-            "}",
+            "  public void OnActionExecuted(ActionExecutedContext context)",
+            "  {",
+            "    //TO DO: after logic here",
+            "  }",
             "}"
           ],
-          "text": "public void OnActionExecuted(ActionExecutedContext context)\n{\n//TO DO: after logic here\n}\n}"
+          "text": "  public void OnActionExecuted(ActionExecutedContext context)\n  {\n    //TO DO: after logic here\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 7,
           "lines": [
-            "Async Filters",
+            "Async Filters"
+          ],
+          "text": "Async Filters"
+        },
+        {
+          "type": "heading",
+          "page": 7,
+          "lines": [
             "Asynchronous Action Filter"
           ],
-          "text": "Async Filters Asynchronous Action Filter"
+          "text": "Asynchronous Action Filter"
         },
         {
           "type": "code",
@@ -995,21 +1030,21 @@
           "lines": [
             "public class FilterClassName : IAsyncActionFilter, IOrderedFilter",
             "{",
-            "public int Order { get; set; } //Defines sequence of execution",
-            "public FilterClassName(int order)",
-            "{",
-            "Order = order;",
-            "}",
-            "public async Task OnActionExecutionAsync(ActionExecutingContext context,",
-            "ActionExecutionDelegate next)",
-            "{",
-            "//TO DO: before logic here",
-            "await next();",
-            "//TO DO: after logic here",
-            "}",
+            "  public int Order { get; set; } //Defines sequence of execution",
+            "  public FilterClassName(int order)",
+            "  {",
+            "    Order = order;",
+            "  }",
+            "  public async Task OnActionExecutionAsync(ActionExecutingContext context,",
+            "  ActionExecutionDelegate next)",
+            "  {",
+            "    //TO DO: before logic here",
+            "    await next();",
+            "    //TO DO: after logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAsyncActionFilter, IOrderedFilter\n{\npublic int Order { get; set; } //Defines sequence of execution\npublic FilterClassName(int order)\n{\nOrder = order;\n}\npublic async Task OnActionExecutionAsync(ActionExecutingContext context,\nActionExecutionDelegate next)\n{\n//TO DO: before logic here\nawait next();\n//TO DO: after logic here\n}\n}"
+          "text": "public class FilterClassName : IAsyncActionFilter, IOrderedFilter\n{\n  public int Order { get; set; } //Defines sequence of execution\n  public FilterClassName(int order)\n  {\n    Order = order;\n  }\n  public async Task OnActionExecutionAsync(ActionExecutingContext context,\n  ActionExecutionDelegate next)\n  {\n    //TO DO: before logic here\n    await next();\n    //TO DO: after logic here\n  }\n}"
         }
       ],
       "char_count_raw": 493,
@@ -1207,17 +1242,10 @@
           "type": "list_item",
           "page": 8,
           "lines": [
-            "• It can throw exceptions to either return the exception to the exception filter (if exists); or"
-          ],
-          "text": "• It can throw exceptions to either return the exception to the exception filter (if exists); or"
-        },
-        {
-          "type": "code",
-          "page": 8,
-          "lines": [
+            "• It can throw exceptions to either return the exception to the exception filter (if exists); or",
             "return the error response to the browser."
           ],
-          "text": "return the error response to the browser."
+          "text": "• It can throw exceptions to either return the exception to the exception filter (if exists); or\nreturn the error response to the browser."
         }
       ],
       "char_count_raw": 649,
@@ -1350,7 +1378,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "Short-Circuiting Action Filter"
@@ -1363,24 +1391,24 @@
           "lines": [
             "public class FilterClassName : IAsyncActionFilter, IOrderedFilter",
             "{",
-            "public int Order { get; set; } //Defines sequence of execution",
-            "public FilterClassName(int order)",
-            "{",
-            "Order = order;",
-            "}",
-            "public async Task OnActionExecutionAsync(ActionExecutingContext context,",
-            "ActionExecutionDelegate next)",
-            "{",
-            "//TO DO: before logic here",
-            "context.Result = some_action_result; //you can return any type of IActionResult",
-            "//Not calling next(). So it leads remaining filters & action method short-circuited.",
-            "}",
+            "  public int Order { get; set; } //Defines sequence of execution",
+            "  public FilterClassName(int order)",
+            "  {",
+            "  Order = order;",
+            "  }",
+            "  public async Task OnActionExecutionAsync(ActionExecutingContext context,",
+            "  ActionExecutionDelegate next)",
+            "  {",
+            "  //TO DO: before logic here",
+            "  context.Result = some_action_result; //you can return any type of IActionResult",
+            "  //Not calling next(). So it leads remaining filters & action method short-circuited.",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAsyncActionFilter, IOrderedFilter\n{\npublic int Order { get; set; } //Defines sequence of execution\npublic FilterClassName(int order)\n{\nOrder = order;\n}\npublic async Task OnActionExecutionAsync(ActionExecutingContext context,\nActionExecutionDelegate next)\n{\n//TO DO: before logic here\ncontext.Result = some_action_result; //you can return any type of IActionResult\n//Not calling next(). So it leads remaining filters & action method short-circuited.\n}\n}"
+          "text": "public class FilterClassName : IAsyncActionFilter, IOrderedFilter\n{\n  public int Order { get; set; } //Defines sequence of execution\n  public FilterClassName(int order)\n  {\n  Order = order;\n  }\n  public async Task OnActionExecutionAsync(ActionExecutingContext context,\n  ActionExecutionDelegate next)\n  {\n  //TO DO: before logic here\n  context.Result = some_action_result; //you can return any type of IActionResult\n  //Not calling next(). So it leads remaining filters & action method short-circuited.\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "Short-Circuiting (exit) the filters"
@@ -1697,7 +1725,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 11,
           "lines": [
             "Synchronous Result Filter"
@@ -1710,22 +1738,22 @@
           "lines": [
             "public class FilterClassName : IResultFilter, IOrderedFilter",
             "{",
-            "public int Order { get; set; } //Defines sequence of execution",
-            "public FilterClassName(int order)",
-            "{",
-            "Order = order;",
-            "}",
-            "public void OnResultExecuting(ResultExecutingContext context)",
-            "{",
-            "//TO DO: before logic here",
-            "}",
-            "public void OnResultExecuted(ResultExecutedContext context)",
-            "{",
-            "//TO DO: after logic here",
-            "}",
+            "  public int Order { get; set; } //Defines sequence of execution",
+            "  public FilterClassName(int order)",
+            "  {",
+            "    Order = order;",
+            "  }",
+            "  public void OnResultExecuting(ResultExecutingContext context)",
+            "  {",
+            "    //TO DO: before logic here",
+            "  }",
+            "  public void OnResultExecuted(ResultExecutedContext context)",
+            "  {",
+            "    //TO DO: after logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IResultFilter, IOrderedFilter\n{\npublic int Order { get; set; } //Defines sequence of execution\npublic FilterClassName(int order)\n{\nOrder = order;\n}\npublic void OnResultExecuting(ResultExecutingContext context)\n{\n//TO DO: before logic here\n}\npublic void OnResultExecuted(ResultExecutedContext context)\n{\n//TO DO: after logic here\n}\n}"
+          "text": "public class FilterClassName : IResultFilter, IOrderedFilter\n{\n  public int Order { get; set; } //Defines sequence of execution\n  public FilterClassName(int order)\n  {\n    Order = order;\n  }\n  public void OnResultExecuting(ResultExecutingContext context)\n  {\n    //TO DO: before logic here\n  }\n  public void OnResultExecuted(ResultExecutedContext context)\n  {\n    //TO DO: after logic here\n  }\n}"
         }
       ],
       "char_count_raw": 390,
@@ -1858,7 +1886,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 12,
           "lines": [
             "Asynchronous Result Filter"
@@ -1871,24 +1899,24 @@
           "lines": [
             "public class FilterClassName : IAsyncResultFilter, IOrderedFilter",
             "{",
-            "public int Order { get; set; } //Defines sequence of execution",
-            "public FilterClassName(int order)",
-            "{",
-            "Order = order;",
-            "}",
-            "public async Task OnResultExecutionAsync(ResultExecutingContext context,",
-            "ResultExecutionDelegate next)",
-            "{",
-            "//TO DO: before logic here",
-            "await next();",
-            "//TO DO: after logic here",
-            "}",
+            "  public int Order { get; set; } //Defines sequence of execution",
+            "  public FilterClassName(int order)",
+            "  {",
+            "    Order = order;",
+            "  }",
+            "  public async Task OnResultExecutionAsync(ResultExecutingContext context,",
+            "  ResultExecutionDelegate next)",
+            "  {",
+            "  //TO DO: before logic here",
+            "  await next();",
+            "  //TO DO: after logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAsyncResultFilter, IOrderedFilter\n{\npublic int Order { get; set; } //Defines sequence of execution\npublic FilterClassName(int order)\n{\nOrder = order;\n}\npublic async Task OnResultExecutionAsync(ResultExecutingContext context,\nResultExecutionDelegate next)\n{\n//TO DO: before logic here\nawait next();\n//TO DO: after logic here\n}\n}"
+          "text": "public class FilterClassName : IAsyncResultFilter, IOrderedFilter\n{\n  public int Order { get; set; } //Defines sequence of execution\n  public FilterClassName(int order)\n  {\n    Order = order;\n  }\n  public async Task OnResultExecutionAsync(ResultExecutingContext context,\n  ResultExecutionDelegate next)\n  {\n  //TO DO: before logic here\n  await next();\n  //TO DO: after logic here\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 12,
           "lines": [
             "Resource Filter"
@@ -2166,7 +2194,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 14,
           "lines": [
             "Synchronous Resource Filter"
@@ -2179,22 +2207,22 @@
           "lines": [
             "public class FilterClassName : IResourceFilter, IOrderedFilter",
             "{",
-            "public int Order { get; set; } //Defines sequence of execution",
-            "public FilterClassName(int order)",
-            "{",
-            "Order = order;",
-            "}",
-            "public void OnResourceExecuting(ResourceExecutingContext context)",
-            "{",
-            "//TO DO: before logic here",
-            "}",
-            "public void OnResourceExecuted(ResourceExecutedContext context)",
-            "{",
-            "//TO DO: after logic here",
-            "}",
+            "  public int Order { get; set; } //Defines sequence of execution",
+            "  public FilterClassName(int order)",
+            "  {",
+            "    Order = order;",
+            "  }",
+            "  public void OnResourceExecuting(ResourceExecutingContext context)",
+            "  {",
+            "    //TO DO: before logic here",
+            "  }",
+            "  public void OnResourceExecuted(ResourceExecutedContext context)",
+            "  {",
+            "    //TO DO: after logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IResourceFilter, IOrderedFilter\n{\npublic int Order { get; set; } //Defines sequence of execution\npublic FilterClassName(int order)\n{\nOrder = order;\n}\npublic void OnResourceExecuting(ResourceExecutingContext context)\n{\n//TO DO: before logic here\n}\npublic void OnResourceExecuted(ResourceExecutedContext context)\n{\n//TO DO: after logic here\n}\n}"
+          "text": "public class FilterClassName : IResourceFilter, IOrderedFilter\n{\n  public int Order { get; set; } //Defines sequence of execution\n  public FilterClassName(int order)\n  {\n    Order = order;\n  }\n  public void OnResourceExecuting(ResourceExecutingContext context)\n  {\n    //TO DO: before logic here\n  }\n  public void OnResourceExecuted(ResourceExecutedContext context)\n  {\n    //TO DO: after logic here\n  }\n}"
         }
       ],
       "char_count_raw": 402,
@@ -2327,7 +2355,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 15,
           "lines": [
             "Asynchronous Resource Filter"
@@ -2340,24 +2368,24 @@
           "lines": [
             "public class FilterClassName : IAsyncResourceFilter, IOrderedFilter",
             "{",
-            "public int Order { get; set; } //Defines sequence of execution",
-            "public FilterClassName(int order)",
-            "{",
-            "Order = order;",
-            "}",
-            "public async Task OnResourceExecutionAsync(ResourceExecutingContext context,",
-            "ResourceExecutionDelegate next)",
-            "{",
-            "//TO DO: before logic here",
-            "await next();",
-            "//TO DO: after logic here",
-            "}",
+            "  public int Order { get; set; } //Defines sequence of execution",
+            "  public FilterClassName(int order)",
+            "  {",
+            "    Order = order;",
+            "  }",
+            "  public async Task OnResourceExecutionAsync(ResourceExecutingContext context,",
+            "  ResourceExecutionDelegate next)",
+            "  {",
+            "    //TO DO: before logic here",
+            "    await next();",
+            "    //TO DO: after logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAsyncResourceFilter, IOrderedFilter\n{\npublic int Order { get; set; } //Defines sequence of execution\npublic FilterClassName(int order)\n{\nOrder = order;\n}\npublic async Task OnResourceExecutionAsync(ResourceExecutingContext context,\nResourceExecutionDelegate next)\n{\n//TO DO: before logic here\nawait next();\n//TO DO: after logic here\n}\n}"
+          "text": "public class FilterClassName : IAsyncResourceFilter, IOrderedFilter\n{\n  public int Order { get; set; } //Defines sequence of execution\n  public FilterClassName(int order)\n  {\n    Order = order;\n  }\n  public async Task OnResourceExecutionAsync(ResourceExecutingContext context,\n  ResourceExecutionDelegate next)\n  {\n    //TO DO: before logic here\n    await next();\n    //TO DO: after logic here\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 15,
           "lines": [
             "Authorization Filter"
@@ -2579,7 +2607,7 @@
           "text": "• Don't throw exceptions in OnAuthorize method, as they will not be handled by exception\nfilters."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 16,
           "lines": [
             "Synchronous Authorization Filter"
@@ -2592,16 +2620,16 @@
           "lines": [
             "public class FilterClassName : IAuthorizationFilter",
             "{",
-            "public void OnAuthorization(AuthorizationFilterContext context)",
-            "{",
-            "//TO DO: authorization logic here",
-            "}",
+            "  public void OnAuthorization(AuthorizationFilterContext context)",
+            "  {",
+            "    //TO DO: authorization logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAuthorizationFilter\n{\npublic void OnAuthorization(AuthorizationFilterContext context)\n{\n//TO DO: authorization logic here\n}\n}"
+          "text": "public class FilterClassName : IAuthorizationFilter\n{\n  public void OnAuthorization(AuthorizationFilterContext context)\n  {\n    //TO DO: authorization logic here\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 16,
           "lines": [
             "Asynchronous Authorization Filter"
@@ -2614,13 +2642,13 @@
           "lines": [
             "public class FilterClassName : IAsyncAuthorizationFilter",
             "{",
-            "public async Task OnAuthorizationAsync(AuthorizationFilterContext context)",
-            "{",
-            "//TO DO: authorization logic here",
-            "}",
+            "  public async Task OnAuthorizationAsync(AuthorizationFilterContext context)",
+            "  {",
+            "    //TO DO: authorization logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAsyncAuthorizationFilter\n{\npublic async Task OnAuthorizationAsync(AuthorizationFilterContext context)\n{\n//TO DO: authorization logic here\n}\n}"
+          "text": "public class FilterClassName : IAsyncAuthorizationFilter\n{\n  public async Task OnAuthorizationAsync(AuthorizationFilterContext context)\n  {\n    //TO DO: authorization logic here\n  }\n}"
         }
       ],
       "char_count_raw": 719,
@@ -2943,7 +2971,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 18,
           "lines": [
             "Synchronous Exception Filter"
@@ -2956,20 +2984,20 @@
           "lines": [
             "public class FilterClassName : IAsyncExceptionFilter",
             "{",
-            "public async Task OnExceptionAsync(ExceptionFilterContext context)",
-            "{",
-            "//TO DO: exception handling logic here, as follows",
-            "context.Result = some_action_result;",
-            "//or",
-            "context.ExceptionHandled = true;",
-            "return Task.CompletedTask;",
-            "}",
+            "  public async Task OnExceptionAsync(ExceptionFilterContext context)",
+            "  {",
+            "    //TO DO: exception handling logic here, as follows",
+            "    context.Result = some_action_result;",
+            "    //or",
+            "    context.ExceptionHandled = true;",
+            "    return Task.CompletedTask;",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAsyncExceptionFilter\n{\npublic async Task OnExceptionAsync(ExceptionFilterContext context)\n{\n//TO DO: exception handling logic here, as follows\ncontext.Result = some_action_result;\n//or\ncontext.ExceptionHandled = true;\nreturn Task.CompletedTask;\n}\n}"
+          "text": "public class FilterClassName : IAsyncExceptionFilter\n{\n  public async Task OnExceptionAsync(ExceptionFilterContext context)\n  {\n    //TO DO: exception handling logic here, as follows\n    context.Result = some_action_result;\n    //or\n    context.ExceptionHandled = true;\n    return Task.CompletedTask;\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 18,
           "lines": [
             "Asynchronous Exception Filter"
@@ -2982,17 +3010,17 @@
           "lines": [
             "public class FilterClassName : IAsyncExceptionFilter",
             "{",
-            "public async Task OnExceptionAsync(ExceptionFilterContext context)",
-            "{",
-            "//TO DO: exception handling logic here, as follows",
-            "context.Result = some_action_result;",
-            "//or",
-            "context.ExceptionHandled = true;",
-            "return Task.CompletedTask;",
-            "}",
+            "  public async Task OnExceptionAsync(ExceptionFilterContext context)",
+            "  {",
+            "    //TO DO: exception handling logic here, as follows",
+            "    context.Result = some_action_result;",
+            "    //or",
+            "    context.ExceptionHandled = true;",
+            "    return Task.CompletedTask;",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAsyncExceptionFilter\n{\npublic async Task OnExceptionAsync(ExceptionFilterContext context)\n{\n//TO DO: exception handling logic here, as follows\ncontext.Result = some_action_result;\n//or\ncontext.ExceptionHandled = true;\nreturn Task.CompletedTask;\n}\n}"
+          "text": "public class FilterClassName : IAsyncExceptionFilter\n{\n  public async Task OnExceptionAsync(ExceptionFilterContext context)\n  {\n    //TO DO: exception handling logic here, as follows\n    context.Result = some_action_result;\n    //or\n    context.ExceptionHandled = true;\n    return Task.CompletedTask;\n  }\n}"
         }
       ],
       "char_count_raw": 621,
@@ -3027,14 +3055,28 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 19,
           "lines": [
-            "Impact of Short-Circuiting",
-            "Short-circuiting Authorization Filter",
+            "Impact of Short-Circuiting"
+          ],
+          "text": "Impact of Short-Circuiting"
+        },
+        {
+          "type": "heading",
+          "page": 19,
+          "lines": [
+            "Short-circuiting Authorization Filter"
+          ],
+          "text": "Short-circuiting Authorization Filter"
+        },
+        {
+          "type": "heading",
+          "page": 19,
+          "lines": [
             "Short-circuiting Resource Filter"
           ],
-          "text": "Impact of Short-Circuiting Short-circuiting Authorization Filter Short-circuiting Resource Filter"
+          "text": "Short-circuiting Resource Filter"
         }
       ],
       "char_count_raw": 98,
@@ -3062,13 +3104,20 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 20,
           "lines": [
-            "Short-circuiting Action Filter",
+            "Short-circuiting Action Filter"
+          ],
+          "text": "Short-circuiting Action Filter"
+        },
+        {
+          "type": "heading",
+          "page": 20,
+          "lines": [
             "Short-circuiting Exception Filter"
           ],
-          "text": "Short-circuiting Action Filter Short-circuiting Exception Filter"
+          "text": "Short-circuiting Exception Filter"
         }
       ],
       "char_count_raw": 65,
@@ -3089,7 +3138,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 21,
           "lines": [
             "Short-circuiting Result Filter"
@@ -3115,7 +3164,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 22,
           "lines": [
             "Short-circuiting the filters"
@@ -3155,14 +3204,28 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 23,
           "lines": [
-            "AlwaysRun Result Filter",
-            "Short-circuiting Authorization Filter",
+            "AlwaysRun Result Filter"
+          ],
+          "text": "AlwaysRun Result Filter"
+        },
+        {
+          "type": "heading",
+          "page": 23,
+          "lines": [
+            "Short-circuiting Authorization Filter"
+          ],
+          "text": "Short-circuiting Authorization Filter"
+        },
+        {
+          "type": "heading",
+          "page": 23,
+          "lines": [
             "Short-circuiting Resource Filter"
           ],
-          "text": "AlwaysRun Result Filter Short-circuiting Authorization Filter Short-circuiting Resource Filter"
+          "text": "Short-circuiting Resource Filter"
         }
       ],
       "char_count_raw": 95,
@@ -3190,13 +3253,20 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 24,
           "lines": [
-            "Short-circuiting Action Filter",
+            "Short-circuiting Action Filter"
+          ],
+          "text": "Short-circuiting Action Filter"
+        },
+        {
+          "type": "heading",
+          "page": 24,
+          "lines": [
             "Short-circuiting Exception Filter"
           ],
-          "text": "Short-circuiting Action Filter Short-circuiting Exception Filter"
+          "text": "Short-circuiting Exception Filter"
         }
       ],
       "char_count_raw": 65,
@@ -3306,17 +3376,66 @@
           "type": "prose",
           "page": 25,
           "lines": [
-            "Runs immediately before and after result filters.",
-            "Result filters:",
-            "Doesn't execute when authorization filter, resource filter or exception filter short-circuits.",
-            "AlwaysRunResult filter:",
+            "Runs immediately before and after result filters."
+          ],
+          "text": "Runs immediately before and after result filters."
+        },
+        {
+          "type": "heading",
+          "page": 25,
+          "lines": [
+            "Result filters"
+          ],
+          "text": "Result filters"
+        },
+        {
+          "type": "prose",
+          "page": 25,
+          "lines": [
+            "Doesn't execute when authorization filter, resource filter or exception filter short-circuits."
+          ],
+          "text": "Doesn't execute when authorization filter, resource filter or exception filter short-circuits."
+        },
+        {
+          "type": "heading",
+          "page": 25,
+          "lines": [
+            "AlwaysRunResult filter"
+          ],
+          "text": "AlwaysRunResult filter"
+        },
+        {
+          "type": "prose",
+          "page": 25,
+          "lines": [
             "Execute always even when authorization filter, resource filter or exception filter short-circuits.",
-            "'OnResultExecuting' method",
-            "Same as Result filter",
-            "'OnResultExecuted' method",
+            "'OnResultExecuting' method"
+          ],
+          "text": "Execute always even when authorization filter, resource filter or exception filter short-circuits. 'OnResultExecuting' method"
+        },
+        {
+          "type": "heading",
+          "page": 25,
+          "lines": [
             "Same as Result filter"
           ],
-          "text": "Runs immediately before and after result filters. Result filters: Doesn't execute when authorization filter, resource filter or exception filter short-circuits. AlwaysRunResult filter: Execute always even when authorization filter, resource filter or exception filter short-circuits. 'OnResultExecuting' method Same as Result filter 'OnResultExecuted' method Same as Result filter"
+          "text": "Same as Result filter"
+        },
+        {
+          "type": "prose",
+          "page": 25,
+          "lines": [
+            "'OnResultExecuted' method"
+          ],
+          "text": "'OnResultExecuted' method"
+        },
+        {
+          "type": "heading",
+          "page": 25,
+          "lines": [
+            "Same as Result filter"
+          ],
+          "text": "Same as Result filter"
         }
       ],
       "char_count_raw": 444,
@@ -3491,7 +3610,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 26,
           "lines": [
             "Synchronous Always Run Result Filter"
@@ -3504,20 +3623,20 @@
           "lines": [
             "public class FilterClassName : IAlwaysRunResultFilter",
             "{",
-            "public void OnResultExecuting(ResultExecutingContext context)",
-            "{",
-            "//TO DO: before logic here",
-            "}",
-            "public void OnResultExecuted(ResultExecutedContext context)",
-            "{",
-            "//TO DO: after logic here",
-            "}",
+            "  public void OnResultExecuting(ResultExecutingContext context)",
+            "  {",
+            "    //TO DO: before logic here",
+            "  }",
+            "  public void OnResultExecuted(ResultExecutedContext context)",
+            "  {",
+            "    //TO DO: after logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAlwaysRunResultFilter\n{\npublic void OnResultExecuting(ResultExecutingContext context)\n{\n//TO DO: before logic here\n}\npublic void OnResultExecuted(ResultExecutedContext context)\n{\n//TO DO: after logic here\n}\n}"
+          "text": "public class FilterClassName : IAlwaysRunResultFilter\n{\n  public void OnResultExecuting(ResultExecutingContext context)\n  {\n    //TO DO: before logic here\n  }\n  public void OnResultExecuted(ResultExecutedContext context)\n  {\n    //TO DO: after logic here\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 26,
           "lines": [
             "Asynchronous Always Run Result Filter"
@@ -3530,16 +3649,16 @@
           "lines": [
             "public class FilterClassName : IAsyncAlwaysRunResultFilter",
             "{",
-            "public async Task OnResultExecutionAsync(ResultExecutingContext context,",
-            "ResultExecutionDelegate next)",
-            "{",
-            "//TO DO: before logic here",
-            "await next();",
-            "//TO DO: after logic here",
-            "}",
+            "  public async Task OnResultExecutionAsync(ResultExecutingContext context,",
+            "  ResultExecutionDelegate next)",
+            "  {",
+            "    //TO DO: before logic here",
+            "    await next();",
+            "    //TO DO: after logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IAsyncAlwaysRunResultFilter\n{\npublic async Task OnResultExecutionAsync(ResultExecutingContext context,\nResultExecutionDelegate next)\n{\n//TO DO: before logic here\nawait next();\n//TO DO: after logic here\n}\n}"
+          "text": "public class FilterClassName : IAsyncAlwaysRunResultFilter\n{\n  public async Task OnResultExecutionAsync(ResultExecutingContext context,\n  ResultExecutionDelegate next)\n  {\n    //TO DO: before logic here\n    await next();\n    //TO DO: after logic here\n  }\n}"
         }
       ],
       "char_count_raw": 553,
@@ -3701,31 +3820,24 @@
           "text": "Filter Overrides"
         },
         {
-          "type": "prose",
-          "page": 27,
-          "lines": [
-            "[TypeFilter(typeof(FilterClassName))] //filter applied at controller level"
-          ],
-          "text": "[TypeFilter(typeof(FilterClassName))] //filter applied at controller level"
-        },
-        {
           "type": "code",
           "page": 27,
           "lines": [
+            "[TypeFilter(typeof(FilterClassName))] //filter applied at controller level",
             "public class ControllerName : Controller",
             "{",
-            "public IActionResult Action1() //requirement: The filter SHOULD execute",
-            "{",
-            "}",
-            "public IActionResult Action2() //requirement: The filter SHOULD NOT execute. But how??",
-            "{",
-            "}",
+            "  public IActionResult Action1() //requirement: The filter SHOULD execute",
+            "  {",
+            "  }",
+            "  public IActionResult Action2() //requirement: The filter SHOULD NOT execute. But how??",
+            "  {",
+            "  }",
             "}"
           ],
-          "text": "public class ControllerName : Controller\n{\npublic IActionResult Action1() //requirement: The filter SHOULD execute\n{\n}\npublic IActionResult Action2() //requirement: The filter SHOULD NOT execute. But how??\n{\n}\n}"
+          "text": "[TypeFilter(typeof(FilterClassName))] //filter applied at controller level\npublic class ControllerName : Controller\n{\n  public IActionResult Action1() //requirement: The filter SHOULD execute\n  {\n  }\n  public IActionResult Action2() //requirement: The filter SHOULD NOT execute. But how??\n  {\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 27,
           "lines": [
             "Attribute to be applied to desired action method"
@@ -3743,23 +3855,23 @@
           "text": "public class SkipFilterAttribute : Attribute, IFilterMetadata\n{\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 27,
           "lines": [
-            "Action method",
-            "[SkipFilter]"
+            "Action method"
           ],
-          "text": "Action method [SkipFilter]"
+          "text": "Action method"
         },
         {
           "type": "code",
           "page": 27,
           "lines": [
+            "[SkipFilter]",
             "public IActionResult ActionMethod()",
             "{",
             "}"
           ],
-          "text": "public IActionResult ActionMethod()\n{\n}"
+          "text": "[SkipFilter]\npublic IActionResult ActionMethod()\n{\n}"
         }
       ],
       "char_count_raw": 486,
@@ -3920,7 +4032,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 28,
           "lines": [
             "Filter that respects 'SkipFilterAttribute'"
@@ -3933,31 +4045,38 @@
           "lines": [
             "public class FilterClassName : IActionFilter //or any other filter interface",
             "{",
-            "public void OnActionExecuting(ActionExecutingContext context)",
-            "{",
-            "//get list of filters applied to the current working action method",
-            "if (context.Filters.OfType<SkipResultFilter>().Any())",
-            "{",
-            "return;",
-            "}",
-            "//TO DO: before logic here",
-            "}",
-            "public void OnActionExecuted(ActionExecutedContext context)",
-            "{",
-            "//TO DO: after logic here",
-            "}",
+            "  public void OnActionExecuting(ActionExecutingContext context)",
+            "  {",
+            "    //get list of filters applied to the current working action method",
+            "    if (context.Filters.OfType<SkipResultFilter>().Any())",
+            "    {",
+            "      return;",
+            "    }",
+            "    //TO DO: before logic here",
+            "  }",
+            "  public void OnActionExecuted(ActionExecutedContext context)",
+            "  {",
+            "    //TO DO: after logic here",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : IActionFilter //or any other filter interface\n{\npublic void OnActionExecuting(ActionExecutingContext context)\n{\n//get list of filters applied to the current working action method\nif (context.Filters.OfType<SkipResultFilter>().Any())\n{\nreturn;\n}\n//TO DO: before logic here\n}\npublic void OnActionExecuted(ActionExecutedContext context)\n{\n//TO DO: after logic here\n}\n}"
+          "text": "public class FilterClassName : IActionFilter //or any other filter interface\n{\n  public void OnActionExecuting(ActionExecutingContext context)\n  {\n    //get list of filters applied to the current working action method\n    if (context.Filters.OfType<SkipResultFilter>().Any())\n    {\n      return;\n    }\n    //TO DO: before logic here\n  }\n  public void OnActionExecuted(ActionExecutedContext context)\n  {\n    //TO DO: after logic here\n  }\n}"
         },
         {
           "type": "prose",
           "page": 28,
           "lines": [
-            "It skips execution of code of a filter, for specific action methods.",
+            "It skips execution of code of a filter, for specific action methods."
+          ],
+          "text": "It skips execution of code of a filter, for specific action methods."
+        },
+        {
+          "type": "heading",
+          "page": 28,
+          "lines": [
             "[ServiceFilter]"
           ],
-          "text": "It skips execution of code of a filter, for specific action methods. [ServiceFilter]"
+          "text": "[ServiceFilter]"
         },
         {
           "type": "heading",
@@ -4173,31 +4292,17 @@
           "type": "code",
           "page": 29,
           "lines": [
-            "//can supply arguments to filter"
-          ],
-          "text": "//can supply arguments to filter"
-        },
-        {
-          "type": "prose",
-          "page": 29,
-          "lines": [
-            "[TypeFilter(typeof(FilterClassName), Arguments = new object[] { arg1, arg2 })]"
-          ],
-          "text": "[TypeFilter(typeof(FilterClassName), Arguments = new object[] { arg1, arg2 })]"
-        },
-        {
-          "type": "code",
-          "page": 29,
-          "lines": [
+            "//can supply arguments to filter",
+            "[TypeFilter(typeof(FilterClassName), Arguments = new object[] { arg1, arg2 })]",
             "public IActionResult ActionMethod()",
             "{",
-            "…",
+            "  …",
             "}"
           ],
-          "text": "public IActionResult ActionMethod()\n{\n…\n}"
+          "text": "//can supply arguments to filter\n[TypeFilter(typeof(FilterClassName), Arguments = new object[] { arg1, arg2 })]\npublic IActionResult ActionMethod()\n{\n  …\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 29,
           "lines": [
             "Service Filter Attribute"
@@ -4208,31 +4313,17 @@
           "type": "code",
           "page": 29,
           "lines": [
-            "//can't supply arguments to filter"
-          ],
-          "text": "//can't supply arguments to filter"
-        },
-        {
-          "type": "prose",
-          "page": 29,
-          "lines": [
-            "[ServiceFilter(typeof(FilterClassName))]"
-          ],
-          "text": "[ServiceFilter(typeof(FilterClassName))]"
-        },
-        {
-          "type": "code",
-          "page": 29,
-          "lines": [
+            "//can't supply arguments to filter",
+            "[ServiceFilter(typeof(FilterClassName))]",
             "public IActionResult ActionMethod()",
             "{",
-            "…",
+            "  …",
             "}"
           ],
-          "text": "public IActionResult ActionMethod()\n{\n…\n}"
+          "text": "//can't supply arguments to filter\n[ServiceFilter(typeof(FilterClassName))]\npublic IActionResult ActionMethod()\n{\n  …\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 29,
           "lines": [
             "Type Filter"
@@ -4530,14 +4621,28 @@
           "text": "Filter attribtute classes"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 30,
           "lines": [
-            "IActionFilter [vs] ActionFilterAttribute",
-            "[versus]",
+            "IActionFilter [vs] ActionFilterAttribute"
+          ],
+          "text": "IActionFilter [vs] ActionFilterAttribute"
+        },
+        {
+          "type": "heading",
+          "page": 30,
+          "lines": [
+            "[versus]"
+          ],
+          "text": "[versus]"
+        },
+        {
+          "type": "heading",
+          "page": 30,
+          "lines": [
             "Action filter that implements 'IActionFilter'"
           ],
-          "text": "IActionFilter [vs] ActionFilterAttribute [versus] Action filter that implements 'IActionFilter'"
+          "text": "Action filter that implements 'IActionFilter'"
         },
         {
           "type": "code",
@@ -4545,13 +4650,13 @@
           "lines": [
             "public class FilterClassName : IActionFilter, IOrderedFilter",
             "{",
-            "//supports constructor DI",
+            "  //supports constructor DI",
             "}"
           ],
-          "text": "public class FilterClassName : IActionFilter, IOrderedFilter\n{\n//supports constructor DI\n}"
+          "text": "public class FilterClassName : IActionFilter, IOrderedFilter\n{\n  //supports constructor DI\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 30,
           "lines": [
             "Action filter that inherits 'ActionFilterAttribute'"
@@ -4564,10 +4669,10 @@
           "lines": [
             "public class FilterClassName : ActionFilterAttribute",
             "{",
-            "//doesn't support constructor DI",
+            "  //doesn't support constructor DI",
             "}"
           ],
-          "text": "public class FilterClassName : ActionFilterAttribute\n{\n//doesn't support constructor DI\n}"
+          "text": "public class FilterClassName : ActionFilterAttribute\n{\n  //doesn't support constructor DI\n}"
         }
       ],
       "char_count_raw": 882,
@@ -4686,12 +4791,12 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 31,
           "lines": [
-            "Filter interfaces:"
+            "Filter interfaces"
           ],
-          "text": "Filter interfaces:"
+          "text": "Filter interfaces"
         },
         {
           "type": "list_item",
@@ -4769,10 +4874,17 @@
           "type": "list_item",
           "page": 31,
           "lines": [
-            "• IAsyncResultFilter",
-            "Filter attributes:"
+            "• IAsyncResultFilter"
           ],
-          "text": "• IAsyncResultFilter\nFilter attributes:"
+          "text": "• IAsyncResultFilter"
+        },
+        {
+          "type": "heading",
+          "page": 31,
+          "lines": [
+            "Filter attributes"
+          ],
+          "text": "Filter attributes"
         },
         {
           "type": "list_item",
@@ -4922,7 +5034,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 32,
           "lines": [
             "Action filter that implements 'IActionFilter'"
@@ -4935,21 +5047,21 @@
           "lines": [
             "public class FilterClassName : IActionFilter, IOrderedFilter",
             "{",
-            "public int Order { get; set; }",
-            "public FilterClassName(IService service, type arg)",
-            "{",
-            "}",
-            "public void OnActionExecuting(ActionExecutingContext context)",
-            "{",
-            "}",
-            "public void OnActionExecuted(ActionExecutedContext context)",
-            "{",
-            "}",
+            "  public int Order { get; set; }",
+            "  public FilterClassName(IService service, type arg)",
+            "  {",
+            "  }",
+            "  public void OnActionExecuting(ActionExecutingContext context)",
+            "  {",
+            "  }",
+            "  public void OnActionExecuted(ActionExecutedContext context)",
+            "  {",
+            "  }",
             "}",
             "[TypeFilter(typeof(FilterClassName),",
             "Arguments = new object[] { arg1, … })]"
           ],
-          "text": "public class FilterClassName : IActionFilter, IOrderedFilter\n{\npublic int Order { get; set; }\npublic FilterClassName(IService service, type arg)\n{\n}\npublic void OnActionExecuting(ActionExecutingContext context)\n{\n}\npublic void OnActionExecuted(ActionExecutedContext context)\n{\n}\n}\n[TypeFilter(typeof(FilterClassName),\nArguments = new object[] { arg1, … })]"
+          "text": "public class FilterClassName : IActionFilter, IOrderedFilter\n{\n  public int Order { get; set; }\n  public FilterClassName(IService service, type arg)\n  {\n  }\n  public void OnActionExecuting(ActionExecutingContext context)\n  {\n  }\n  public void OnActionExecuted(ActionExecutedContext context)\n  {\n  }\n}\n[TypeFilter(typeof(FilterClassName),\nArguments = new object[] { arg1, … })]"
         }
       ],
       "char_count_raw": 403,
@@ -5131,7 +5243,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 33,
           "lines": [
             "Action filter that inherits 'ActionFilterAttribute'"
@@ -5144,21 +5256,21 @@
           "lines": [
             "public class FilterClassName : ActionFilterAttribute",
             "{",
-            "public FilterClassName(type arg)",
-            "{",
-            "}",
-            "public override void OnActionExecuting(ActionExecutingContext context)",
-            "{",
-            "}",
-            "public override void OnActionExecuted(ActionExecutedContext context)",
-            "{",
-            "}",
+            "  public FilterClassName(type arg)",
+            "  {",
+            "  }",
+            "  public override void OnActionExecuting(ActionExecutingContext context)",
+            "  {",
+            "  }",
+            "  public override void OnActionExecuted(ActionExecutedContext context)",
+            "  {",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : ActionFilterAttribute\n{\npublic FilterClassName(type arg)\n{\n}\npublic override void OnActionExecuting(ActionExecutingContext context)\n{\n}\npublic override void OnActionExecuted(ActionExecutedContext context)\n{\n}\n}"
+          "text": "public class FilterClassName : ActionFilterAttribute\n{\n  public FilterClassName(type arg)\n  {\n  }\n  public override void OnActionExecuting(ActionExecutingContext context)\n  {\n  }\n  public override void OnActionExecuted(ActionExecutedContext context)\n  {\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 33,
           "lines": [
             "[FilterClassName(arg1, … )]"
@@ -5174,7 +5286,7 @@
           "text": "Internal definitions of IActionFilter and ActionFilterAttribute"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 33,
           "lines": [
             "IActionFilter"
@@ -5187,14 +5299,14 @@
           "lines": [
             "namespace Microsoft.AspNetCore.Mvc.Filters",
             "{",
-            "public interface IActionFilter : IFilterMetadata",
-            "{",
-            "void OnActionExecuting(ActionExecutingContext context);",
-            "void OnActionExecuted(ActionExecutedContext context);",
-            "}",
+            "  public interface IActionFilter : IFilterMetadata",
+            "  {",
+            "    void OnActionExecuting(ActionExecutingContext context);",
+            "    void OnActionExecuted(ActionExecutedContext context);",
+            "  }",
             "}"
           ],
-          "text": "namespace Microsoft.AspNetCore.Mvc.Filters\n{\npublic interface IActionFilter : IFilterMetadata\n{\nvoid OnActionExecuting(ActionExecutingContext context);\nvoid OnActionExecuted(ActionExecutedContext context);\n}\n}"
+          "text": "namespace Microsoft.AspNetCore.Mvc.Filters\n{\n  public interface IActionFilter : IFilterMetadata\n  {\n    void OnActionExecuting(ActionExecutingContext context);\n    void OnActionExecuted(ActionExecutedContext context);\n  }\n}"
         }
       ],
       "char_count_raw": 610,
@@ -5397,7 +5509,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 34,
           "lines": [
             "ActionFilterAttribute"
@@ -5410,31 +5522,38 @@
           "lines": [
             "namespace Microsoft.AspNetCore.Mvc.Filters",
             "{",
-            "public class ActionFilterAttribute : Attribute, IActionFilter, IAsyncActionFilter, IOrderedFilter,",
-            "IResultFilter, IAsyncResultFilter",
-            "{",
-            "public virtual void OnActionExecuting(ActionExecutingContext context) { }",
-            "public virtual void OnActionExecuted(ActionExecutedContext context) { }",
-            "public virtual void OnResultExecuting(ActionExecutingContext context) { }",
-            "public virtual void OnResultExecuted(ActionExecutedContext context) { }",
-            "public virtual Task OnActionExecutionAsync(ActionExecutingContext context,",
-            "ActionExecutionDelegate next) { }",
-            "public virtual Task OnResultExecutionAsync(ResultExecutingContext context,",
-            "ResultExecutionDelegate next) { }",
-            "public int Order { get; set; }",
-            "}",
+            "  public class ActionFilterAttribute : Attribute, IActionFilter, IAsyncActionFilter, IOrderedFilter,",
+            "  IResultFilter, IAsyncResultFilter",
+            "  {",
+            "    public virtual void OnActionExecuting(ActionExecutingContext context) { }",
+            "    public virtual void OnActionExecuted(ActionExecutedContext context) { }",
+            "    public virtual void OnResultExecuting(ActionExecutingContext context) { }",
+            "    public virtual void OnResultExecuted(ActionExecutedContext context) { }",
+            "    public virtual Task OnActionExecutionAsync(ActionExecutingContext context,",
+            "    ActionExecutionDelegate next) { }",
+            "    public virtual Task OnResultExecutionAsync(ResultExecutingContext context,",
+            "    ResultExecutionDelegate next) { }",
+            "    public int Order { get; set; }",
+            "  }",
             "}"
           ],
-          "text": "namespace Microsoft.AspNetCore.Mvc.Filters\n{\npublic class ActionFilterAttribute : Attribute, IActionFilter, IAsyncActionFilter, IOrderedFilter,\nIResultFilter, IAsyncResultFilter\n{\npublic virtual void OnActionExecuting(ActionExecutingContext context) { }\npublic virtual void OnActionExecuted(ActionExecutedContext context) { }\npublic virtual void OnResultExecuting(ActionExecutingContext context) { }\npublic virtual void OnResultExecuted(ActionExecutedContext context) { }\npublic virtual Task OnActionExecutionAsync(ActionExecutingContext context,\nActionExecutionDelegate next) { }\npublic virtual Task OnResultExecutionAsync(ResultExecutingContext context,\nResultExecutionDelegate next) { }\npublic int Order { get; set; }\n}\n}"
+          "text": "namespace Microsoft.AspNetCore.Mvc.Filters\n{\n  public class ActionFilterAttribute : Attribute, IActionFilter, IAsyncActionFilter, IOrderedFilter,\n  IResultFilter, IAsyncResultFilter\n  {\n    public virtual void OnActionExecuting(ActionExecutingContext context) { }\n    public virtual void OnActionExecuted(ActionExecutedContext context) { }\n    public virtual void OnResultExecuting(ActionExecutingContext context) { }\n    public virtual void OnResultExecuted(ActionExecutedContext context) { }\n    public virtual Task OnActionExecutionAsync(ActionExecutingContext context,\n    ActionExecutionDelegate next) { }\n    public virtual Task OnResultExecutionAsync(ResultExecutingContext context,\n    ResultExecutionDelegate next) { }\n    public int Order { get; set; }\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 34,
           "lines": [
-            "Filter interface [vs] FilterAttribute class",
+            "Filter interface [vs] FilterAttribute class"
+          ],
+          "text": "Filter interface [vs] FilterAttribute class"
+        },
+        {
+          "type": "heading",
+          "page": 34,
+          "lines": [
             "Filter interface [such as IActionFilter, IResultFilter etc.]"
           ],
-          "text": "Filter interface [vs] FilterAttribute class Filter interface [such as IActionFilter, IResultFilter etc.]"
+          "text": "Filter interface [such as IActionFilter, IResultFilter etc.]"
         },
         {
           "type": "list_item",
@@ -5464,27 +5583,34 @@
           "type": "list_item",
           "page": 34,
           "lines": [
-            "• Filter should be applied to controller or action methods by using [ServiceFilter] or",
-            "[TypeFilter] attributes; otherwise can be applied as global filter in the Program.cs."
+            "• Filter should be applied to controller or action methods by using [ServiceFilter] or"
           ],
-          "text": "• Filter should be applied to controller or action methods by using [ServiceFilter] or\n[TypeFilter] attributes; otherwise can be applied as global filter in the Program.cs."
+          "text": "• Filter should be applied to controller or action methods by using [ServiceFilter] or"
         },
         {
-          "type": "prose",
+          "type": "code",
           "page": 34,
           "lines": [
-            "Eg: [TypeFilter(typeof(FilterClassName))] //lengthy"
+            "              [TypeFilter] attributes; otherwise can be applied as global filter in the Program.cs.",
+            "              Eg: [TypeFilter(typeof(FilterClassName))] //lengthy"
           ],
-          "text": "Eg: [TypeFilter(typeof(FilterClassName))] //lengthy"
+          "text": "              [TypeFilter] attributes; otherwise can be applied as global filter in the Program.cs.\n              Eg: [TypeFilter(typeof(FilterClassName))] //lengthy"
         },
         {
           "type": "list_item",
           "page": 34,
           "lines": [
-            "• Filter class can receive arguments only through constructor parameters; but only with",
+            "• Filter class can receive arguments only through constructor parameters; but only with"
+          ],
+          "text": "• Filter class can receive arguments only through constructor parameters; but only with"
+        },
+        {
+          "type": "code",
+          "page": 34,
+          "lines": [
             "[TypeFilter] attribute; not with [ServiceFilter] attribute."
           ],
-          "text": "• Filter class can receive arguments only through constructor parameters; but only with\n[TypeFilter] attribute; not with [ServiceFilter] attribute."
+          "text": "[TypeFilter] attribute; not with [ServiceFilter] attribute."
         }
       ],
       "char_count_raw": 1431,
@@ -5575,7 +5701,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 35,
           "lines": [
             "FilterAttribute class [such as ActionFilterAttribute etc.]"
@@ -5794,7 +5920,7 @@
           "text": "IFilterFactory"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 36,
           "lines": [
             "Filter factory that inherits 'IFilterFactory'"
@@ -5805,28 +5931,41 @@
           "type": "code",
           "page": 36,
           "lines": [
-            "public class FilterClassNameAttribute : Attribute,",
-            "IFilterFactory",
-            "{",
-            "public type Prop1 { get; set; }",
-            "public FilterClassName(type arg1, type arg2)",
-            "{",
-            "this.Prop1 = arg1; this.Prop2 = arg2;",
-            "}",
-            "public IFilterMetadata CreateInstance(IServiceProvider serviceProvider)",
-            "{",
-            "FilterClassName filter = serviceProvider.GetRequiredService<FilterClassName>(); //instantiate the",
-            "filter",
-            "filter.Property1 = Prop1;",
-            "…",
-            "return filter;",
-            "}",
-            "}"
+            "public class FilterClassNameAttribute : Attribute,"
           ],
-          "text": "public class FilterClassNameAttribute : Attribute,\nIFilterFactory\n{\npublic type Prop1 { get; set; }\npublic FilterClassName(type arg1, type arg2)\n{\nthis.Prop1 = arg1; this.Prop2 = arg2;\n}\npublic IFilterMetadata CreateInstance(IServiceProvider serviceProvider)\n{\nFilterClassName filter = serviceProvider.GetRequiredService<FilterClassName>(); //instantiate the\nfilter\nfilter.Property1 = Prop1;\n…\nreturn filter;\n}\n}"
+          "text": "public class FilterClassNameAttribute : Attribute,"
         },
         {
-          "type": "prose",
+          "type": "heading",
+          "page": 36,
+          "lines": [
+            "IFilterFactory"
+          ],
+          "text": "IFilterFactory"
+        },
+        {
+          "type": "code",
+          "page": 36,
+          "lines": [
+            "{",
+            "  public type Prop1 { get; set; }",
+            "  public FilterClassName(type arg1, type arg2)",
+            "  {",
+            "    this.Prop1 = arg1; this.Prop2 = arg2;",
+            "  }",
+            "  public IFilterMetadata CreateInstance(IServiceProvider serviceProvider)",
+            "  {",
+            "    FilterClassName filter = serviceProvider.GetRequiredService<FilterClassName>(); //instantiate the filter",
+            "    filter.Property1 = Prop1;",
+            "    …",
+            "    return filter;",
+            "  }",
+            "}"
+          ],
+          "text": "{\n  public type Prop1 { get; set; }\n  public FilterClassName(type arg1, type arg2)\n  {\n    this.Prop1 = arg1; this.Prop2 = arg2;\n  }\n  public IFilterMetadata CreateInstance(IServiceProvider serviceProvider)\n  {\n    FilterClassName filter = serviceProvider.GetRequiredService<FilterClassName>(); //instantiate the filter\n    filter.Property1 = Prop1;\n    …\n    return filter;\n  }\n}"
+        },
+        {
+          "type": "heading",
           "page": 36,
           "lines": [
             "[FilterClassName(arg1, arg2, … )]"
@@ -6006,7 +6145,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 37,
           "lines": [
             "Action filter that inherits 'ActionFilterAttribute'"
@@ -6019,27 +6158,34 @@
           "lines": [
             "public class FilterClassName : ActionFilterAttribute",
             "{",
-            "public FilterClassName(type arg1, type arg2)",
-            "{",
-            "}",
-            "public override void OnActionExecuting(ActionExecutingContext context)",
-            "{",
-            "}",
-            "public override void OnActionExecuted(ActionExecutedContext context)",
-            "{",
-            "}",
+            "  public FilterClassName(type arg1, type arg2)",
+            "  {",
+            "  }",
+            "  public override void OnActionExecuting(ActionExecutingContext context)",
+            "  {",
+            "  }",
+            "  public override void OnActionExecuted(ActionExecutedContext context)",
+            "  {",
+            "  }",
             "}"
           ],
-          "text": "public class FilterClassName : ActionFilterAttribute\n{\npublic FilterClassName(type arg1, type arg2)\n{\n}\npublic override void OnActionExecuting(ActionExecutingContext context)\n{\n}\npublic override void OnActionExecuted(ActionExecutedContext context)\n{\n}\n}"
+          "text": "public class FilterClassName : ActionFilterAttribute\n{\n  public FilterClassName(type arg1, type arg2)\n  {\n  }\n  public override void OnActionExecuting(ActionExecutingContext context)\n  {\n  }\n  public override void OnActionExecuted(ActionExecutedContext context)\n  {\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 37,
           "lines": [
-            "[FilterClassName(arg1, arg2, … )]",
+            "[FilterClassName(arg1, arg2, … )]"
+          ],
+          "text": "[FilterClassName(arg1, arg2, … )]"
+        },
+        {
+          "type": "heading",
+          "page": 37,
+          "lines": [
             "IFilterFactory"
           ],
-          "text": "[FilterClassName(arg1, arg2, … )] IFilterFactory"
+          "text": "IFilterFactory"
         },
         {
           "type": "code",
@@ -6047,14 +6193,14 @@
           "lines": [
             "namespace Microsoft.AspNetCore.Mvc.Filters",
             "{",
-            "public interface IFilterFactory : IFilterMetadata",
-            "{",
-            "IFilterMetadata CreateInstance(IServiceProvider serviceProvider);",
-            "bool IsReusable { get; }",
-            "}",
+            "  public interface IFilterFactory : IFilterMetadata",
+            "  {",
+            "      IFilterMetadata CreateInstance(IServiceProvider serviceProvider);",
+            "      bool IsReusable { get; }",
+            "  }",
             "}"
           ],
-          "text": "namespace Microsoft.AspNetCore.Mvc.Filters\n{\npublic interface IFilterFactory : IFilterMetadata\n{\nIFilterMetadata CreateInstance(IServiceProvider serviceProvider);\nbool IsReusable { get; }\n}\n}"
+          "text": "namespace Microsoft.AspNetCore.Mvc.Filters\n{\n  public interface IFilterFactory : IFilterMetadata\n  {\n      IFilterMetadata CreateInstance(IServiceProvider serviceProvider);\n      bool IsReusable { get; }\n  }\n}"
         }
       ],
       "char_count_raw": 547,
@@ -6180,7 +6326,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 38,
           "lines": [
             "FilterAttribute class [such as ActionFilterAttribute etc.]"
@@ -6191,10 +6337,17 @@
           "type": "list_item",
           "page": 38,
           "lines": [
-            "• Filter CAN be applied as an attribute to the controller or action method. Eg:",
+            "• Filter CAN be applied as an attribute to the controller or action method. Eg:"
+          ],
+          "text": "• Filter CAN be applied as an attribute to the controller or action method. Eg:"
+        },
+        {
+          "type": "code",
+          "page": 38,
+          "lines": [
             "[FilterClassName]"
           ],
-          "text": "• Filter CAN be applied as an attribute to the controller or action method. Eg:\n[FilterClassName]"
+          "text": "[FilterClassName]"
         },
         {
           "type": "list_item",
@@ -6225,10 +6378,17 @@
           "type": "list_item",
           "page": 38,
           "lines": [
-            "• Filter CAN be applied as an attribute to the controller or action method. Eg:",
+            "• Filter CAN be applied as an attribute to the controller or action method. Eg:"
+          ],
+          "text": "• Filter CAN be applied as an attribute to the controller or action method. Eg:"
+        },
+        {
+          "type": "code",
+          "page": 38,
+          "lines": [
             "[FilterClassName]"
           ],
-          "text": "• Filter CAN be applied as an attribute to the controller or action method. Eg:\n[FilterClassName]"
+          "text": "[FilterClassName]"
         },
         {
           "type": "list_item",
@@ -6253,10 +6413,17 @@
           "lines": [
             "Alternatively, if you don't need to inject services using DI in the filter class; you can instantiate the",
             "filter class with 'new' keyword, in the CreateInstance() method of IFilterFactory; then the filter class",
-            "can receive arguments either as constructor parameters or properties.",
+            "can receive arguments either as constructor parameters or properties."
+          ],
+          "text": "Alternatively, if you don't need to inject services using DI in the filter class; you can instantiate the filter class with 'new' keyword, in the CreateInstance() method of IFilterFactory; then the filter class can receive arguments either as constructor parameters or properties."
+        },
+        {
+          "type": "heading",
+          "page": 38,
+          "lines": [
             "Filters [vs] Middleware"
           ],
-          "text": "Alternatively, if you don't need to inject services using DI in the filter class; you can instantiate the filter class with 'new' keyword, in the CreateInstance() method of IFilterFactory; then the filter class can receive arguments either as constructor parameters or properties. Filters [vs] Middleware"
+          "text": "Filters [vs] Middleware"
         }
       ],
       "char_count_raw": 983,

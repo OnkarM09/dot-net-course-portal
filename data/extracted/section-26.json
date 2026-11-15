@@ -242,10 +242,17 @@
           "lines": [
             "ASP.NET Core Web API allows developers to create HTTP services that can be consumed by a variety",
             "of clients, including browsers, mobile applications, and other services. Web APIs are lightweight,",
-            "stateless, and can be consumed by any device capable of making HTTP requests.",
-            "Key Concepts:"
+            "stateless, and can be consumed by any device capable of making HTTP requests."
           ],
-          "text": "ASP.NET Core Web API allows developers to create HTTP services that can be consumed by a variety of clients, including browsers, mobile applications, and other services. Web APIs are lightweight, stateless, and can be consumed by any device capable of making HTTP requests. Key Concepts:"
+          "text": "ASP.NET Core Web API allows developers to create HTTP services that can be consumed by a variety of clients, including browsers, mobile applications, and other services. Web APIs are lightweight, stateless, and can be consumed by any device capable of making HTTP requests."
+        },
+        {
+          "type": "heading",
+          "page": 1,
+          "lines": [
+            "Key Concepts"
+          ],
+          "text": "Key Concepts"
         },
         {
           "type": "list_item",
@@ -279,10 +286,17 @@
           "lines": [
             "REST (Representational State Transfer) is an architectural style that defines constraints and",
             "principles to create web services. RESTful APIs follow these principles to ensure scalability, simplicity,",
-            "and performance.",
-            "RESTful Principles:"
+            "and performance."
           ],
-          "text": "REST (Representational State Transfer) is an architectural style that defines constraints and principles to create web services. RESTful APIs follow these principles to ensure scalability, simplicity, and performance. RESTful Principles:"
+          "text": "REST (Representational State Transfer) is an architectural style that defines constraints and principles to create web services. RESTful APIs follow these principles to ensure scalability, simplicity, and performance."
+        },
+        {
+          "type": "heading",
+          "page": 1,
+          "lines": [
+            "RESTful Principles"
+          ],
+          "text": "RESTful Principles"
         },
         {
           "type": "list_item",
@@ -625,10 +639,17 @@
           "page": 2,
           "lines": [
             "To get started, we’ll implement a simple API following RESTful principles. In this example, we’ll build",
-            "a ProductsController to handle a list of products.",
+            "a ProductsController to handle a list of products."
+          ],
+          "text": "To get started, we’ll implement a simple API following RESTful principles. In this example, we’ll build a ProductsController to handle a list of products."
+        },
+        {
+          "type": "heading",
+          "page": 2,
+          "lines": [
             "Step 1: Create a New ASP.NET Core Web API Project"
           ],
-          "text": "To get started, we’ll implement a simple API following RESTful principles. In this example, we’ll build a ProductsController to handle a list of products. Step 1: Create a New ASP.NET Core Web API Project"
+          "text": "Step 1: Create a New ASP.NET Core Web API Project"
         },
         {
           "type": "code",
@@ -653,13 +674,13 @@
           "lines": [
             "public class Product",
             "{",
-            "public int Id { get; set; }",
-            "public string Name { get; set; }",
-            "public decimal Price { get; set; }",
-            "public string Description { get; set; }",
+            "    public int Id { get; set; }",
+            "    public string Name { get; set; }",
+            "    public decimal Price { get; set; }",
+            "    public string Description { get; set; }",
             "}"
           ],
-          "text": "public class Product\n{\npublic int Id { get; set; }\npublic string Name { get; set; }\npublic decimal Price { get; set; }\npublic string Description { get; set; }\n}"
+          "text": "public class Product\n{\n    public int Id { get; set; }\n    public string Name { get; set; }\n    public decimal Price { get; set; }\n    public string Description { get; set; }\n}"
         }
       ],
       "char_count_raw": 1199,
@@ -899,32 +920,32 @@
             "[ApiController]",
             "public class ProductsController : ControllerBase",
             "{",
-            "private static List<Product> products = new List<Product>",
-            "{",
-            "new Product { Id = 1, Name = \"Laptop\", Price = 999.99m, Description = \"A high-performance",
+            "    private static List<Product> products = new List<Product>",
+            "    {",
+            "        new Product { Id = 1, Name = \"Laptop\", Price = 999.99m, Description = \"A high-performance",
             "laptop\" },",
-            "new Product { Id = 2, Name = \"Smartphone\", Price = 499.99m, Description = \"A flagship",
+            "        new Product { Id = 2, Name = \"Smartphone\", Price = 499.99m, Description = \"A flagship",
             "smartphone\" },",
             "};",
-            "// GET: api/products",
-            "[HttpGet]",
-            "public ActionResult<IEnumerable<Product>> GetProducts()",
-            "{",
-            "return products;",
-            "}",
-            "// GET: api/products/1",
-            "[HttpGet(\"{id}\")]",
-            "public ActionResult<Product> GetProduct(int id)",
-            "{",
-            "var product = products.FirstOrDefault(p => p.Id == id);",
-            "if (product == null)",
-            "{",
-            "return NotFound();",
-            "}",
-            "return product;",
-            "}"
+            "    // GET: api/products",
+            "    [HttpGet]",
+            "    public ActionResult<IEnumerable<Product>> GetProducts()",
+            "    {",
+            "        return products;",
+            "    }",
+            "    // GET: api/products/1",
+            "    [HttpGet(\"{id}\")]",
+            "    public ActionResult<Product> GetProduct(int id)",
+            "    {",
+            "        var product = products.FirstOrDefault(p => p.Id == id);",
+            "        if (product == null)",
+            "        {",
+            "            return NotFound();",
+            "        }",
+            "        return product;",
+            "    }"
           ],
-          "text": "[Route(\"api/[controller]\")]\n[ApiController]\npublic class ProductsController : ControllerBase\n{\nprivate static List<Product> products = new List<Product>\n{\nnew Product { Id = 1, Name = \"Laptop\", Price = 999.99m, Description = \"A high-performance\nlaptop\" },\nnew Product { Id = 2, Name = \"Smartphone\", Price = 499.99m, Description = \"A flagship\nsmartphone\" },\n};\n// GET: api/products\n[HttpGet]\npublic ActionResult<IEnumerable<Product>> GetProducts()\n{\nreturn products;\n}\n// GET: api/products/1\n[HttpGet(\"{id}\")]\npublic ActionResult<Product> GetProduct(int id)\n{\nvar product = products.FirstOrDefault(p => p.Id == id);\nif (product == null)\n{\nreturn NotFound();\n}\nreturn product;\n}"
+          "text": "[Route(\"api/[controller]\")]\n[ApiController]\npublic class ProductsController : ControllerBase\n{\n    private static List<Product> products = new List<Product>\n    {\n        new Product { Id = 1, Name = \"Laptop\", Price = 999.99m, Description = \"A high-performance\nlaptop\" },\n        new Product { Id = 2, Name = \"Smartphone\", Price = 499.99m, Description = \"A flagship\nsmartphone\" },\n};\n    // GET: api/products\n    [HttpGet]\n    public ActionResult<IEnumerable<Product>> GetProducts()\n    {\n        return products;\n    }\n    // GET: api/products/1\n    [HttpGet(\"{id}\")]\n    public ActionResult<Product> GetProduct(int id)\n    {\n        var product = products.FirstOrDefault(p => p.Id == id);\n        if (product == null)\n        {\n            return NotFound();\n        }\n        return product;\n    }"
         }
       ],
       "char_count_raw": 798,
@@ -1127,30 +1148,30 @@
             "[HttpPost]",
             "public ActionResult<Product> CreateProduct(Product newProduct)",
             "{",
-            "newProduct.Id = products.Max(p => p.Id) + 1;",
-            "products.Add(newProduct);",
-            "return CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);",
+            "    newProduct.Id = products.Max(p => p.Id) + 1;",
+            "    products.Add(newProduct);",
+            "    return CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);",
             "}",
             "// PUT: api/products/1",
             "[HttpPut(\"{id}\")]",
             "public IActionResult UpdateProduct(int id, Product updatedProduct)",
             "{",
-            "var product = products.FirstOrDefault(p => p.Id == id);",
-            "if (product == null)",
-            "{",
-            "return NotFound();",
-            "}",
-            "product.Name = updatedProduct.Name;",
-            "product.Price = updatedProduct.Price;",
-            "product.Description = updatedProduct.Description;",
-            "return NoContent(); // 204 No Content",
+            "    var product = products.FirstOrDefault(p => p.Id == id);",
+            "    if (product == null)",
+            "    {",
+            "        return NotFound();",
+            "    }",
+            "    product.Name = updatedProduct.Name;",
+            "    product.Price = updatedProduct.Price;",
+            "    product.Description = updatedProduct.Description;",
+            "    return NoContent(); // 204 No Content",
             "}",
             "// DELETE: api/products/1",
             "[HttpDelete(\"{id}\")]",
             "public IActionResult DeleteProduct(int id)",
             "{"
           ],
-          "text": "// POST: api/products\n[HttpPost]\npublic ActionResult<Product> CreateProduct(Product newProduct)\n{\nnewProduct.Id = products.Max(p => p.Id) + 1;\nproducts.Add(newProduct);\nreturn CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);\n}\n// PUT: api/products/1\n[HttpPut(\"{id}\")]\npublic IActionResult UpdateProduct(int id, Product updatedProduct)\n{\nvar product = products.FirstOrDefault(p => p.Id == id);\nif (product == null)\n{\nreturn NotFound();\n}\nproduct.Name = updatedProduct.Name;\nproduct.Price = updatedProduct.Price;\nproduct.Description = updatedProduct.Description;\nreturn NoContent(); // 204 No Content\n}\n// DELETE: api/products/1\n[HttpDelete(\"{id}\")]\npublic IActionResult DeleteProduct(int id)\n{"
+          "text": "// POST: api/products\n[HttpPost]\npublic ActionResult<Product> CreateProduct(Product newProduct)\n{\n    newProduct.Id = products.Max(p => p.Id) + 1;\n    products.Add(newProduct);\n    return CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);\n}\n// PUT: api/products/1\n[HttpPut(\"{id}\")]\npublic IActionResult UpdateProduct(int id, Product updatedProduct)\n{\n    var product = products.FirstOrDefault(p => p.Id == id);\n    if (product == null)\n    {\n        return NotFound();\n    }\n    product.Name = updatedProduct.Name;\n    product.Price = updatedProduct.Price;\n    product.Description = updatedProduct.Description;\n    return NoContent(); // 204 No Content\n}\n// DELETE: api/products/1\n[HttpDelete(\"{id}\")]\npublic IActionResult DeleteProduct(int id)\n{"
         }
       ],
       "char_count_raw": 721,
@@ -1363,18 +1384,25 @@
           "type": "code",
           "page": 5,
           "lines": [
-            "var product = products.FirstOrDefault(p => p.Id == id);",
-            "if (product == null)",
-            "{",
-            "return NotFound();",
-            "}",
-            "products.Remove(product);",
-            "return NoContent();",
-            "}",
-            "}",
-            "Explanation of Code:"
+            "        var product = products.FirstOrDefault(p => p.Id == id);",
+            "        if (product == null)",
+            "        {",
+            "            return NotFound();",
+            "        }",
+            "        products.Remove(product);",
+            "        return NoContent();",
+            "    }",
+            "}"
           ],
-          "text": "var product = products.FirstOrDefault(p => p.Id == id);\nif (product == null)\n{\nreturn NotFound();\n}\nproducts.Remove(product);\nreturn NoContent();\n}\n}\nExplanation of Code:"
+          "text": "        var product = products.FirstOrDefault(p => p.Id == id);\n        if (product == null)\n        {\n            return NotFound();\n        }\n        products.Remove(product);\n        return NoContent();\n    }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "Explanation of Code"
+          ],
+          "text": "Explanation of Code"
         },
         {
           "type": "list_item",
@@ -1784,10 +1812,17 @@
           "lines": [
             "A Web API controller is a class that handles HTTP requests and generates appropriate HTTP",
             "responses. It inherits from the ControllerBase class (which we’ll cover later) and uses attributes to",
-            "define routing, HTTP methods, and input/output handling.",
-            "Basic Structure of a Web API Controller:"
+            "define routing, HTTP methods, and input/output handling."
           ],
-          "text": "A Web API controller is a class that handles HTTP requests and generates appropriate HTTP responses. It inherits from the ControllerBase class (which we’ll cover later) and uses attributes to define routing, HTTP methods, and input/output handling. Basic Structure of a Web API Controller:"
+          "text": "A Web API controller is a class that handles HTTP requests and generates appropriate HTTP responses. It inherits from the ControllerBase class (which we’ll cover later) and uses attributes to define routing, HTTP methods, and input/output handling."
+        },
+        {
+          "type": "heading",
+          "page": 6,
+          "lines": [
+            "Basic Structure of a Web API Controller"
+          ],
+          "text": "Basic Structure of a Web API Controller"
         },
         {
           "type": "code",
@@ -1797,10 +1832,10 @@
             "[Route(\"api/[controller]\")]",
             "public class ProductsController : ControllerBase",
             "{",
-            "// Example action methods",
+            "    // Example action methods",
             "}"
           ],
-          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n// Example action methods\n}"
+          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n    // Example action methods\n}"
         },
         {
           "type": "list_item",
@@ -2053,12 +2088,12 @@
           "text": "Example: CRUD Operations for a Products API"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 7,
           "lines": [
-            "Here’s a more detailed example of how each action method maps to an HTTP verb:"
+            "Here’s a more detailed example of how each action method maps to an HTTP verb"
           ],
-          "text": "Here’s a more detailed example of how each action method maps to an HTTP verb:"
+          "text": "Here’s a more detailed example of how each action method maps to an HTTP verb"
         },
         {
           "type": "code",
@@ -2068,27 +2103,27 @@
             "[Route(\"api/[controller]\")]",
             "public class ProductsController : ControllerBase",
             "{",
-            "private static List<Product> products = new List<Product>();",
-            "// GET: api/products",
-            "[HttpGet]",
-            "public ActionResult<IEnumerable<Product>> GetProducts()",
-            "{",
-            "return Ok(products); // Return 200 OK with product list",
-            "}",
-            "// GET: api/products/1",
-            "[HttpGet(\"{id}\")]",
-            "public ActionResult<Product> GetProduct(int id)",
-            "{",
-            "var product = products.FirstOrDefault(p => p.Id == id);",
-            "if (product == null)",
-            "{",
-            "return NotFound(); // Return 404 if not found",
-            "}",
-            "return Ok(product); // Return 200 OK with the product",
-            "}",
-            "// POST: api/products"
+            "    private static List<Product> products = new List<Product>();",
+            "    // GET: api/products",
+            "    [HttpGet]",
+            "    public ActionResult<IEnumerable<Product>> GetProducts()",
+            "    {",
+            "        return Ok(products); // Return 200 OK with product list",
+            "    }",
+            "    // GET: api/products/1",
+            "    [HttpGet(\"{id}\")]",
+            "    public ActionResult<Product> GetProduct(int id)",
+            "    {",
+            "        var product = products.FirstOrDefault(p => p.Id == id);",
+            "        if (product == null)",
+            "        {",
+            "            return NotFound(); // Return 404 if not found",
+            "        }",
+            "        return Ok(product); // Return 200 OK with the product",
+            "    }",
+            "    // POST: api/products"
           ],
-          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\nprivate static List<Product> products = new List<Product>();\n// GET: api/products\n[HttpGet]\npublic ActionResult<IEnumerable<Product>> GetProducts()\n{\nreturn Ok(products); // Return 200 OK with product list\n}\n// GET: api/products/1\n[HttpGet(\"{id}\")]\npublic ActionResult<Product> GetProduct(int id)\n{\nvar product = products.FirstOrDefault(p => p.Id == id);\nif (product == null)\n{\nreturn NotFound(); // Return 404 if not found\n}\nreturn Ok(product); // Return 200 OK with the product\n}\n// POST: api/products"
+          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n    private static List<Product> products = new List<Product>();\n    // GET: api/products\n    [HttpGet]\n    public ActionResult<IEnumerable<Product>> GetProducts()\n    {\n        return Ok(products); // Return 200 OK with product list\n    }\n    // GET: api/products/1\n    [HttpGet(\"{id}\")]\n    public ActionResult<Product> GetProduct(int id)\n    {\n        var product = products.FirstOrDefault(p => p.Id == id);\n        if (product == null)\n        {\n            return NotFound(); // Return 404 if not found\n        }\n        return Ok(product); // Return 200 OK with the product\n    }\n    // POST: api/products"
         }
       ],
       "char_count_raw": 885,
@@ -2297,32 +2332,32 @@
             "[HttpPost]",
             "public ActionResult<Product> CreateProduct(Product newProduct)",
             "{",
-            "newProduct.Id = products.Count + 1;",
-            "products.Add(newProduct);",
-            "return CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);",
+            "    newProduct.Id = products.Count + 1;",
+            "    products.Add(newProduct);",
+            "    return CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);",
             "}",
             "// PUT: api/products/1",
             "[HttpPut(\"{id}\")]",
             "public IActionResult UpdateProduct(int id, Product updatedProduct)",
             "{",
-            "var product = products.FirstOrDefault(p => p.Id == id);",
-            "if (product == null)",
-            "{",
-            "return NotFound();",
-            "}",
-            "product.Name = updatedProduct.Name;",
-            "product.Price = updatedProduct.Price;",
-            "product.Description = updatedProduct.Description;",
-            "return NoContent(); // 204 No Content, indicating success",
+            "    var product = products.FirstOrDefault(p => p.Id == id);",
+            "    if (product == null)",
+            "    {",
+            "        return NotFound();",
+            "    }",
+            "    product.Name = updatedProduct.Name;",
+            "    product.Price = updatedProduct.Price;",
+            "    product.Description = updatedProduct.Description;",
+            "    return NoContent(); // 204 No Content, indicating success",
             "}",
             "// DELETE: api/products/1",
             "[HttpDelete(\"{id}\")]",
             "public IActionResult DeleteProduct(int id)",
             "{",
-            "var product = products.FirstOrDefault(p => p.Id == id);",
-            "if (product == null)"
+            "    var product = products.FirstOrDefault(p => p.Id == id);",
+            "    if (product == null)"
           ],
-          "text": "[HttpPost]\npublic ActionResult<Product> CreateProduct(Product newProduct)\n{\nnewProduct.Id = products.Count + 1;\nproducts.Add(newProduct);\nreturn CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);\n}\n// PUT: api/products/1\n[HttpPut(\"{id}\")]\npublic IActionResult UpdateProduct(int id, Product updatedProduct)\n{\nvar product = products.FirstOrDefault(p => p.Id == id);\nif (product == null)\n{\nreturn NotFound();\n}\nproduct.Name = updatedProduct.Name;\nproduct.Price = updatedProduct.Price;\nproduct.Description = updatedProduct.Description;\nreturn NoContent(); // 204 No Content, indicating success\n}\n// DELETE: api/products/1\n[HttpDelete(\"{id}\")]\npublic IActionResult DeleteProduct(int id)\n{\nvar product = products.FirstOrDefault(p => p.Id == id);\nif (product == null)"
+          "text": "[HttpPost]\npublic ActionResult<Product> CreateProduct(Product newProduct)\n{\n    newProduct.Id = products.Count + 1;\n    products.Add(newProduct);\n    return CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);\n}\n// PUT: api/products/1\n[HttpPut(\"{id}\")]\npublic IActionResult UpdateProduct(int id, Product updatedProduct)\n{\n    var product = products.FirstOrDefault(p => p.Id == id);\n    if (product == null)\n    {\n        return NotFound();\n    }\n    product.Name = updatedProduct.Name;\n    product.Price = updatedProduct.Price;\n    product.Description = updatedProduct.Description;\n    return NoContent(); // 204 No Content, indicating success\n}\n// DELETE: api/products/1\n[HttpDelete(\"{id}\")]\npublic IActionResult DeleteProduct(int id)\n{\n    var product = products.FirstOrDefault(p => p.Id == id);\n    if (product == null)"
         }
       ],
       "char_count_raw": 787,
@@ -2514,16 +2549,23 @@
           "type": "code",
           "page": 9,
           "lines": [
-            "{",
-            "return NotFound();",
-            "}",
-            "products.Remove(product);",
-            "return NoContent();",
-            "}",
-            "}",
-            "Explanation of the Code:"
+            "        {",
+            "            return NotFound();",
+            "        }",
+            "        products.Remove(product);",
+            "        return NoContent();",
+            "    }",
+            "}"
           ],
-          "text": "{\nreturn NotFound();\n}\nproducts.Remove(product);\nreturn NoContent();\n}\n}\nExplanation of the Code:"
+          "text": "        {\n            return NotFound();\n        }\n        products.Remove(product);\n        return NoContent();\n    }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 9,
+          "lines": [
+            "Explanation of the Code"
+          ],
+          "text": "Explanation of the Code"
         },
         {
           "type": "list_item",
@@ -2871,16 +2913,16 @@
             "[HttpGet(\"search/{name}\")]",
             "public ActionResult<IEnumerable<Product>> SearchProducts(string name)",
             "{",
-            "var matchedProducts = products.Where(p => p.Name.Contains(name,",
-            "StringComparison.OrdinalIgnoreCase)).ToList();",
-            "if (!matchedProducts.Any())",
-            "{",
-            "return NotFound();",
-            "}",
-            "return Ok(matchedProducts);",
+            "    var matchedProducts = products.Where(p => p.Name.Contains(name,",
+            "    StringComparison.OrdinalIgnoreCase)).ToList();",
+            "    if (!matchedProducts.Any())",
+            "    {",
+            "        return NotFound();",
+            "    }",
+            "    return Ok(matchedProducts);",
             "}"
           ],
-          "text": "[HttpGet(\"search/{name}\")]\npublic ActionResult<IEnumerable<Product>> SearchProducts(string name)\n{\nvar matchedProducts = products.Where(p => p.Name.Contains(name,\nStringComparison.OrdinalIgnoreCase)).ToList();\nif (!matchedProducts.Any())\n{\nreturn NotFound();\n}\nreturn Ok(matchedProducts);\n}"
+          "text": "[HttpGet(\"search/{name}\")]\npublic ActionResult<IEnumerable<Product>> SearchProducts(string name)\n{\n    var matchedProducts = products.Where(p => p.Name.Contains(name,\n    StringComparison.OrdinalIgnoreCase)).ToList();\n    if (!matchedProducts.Any())\n    {\n        return NotFound();\n    }\n    return Ok(matchedProducts);\n}"
         },
         {
           "type": "prose",
@@ -2948,10 +2990,10 @@
             "[HttpGet(\"{id}\")]",
             "public ActionResult<Product> GetProduct(int id, [FromQuery] string search)",
             "{",
-            "// logic...",
-            "}"
+            "    // logic...",
+            "    }"
           ],
-          "text": "// Bind id from the route and search from the query string\n[HttpGet(\"{id}\")]\npublic ActionResult<Product> GetProduct(int id, [FromQuery] string search)\n{\n// logic...\n}"
+          "text": "// Bind id from the route and search from the query string\n[HttpGet(\"{id}\")]\npublic ActionResult<Product> GetProduct(int id, [FromQuery] string search)\n{\n    // logic...\n    }"
         }
       ],
       "char_count_raw": 1141,
@@ -3127,10 +3169,17 @@
           "page": 11,
           "lines": [
             "Validation ensures that incoming data is correct before performing any business logic. ASP.NET Core",
-            "provides a built-in validation system through Data Annotations.",
+            "provides a built-in validation system through Data Annotations."
+          ],
+          "text": "Validation ensures that incoming data is correct before performing any business logic. ASP.NET Core provides a built-in validation system through Data Annotations."
+        },
+        {
+          "type": "heading",
+          "page": 11,
+          "lines": [
             "Example: Validating a Product Model"
           ],
-          "text": "Validation ensures that incoming data is correct before performing any business logic. ASP.NET Core provides a built-in validation system through Data Annotations. Example: Validating a Product Model"
+          "text": "Example: Validating a Product Model"
         },
         {
           "type": "code",
@@ -3138,17 +3187,17 @@
           "lines": [
             "public class Product",
             "{",
-            "public int Id { get; set; }",
-            "[Required(ErrorMessage = \"Name is required.\")]",
-            "[MaxLength(50)]",
-            "public string Name { get; set; }",
-            "[Range(0.01, 9999.99, ErrorMessage = \"Price must be between 0.01 and 9999.99.\")]",
-            "public decimal Price { get; set; }",
-            "[StringLength(200)]",
-            "public string Description { get; set; }",
+            "    public int Id { get; set; }",
+            "    [Required(ErrorMessage = \"Name is required.\")]",
+            "    [MaxLength(50)]",
+            "    public string Name { get; set; }",
+            "    [Range(0.01, 9999.99, ErrorMessage = \"Price must be between 0.01 and 9999.99.\")]",
+            "    public decimal Price { get; set; }",
+            "    [StringLength(200)]",
+            "    public string Description { get; set; }",
             "}"
           ],
-          "text": "public class Product\n{\npublic int Id { get; set; }\n[Required(ErrorMessage = \"Name is required.\")]\n[MaxLength(50)]\npublic string Name { get; set; }\n[Range(0.01, 9999.99, ErrorMessage = \"Price must be between 0.01 and 9999.99.\")]\npublic decimal Price { get; set; }\n[StringLength(200)]\npublic string Description { get; set; }\n}"
+          "text": "public class Product\n{\n    public int Id { get; set; }\n    [Required(ErrorMessage = \"Name is required.\")]\n    [MaxLength(50)]\n    public string Name { get; set; }\n    [Range(0.01, 9999.99, ErrorMessage = \"Price must be between 0.01 and 9999.99.\")]\n    public decimal Price { get; set; }\n    [StringLength(200)]\n    public string Description { get; set; }\n}"
         }
       ],
       "char_count_raw": 730,
@@ -3379,16 +3428,16 @@
             "[HttpPost]",
             "public ActionResult<Product> CreateProduct(Product newProduct)",
             "{",
-            "if (!ModelState.IsValid)",
-            "{",
-            "return BadRequest(ModelState); // Return 400 with validation errors",
-            "}",
-            "newProduct.Id = products.Count + 1;",
-            "products.Add(newProduct);",
-            "return CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);",
+            "    if (!ModelState.IsValid)",
+            "    {",
+            "        return BadRequest(ModelState); // Return 400 with validation errors",
+            "    }",
+            "    newProduct.Id = products.Count + 1;",
+            "    products.Add(newProduct);",
+            "    return CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);",
             "}"
           ],
-          "text": "[HttpPost]\npublic ActionResult<Product> CreateProduct(Product newProduct)\n{\nif (!ModelState.IsValid)\n{\nreturn BadRequest(ModelState); // Return 400 with validation errors\n}\nnewProduct.Id = products.Count + 1;\nproducts.Add(newProduct);\nreturn CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);\n}"
+          "text": "[HttpPost]\npublic ActionResult<Product> CreateProduct(Product newProduct)\n{\n    if (!ModelState.IsValid)\n    {\n        return BadRequest(ModelState); // Return 400 with validation errors\n    }\n    newProduct.Id = products.Count + 1;\n    products.Add(newProduct);\n    return CreatedAtAction(nameof(GetProduct), new { id = newProduct.Id }, newProduct);\n}"
         },
         {
           "type": "list_item",
@@ -3462,13 +3511,13 @@
           "lines": [
             "public interface IProductService",
             "{",
-            "IEnumerable<Product> GetProducts();",
+            "    IEnumerable<Product> GetProducts();",
             "}",
             "public class ProductService : IProductService",
             "{",
-            "public IEnumerable<Product> GetProducts()"
+            "    public IEnumerable<Product> GetProducts()"
           ],
-          "text": "public interface IProductService\n{\nIEnumerable<Product> GetProducts();\n}\npublic class ProductService : IProductService\n{\npublic IEnumerable<Product> GetProducts()"
+          "text": "public interface IProductService\n{\n    IEnumerable<Product> GetProducts();\n}\npublic class ProductService : IProductService\n{\n    public IEnumerable<Product> GetProducts()"
         }
       ],
       "char_count_raw": 1059,
@@ -3646,38 +3695,52 @@
           "type": "code",
           "page": 13,
           "lines": [
-            "{",
-            "// Logic to retrieve products",
-            "}",
-            "}",
-            "In the controller, inject the service via the constructor:",
-            "[ApiController]",
-            "[Route(\"api/[controller]\")]",
-            "public class ProductsController : ControllerBase",
-            "{",
-            "private readonly IProductService _productService;",
-            "public ProductsController(IProductService productService)",
-            "{",
-            "_productService = productService;",
-            "}",
-            "[HttpGet]",
-            "public ActionResult<IEnumerable<Product>> GetProducts()",
-            "{",
-            "return Ok(_productService.GetProducts());",
-            "}",
-            "}",
-            "In Program.cs, register the service:",
-            "eservices.AddScoped<IProductService, ProductService>();"
+            "    {",
+            "        // Logic to retrieve products",
+            "    }",
+            "}"
           ],
-          "text": "{\n// Logic to retrieve products\n}\n}\nIn the controller, inject the service via the constructor:\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\nprivate readonly IProductService _productService;\npublic ProductsController(IProductService productService)\n{\n_productService = productService;\n}\n[HttpGet]\npublic ActionResult<IEnumerable<Product>> GetProducts()\n{\nreturn Ok(_productService.GetProducts());\n}\n}\nIn Program.cs, register the service:\neservices.AddScoped<IProductService, ProductService>();"
+          "text": "    {\n        // Logic to retrieve products\n    }\n}"
         },
         {
           "type": "prose",
           "page": 13,
           "lines": [
+            "In the controller, inject the service via the constructor:"
+          ],
+          "text": "In the controller, inject the service via the constructor:"
+        },
+        {
+          "type": "code",
+          "page": 13,
+          "lines": [
+            "[ApiController]",
+            "[Route(\"api/[controller]\")]",
+            "public class ProductsController : ControllerBase",
+            "{",
+            "    private readonly IProductService _productService;",
+            "    public ProductsController(IProductService productService)",
+            "    {",
+            "        _productService = productService;",
+            "    }",
+            "    [HttpGet]",
+            "    public ActionResult<IEnumerable<Product>> GetProducts()",
+            "    {",
+            "        return Ok(_productService.GetProducts());",
+            "    }",
+            "}"
+          ],
+          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n    private readonly IProductService _productService;\n    public ProductsController(IProductService productService)\n    {\n        _productService = productService;\n    }\n    [HttpGet]\n    public ActionResult<IEnumerable<Product>> GetProducts()\n    {\n        return Ok(_productService.GetProducts());\n    }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 13,
+          "lines": [
+            "In Program.cs, register the service:",
+            "eservices.AddScoped<IProductService, ProductService>();",
             "Dependency injection helps in writing testable, maintainable code and keeps concerns separated."
           ],
-          "text": "Dependency injection helps in writing testable, maintainable code and keeps concerns separated."
+          "text": "In Program.cs, register the service: eservices.AddScoped<IProductService, ProductService>(); Dependency injection helps in writing testable, maintainable code and keeps concerns separated."
         }
       ],
       "char_count_raw": 639,
@@ -4061,15 +4124,15 @@
             "[Route(\"api/[controller]\")]",
             "public class ProductsController : ControllerBase",
             "{",
-            "[HttpGet]",
-            "public ActionResult<IEnumerable<Product>> GetProducts()",
-            "{",
-            "// Return JSON data",
-            "return Ok(new List<Product>());",
-            "}",
+            "    [HttpGet]",
+            "    public ActionResult<IEnumerable<Product>> GetProducts()",
+            "    {",
+            "        // Return JSON data",
+            "        return Ok(new List<Product>());",
+            "    }",
             "}"
           ],
-          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n[HttpGet]\npublic ActionResult<IEnumerable<Product>> GetProducts()\n{\n// Return JSON data\nreturn Ok(new List<Product>());\n}\n}"
+          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n    [HttpGet]\n    public ActionResult<IEnumerable<Product>> GetProducts()\n    {\n        // Return JSON data\n        return Ok(new List<Product>());\n    }\n}"
         },
         {
           "type": "list_item",
@@ -4332,14 +4395,14 @@
           "lines": [
             "public class HomeController : Controller",
             "{",
-            "public IActionResult Index()",
-            "{",
-            "// Return an HTML view",
-            "return View();",
-            "}",
+            "    public IActionResult Index()",
+            "    {",
+            "        // Return an HTML view",
+            "        return View();",
+            "    }",
             "}"
           ],
-          "text": "public class HomeController : Controller\n{\npublic IActionResult Index()\n{\n// Return an HTML view\nreturn View();\n}\n}"
+          "text": "public class HomeController : Controller\n{\n    public IActionResult Index()\n    {\n        // Return an HTML view\n        return View();\n    }\n}"
         },
         {
           "type": "list_item",
@@ -4630,36 +4693,36 @@
             "Automatic Model Validation:",
             "In API controllers, model validation is automatic. When the [ApiController] attribute is used, the",
             "framework automatically checks the validity of the model and returns a 400 Bad Request if",
-            "validation fails. In MVC controllers, however, you need to manually check the model’s validity by"
-          ],
-          "text": "View Support: API controllers do not support returning views such as Razor or cshtml files. They are focused on handling and returning data. MVC controllers, on the other hand, are built to return views (HTML) and handle server-side rendering of web pages. Purpose: API controllers are designed for building RESTful services that return data, which is typically consumed by front-end applications or other services. MVC controllers are used for traditional web applications where the server generates HTML views that are sent to the client. Automatic Model Validation: In API controllers, model validation is automatic. When the [ApiController] attribute is used, the framework automatically checks the validity of the model and returns a 400 Bad Request if validation fails. In MVC controllers, however, you need to manually check the model’s validity by"
-        },
-        {
-          "type": "code",
-          "page": 17,
-          "lines": [
+            "validation fails. In MVC controllers, however, you need to manually check the model’s validity by",
             "using ModelState.IsValid."
           ],
-          "text": "using ModelState.IsValid."
+          "text": "View Support: API controllers do not support returning views such as Razor or cshtml files. They are focused on handling and returning data. MVC controllers, on the other hand, are built to return views (HTML) and handle server-side rendering of web pages. Purpose: API controllers are designed for building RESTful services that return data, which is typically consumed by front-end applications or other services. MVC controllers are used for traditional web applications where the server generates HTML views that are sent to the client. Automatic Model Validation: In API controllers, model validation is automatic. When the [ApiController] attribute is used, the framework automatically checks the validity of the model and returns a 400 Bad Request if validation fails. In MVC controllers, however, you need to manually check the model’s validity by using ModelState.IsValid."
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 17,
           "lines": [
-            "4. ControllerBase vs. Controller",
-            "The ControllerBase class is a base class for API controllers that provides core features, but without",
-            "view support. On the other hand, Controller inherits from ControllerBase and includes additional",
-            "functionalities for MVC features like views and Razor Pages."
+            "4. ControllerBase vs. Controller"
           ],
-          "text": "4. ControllerBase vs. Controller\nThe ControllerBase class is a base class for API controllers that provides core features, but without\nview support. On the other hand, Controller inherits from ControllerBase and includes additional\nfunctionalities for MVC features like views and Razor Pages."
+          "text": "4. ControllerBase vs. Controller"
         },
         {
           "type": "prose",
           "page": 17,
           "lines": [
-            "ControllerBase (for API Controllers):"
+            "The ControllerBase class is a base class for API controllers that provides core features, but without",
+            "view support. On the other hand, Controller inherits from ControllerBase and includes additional",
+            "functionalities for MVC features like views and Razor Pages."
           ],
-          "text": "ControllerBase (for API Controllers):"
+          "text": "The ControllerBase class is a base class for API controllers that provides core features, but without view support. On the other hand, Controller inherits from ControllerBase and includes additional functionalities for MVC features like views and Razor Pages."
+        },
+        {
+          "type": "heading",
+          "page": 17,
+          "lines": [
+            "ControllerBase (for API Controllers)"
+          ],
+          "text": "ControllerBase (for API Controllers)"
         },
         {
           "type": "list_item",
@@ -4691,14 +4754,14 @@
           "lines": [
             "public class ProductsController : ControllerBase",
             "{",
-            "[HttpGet]",
-            "public ActionResult<IEnumerable<Product>> GetAllProducts()",
-            "{",
-            "return Ok(new List<Product>());",
-            "}",
+            "    [HttpGet]",
+            "    public ActionResult<IEnumerable<Product>> GetAllProducts()",
+            "    {",
+            "        return Ok(new List<Product>());",
+            "    }",
             "}"
           ],
-          "text": "public class ProductsController : ControllerBase\n{\n[HttpGet]\npublic ActionResult<IEnumerable<Product>> GetAllProducts()\n{\nreturn Ok(new List<Product>());\n}\n}"
+          "text": "public class ProductsController : ControllerBase\n{\n    [HttpGet]\n    public ActionResult<IEnumerable<Product>> GetAllProducts()\n    {\n        return Ok(new List<Product>());\n    }\n}"
         }
       ],
       "char_count_raw": 1540,
@@ -4922,12 +4985,12 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 18,
           "lines": [
-            "Controller (for MVC Controllers):"
+            "Controller (for MVC Controllers)"
           ],
-          "text": "Controller (for MVC Controllers):"
+          "text": "Controller (for MVC Controllers)"
         },
         {
           "type": "list_item",
@@ -4952,30 +5015,37 @@
           "lines": [
             "public class HomeController : Controller",
             "{",
-            "public IActionResult Index()",
-            "{",
-            "return View(); // Renders the Index.cshtml view",
-            "}",
+            "    public IActionResult Index()",
+            "    {",
+            "        return View(); // Renders the Index.cshtml view",
+            "    }",
             "}"
           ],
-          "text": "public class HomeController : Controller\n{\npublic IActionResult Index()\n{\nreturn View(); // Renders the Index.cshtml view\n}\n}"
+          "text": "public class HomeController : Controller\n{\n    public IActionResult Index()\n    {\n        return View(); // Renders the Index.cshtml view\n    }\n}"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 18,
           "lines": [
-            "5. Return Types in API Controllers vs. MVC Controllers",
-            "The return types differ significantly between the two controllers:"
+            "5. Return Types in API Controllers vs. MVC Controllers"
           ],
-          "text": "5. Return Types in API Controllers vs. MVC Controllers\nThe return types differ significantly between the two controllers:"
+          "text": "5. Return Types in API Controllers vs. MVC Controllers"
         },
         {
           "type": "prose",
           "page": 18,
           "lines": [
-            "In API Controllers:"
+            "The return types differ significantly between the two controllers:"
           ],
-          "text": "In API Controllers:"
+          "text": "The return types differ significantly between the two controllers:"
+        },
+        {
+          "type": "heading",
+          "page": 18,
+          "lines": [
+            "In API Controllers"
+          ],
+          "text": "In API Controllers"
         },
         {
           "type": "list_item",
@@ -5009,11 +5079,18 @@
             "[HttpGet]",
             "public ActionResult<IEnumerable<Product>> GetProducts()",
             "{",
-            "return Ok(new List<Product>());",
-            "}",
-            "In MVC Controllers:"
+            "    return Ok(new List<Product>());",
+            "}"
           ],
-          "text": "[HttpGet]\npublic ActionResult<IEnumerable<Product>> GetProducts()\n{\nreturn Ok(new List<Product>());\n}\nIn MVC Controllers:"
+          "text": "[HttpGet]\npublic ActionResult<IEnumerable<Product>> GetProducts()\n{\n    return Ok(new List<Product>());\n}"
+        },
+        {
+          "type": "heading",
+          "page": 18,
+          "lines": [
+            "In MVC Controllers"
+          ],
+          "text": "In MVC Controllers"
         },
         {
           "type": "list_item",
@@ -5037,10 +5114,10 @@
           "lines": [
             "public IActionResult Index()",
             "{",
-            "return View(); // Returns an HTML view",
+            "    return View(); // Returns an HTML view",
             "}"
           ],
-          "text": "public IActionResult Index()\n{\nreturn View(); // Returns an HTML view\n}"
+          "text": "public IActionResult Index()\n{\n    return View(); // Returns an HTML view\n}"
         }
       ],
       "char_count_raw": 937,
@@ -5254,15 +5331,15 @@
             "[Route(\"api/[controller]\")]",
             "public class ProductsController : ControllerBase",
             "{",
-            "[HttpPost]",
-            "public IActionResult CreateProduct([FromBody] Product product)",
-            "{",
-            "// No need to manually check ModelState; API controller does it automatically",
-            "return CreatedAtAction(nameof(GetProducts), new { id = product.Id }, product);",
-            "}",
+            "    [HttpPost]",
+            "    public IActionResult CreateProduct([FromBody] Product product)",
+            "    {",
+            "        // No need to manually check ModelState; API controller does it automatically",
+            "        return CreatedAtAction(nameof(GetProducts), new { id = product.Id }, product);",
+            "    }",
             "}"
           ],
-          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n[HttpPost]\npublic IActionResult CreateProduct([FromBody] Product product)\n{\n// No need to manually check ModelState; API controller does it automatically\nreturn CreatedAtAction(nameof(GetProducts), new { id = product.Id }, product);\n}\n}"
+          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n    [HttpPost]\n    public IActionResult CreateProduct([FromBody] Product product)\n    {\n        // No need to manually check ModelState; API controller does it automatically\n        return CreatedAtAction(nameof(GetProducts), new { id = product.Id }, product);\n    }\n}"
         },
         {
           "type": "prose",
@@ -5278,15 +5355,15 @@
           "lines": [
             "public IActionResult SaveProduct(Product product)",
             "{",
-            "if (!ModelState.IsValid)",
-            "{",
-            "return View(product); // Return view with validation errors",
-            "}",
-            "// Save the product and return a success view",
-            "return RedirectToAction(\"Index\");",
+            "    if (!ModelState.IsValid)",
+            "    {",
+            "        return View(product); // Return view with validation errors",
+            "    }",
+            "    // Save the product and return a success view",
+            "    return RedirectToAction(\"Index\");",
             "}"
           ],
-          "text": "public IActionResult SaveProduct(Product product)\n{\nif (!ModelState.IsValid)\n{\nreturn View(product); // Return view with validation errors\n}\n// Save the product and return a success view\nreturn RedirectToAction(\"Index\");\n}"
+          "text": "public IActionResult SaveProduct(Product product)\n{\n    if (!ModelState.IsValid)\n    {\n        return View(product); // Return view with validation errors\n    }\n    // Save the product and return a success view\n    return RedirectToAction(\"Index\");\n}"
         }
       ],
       "char_count_raw": 993,
@@ -6115,14 +6192,14 @@
           "lines": [
             "public class AppDbContext : DbContext",
             "{",
-            "public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)",
-            "{",
-            "}",
-            "// Define a DbSet for the 'Products' table",
-            "public DbSet<Product> Products { get; set; }",
+            "    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)",
+            "    {",
+            "    }",
+            "    // Define a DbSet for the 'Products' table",
+            "    public DbSet<Product> Products { get; set; }",
             "}"
           ],
-          "text": "public class AppDbContext : DbContext\n{\npublic AppDbContext(DbContextOptions<AppDbContext> options) : base(options)\n{\n}\n// Define a DbSet for the 'Products' table\npublic DbSet<Product> Products { get; set; }\n}"
+          "text": "public class AppDbContext : DbContext\n{\n    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)\n    {\n    }\n    // Define a DbSet for the 'Products' table\n    public DbSet<Product> Products { get; set; }\n}"
         },
         {
           "type": "list_item",
@@ -6161,12 +6238,12 @@
           "page": 22,
           "lines": [
             "{",
-            "\"ConnectionStrings\": {",
-            "\"DefaultConnection\": \"Server=localhost;Database=ecommerce_db;Trusted_Connection=True;\"",
-            "}",
+            "  \"ConnectionStrings\": {",
+            "    \"DefaultConnection\": \"Server=localhost;Database=ecommerce_db;Trusted_Connection=True;\"",
+            "  }",
             "}"
           ],
-          "text": "{\n\"ConnectionStrings\": {\n\"DefaultConnection\": \"Server=localhost;Database=ecommerce_db;Trusted_Connection=True;\"\n}\n}"
+          "text": "{\n  \"ConnectionStrings\": {\n    \"DefaultConnection\": \"Server=localhost;Database=ecommerce_db;Trusted_Connection=True;\"\n  }\n}"
         }
       ],
       "char_count_raw": 806,
@@ -6363,22 +6440,22 @@
           "text": "var builder = WebApplication.CreateBuilder(args);\n// Register the AppDbContext with the connection string\nbuilder.Services.AddDbContext<AppDbContext>(options =>\noptions.UseSqlServer(builder.Configuration.GetConnectionString(\"DefaultConnection\")));\nvar app = builder.Build();"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 23,
           "lines": [
-            "2. Create the Model",
-            "A model in EF Core is a class that maps to a database table. EF Core uses convention-based",
-            "mapping, but you can also configure it explicitly using data annotations or Fluent API."
+            "2. Create the Model"
           ],
-          "text": "2. Create the Model\nA model in EF Core is a class that maps to a database table. EF Core uses convention-based\nmapping, but you can also configure it explicitly using data annotations or Fluent API."
+          "text": "2. Create the Model"
         },
         {
           "type": "prose",
           "page": 23,
           "lines": [
+            "A model in EF Core is a class that maps to a database table. EF Core uses convention-based",
+            "mapping, but you can also configure it explicitly using data annotations or Fluent API.",
             "Here’s an example of a simple Product model:"
           ],
-          "text": "Here’s an example of a simple Product model:"
+          "text": "A model in EF Core is a class that maps to a database table. EF Core uses convention-based mapping, but you can also configure it explicitly using data annotations or Fluent API. Here’s an example of a simple Product model:"
         },
         {
           "type": "code",
@@ -6386,22 +6463,29 @@
           "lines": [
             "public class Product",
             "{",
-            "public int Id { get; set; }",
-            "public string Name { get; set; }",
-            "public decimal Price { get; set; }",
-            "public int Stock { get; set; }",
+            "    public int Id { get; set; }",
+            "    public string Name { get; set; }",
+            "    public decimal Price { get; set; }",
+            "    public int Stock { get; set; }",
             "}"
           ],
-          "text": "public class Product\n{\npublic int Id { get; set; }\npublic string Name { get; set; }\npublic decimal Price { get; set; }\npublic int Stock { get; set; }\n}"
+          "text": "public class Product\n{\n    public int Id { get; set; }\n    public string Name { get; set; }\n    public decimal Price { get; set; }\n    public int Stock { get; set; }\n}"
         },
         {
           "type": "list_item",
           "page": 23,
           "lines": [
-            "• Id: Primary key for the table. By convention, EF Core will treat any property named Id or",
+            "• Id: Primary key for the table. By convention, EF Core will treat any property named Id or"
+          ],
+          "text": "• Id: Primary key for the table. By convention, EF Core will treat any property named Id or"
+        },
+        {
+          "type": "code",
+          "page": 23,
+          "lines": [
             "<ClassName>Id as the primary key."
           ],
-          "text": "• Id: Primary key for the table. By convention, EF Core will treat any property named Id or\n<ClassName>Id as the primary key."
+          "text": "<ClassName>Id as the primary key."
         },
         {
           "type": "list_item",
@@ -6644,14 +6728,14 @@
             "[Route(\"api/[controller]\")]",
             "public class ProductsController : ControllerBase",
             "{",
-            "private readonly AppDbContext _context;",
-            "public ProductsController(AppDbContext context)",
-            "{",
-            "_context = context;",
-            "}",
+            "    private readonly AppDbContext _context;",
+            "    public ProductsController(AppDbContext context)",
+            "    {",
+            "        _context = context;",
+            "    }",
             "}"
           ],
-          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\nprivate readonly AppDbContext _context;\npublic ProductsController(AppDbContext context)\n{\n_context = context;\n}\n}"
+          "text": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\n    private readonly AppDbContext _context;\n    public ProductsController(AppDbContext context)\n    {\n        _context = context;\n    }\n}"
         },
         {
           "type": "prose",
@@ -6677,14 +6761,14 @@
             "[HttpPost]",
             "public async Task<ActionResult<Product>> CreateProduct([FromBody] Product product)",
             "{",
-            "// Add the product to the DbSet",
-            "_context.Products.Add(product);",
-            "// Save changes asynchronously",
-            "await _context.SaveChangesAsync();",
-            "return CreatedAtAction(nameof(GetProductById), new { id = product.Id }, product);",
+            "    // Add the product to the DbSet",
+            "    _context.Products.Add(product);",
+            "    // Save changes asynchronously",
+            "    await _context.SaveChangesAsync();",
+            "    return CreatedAtAction(nameof(GetProductById), new { id = product.Id }, product);",
             "}"
           ],
-          "text": "[HttpPost]\npublic async Task<ActionResult<Product>> CreateProduct([FromBody] Product product)\n{\n// Add the product to the DbSet\n_context.Products.Add(product);\n// Save changes asynchronously\nawait _context.SaveChangesAsync();\nreturn CreatedAtAction(nameof(GetProductById), new { id = product.Id }, product);\n}"
+          "text": "[HttpPost]\npublic async Task<ActionResult<Product>> CreateProduct([FromBody] Product product)\n{\n    // Add the product to the DbSet\n    _context.Products.Add(product);\n    // Save changes asynchronously\n    await _context.SaveChangesAsync();\n    return CreatedAtAction(nameof(GetProductById), new { id = product.Id }, product);\n}"
         },
         {
           "type": "list_item",
@@ -6904,11 +6988,11 @@
             "[HttpGet]",
             "public async Task<ActionResult<IEnumerable<Product>>> GetProducts()",
             "{",
-            "var products = await _context.Products.ToListAsync();",
-            "return Ok(products);",
+            "    var products = await _context.Products.ToListAsync();",
+            "    return Ok(products);",
             "}"
           ],
-          "text": "[HttpGet]\npublic async Task<ActionResult<IEnumerable<Product>>> GetProducts()\n{\nvar products = await _context.Products.ToListAsync();\nreturn Ok(products);\n}"
+          "text": "[HttpGet]\npublic async Task<ActionResult<IEnumerable<Product>>> GetProducts()\n{\n    var products = await _context.Products.ToListAsync();\n    return Ok(products);\n}"
         },
         {
           "type": "list_item",
@@ -6941,15 +7025,15 @@
             "[HttpGet(\"{id}\")]",
             "public async Task<ActionResult<Product>> GetProductById(int id)",
             "{",
-            "var product = await _context.Products.FindAsync(id);",
-            "if (product == null)",
-            "{",
-            "return NotFound();",
-            "}",
-            "return Ok(product);",
+            "    var product = await _context.Products.FindAsync(id);",
+            "    if (product == null)",
+            "    {",
+            "        return NotFound();",
+            "    }",
+            "    return Ok(product);",
             "}"
           ],
-          "text": "[HttpGet(\"{id}\")]\npublic async Task<ActionResult<Product>> GetProductById(int id)\n{\nvar product = await _context.Products.FindAsync(id);\nif (product == null)\n{\nreturn NotFound();\n}\nreturn Ok(product);\n}"
+          "text": "[HttpGet(\"{id}\")]\npublic async Task<ActionResult<Product>> GetProductById(int id)\n{\n    var product = await _context.Products.FindAsync(id);\n    if (product == null)\n    {\n        return NotFound();\n    }\n    return Ok(product);\n}"
         },
         {
           "type": "list_item",
@@ -7106,16 +7190,16 @@
             "[HttpPut(\"{id}\")]",
             "public async Task<IActionResult> UpdateProduct(int id, [FromBody] Product product)",
             "{",
-            "if (id != product.Id)",
-            "{",
-            "return BadRequest();",
-            "}",
-            "_context.Entry(product).State = EntityState.Modified;",
-            "await _context.SaveChangesAsync();",
-            "return NoContent(); // Return 204 No Content on successful update",
+            "    if (id != product.Id)",
+            "    {",
+            "        return BadRequest();",
+            "    }",
+            "    _context.Entry(product).State = EntityState.Modified;",
+            "    await _context.SaveChangesAsync();",
+            "    return NoContent(); // Return 204 No Content on successful update",
             "}"
           ],
-          "text": "[HttpPut(\"{id}\")]\npublic async Task<IActionResult> UpdateProduct(int id, [FromBody] Product product)\n{\nif (id != product.Id)\n{\nreturn BadRequest();\n}\n_context.Entry(product).State = EntityState.Modified;\nawait _context.SaveChangesAsync();\nreturn NoContent(); // Return 204 No Content on successful update\n}"
+          "text": "[HttpPut(\"{id}\")]\npublic async Task<IActionResult> UpdateProduct(int id, [FromBody] Product product)\n{\n    if (id != product.Id)\n    {\n        return BadRequest();\n    }\n    _context.Entry(product).State = EntityState.Modified;\n    await _context.SaveChangesAsync();\n    return NoContent(); // Return 204 No Content on successful update\n}"
         },
         {
           "type": "list_item",
@@ -7335,17 +7419,17 @@
             "[HttpDelete(\"{id}\")]",
             "public async Task<IActionResult> DeleteProduct(int id)",
             "{",
-            "var product = await _context.Products.FindAsync(id);",
-            "if (product == null)",
-            "{",
-            "return NotFound();",
-            "}",
-            "_context.Products.Remove(product);",
-            "await _context.SaveChangesAsync();",
-            "return NoContent();",
+            "    var product = await _context.Products.FindAsync(id);",
+            "    if (product == null)",
+            "    {",
+            "        return NotFound();",
+            "    }",
+            "    _context.Products.Remove(product);",
+            "    await _context.SaveChangesAsync();",
+            "    return NoContent();",
             "}"
           ],
-          "text": "[HttpDelete(\"{id}\")]\npublic async Task<IActionResult> DeleteProduct(int id)\n{\nvar product = await _context.Products.FindAsync(id);\nif (product == null)\n{\nreturn NotFound();\n}\n_context.Products.Remove(product);\nawait _context.SaveChangesAsync();\nreturn NoContent();\n}"
+          "text": "[HttpDelete(\"{id}\")]\npublic async Task<IActionResult> DeleteProduct(int id)\n{\n    var product = await _context.Products.FindAsync(id);\n    if (product == null)\n    {\n        return NotFound();\n    }\n    _context.Products.Remove(product);\n    await _context.SaveChangesAsync();\n    return NoContent();\n}"
         },
         {
           "type": "list_item",
@@ -7972,26 +8056,19 @@
           "lines": [
             "In ASP.NET Core Web APIs, action methods (or controller methods) can return different types of",
             "results depending on the scenario. Understanding the various return types helps in providing",
-            "meaningful HTTP responses for different situations (success, failure, errors, etc.). The choice of"
+            "meaningful HTTP responses for different situations (success, failure, errors, etc.). The choice of",
+            "return type depends on whether the action method will return data, status codes, or a combination",
+            "of both."
           ],
-          "text": "In ASP.NET Core Web APIs, action methods (or controller methods) can return different types of results depending on the scenario. Understanding the various return types helps in providing meaningful HTTP responses for different situations (success, failure, errors, etc.). The choice of"
+          "text": "In ASP.NET Core Web APIs, action methods (or controller methods) can return different types of results depending on the scenario. Understanding the various return types helps in providing meaningful HTTP responses for different situations (success, failure, errors, etc.). The choice of return type depends on whether the action method will return data, status codes, or a combination of both."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 29,
           "lines": [
-            "return type depends on whether the action method will return data, status codes, or a combination"
+            "Let’s explore the most commonly used return types in Web API"
           ],
-          "text": "return type depends on whether the action method will return data, status codes, or a combination"
-        },
-        {
-          "type": "prose",
-          "page": 29,
-          "lines": [
-            "of both.",
-            "Let’s explore the most commonly used return types in Web API:"
-          ],
-          "text": "of both. Let’s explore the most commonly used return types in Web API:"
+          "text": "Let’s explore the most commonly used return types in Web API"
         },
         {
           "type": "heading",
@@ -8017,11 +8094,11 @@
             "[HttpPost]",
             "public void LogActivity([FromBody] Activity activity)",
             "{",
-            "// Log activity without returning anything",
-            "_logger.Log(activity);",
+            "    // Log activity without returning anything",
+            "    _logger.Log(activity);",
             "}"
           ],
-          "text": "[HttpPost]\npublic void LogActivity([FromBody] Activity activity)\n{\n// Log activity without returning anything\n_logger.Log(activity);\n}"
+          "text": "[HttpPost]\npublic void LogActivity([FromBody] Activity activity)\n{\n    // Log activity without returning anything\n    _logger.Log(activity);\n}"
         },
         {
           "type": "list_item",
@@ -8064,10 +8141,10 @@
             "[HttpGet(\"{id}\")]",
             "public int GetUserId(int id)",
             "{",
-            "return id;",
+            "    return id;",
             "}"
           ],
-          "text": "[HttpGet(\"{id}\")]\npublic int GetUserId(int id)\n{\nreturn id;\n}"
+          "text": "[HttpGet(\"{id}\")]\npublic int GetUserId(int id)\n{\n    return id;\n}"
         },
         {
           "type": "list_item",
@@ -8260,10 +8337,10 @@
             "[HttpGet]",
             "public IEnumerable<Product> GetProducts()",
             "{",
-            "return _context.Products.ToList();",
+            "    return _context.Products.ToList();",
             "}"
           ],
-          "text": "[HttpGet]\npublic IEnumerable<Product> GetProducts()\n{\nreturn _context.Products.ToList();\n}"
+          "text": "[HttpGet]\npublic IEnumerable<Product> GetProducts()\n{\n    return _context.Products.ToList();\n}"
         },
         {
           "type": "list_item",
@@ -8305,10 +8382,10 @@
             "[HttpGet(\"{id}\")]",
             "public Product GetProduct(int id)",
             "{",
-            "return _context.Products.Find(id);",
+            "    return _context.Products.Find(id);",
             "}"
           ],
-          "text": "[HttpGet(\"{id}\")]\npublic Product GetProduct(int id)\n{\nreturn _context.Products.Find(id);\n}"
+          "text": "[HttpGet(\"{id}\")]\npublic Product GetProduct(int id)\n{\n    return _context.Products.Find(id);\n}"
         },
         {
           "type": "list_item",
@@ -8565,10 +8642,10 @@
             "[HttpGet(\"{id}\")]",
             "public async Task<Product> GetProductAsync(int id)",
             "{",
-            "return await _context.Products.FindAsync(id);",
+            "    return await _context.Products.FindAsync(id);",
             "}"
           ],
-          "text": "[HttpGet(\"{id}\")]\npublic async Task<Product> GetProductAsync(int id)\n{\nreturn await _context.Products.FindAsync(id);\n}"
+          "text": "[HttpGet(\"{id}\")]\npublic async Task<Product> GetProductAsync(int id)\n{\n    return await _context.Products.FindAsync(id);\n}"
         },
         {
           "type": "list_item",
@@ -8611,15 +8688,15 @@
             "[HttpGet(\"{id}\")]",
             "public async Task<ActionResult<Product>> GetProduct(int id)",
             "{",
-            "var product = await _context.Products.FindAsync(id);",
-            "if (product == null)",
-            "{",
-            "return NotFound();",
-            "}",
-            "return product;",
+            "    var product = await _context.Products.FindAsync(id);",
+            "    if (product == null)",
+            "    {",
+            "        return NotFound();",
+            "    }",
+            "    return product;",
             "}"
           ],
-          "text": "[HttpGet(\"{id}\")]\npublic async Task<ActionResult<Product>> GetProduct(int id)\n{\nvar product = await _context.Products.FindAsync(id);\nif (product == null)\n{\nreturn NotFound();\n}\nreturn product;\n}"
+          "text": "[HttpGet(\"{id}\")]\npublic async Task<ActionResult<Product>> GetProduct(int id)\n{\n    var product = await _context.Products.FindAsync(id);\n    if (product == null)\n    {\n        return NotFound();\n    }\n    return product;\n}"
         },
         {
           "type": "list_item",
@@ -8634,17 +8711,10 @@
           "type": "list_item",
           "page": 31,
           "lines": [
-            "• Default response: If the result is successful, it returns the object in JSON format. If not, it can"
-          ],
-          "text": "• Default response: If the result is successful, it returns the object in JSON format. If not, it can"
-        },
-        {
-          "type": "code",
-          "page": 31,
-          "lines": [
+            "• Default response: If the result is successful, it returns the object in JSON format. If not, it can",
             "return a specific status code like 404 Not Found."
           ],
-          "text": "return a specific status code like 404 Not Found."
+          "text": "• Default response: If the result is successful, it returns the object in JSON format. If not, it can\nreturn a specific status code like 404 Not Found."
         }
       ],
       "char_count_raw": 1264,
@@ -8885,17 +8955,17 @@
             "[HttpDelete(\"{id}\")]",
             "public async Task<IActionResult> DeleteProduct(int id)",
             "{",
-            "var product = await _context.Products.FindAsync(id);",
-            "if (product == null)",
-            "{",
-            "return NotFound();",
-            "}",
-            "_context.Products.Remove(product);",
-            "await _context.SaveChangesAsync();",
-            "return NoContent(); // Return 204 No Content",
+            "    var product = await _context.Products.FindAsync(id);",
+            "    if (product == null)",
+            "    {",
+            "        return NotFound();",
+            "    }",
+            "    _context.Products.Remove(product);",
+            "    await _context.SaveChangesAsync();",
+            "    return NoContent(); // Return 204 No Content",
             "}"
           ],
-          "text": "[HttpDelete(\"{id}\")]\npublic async Task<IActionResult> DeleteProduct(int id)\n{\nvar product = await _context.Products.FindAsync(id);\nif (product == null)\n{\nreturn NotFound();\n}\n_context.Products.Remove(product);\nawait _context.SaveChangesAsync();\nreturn NoContent(); // Return 204 No Content\n}"
+          "text": "[HttpDelete(\"{id}\")]\npublic async Task<IActionResult> DeleteProduct(int id)\n{\n    var product = await _context.Products.FindAsync(id);\n    if (product == null)\n    {\n        return NotFound();\n    }\n    _context.Products.Remove(product);\n    await _context.SaveChangesAsync();\n    return NoContent(); // Return 204 No Content\n}"
         },
         {
           "type": "list_item",
@@ -8938,12 +9008,12 @@
           "lines": [
             "public class ApiResponse<T>",
             "{",
-            "public bool Success { get; set; }",
-            "public T Data { get; set; }",
-            "public string Message { get; set; }",
+            "    public bool Success { get; set; }",
+            "    public T Data { get; set; }",
+            "    public string Message { get; set; }",
             "}"
           ],
-          "text": "public class ApiResponse<T>\n{\npublic bool Success { get; set; }\npublic T Data { get; set; }\npublic string Message { get; set; }\n}"
+          "text": "public class ApiResponse<T>\n{\n    public bool Success { get; set; }\n    public T Data { get; set; }\n    public string Message { get; set; }\n}"
         }
       ],
       "char_count_raw": 1077,
@@ -9152,24 +9222,24 @@
             "[HttpGet(\"{id}\")]",
             "public async Task<ActionResult<ApiResponse<Product>>> GetProduct(int id)",
             "{",
-            "var product = await _context.Products.FindAsync(id);",
-            "if (product == null)",
-            "{",
-            "return new ApiResponse<Product>",
-            "{",
-            "Success = false,",
-            "Message = \"Product not found\"",
-            "};",
-            "}",
-            "return new ApiResponse<Product>",
-            "{",
-            "Success = true,",
-            "Data = product,",
-            "Message = \"Product retrieved successfully\"",
-            "};",
+            "    var product = await _context.Products.FindAsync(id);",
+            "    if (product == null)",
+            "    {",
+            "        return new ApiResponse<Product>",
+            "        {",
+            "            Success = false,",
+            "            Message = \"Product not found\"",
+            "        };",
+            "    }",
+            "    return new ApiResponse<Product>",
+            "    {",
+            "        Success = true,",
+            "        Data = product,",
+            "        Message = \"Product retrieved successfully\"",
+            "    };",
             "}"
           ],
-          "text": "[HttpGet(\"{id}\")]\npublic async Task<ActionResult<ApiResponse<Product>>> GetProduct(int id)\n{\nvar product = await _context.Products.FindAsync(id);\nif (product == null)\n{\nreturn new ApiResponse<Product>\n{\nSuccess = false,\nMessage = \"Product not found\"\n};\n}\nreturn new ApiResponse<Product>\n{\nSuccess = true,\nData = product,\nMessage = \"Product retrieved successfully\"\n};\n}"
+          "text": "[HttpGet(\"{id}\")]\npublic async Task<ActionResult<ApiResponse<Product>>> GetProduct(int id)\n{\n    var product = await _context.Products.FindAsync(id);\n    if (product == null)\n    {\n        return new ApiResponse<Product>\n        {\n            Success = false,\n            Message = \"Product not found\"\n        };\n    }\n    return new ApiResponse<Product>\n    {\n        Success = true,\n        Data = product,\n        Message = \"Product retrieved successfully\"\n    };\n}"
         },
         {
           "type": "list_item",
@@ -9199,20 +9269,20 @@
           "type": "prose",
           "page": 33,
           "lines": [
-            "When returning files (such as PDFs, images, or CSVs), you can use the FileResult or PhysicalFileResult"
+            "When returning files (such as PDFs, images, or CSVs), you can use the FileResult or PhysicalFileResult",
+            "return types."
           ],
-          "text": "When returning files (such as PDFs, images, or CSVs), you can use the FileResult or PhysicalFileResult"
+          "text": "When returning files (such as PDFs, images, or CSVs), you can use the FileResult or PhysicalFileResult return types."
         },
         {
           "type": "code",
           "page": 33,
           "lines": [
-            "return types.",
             "[HttpGet(\"download/{fileName}\")]",
             "public IActionResult DownloadFile(string fileName)",
             "{"
           ],
-          "text": "return types.\n[HttpGet(\"download/{fileName}\")]\npublic IActionResult DownloadFile(string fileName)\n{"
+          "text": "[HttpGet(\"download/{fileName}\")]\npublic IActionResult DownloadFile(string fileName)\n{"
         }
       ],
       "char_count_raw": 776,
@@ -9418,12 +9488,12 @@
           "type": "code",
           "page": 34,
           "lines": [
-            "var filePath = Path.Combine(\"wwwroot/files\", fileName);",
-            "var fileBytes = System.IO.File.ReadAllBytes(filePath);",
-            "return File(fileBytes, \"application/octet-stream\", fileName);",
+            "    var filePath = Path.Combine(\"wwwroot/files\", fileName);",
+            "    var fileBytes = System.IO.File.ReadAllBytes(filePath);",
+            "    return File(fileBytes, \"application/octet-stream\", fileName);",
             "}"
           ],
-          "text": "var filePath = Path.Combine(\"wwwroot/files\", fileName);\nvar fileBytes = System.IO.File.ReadAllBytes(filePath);\nreturn File(fileBytes, \"application/octet-stream\", fileName);\n}"
+          "text": "    var filePath = Path.Combine(\"wwwroot/files\", fileName);\n    var fileBytes = System.IO.File.ReadAllBytes(filePath);\n    return File(fileBytes, \"application/octet-stream\", fileName);\n}"
         },
         {
           "type": "list_item",
@@ -9471,17 +9541,10 @@
           "type": "list_item",
           "page": 34,
           "lines": [
-            "3. Object: When you need to return a single entity (e.g., a product or user), use an object"
-          ],
-          "text": "3. Object: When you need to return a single entity (e.g., a product or user), use an object"
-        },
-        {
-          "type": "code",
-          "page": 34,
-          "lines": [
+            "3. Object: When you need to return a single entity (e.g., a product or user), use an object",
             "return type."
           ],
-          "text": "return type."
+          "text": "3. Object: When you need to return a single entity (e.g., a product or user), use an object\nreturn type."
         },
         {
           "type": "list_item",
@@ -9781,27 +9844,27 @@
           "lines": [
             "ControllerBase is part of the Microsoft.AspNetCore.Mvc namespace and serves as the base class for",
             "Web API controllers. Unlike Controller, which is used for MVC (Model-View-Controller) applications",
-            "that involve views, ControllerBase is tailored for building APIs without views.",
-            "Key Features:"
+            "that involve views, ControllerBase is tailored for building APIs without views."
           ],
-          "text": "ControllerBase is part of the Microsoft.AspNetCore.Mvc namespace and serves as the base class for Web API controllers. Unlike Controller, which is used for MVC (Model-View-Controller) applications that involve views, ControllerBase is tailored for building APIs without views. Key Features:"
+          "text": "ControllerBase is part of the Microsoft.AspNetCore.Mvc namespace and serves as the base class for Web API controllers. Unlike Controller, which is used for MVC (Model-View-Controller) applications that involve views, ControllerBase is tailored for building APIs without views."
+        },
+        {
+          "type": "heading",
+          "page": 35,
+          "lines": [
+            "Key Features"
+          ],
+          "text": "Key Features"
         },
         {
           "type": "list_item",
           "page": 35,
           "lines": [
             "• Action Methods: ControllerBase provides methods that handle HTTP requests and respond",
-            "with results. These methods are often decorated with HTTP attribute annotations like"
-          ],
-          "text": "• Action Methods: ControllerBase provides methods that handle HTTP requests and respond\nwith results. These methods are often decorated with HTTP attribute annotations like"
-        },
-        {
-          "type": "code",
-          "page": 35,
-          "lines": [
+            "with results. These methods are often decorated with HTTP attribute annotations like",
             "[HttpGet], [HttpPost], [HttpPut], and [HttpDelete]."
           ],
-          "text": "[HttpGet], [HttpPost], [HttpPut], and [HttpDelete]."
+          "text": "• Action Methods: ControllerBase provides methods that handle HTTP requests and respond\nwith results. These methods are often decorated with HTTP attribute annotations like\n[HttpGet], [HttpPost], [HttpPut], and [HttpDelete]."
         },
         {
           "type": "list_item",
@@ -9827,10 +9890,17 @@
           "lines": [
             "• Model Binding and Validation: It provides built-in support for model binding and validation,",
             "making it easy to work with data coming from HTTP requests.",
-            "•",
-            "Example Usage:"
+            "•"
           ],
-          "text": "• Model Binding and Validation: It provides built-in support for model binding and validation,\nmaking it easy to work with data coming from HTTP requests.\n•\nExample Usage:"
+          "text": "• Model Binding and Validation: It provides built-in support for model binding and validation,\nmaking it easy to work with data coming from HTTP requests.\n•"
+        },
+        {
+          "type": "heading",
+          "page": 35,
+          "lines": [
+            "Example Usage"
+          ],
+          "text": "Example Usage"
         },
         {
           "type": "prose",
@@ -9849,16 +9919,16 @@
             "using System.Linq;",
             "namespace MyApi.Controllers",
             "{",
-            "[ApiController]",
-            "[Route(\"api/[controller]\")]",
-            "public class ProductsController : ControllerBase",
-            "{",
-            "private readonly ApplicationDbContext _context;",
-            "public ProductsController(ApplicationDbContext context)",
-            "{",
-            "_context = context;"
+            "    [ApiController]",
+            "    [Route(\"api/[controller]\")]",
+            "    public class ProductsController : ControllerBase",
+            "    {",
+            "        private readonly ApplicationDbContext _context;",
+            "        public ProductsController(ApplicationDbContext context)",
+            "        {",
+            "            _context = context;"
           ],
-          "text": "using Microsoft.AspNetCore.Mvc;\nusing System.Collections.Generic;\nusing System.Linq;\nnamespace MyApi.Controllers\n{\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class ProductsController : ControllerBase\n{\nprivate readonly ApplicationDbContext _context;\npublic ProductsController(ApplicationDbContext context)\n{\n_context = context;"
+          "text": "using Microsoft.AspNetCore.Mvc;\nusing System.Collections.Generic;\nusing System.Linq;\nnamespace MyApi.Controllers\n{\n    [ApiController]\n    [Route(\"api/[controller]\")]\n    public class ProductsController : ControllerBase\n    {\n        private readonly ApplicationDbContext _context;\n        public ProductsController(ApplicationDbContext context)\n        {\n            _context = context;"
         }
       ],
       "char_count_raw": 1428,
@@ -10064,35 +10134,35 @@
           "type": "code",
           "page": 36,
           "lines": [
-            "}",
-            "[HttpGet]",
-            "public ActionResult<IEnumerable<Product>> GetProducts()",
-            "{",
-            "var products = _context.Products.ToList();",
-            "return Ok(products); // Returns a 200 OK response with the list of products",
-            "}",
-            "[HttpGet(\"{id}\")]",
-            "public ActionResult<Product> GetProduct(int id)",
-            "{",
-            "var product = _context.Products.Find(id);",
-            "if (product == null)",
-            "{",
-            "return NotFound(); // Returns a 404 Not Found response",
-            "}",
-            "return Ok(product); // Returns a 200 OK response with the product",
-            "}",
-            "[HttpPost]",
-            "public ActionResult<Product> CreateProduct(Product product)",
-            "{",
-            "_context.Products.Add(product);",
-            "_context.SaveChanges();",
-            "return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product); // Returns a",
+            "        }",
+            "        [HttpGet]",
+            "        public ActionResult<IEnumerable<Product>> GetProducts()",
+            "        {",
+            "            var products = _context.Products.ToList();",
+            "            return Ok(products); // Returns a 200 OK response with the list of products",
+            "        }",
+            "        [HttpGet(\"{id}\")]",
+            "        public ActionResult<Product> GetProduct(int id)",
+            "        {",
+            "            var product = _context.Products.Find(id);",
+            "            if (product == null)",
+            "            {",
+            "                return NotFound(); // Returns a 404 Not Found response",
+            "            }",
+            "            return Ok(product); // Returns a 200 OK response with the product",
+            "        }",
+            "        [HttpPost]",
+            "        public ActionResult<Product> CreateProduct(Product product)",
+            "        {",
+            "            _context.Products.Add(product);",
+            "            _context.SaveChanges();",
+            "            return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product); // Returns a",
             "201 Created response",
-            "}",
-            "}",
+            "        }",
+            "    }",
             "}"
           ],
-          "text": "}\n[HttpGet]\npublic ActionResult<IEnumerable<Product>> GetProducts()\n{\nvar products = _context.Products.ToList();\nreturn Ok(products); // Returns a 200 OK response with the list of products\n}\n[HttpGet(\"{id}\")]\npublic ActionResult<Product> GetProduct(int id)\n{\nvar product = _context.Products.Find(id);\nif (product == null)\n{\nreturn NotFound(); // Returns a 404 Not Found response\n}\nreturn Ok(product); // Returns a 200 OK response with the product\n}\n[HttpPost]\npublic ActionResult<Product> CreateProduct(Product product)\n{\n_context.Products.Add(product);\n_context.SaveChanges();\nreturn CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product); // Returns a\n201 Created response\n}\n}\n}"
+          "text": "        }\n        [HttpGet]\n        public ActionResult<IEnumerable<Product>> GetProducts()\n        {\n            var products = _context.Products.ToList();\n            return Ok(products); // Returns a 200 OK response with the list of products\n        }\n        [HttpGet(\"{id}\")]\n        public ActionResult<Product> GetProduct(int id)\n        {\n            var product = _context.Products.Find(id);\n            if (product == null)\n            {\n                return NotFound(); // Returns a 404 Not Found response\n            }\n            return Ok(product); // Returns a 200 OK response with the product\n        }\n        [HttpPost]\n        public ActionResult<Product> CreateProduct(Product product)\n        {\n            _context.Products.Add(product);\n            _context.SaveChanges();\n            return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product); // Returns a\n201 Created response\n        }\n    }\n}"
         }
       ],
       "char_count_raw": 696,
@@ -10316,12 +10386,12 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 37,
           "lines": [
-            "Explanation of Key Elements:"
+            "Explanation of Key Elements"
           ],
-          "text": "Explanation of Key Elements:"
+          "text": "Explanation of Key Elements"
         },
         {
           "type": "list_item",
@@ -10400,12 +10470,12 @@
           "text": "o CreateProduct(Product product): Adds a new product to the database and returns a\n201 Created response with the newly created product."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 37,
           "lines": [
-            "Key Methods of ControllerBase:"
+            "Key Methods of ControllerBase"
           ],
-          "text": "Key Methods of ControllerBase:"
+          "text": "Key Methods of ControllerBase"
         },
         {
           "type": "list_item",
@@ -10445,18 +10515,18 @@
           "type": "list_item",
           "page": 37,
           "lines": [
-            "• NoContent(): Returns a 204 No Content response, used for successful requests that don’t"
+            "• NoContent(): Returns a 204 No Content response, used for successful requests that don’t",
+            "return data."
           ],
-          "text": "• NoContent(): Returns a 204 No Content response, used for successful requests that don’t"
+          "text": "• NoContent(): Returns a 204 No Content response, used for successful requests that don’t\nreturn data."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 37,
           "lines": [
-            "return data.",
-            "Advantages of Using ControllerBase:"
+            "Advantages of Using ControllerBase"
           ],
-          "text": "return data.\nAdvantages of Using ControllerBase:"
+          "text": "Advantages of Using ControllerBase"
         },
         {
           "type": "list_item",
@@ -10713,17 +10783,10 @@
           "type": "list_item",
           "page": 38,
           "lines": [
-            "2. Action Methods: Used to handle various HTTP operations (GET, POST, PUT, DELETE) and"
-          ],
-          "text": "2. Action Methods: Used to handle various HTTP operations (GET, POST, PUT, DELETE) and"
-        },
-        {
-          "type": "code",
-          "page": 38,
-          "lines": [
+            "2. Action Methods: Used to handle various HTTP operations (GET, POST, PUT, DELETE) and",
             "return appropriate responses."
           ],
-          "text": "return appropriate responses."
+          "text": "2. Action Methods: Used to handle various HTTP operations (GET, POST, PUT, DELETE) and\nreturn appropriate responses."
         },
         {
           "type": "list_item",
@@ -10761,16 +10824,30 @@
           "text": "Summary"
         },
         {
+          "type": "heading",
+          "page": 38,
+          "lines": [
+            "In this section, we’ve covered several foundational concepts related to ASP.NET Core Web API"
+          ],
+          "text": "In this section, we’ve covered several foundational concepts related to ASP.NET Core Web API"
+        },
+        {
           "type": "prose",
           "page": 38,
           "lines": [
-            "In this section, we’ve covered several foundational concepts related to ASP.NET Core Web API",
             "development, including RESTful principles, the role of Web API controllers, differences between API",
             "and MVC controllers, integration with Entity Framework Core, return types for Web API methods,",
-            "and the use of IActionResult vs ActionResult<T>.",
-            "Here’s a consolidated overview of each concept:"
+            "and the use of IActionResult vs ActionResult<T>."
           ],
-          "text": "In this section, we’ve covered several foundational concepts related to ASP.NET Core Web API development, including RESTful principles, the role of Web API controllers, differences between API and MVC controllers, integration with Entity Framework Core, return types for Web API methods, and the use of IActionResult vs ActionResult<T>. Here’s a consolidated overview of each concept:"
+          "text": "development, including RESTful principles, the role of Web API controllers, differences between API and MVC controllers, integration with Entity Framework Core, return types for Web API methods, and the use of IActionResult vs ActionResult<T>."
+        },
+        {
+          "type": "heading",
+          "page": 38,
+          "lines": [
+            "Here’s a consolidated overview of each concept"
+          ],
+          "text": "Here’s a consolidated overview of each concept"
         },
         {
           "type": "heading",

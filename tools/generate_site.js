@@ -1,7 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { balanceCodeBlock, countCodeBraces } from './code_balancer.js';
-
 const MANIFEST_FILE = 'data/section-manifest.json';
 const EXTRACTED_DIR = 'data/extracted';
 const SECTIONS_DIR = 'sections';
@@ -149,10 +147,10 @@ function renderProseBlock(text) {
 }
 
 function renderCodeBlock(code) {
-  let balanced = balanceCodeBlock(code);
-  balanced = balanced.replace(/\n\s*In this code:\s*$/i, '');
-  const { lang, label } = detectLanguage(balanced);
-  const cleanCode = redactForbidden(balanced).trim();
+  let verbatim = code.replace(/\r\n/g, '\n');
+  verbatim = verbatim.replace(/\n+$/, '');
+  const { lang, label } = detectLanguage(verbatim);
+  const cleanCode = redactForbidden(verbatim).trim();
 
   return `
     <div class="code-block">
@@ -375,7 +373,7 @@ function generateArticleContent(secJson, cheatJson, searchEntries, secNum, secTi
   }
 
   // Integrate Cheatsheet content if available
-  if (cheatJson && cheatJson.pages) {
+  if (cheatJson && cheatJson.pages && cheatJson.source_file !== secJson.source_file) {
     const cheatSlug = getUniqueSlug('cheat-sheet-quick-reference');
     tocItems.push({ id: cheatSlug, title: 'Cheat Sheet & Quick Reference', level: 2 });
 
@@ -512,6 +510,21 @@ function generateArticleContent(secJson, cheatJson, searchEntries, secNum, secTi
         html += renderListBlock(cb.items);
       } else if (cb.type === 'prose') {
         html += renderProseBlock(cb.text);
+      } else if (cb.type === 'callout') {
+        const t = cb.text.trim();
+        let calloutType = 'original';
+        let title = 'Core Concept';
+        if (/warning:/i.test(t)) {
+          calloutType = 'warning';
+          title = 'Important Warning';
+        } else if (/tip:/i.test(t)) {
+          calloutType = 'tip';
+          title = 'Best Practice & Tip';
+        } else if (/deep\s*dive:/i.test(t)) {
+          calloutType = 'deepdive';
+          title = 'Deep Dive & Internals';
+        }
+        html += renderCallout(calloutType, title, t);
       } else if (cb.type === 'diagram') {
         html += renderDiagram('Cheat Sheet Architecture Diagram', cb.text);
       }
