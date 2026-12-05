@@ -420,51 +420,51 @@
 
 <h2 id="core-concepts">Core Concepts</h2>
 <ul>
-  <li>Configuration Providers: These components read configuration data from different sources
+  <li><strong>Configuration Providers:</strong> These components read configuration data from different sources
 and populate a central configuration store.</li>
-  <li>Configuration Sources: The actual locations or mechanisms where your configuration data
+  <li><strong>Configuration Sources:</strong> The actual locations or mechanisms where your configuration data
 resides (e.g., files, environment variables, command-line arguments).</li>
-  <li>Key-Value Pairs: Configuration data is stored as key-value pairs, where the key is a string
+  <li><strong>Key-Value Pairs:</strong> Configuration data is stored as key-value pairs, where the key is a string
 identifier, and the value is the configuration data (string, number, boolean, etc.).</li>
 </ul>
 
 <h2 id="common-configuration-sources">Common Configuration Sources</h2>
 <ul>
   <li>1. Files (JSON, XML, INI):</li>
-  <li>Purpose: Storing configuration data in structured files. JSON is the default and most
+  <li><strong>Purpose:</strong> Storing configuration data in structured files. JSON is the default and most
 common format in ASP.NET Core.</li>
-  <li>Pros: Easy to read and edit, supports hierarchical structure.</li>
-  <li>Cons: Might not be suitable for storing secrets or highly sensitive data.</li>
+  <li><strong>Pros:</strong> Easy to read and edit, supports hierarchical structure.</li>
+  <li><strong>Cons:</strong> Might not be suitable for storing secrets or highly sensitive data.</li>
   <li>2. Environment Variables:</li>
-  <li>Purpose: Reading configuration values from environment variables.</li>
-  <li>Pros: Ideal for environment-specific settings (e.g., database connection strings) and
+  <li><strong>Purpose:</strong> Reading configuration values from environment variables.</li>
+  <li><strong>Pros:</strong> Ideal for environment-specific settings (e.g., database connection strings) and
 secrets.</li>
-  <li>Cons: Can be difficult to manage for complex configurations or large numbers of
+  <li><strong>Cons:</strong> Can be difficult to manage for complex configurations or large numbers of
 settings.</li>
   <li>3. Command-Line Arguments:</li>
-  <li>Purpose: Overriding configuration values when running the application from the
+  <li><strong>Purpose:</strong> Overriding configuration values when running the application from the
 command line.</li>
-  <li>Pros: Provides flexibility for dynamic configuration on the fly.</li>
-  <li>Cons: Might not be suitable for storing complex or sensitive data.</li>
+  <li><strong>Pros:</strong> Provides flexibility for dynamic configuration on the fly.</li>
+  <li><strong>Cons:</strong> Might not be suitable for storing complex or sensitive data.</li>
   <li>4. In-Memory .NET Objects:</li>
-  <li>Purpose: Storing configuration data in a dictionary or custom objects directly in your
+  <li><strong>Purpose:</strong> Storing configuration data in a dictionary or custom objects directly in your
 code.</li>
-  <li>Pros: Flexibility for dynamic or programmatic configuration scenarios.</li>
-  <li>Cons: Not persistent, less suitable for managing a large number of settings.</li>
+  <li><strong>Pros:</strong> Flexibility for dynamic or programmatic configuration scenarios.</li>
+  <li><strong>Cons:</strong> Not persistent, less suitable for managing a large number of settings.</li>
   <li>5. Azure Key Vault:</li>
-  <li>Purpose: Securely storing secrets and sensitive configuration data in the cloud.</li>
-  <li>Pros: Highly secure, centralized management of secrets.</li>
-  <li>Cons: Requires Azure subscription and setup.</li>
+  <li><strong>Purpose:</strong> Securely storing secrets and sensitive configuration data in the cloud.</li>
+  <li><strong>Pros:</strong> Highly secure, centralized management of secrets.</li>
+  <li><strong>Cons:</strong> Requires Azure subscription and setup.</li>
   <li>6. Azure App Configuration:</li>
-  <li>Purpose: A powerful cloud-based service for managing feature flags and
+  <li><strong>Purpose:</strong> A powerful cloud-based service for managing feature flags and
 configuration settings.</li>
-  <li>Pros: Feature flag management, centralized configuration, dynamic updates.</li>
-  <li>Cons: Requires Azure subscription and setup.</li>
+  <li><strong>Pros:</strong> Feature flag management, centralized configuration, dynamic updates.</li>
+  <li><strong>Cons:</strong> Requires Azure subscription and setup.</li>
   <li>7. User Secrets (Development):</li>
-  <li>Purpose: Storing sensitive data (e.g., API keys) during development without
+  <li><strong>Purpose:</strong> Storing sensitive data (e.g., API keys) during development without
 committing them to source control.</li>
-  <li>Pros: Secure and convenient for local development.</li>
-  <li>Cons: Not intended for production environments.</li>
+  <li><strong>Pros:</strong> Secure and convenient for local development.</li>
+  <li><strong>Cons:</strong> Not intended for production environments.</li>
 </ul>
 
 <h2 id="adding-and-managing-configuration-sources-in-programcs">Adding and Managing Configuration Sources in Program.cs</h2>
@@ -498,8 +498,8 @@ configuration.AddEnvironmentVariables();</code></pre>
       <pre><code class="language-csharp">// ... other sources ...</code></pre>
     </div>
   <ol>
-  <li>AddJsonFile: Loads configuration from JSON files.</li>
-  <li>AddEnvironmentVariables: Loads configuration from environment variables.</li>
+  <li><strong>AddJsonFile:</strong> Loads configuration from JSON files.</li>
+  <li><strong>AddEnvironmentVariables:</strong> Loads configuration from environment variables.</li>
   <li>AddUserSecrets&lt;Program&gt;(): Loads configuration from the user secrets store (for
 development).</li>
 </ol>
@@ -508,36 +508,36 @@ development).</li>
 <ul>
   <li><code>appsettings.json</code>: For default settings, base configurations, non-sensitive data.</li>
   <li>appsettings.{Environment}.json: For environment-specific overrides.</li>
-  <li>Environment Variables: For environment-specific settings, sensitive data (API keys,
+  <li><strong>Environment Variables:</strong> For environment-specific settings, sensitive data (API keys,
 connection strings).</li>
-  <li>Command-Line Arguments: For overriding settings during development or deployment.</li>
-  <li>User Secrets: For sensitive data during local development.</li>
-  <li>Azure Key Vault: For storing secrets and other sensitive data securely in production.</li>
-  <li>Azure App Configuration: For dynamic configuration updates, feature flags, and centralized
+  <li><strong>Command-Line Arguments:</strong> For overriding settings during development or deployment.</li>
+  <li><strong>User Secrets:</strong> For sensitive data during local development.</li>
+  <li><strong>Azure Key Vault:</strong> For storing secrets and other sensitive data securely in production.</li>
+  <li><strong>Azure App Configuration:</strong> For dynamic configuration updates, feature flags, and centralized
 management.</li>
 </ul>
 
 <h3 id="best-practices">Best Practices</h3>
 <ul>
-  <li>Layered Configuration: Use multiple sources with a well-defined order of precedence to
+  <li><strong>Layered Configuration:</strong> Use multiple sources with a well-defined order of precedence to
 keep your configuration organized and flexible.</li>
-  <li>Environment-Specific Settings: Separate sensitive and environment-specific settings into
+  <li><strong>Environment-Specific Settings:</strong> Separate sensitive and environment-specific settings into
 appropriate files.</li>
-  <li>Secrets Management: Use Azure Key Vault or other secure mechanisms to store sensitive
+  <li><strong>Secrets Management:</strong> Use Azure Key Vault or other secure mechanisms to store sensitive
 data.</li>
-  <li>Strong Typing: Create strongly typed configuration classes using the Options pattern
+  <li><strong>Strong Typing:</strong> Create strongly typed configuration classes using the Options pattern
 (IOptions&lt;T&gt;) for improved type safety and easier access to your settings in code.</li>
-  <li>Validation: Validate your configuration values during startup to catch errors early.</li>
-  <li>Logging: Log configuration-related events to help with troubleshooting and debugging.</li>
+  <li><strong>Validation:</strong> Validate your configuration values during startup to catch errors early.</li>
+  <li><strong>Logging:</strong> Log configuration-related events to help with troubleshooting and debugging.</li>
 </ul>
 
 <h2 id="iconfiguration">IConfiguration</h2>
-<p>In ASP.NET Core, the IConfiguration interface is the heart of the configuration system. It represents a set of key-value pairs that can be loaded from various sources (JSON files, environment variables, etc.). This interface provides a unified way to access your application&#39;s settings, regardless of where they are stored.</p>
+<p>In ASP.NET Core, the <code>IConfiguration</code> interface is the heart of the configuration system. It represents a set of key-value pairs that can be loaded from various sources (JSON files, environment variables, etc.). This interface provides a unified way to access your application&#39;s settings, regardless of where they are stored.</p>
 
 <h2 id="key-methods-properties-and-indexers">Key Methods, Properties, and Indexers</h2>
 <ul>
   <li>1. GetSection(string key):</li>
-  <li>Purpose: Retrieves a specific section of the configuration as an
+  <li><strong>Purpose:</strong> Retrieves a specific section of the configuration as an
 IConfigurationSection. Sections allow you to group related settings.</li>
   <li>Example:</li>
 </ul>
@@ -554,7 +554,7 @@ IConfigurationSection. Sections allow you to group related settings.</li>
     </div>
   <ul>
   <li>2. GetValue&lt;T&gt;(string key):</li>
-  <li>Purpose: Retrieves a configuration value as a specified type T.</li>
+  <li><strong>Purpose:</strong> Retrieves a configuration value as a specified type T.</li>
   <li>Example:</li>
 </ul>
 
@@ -570,7 +570,7 @@ IConfigurationSection. Sections allow you to group related settings.</li>
     </div>
   <ul>
   <li>3. GetConnectionString(string name):</li>
-  <li>Purpose: Retrieves a connection string from the &quot;ConnectionStrings&quot; section of the
+  <li><strong>Purpose:</strong> Retrieves a connection string from the &quot;ConnectionStrings&quot; section of the
 configuration.</li>
   <li>Example:</li>
 </ul>
@@ -587,7 +587,7 @@ configuration.</li>
     </div>
   <ul>
   <li>4. GetChildren():</li>
-  <li>Purpose: Returns an enumerable collection of IConfigurationSection objects
+  <li><strong>Purpose:</strong> Returns an enumerable collection of IConfigurationSection objects
 representing the immediate children of the current section.</li>
   <li>Example:</li>
 </ul>
@@ -604,7 +604,7 @@ representing the immediate children of the current section.</li>
     </div>
   <ul>
   <li>5. Indexer (this[string key]):</li>
-  <li>Purpose: Retrieves a configuration value as a string.</li>
+  <li><strong>Purpose:</strong> Retrieves a configuration value as a string.</li>
   <li>Example:</li>
 </ul>
 
@@ -672,20 +672,20 @@ representing the immediate children of the current section.</li>
     }
 }</code></pre>
     </div>
-  <p>In both cases, the IConfiguration is injected through the constructor using ASP.NET Core&#39;s dependency injection.</p>
+  <p>In both cases, the <code>IConfiguration</code> is injected through the constructor using ASP.NET Core&#39;s dependency injection.</p>
 
 <h3 id="best-practices-1">Best Practices</h3>
 <ul>
-  <li>Strongly Typed Configuration: Use the Options pattern (IOptions&lt;T&gt;) to map your
+  <li><strong>Strongly Typed Configuration:</strong> Use the Options pattern (IOptions&lt;T&gt;) to map your
 configuration values to strongly typed objects for easier access and type safety.</li>
-  <li>Environment-Specific Settings: Use appsettings.{Environment}.json files to store
+  <li><strong>Environment-Specific Settings:</strong> Use appsettings.{Environment}.json files to store
 configuration values that vary depending on the environment (Development, Production,
 etc.).</li>
-  <li>Secret Management: Store sensitive information (e.g., passwords, API keys) in Azure Key
+  <li><strong>Secret Management:</strong> Store sensitive information (e.g., passwords, API keys) in Azure Key
 Vault or other secure storage mechanisms.</li>
-  <li>Layered Configuration: Combine multiple configuration sources (files, environment
+  <li><strong>Layered Configuration:</strong> Combine multiple configuration sources (files, environment
 variables, etc.) with a well-defined order of precedence.</li>
-  <li>Reload On Change: Consider using reloadOnChange: true in your configuration providers to
+  <li><strong>Reload On Change:</strong> Consider using reloadOnChange: true in your configuration providers to
 automatically reload configuration changes without restarting the application.</li>
 </ul>
 
@@ -722,7 +722,7 @@ public class MyService : IMyService
         }
 }</code></pre>
     </div>
-  <p>In this example, the MyOptions class represents a section of your configuration. The IOptions&lt;MyOptions&gt; interface provides a strongly typed way to access those settings within your services. By following these best practices and leveraging the power of IConfiguration, you can build robust and adaptable ASP.NET Core applications with well-organized and easily manageable configuration settings.</p>
+  <p>In this example, the MyOptions class represents a section of your configuration. The IOptions&lt;MyOptions&gt; interface provides a strongly typed way to access those settings within your services. By following these best practices and leveraging the power of <code>IConfiguration</code>, you can build robust and adaptable ASP.NET Core applications with well-organized and easily manageable configuration settings.</p>
 
 <h2 id="hierarchical-configuration">Hierarchical Configuration</h2>
 <p>In ASP.NET Core, you can organize your configuration settings into a hierarchical structure using JSON, XML, or INI files. This hierarchical structure allows you to group related settings under sections and subsections, making your configuration more readable, maintainable, and scalable.</p>
@@ -760,14 +760,14 @@ public class MyService : IMyService
     </div>
   <p>In this example:</p>
 <ul>
-  <li>Sections: The top-level keys (ConnectionStrings, Logging, Inventory) define sections within
+  <li><strong>Sections:</strong> The top-level keys (ConnectionStrings, Logging, Inventory) define sections within
 the configuration.</li>
-  <li>Nested Sections: The Logging section further contains a nested LogLevel section.</li>
-  <li>Arrays: The WarehouseLocations setting is an array of strings within the Inventory section.</li>
+  <li><strong>Nested Sections:</strong> The Logging section further contains a nested LogLevel section.</li>
+  <li><strong>Arrays:</strong> The WarehouseLocations setting is an array of strings within the Inventory section.</li>
 </ul>
 
 <h2 id="accessing-hierarchical-configuration-with-iconfiguration">Accessing Hierarchical Configuration with IConfiguration</h2>
-<p>The IConfiguration interface provides methods to easily navigate and retrieve values from this hierarchical structure.</p>
+<p>The <code>IConfiguration</code> interface provides methods to easily navigate and retrieve values from this hierarchical structure.</p>
 <ul>
   <li>GetSection(string key):</li>
   <li>Returns an IConfigurationSection object representing the specified section.</li>
@@ -802,16 +802,16 @@ var warehouseLocations = inventorySection.GetSection(&quot;WarehouseLocations&qu
   
 <h3 id="best-practices-2">Best Practices</h3>
 <ul>
-  <li>Clear Structure: Organize your settings into logical sections and subsections for better
+  <li><strong>Clear Structure:</strong> Organize your settings into logical sections and subsections for better
 readability and maintainability.</li>
-  <li>Consistent Naming: Use meaningful and consistent naming conventions for your
+  <li><strong>Consistent Naming:</strong> Use meaningful and consistent naming conventions for your
 configuration keys.</li>
-  <li>Strong Typing with Options Pattern: Use the Options pattern (IOptions&lt;T&gt;) to map your
+  <li><strong>Strong Typing with Options Pattern:</strong> Use the Options pattern (IOptions&lt;T&gt;) to map your
 configuration sections to strongly typed classes, which provides type safety and makes your
 code easier to work with.</li>
-  <li>Environment Variables: Consider using environment variables for settings that may vary
+  <li><strong>Environment Variables:</strong> Consider using environment variables for settings that may vary
 across environments (e.g., ASPNETCORE_ENVIRONMENT).</li>
-  <li>Secret Management: Never store sensitive information (passwords, API keys) directly in
+  <li><strong>Secret Management:</strong> Never store sensitive information (passwords, API keys) directly in
 configuration files. Use Azure Key Vault, Secret Manager, or other secure mechanisms to
 manage secrets.</li>
 </ul>
@@ -851,30 +851,30 @@ public class InventoryService : IInventoryService
 
 <h2 id="benefits-of-the-options-pattern">Benefits of the Options Pattern</h2>
 <ul>
-  <li>Strongly Typed Access: Access your configuration values directly as properties of your
+  <li><strong>Strongly Typed Access:</strong> Access your configuration values directly as properties of your
 options classes, eliminating the need for manual type conversions and reducing the risk of
 runtime errors.</li>
-  <li>IntelliSense Support: Get code completion and type checking in your IDE when working with
+  <li><strong>IntelliSense Support:</strong> Get code completion and type checking in your IDE when working with
 your configuration settings.</li>
-  <li>Validation: You can easily add validation logic to your options classes to ensure that
+  <li><strong>Validation:</strong> You can easily add validation logic to your options classes to ensure that
 configuration values are valid.</li>
-  <li>Clean Separation: Keep your configuration settings separate from your business logic,
+  <li><strong>Clean Separation:</strong> Keep your configuration settings separate from your business logic,
 improving the overall organization of your code.</li>
 </ul>
 
 <h2 id="when-to-use-the-options-pattern">When to Use the Options Pattern</h2>
 <ul>
-  <li>Related Settings: When you have groups of related configuration settings that logically
+  <li><strong>Related Settings:</strong> When you have groups of related configuration settings that logically
 belong together (e.g., database connection settings, email settings, feature flags).</li>
-  <li>Strongly Typed Access: When you want to work with your configuration values in a type-
+  <li><strong>Strongly Typed Access:</strong> When you want to work with your configuration values in a type-
 safe manner.</li>
-  <li>Validation: When you want to add validation logic to ensure your configuration values are
+  <li><strong>Validation:</strong> When you want to add validation logic to ensure your configuration values are
 valid.</li>
 </ul>
 
 <h2 id="how-to-implement-the-options-pattern">How to Implement the Options Pattern</h2>
 <ol>
-  <li>Create an Options Class: Define a class that mirrors the structure of your configuration
+  <li><strong>Create an Options Class:</strong> Define a class that mirrors the structure of your configuration
 section. Make sure the property names match the keys in your configuration file.</li>
 </ol>
 
@@ -895,8 +895,8 @@ section. Make sure the property names match the keys in your configuration file.
 }</code></pre>
     </div>
   <ol>
-  <li>Register the Options: In your <code>Program.cs</code> (or <code>Startup.cs</code> in older versions), register your
-options class using the Configure&lt;T&gt; extension method on IServiceCollection:</li>
+  <li><strong>Register the Options:</strong> In your <code>Program.cs</code> (or <code>Startup.cs</code> in older versions), register your
+options class using the Configure&lt;T&gt; extension method on <code>IServiceCollection</code>:</li>
 </ol>
 
     <div class="code-block">
@@ -936,11 +936,11 @@ access the bound options:</li>
   
 <h2 id="related-methods-for-configuration-access">Related Methods for Configuration Access</h2>
 <ul>
-  <li>ConfigurationBinder.Get&lt;T&gt;(IConfiguration configuration): Binds and returns the entire
+  <li>ConfigurationBinder.Get&lt;T&gt;(<code>IConfiguration</code> configuration): Binds and returns the entire
 configuration section to a strongly typed object of type T.</li>
-  <li>ConfigurationBinder.Get(IConfiguration configuration, Type type): Binds and returns the
+  <li>ConfigurationBinder.Get(<code>IConfiguration</code> configuration, Type type): Binds and returns the
 entire configuration section to an object of the specified type.</li>
-  <li>ConfigurationBinder.Bind(IConfiguration configuration, object instance): Binds the
+  <li>ConfigurationBinder.Bind(<code>IConfiguration</code> configuration, object instance): Binds the
 configuration to an existing object instance.</li>
 </ul>
 
@@ -961,14 +961,14 @@ builder.Services.AddSingleton(emailOptions); // Add the bound object as a single
     </div>
   
 <h2 id="environment-specific-configuration-files">Environment-Specific Configuration Files</h2>
-<p>ASP.NET Core allows you to create configuration files that are specific to different environments. By convention, these files are named appsettings.{Environment}.json, where {Environment} is replaced with the name of the environment (e.g., appsettings.Development.json, appsettings.Production.json).</p>
+<p>ASP.NET Core allows you to create configuration files that are specific to different environments. By convention, these files are named appsettings.{Environment}.json, where {Environment} is replaced with the name of the environment (e.g., <code>appsettings.Development.json</code>, <code>appsettings.Production.json</code>).</p>
 
 <h2 id="purpose">Purpose</h2>
 <ul>
-  <li>Environment-Specific Settings: These files store configuration values that are unique to each
+  <li><strong>Environment-Specific Settings:</strong> These files store configuration values that are unique to each
 environment. This could include database connection strings, API keys, logging levels, or
 feature flags.</li>
-  <li>Customization: You can tailor your application&#39;s behavior for development, testing, staging,
+  <li><strong>Customization:</strong> You can tailor your application&#39;s behavior for development, testing, staging,
 and production environments without having to manually modify configuration settings
 every time you deploy.</li>
 </ul>
@@ -976,17 +976,17 @@ every time you deploy.</li>
 <h2 id="order-of-precedence">Order of Precedence</h2>
 <p>ASP.NET Core loads configuration from multiple sources, and the order in which they are loaded determines which values take precedence in case of conflicts. The general order of precedence (from highest to lowest) is:</p>
 <ol>
-  <li>Command-Line Arguments: Any configuration values specified as command-line arguments
-when you run your application (e.g., dotnet run --Logging:LogLevel:Default=Debug) override
+  <li><strong>Command-Line Arguments:</strong> Any configuration values specified as command-line arguments
+when you run your application (e.g., <code>dotnet run</code> --Logging:LogLevel:Default=Debug) override
 all other sources.</li>
-  <li>Environment Variables: Configuration values set as environment variables on your system
+  <li><strong>Environment Variables:</strong> Configuration values set as environment variables on your system
 take precedence over values in configuration files. ASP.NET Core automatically maps
 environment variables to configuration keys using a convention. For example, the
 environment variable ConnectionStrings__DefaultConnection would map to the
 configuration key ConnectionStrings:DefaultConnection.</li>
   <li>User Secrets (Development Only): If you&#39;re in the Development environment, values from
 the user secrets store (secrets.json) override those from <code>appsettings.json</code> and
-appsettings.Development.json. This is useful for storing sensitive information during
+<code>appsettings.Development.json</code>. This is useful for storing sensitive information during
 development.</li>
   <li>appsettings.{Environment}.json: If present, settings from this file override values from the
 base <code>appsettings.json</code> file. This allows you to customize settings for specific environments.</li>
@@ -1019,7 +1019,7 @@ Id=myuser;Password=mypassword;&quot;
   }
 }</code></pre>
     </div>
-  <p>If the ASPNETCORE_ENVIRONMENT variable is set to &quot;Production&quot;, the connection string from appsettings.Production.json will be used.</p>
+  <p>If the ASPNETCORE_ENVIRONMENT variable is set to &quot;Production&quot;, the connection string from <code>appsettings.Production.json</code> will be used.</p>
 
 <h2 id="code-example-getsection-and-getvalue">Code Example: GetSection() and GetValue()</h2>
 
@@ -1042,18 +1042,18 @@ string specifically from the ConnectionStrings section.</li>
 
 <h3 id="best-practices-3">Best Practices</h3>
 <ul>
-  <li>Logical Structure: Organize your settings into sections and subsections to make your
+  <li><strong>Logical Structure:</strong> Organize your settings into sections and subsections to make your
 configuration files easy to read and understand.</li>
-  <li>Consistent Naming: Use consistent naming conventions for your configuration keys (e.g.,
+  <li><strong>Consistent Naming:</strong> Use consistent naming conventions for your configuration keys (e.g.,
 kebab-case, snake_case).</li>
-  <li>Environment Variables for Sensitive Data: Store sensitive information like API keys and
+  <li><strong>Environment Variables for Sensitive Data:</strong> Store sensitive information like API keys and
 connection strings in environment variables or Azure Key Vault, not in configuration files
 that might be committed to source control.</li>
-  <li>User Secrets for Development: Use user secrets to store sensitive data during development
+  <li><strong>User Secrets for Development:</strong> Use user secrets to store sensitive data during development
 without exposing it in your code repository.</li>
-  <li>Order Matters: Be mindful of the order of precedence when adding configuration sources.
+  <li><strong>Order Matters:</strong> Be mindful of the order of precedence when adding configuration sources.
 Place the most important or specific overrides later in the process.</li>
-  <li>Validation: Consider validating your configuration during application startup to ensure that
+  <li><strong>Validation:</strong> Consider validating your configuration during application startup to ensure that
 all required settings are present and have valid values.</li>
 </ul>
 
@@ -1068,7 +1068,7 @@ all required settings are present and have valid values.</li>
 
 <h2 id="how-to-set-user-secrets-using-the-dotnet-command">How to Set User Secrets Using the dotnet Command</h2>
 <ol>
-  <li>Initialize: If you haven&#39;t already, initialize user secrets for your project:</li>
+  <li><strong>Initialize:</strong> If you haven&#39;t already, initialize user secrets for your project:</li>
 </ol>
 
     <div class="code-block">
@@ -1083,7 +1083,7 @@ all required settings are present and have valid values.</li>
     </div>
   <p>This command adds a UserSecretsId property to your project&#39;s .csproj file, which links the project to a user secrets store.</p>
 <ol>
-  <li>Set a Secret: Use the set command to store a secret:</li>
+  <li><strong>Set a Secret:</strong> Use the set command to store a secret:</li>
 </ol>
 
     <div class="code-block">
@@ -1160,20 +1160,20 @@ if (builder.Environment.IsDevelopment())
   
 <h3 id="best-practices-for-secrets-management">Best Practices for Secrets Management</h3>
 <ul>
-  <li>Never Hardcode Secrets: Always store sensitive information in a secure store like Secrets
+  <li><strong>Never Hardcode Secrets:</strong> Always store sensitive information in a secure store like Secrets
 Manager.</li>
-  <li>Least Privilege: Grant your application the minimum necessary permissions to access
+  <li><strong>Least Privilege:</strong> Grant your application the minimum necessary permissions to access
 secrets.</li>
-  <li>Rotate Secrets Regularly: Regularly change your secrets to minimize the risk of exposure.</li>
-  <li>Separate Environments: Use different secrets for different environments (development,
+  <li><strong>Rotate Secrets Regularly:</strong> Regularly change your secrets to minimize the risk of exposure.</li>
+  <li><strong>Separate Environments:</strong> Use different secrets for different environments (development,
 staging, production).</li>
-  <li>Automation: Consider automating the process of secret rotation to enhance security.</li>
+  <li><strong>Automation:</strong> Consider automating the process of secret rotation to enhance security.</li>
 </ul>
 
 <h3 id="example-storing-an-api-key-as-a-user-secret">Example: Storing an API Key as a User Secret</h3>
 <ol>
-  <li>Initialize: dotnet user-secrets init</li>
-  <li>Set Secret: dotnet user-secrets set &quot;StripeApiKey&quot; &quot;sk_test_1234567890&quot;</li>
+  <li><strong>Initialize:</strong> <code>dotnet user-secrets init</code></li>
+  <li><strong>Set Secret:</strong> <code>dotnet user-secrets set</code> &quot;StripeApiKey&quot; &quot;sk_test_1234567890&quot;</li>
 </ol>
 
 <h2 id="accessing-in-your-code-example">Accessing in Your Code (Example)</h2>
@@ -1191,37 +1191,37 @@ staging, production).</li>
   
 <h2 id="caveats">Caveats</h2>
 <ul>
-  <li>Development Only: User secrets are intended for development environments and should
+  <li><strong>Development Only:</strong> User secrets are intended for development environments and should
 not be used in production.</li>
-  <li>Local Storage: User secrets are stored in a JSON file on your local machine. Ensure this file is
+  <li><strong>Local Storage:</strong> User secrets are stored in a JSON file on your local machine. Ensure this file is
 protected.</li>
 </ul>
 
 <h2 id="set-configuration-values-from-environment-variables">Set Configuration Values from Environment Variables</h2>
 <ul>
-  <li>Flexibility: You can dynamically change your application&#39;s settings without modifying code or
+  <li><strong>Flexibility:</strong> You can dynamically change your application&#39;s settings without modifying code or
 configuration files.</li>
-  <li>Security: Environment variables are a secure way to store sensitive information like API keys,
+  <li><strong>Security:</strong> Environment variables are a secure way to store sensitive information like API keys,
 connection strings, or passwords without embedding them in your code.</li>
-  <li>Deployment Environments: Different environments (development, staging, production)
+  <li><strong>Deployment Environments:</strong> Different environments (development, staging, production)
 often require distinct configuration values. Environment variables can be easily set and
 managed per environment.</li>
-  <li>Automation: This approach lends itself well to automation scripts for deployment and
+  <li><strong>Automation:</strong> This approach lends itself well to automation scripts for deployment and
 configuration.</li>
 </ul>
 
 <h2 id="how-it-works">How It Works</h2>
 <ol>
-  <li>Environment Variable Prefix: ASP.NET Core&#39;s configuration system recognizes environment
+  <li><strong>Environment Variable Prefix:</strong> ASP.NET Core&#39;s configuration system recognizes environment
 variables that start with a specific prefix, by default, ASPNETCORE_. This allows you to
 namespace your environment variables to avoid conflicts with other variables on your
 system.</li>
-  <li>Key Mapping: The part of the environment variable name after the prefix is used as the
+  <li><strong>Key Mapping:</strong> The part of the environment variable name after the prefix is used as the
 configuration key. For example, the environment variable
 ASPNETCORE_Logging__LogLevel__Default will map to the configuration key
 Logging:LogLevel:Default. Double underscores (__) are used to represent colons (:) in the
 hierarchy.</li>
-  <li>Configuration Provider: ASP.NET Core has a built-in configuration provider called
+  <li><strong>Configuration Provider:</strong> ASP.NET Core has a built-in configuration provider called
 EnvironmentVariablesConfigurationProvider that automatically reads these environment
 variables and adds them to the configuration system.</li>
 </ol>
@@ -1240,14 +1240,14 @@ variables and adds them to the configuration system.</li>
 <h3 id="example-setting-a-database-connection-string">Example: Setting a Database Connection String</h3>
 <p>Let&#39;s say you want to set your database connection string using an environment variable. Here&#39;s how you would do it:</p>
 <ol>
-  <li>Set the Environment Variable:
+  <li><strong>Set the Environment Variable:</strong>
 # In PowerShell
 $env:ASPNETCORE_ConnectionStrings__DefaultConnection =
 &quot;Server=myServer;Database=myDb;Trusted_Connection=True;&quot;</li>
 </ol>
 <p># In Command Prompt (Windows) set ASPNETCORE_ConnectionStrings__DefaultConnection=&quot;Server=myServer;Database=myDb;T rusted_Connection=True;&quot; # In Bash (macOS/Linux) export ASPNETCORE_ConnectionStrings__DefaultConnection=&quot;Server=myServer;Database= myDb;Trusted_Connection=True;&quot; Note the double underscores (__) used to represent the colon (:) in the configuration path.</p>
 <ol>
-  <li>Access in Your Code: You can then retrieve this connection string in your ASP.NET Core
+  <li><strong>Access in Your Code:</strong> You can then retrieve this connection string in your ASP.NET Core
 application using:</li>
 </ol>
 
@@ -1264,14 +1264,14 @@ application using:</li>
   
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>Prefix: Remember to use the ASPNETCORE_ prefix for your environment variables.</li>
-  <li>Key Mapping: Double underscores (__) in the environment variable name are translated to
+  <li><strong>Prefix:</strong> Remember to use the ASPNETCORE_ prefix for your environment variables.</li>
+  <li><strong>Key Mapping:</strong> Double underscores (__) in the environment variable name are translated to
 colons (:) in the configuration key.</li>
-  <li>Override: Environment variable values will override those set in <code>appsettings.json</code> or
+  <li><strong>Override:</strong> Environment variable values will override those set in <code>appsettings.json</code> or
 appsettings.{Environment}.json.</li>
-  <li>Sensitive Data: This is an excellent way to manage sensitive data without exposing it in your
+  <li><strong>Sensitive Data:</strong> This is an excellent way to manage sensitive data without exposing it in your
 code or configuration files.</li>
-  <li>Deployment: Make sure to set the appropriate environment variables on your production
+  <li><strong>Deployment:</strong> Make sure to set the appropriate environment variables on your production
 server before deploying your application.</li>
 </ul>
 
@@ -1284,8 +1284,8 @@ and avoid conflicts with other variables on your system.</li>
   <li>2. Key Mapping: The part of the environment variable name after the prefix is used as the
 configuration key. A double underscore (__) is used to represent a colon (:) in the
 hierarchical structure of your configuration. For example:</li>
-  <li>Environment Variable: ASPNETCORE_Logging__LogLevel__Default</li>
-  <li>Configuration Key: Logging:LogLevel:Default</li>
+  <li><strong>Environment Variable:</strong> ASPNETCORE_Logging__LogLevel__Default</li>
+  <li><strong>Configuration Key:</strong> Logging:LogLevel:Default</li>
   <li>3. Configuration Provider: ASP.NET Core includes a built-in configuration provider called
 EnvironmentVariablesConfigurationProvider. This provider automatically reads environment
 variables that match the prefix and adds them to the application&#39;s configuration. The values
@@ -1307,7 +1307,7 @@ environment-specific configuration files.</li>
 <h3 id="example-setting-a-database-connection-string-1">Example: Setting a Database Connection String</h3>
 <p>Let&#39;s say you want to set your database connection string using an environment variable. Here&#39;s how you would do it:</p>
 <ol>
-  <li>Set the Environment Variable:
+  <li><strong>Set the Environment Variable:</strong>
 # In PowerShell or Bash
 $env:ASPNETCORE_ConnectionStrings__DefaultConnection =
 &quot;Server=myServer;Database=myDb;User Id=myuser;Password=mypassword;&quot;</li>
@@ -1315,7 +1315,7 @@ $env:ASPNETCORE_ConnectionStrings__DefaultConnection =
 set
 ASPNETCORE_ConnectionStrings__DefaultConnection=&quot;Server=myServer;Database=
 myDb;User Id=myuser;Password=mypassword;&quot;</li>
-  <li>Access in Your Code: You can then retrieve this connection string in your ASP.NET Core
+  <li><strong>Access in Your Code:</strong> You can then retrieve this connection string in your ASP.NET Core
 application as usual:</li>
 </ol>
 
@@ -1332,13 +1332,13 @@ application as usual:</li>
   
 <h2 id="important-considerations">Important Considerations</h2>
 <ul>
-  <li>Prefix Customization: You can change the default ASPNETCORE_ prefix using the
+  <li><strong>Prefix Customization:</strong> You can change the default ASPNETCORE_ prefix using the
 AddEnvironmentVariables method. For example,
 configuration.AddEnvironmentVariables(&quot;CUSTOM_PREFIX_&quot;);</li>
-  <li>Case Sensitivity: On Linux and macOS, environment variable names are case-sensitive.</li>
-  <li>Deployment: When deploying your application, ensure that the appropriate environment
+  <li><strong>Case Sensitivity:</strong> On Linux and macOS, environment variable names are case-sensitive.</li>
+  <li><strong>Deployment:</strong> When deploying your application, ensure that the appropriate environment
 variables are set on the target server.</li>
-  <li>Security: While environment variables are more secure than hardcoding values, they might
+  <li><strong>Security:</strong> While environment variables are more secure than hardcoding values, they might
 not be suitable for extremely sensitive secrets. In those cases, consider using a dedicated
 secret management solution like Azure Key Vault or HashiCorp Vault.</li>
 </ul>
@@ -1346,17 +1346,17 @@ secret management solution like Azure Key Vault or HashiCorp Vault.</li>
 <h2 id="custom-json-files">Custom JSON Files</h2>
 <p>While ASP.NET Core natively supports <code>appsettings.json</code> and environment-specific variations, there are scenarios where using custom JSON files for configuration might be advantageous:</p>
 <ul>
-  <li>Modularity: You can organize settings into multiple files based on functional areas or
+  <li><strong>Modularity:</strong> You can organize settings into multiple files based on functional areas or
 components, making your configuration more manageable and easier to navigate.</li>
-  <li>Customization: You can load custom JSON files conditionally, based on specific requirements
+  <li><strong>Customization:</strong> You can load custom JSON files conditionally, based on specific requirements
 or runtime decisions.</li>
-  <li>Separation of Concerns: This approach allows you to keep default settings in
+  <li><strong>Separation of Concerns:</strong> This approach allows you to keep default settings in
 <code>appsettings.json</code> while maintaining custom settings separately.</li>
 </ul>
 
 <h2 id="adding-custom-json-files-as-configuration-sources">Adding Custom JSON Files as Configuration Sources</h2>
 <ol>
-  <li>Create the File: Create a JSON file with your custom configuration settings. Let&#39;s call it
+  <li><strong>Create the File:</strong> Create a JSON file with your custom configuration settings. Let&#39;s call it
 customsettings.json:</li>
 </ol>
 
@@ -1380,7 +1380,7 @@ customsettings.json:</li>
 }</code></pre>
     </div>
   <ol>
-  <li>Add to Configuration: In your <code>Program.cs</code>, use the AddJsonFile extension method to include
+  <li><strong>Add to Configuration:</strong> In your <code>Program.cs</code>, use the AddJsonFile extension method to include
 your custom JSON file:</li>
 </ol>
 
@@ -1426,16 +1426,16 @@ configuration.GetSection(&quot;CustomSettings:NotificationSettings&quot;).Get&lt
   
 <h3 id="best-practices-4">Best Practices</h3>
 <ul>
-  <li>Naming: Choose descriptive and meaningful names for your custom JSON files.</li>
-  <li>Organization: Structure your custom configuration files with sections and subsections to
+  <li><strong>Naming:</strong> Choose descriptive and meaningful names for your custom JSON files.</li>
+  <li><strong>Organization:</strong> Structure your custom configuration files with sections and subsections to
 enhance readability and maintainability.</li>
-  <li>Environment-Specific Overlays: Create environment-specific versions of your custom files
+  <li><strong>Environment-Specific Overlays:</strong> Create environment-specific versions of your custom files
 (e.g., customsettings.Development.json) to override settings in different environments.</li>
-  <li>Secrets Management: Store sensitive information (API keys, passwords) in a secure store
+  <li><strong>Secrets Management:</strong> Store sensitive information (API keys, passwords) in a secure store
 like Azure Key Vault or User Secrets.</li>
-  <li>Error Handling: Handle potential errors, such as missing or invalid configuration files,
+  <li><strong>Error Handling:</strong> Handle potential errors, such as missing or invalid configuration files,
 gracefully.</li>
-  <li>Strong Typing with Options: Strongly recommend using Options Pattern for type safety and
+  <li><strong>Strong Typing with Options:</strong> Strongly recommend using Options Pattern for type safety and
 better code structure.</li>
 </ul>
 
@@ -1475,21 +1475,21 @@ public class MyController : Controller
 
 <h2 id="key-features-of-httpclient">Key Features of HttpClient</h2>
 <ul>
-  <li>Sending Requests: Craft and send HTTP requests to any URL.</li>
-  <li>Receiving Responses: Process the server&#39;s response (status code, headers, body content).</li>
-  <li>Async Operations: Designed for asynchronous programming, allowing your application to
+  <li><strong>Sending Requests:</strong> Craft and send HTTP requests to any URL.</li>
+  <li><strong>Receiving Responses:</strong> Process the server&#39;s response (status code, headers, body content).</li>
+  <li><strong>Async Operations:</strong> Designed for asynchronous programming, allowing your application to
 perform other tasks while waiting for network responses.</li>
-  <li>Customization: Configure request headers, timeouts, authentication, and more.</li>
+  <li><strong>Customization:</strong> Configure request headers, timeouts, authentication, and more.</li>
 </ul>
 
 <h2 id="using-httpclient-in-aspnet-core">Using HttpClient in ASP.NET Core</h2>
 <p>While you can create and manage HttpClient instances directly, ASP.NET Core offers a more robust approach through the IHttpClientFactory interface. The factory handles the following for you:</p>
 <ul>
-  <li>Connection Pooling: Manages a pool of HTTP connections, optimizing performance and
+  <li><strong>Connection Pooling:</strong> Manages a pool of HTTP connections, optimizing performance and
 preventing socket exhaustion.</li>
-  <li>Lifetime Management: Ensures proper disposal of HttpClient instances to avoid resource
+  <li><strong>Lifetime Management:</strong> Ensures proper disposal of HttpClient instances to avoid resource
 leaks.</li>
-  <li>Named Clients: Lets you define and configure named clients for different APIs, each with its
+  <li><strong>Named Clients:</strong> Lets you define and configure named clients for different APIs, each with its
 own settings (base address, headers, etc.).</li>
 </ul>
 
@@ -1497,52 +1497,52 @@ own settings (base address, headers, etc.).</li>
 <p>Let&#39;s analyze how your stock application uses HttpClient and IHttpClientFactory:</p>
 <ul>
   <li>1. FinnhubService:</li>
-  <li>Injection: The constructor injects IHttpClientFactory to create HttpClient instances.</li>
-  <li>Request Building: The GetStockPriceQuote method constructs an
+  <li><strong>Injection:</strong> The constructor injects IHttpClientFactory to create HttpClient instances.</li>
+  <li><strong>Request Building:</strong> The GetStockPriceQuote method constructs an
 HttpRequestMessage object, specifying the URL (including the Finnhub API token)
 and the HTTP method (GET).</li>
-  <li>Sending the Request: It uses httpClient.SendAsync to send the request
+  <li><strong>Sending the Request:</strong> It uses httpClient.SendAsync to send the request
 asynchronously.</li>
-  <li>Response Processing: It reads the response content as a stream and deserializes the
+  <li><strong>Response Processing:</strong> It reads the response content as a stream and deserializes the
 JSON data into a dictionary.</li>
-  <li>Error Handling: It checks for errors in the response and throws exceptions
+  <li><strong>Error Handling:</strong> It checks for errors in the response and throws exceptions
 accordingly.</li>
   <li>2. HomeController:</li>
-  <li>Injection: It injects both the FinnhubService and IOptions&lt;TradingOptions&gt; for
+  <li><strong>Injection:</strong> It injects both the FinnhubService and IOptions&lt;TradingOptions&gt; for
 configuration.</li>
-  <li>Data Fetching: The Index action calls _finnhubService.GetStockPriceQuote to get
+  <li><strong>Data Fetching:</strong> The Index action calls _finnhubService.GetStockPriceQuote to get
 stock data.</li>
-  <li>Model Creation: It maps the retrieved data to a Stock model object.</li>
-  <li>View Rendering: The Stock model is passed to the view for display.</li>
+  <li><strong>Model Creation:</strong> It maps the retrieved data to a Stock model object.</li>
+  <li><strong>View Rendering:</strong> The Stock model is passed to the view for display.</li>
 </ul>
 
 <h2 id="code-breakdown">Code Breakdown</h2>
 <ul>
-  <li>IFinnhubService: Defines an interface for the Finnhub service, allowing for different
+  <li><strong>IFinnhubService:</strong> Defines an interface for the Finnhub service, allowing for different
 implementations if needed.</li>
-  <li>FinnhubService: Implements the interface and uses HttpClient to interact with the Finnhub
+  <li><strong>FinnhubService:</strong> Implements the interface and uses HttpClient to interact with the Finnhub
 API.</li>
-  <li>TradingOptions: A class to hold configuration options for the default stock symbol (read
+  <li><strong>TradingOptions:</strong> A class to hold configuration options for the default stock symbol (read
 from <code>appsettings.json</code>).</li>
-  <li>Stock: A model class to represent the stock data.</li>
-  <li>HomeController: The controller that fetches stock data and renders the view.</li>
+  <li><strong>Stock:</strong> A model class to represent the stock data.</li>
+  <li><strong>HomeController:</strong> The controller that fetches stock data and renders the view.</li>
 </ul>
 
 <h3 id="best-practices-5">Best Practices</h3>
 <ul>
-  <li>IHttpClientFactory: Always use IHttpClientFactory instead of directly creating HttpClient
+  <li><strong>IHttpClientFactory:</strong> Always use IHttpClientFactory instead of directly creating HttpClient
 instances to benefit from connection pooling and proper lifetime management.</li>
-  <li>Named Clients: For multiple APIs, use named clients
+  <li><strong>Named Clients:</strong> For multiple APIs, use named clients
 (_httpClientFactory.CreateClient(&quot;name&quot;);) to configure different settings for each API.</li>
-  <li>Error Handling: Handle exceptions that might occur during HTTP requests, such as network
+  <li><strong>Error Handling:</strong> Handle exceptions that might occur during HTTP requests, such as network
 errors or invalid responses.</li>
-  <li>Resilience: Consider using Polly or other libraries to implement retries and circuit breaker
+  <li><strong>Resilience:</strong> Consider using Polly or other libraries to implement retries and circuit breaker
 patterns for increased resilience in the face of transient errors.</li>
 </ul>
 
 <h3 id="key-points-to-remember">Key Points to Remember</h3>
 <ul>
-  <li>Purpose: Provide named configurations to tailor your app&#39;s behavior for different scenarios
+  <li><strong>Purpose:</strong> Provide named configurations to tailor your app&#39;s behavior for different scenarios
 (development, staging, production, etc.).</li>
   <li>Environment Variable:</li>
   <li>ASPNETCORE_ENVIRONMENT is the key environment variable.</li>
@@ -1550,11 +1550,11 @@ patterns for increased resilience in the face of transient errors.</li>
   <li>Setting the Environment:</li>
   <li><code>launchSettings.json</code> (Development): Set within the environmentVariables section of
 a profile.</li>
-  <li>System Environment Variables: Set directly on your machine (persistent).</li>
-  <li>Command Line: Use --environment or -e flag when running the app (e.g., dotnet run
---environment Staging).</li>
-  <li>Azure App Service: In the Azure portal, under Configuration &gt; Application settings.</li>
-  <li>IWebHostEnvironment Interface:</li>
+  <li><strong>System Environment Variables:</strong> Set directly on your machine (persistent).</li>
+  <li><strong>Command Line:</strong> Use --environment or -e flag when running the app (e.g., <code>dotnet run
+--environment Staging</code>).</li>
+  <li><strong>Azure App Service:</strong> In the Azure portal, under Configuration &gt; Application settings.</li>
+  <li><code>IWebHostEnvironment</code> Interface:</li>
   <li>Use it in your code to access environment information (e.g., EnvironmentName,
 WebRootPath).</li>
   <li>Inject it into your controllers or middleware:</li>
@@ -1576,11 +1576,11 @@ public MyController(IWebHostEnvironment env)
     </div>
   <ul>
   <li>Environment-Specific Configuration:</li>
-  <li>Create files like appsettings.Development.json, appsettings.Staging.json, etc.</li>
+  <li>Create files like <code>appsettings.Development.json</code>, <code>appsettings.Staging.json</code>, etc.</li>
   <li>ASP.NET Core automatically loads the appropriate file based on the environment.</li>
   <li>Override base settings in <code>appsettings.json</code>.</li>
   <li>Conditional Configuration (In <code>Program.cs</code>):</li>
-  <li>Use if (app.Environment.IsDevelopment()) or similar methods to apply settings or
+  <li>Use if (<code>app.Environment.IsDevelopment()</code>) or similar methods to apply settings or
 middleware based on the environment.</li>
 </ul>
 
@@ -1599,27 +1599,27 @@ middleware based on the environment.</li>
     </div>
   <ul>
   <li>Default Environments:</li>
-  <li>Development: Default for local development.</li>
-  <li>Staging: Typically used for pre-production testing.</li>
-  <li>Production: The live environment.</li>
-  <li>Custom Environments: You can define and use your own environment names.</li>
+  <li><strong>Development:</strong> Default for local development.</li>
+  <li><strong>Staging:</strong> Typically used for pre-production testing.</li>
+  <li><strong>Production:</strong> The live environment.</li>
+  <li><strong>Custom Environments:</strong> You can define and use your own environment names.</li>
   <li>Best Practices:</li>
-  <li>Separate Configurations: Keep environment-specific settings in separate files.</li>
-  <li>Tailor Middleware: Use different middleware pipelines for different environments
+  <li><strong>Separate Configurations:</strong> Keep environment-specific settings in separate files.</li>
+  <li><strong>Tailor Middleware:</strong> Use different middleware pipelines for different environments
 (e.g., enable DeveloperExceptionPage only in development).</li>
-  <li>Logging: Adjust logging levels based on the environment.</li>
-  <li>Feature Flags: Use environment variables to toggle features on/off.</li>
+  <li><strong>Logging:</strong> Adjust logging levels based on the environment.</li>
+  <li><strong>Feature Flags:</strong> Use environment variables to toggle features on/off.</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
 <ul>
-  <li>Explain the Why: Be able to articulate the reasons for using environments (configuration,
+  <li><strong>Explain the Why:</strong> Be able to articulate the reasons for using environments (configuration,
 security, flexibility).</li>
-  <li>Configuration: Show how you would use appsettings.{Environment}.json files to manage
+  <li><strong>Configuration:</strong> Show how you would use appsettings.{Environment}.json files to manage
 environment-specific settings.</li>
-  <li>Middleware: Explain how you would customize middleware pipelines based on the
+  <li><strong>Middleware:</strong> Explain how you would customize middleware pipelines based on the
 environment.</li>
-  <li>Deployment: Discuss how you would set the environment variable when deploying to
+  <li><strong>Deployment:</strong> Discuss how you would set the environment variable when deploying to
 different servers.</li>
 </ul>
 
@@ -1638,7 +1638,7 @@ different servers.</li>
   <li>Secret Manager</li>
 </ol>
   <h3 id="access-configuration">Access Configuration</h3>
-<p>In <code>Program.cs</code>: app.Configuration</p>
+<p>In <code>Program.cs</code>: <code>app.Configuration</code></p>
   <h3 id="iconfiguration-1">IConfiguration</h3>
   <h3 id="string-key">[string key]</h3>
 <p>Gets or sets configuration value at the specified key.</p>

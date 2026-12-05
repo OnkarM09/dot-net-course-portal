@@ -421,28 +421,28 @@
 <h2 id="exception-handling-middleware">Exception Handling Middleware</h2>
 <p>Exception handling middleware is a type of custom middleware in ASP.NET Core that catches exceptions thrown during the request processing pipeline. This middleware allows you to:</p>
 <ul>
-  <li>Centralize Error Handling: Implement a single point where you can catch and handle
+  <li><strong>Centralize Error Handling:</strong> Implement a single point where you can catch and handle
 exceptions from different parts of your application.</li>
-  <li>Custom Error Responses: Generate appropriate error responses (HTML pages, JSON
+  <li><strong>Custom Error Responses:</strong> Generate appropriate error responses (HTML pages, JSON
 messages) for different types of exceptions.</li>
-  <li>Logging: Log exceptions and their details for troubleshooting and analysis.</li>
+  <li><strong>Logging:</strong> Log exceptions and their details for troubleshooting and analysis.</li>
 </ul>
 
 <h2 id="custom-exceptions">Custom Exceptions</h2>
 <p>In some scenarios, you might want to define your own custom exceptions to represent specific error conditions in your application. This allows you to:</p>
 <ul>
-  <li>Provide Context: Include additional information in the exception object that helps you
+  <li><strong>Provide Context:</strong> Include additional information in the exception object that helps you
 understand the root cause of the error.</li>
-  <li>Categorization: Differentiate between different types of errors based on their exception
+  <li><strong>Categorization:</strong> Differentiate between different types of errors based on their exception
 types.</li>
-  <li>Error Handling Logic: Implement custom logic in your exception handling middleware to
+  <li><strong>Error Handling Logic:</strong> Implement custom logic in your exception handling middleware to
 respond to specific custom exceptions differently.</li>
 </ul>
 
 <h2 id="useexceptionhandler-middleware">UseExceptionHandler Middleware</h2>
 <p>The UseExceptionHandler middleware is a built-in middleware component in ASP.NET Core that handles unhandled exceptions in your application. It provides a centralized way to control the error response sent to the client.</p>
 <ul>
-  <li>Custom Error Pages: You can configure UseExceptionHandler to redirect to a specific error
+  <li><strong>Custom Error Pages:</strong> You can configure UseExceptionHandler to redirect to a specific error
 page or endpoint (e.g., /Error) when an exception occurs. This allows you to present a user-
 friendly error message or provide additional information to help users understand what
 happened.</li>
@@ -515,8 +515,8 @@ builder)
 }</code></pre>
     </div>
   <ul>
-  <li>Purpose: This custom middleware catches exceptions and logs them using Serilog.</li>
-  <li>Constructor Injection: It receives the RequestDelegate (_next), an ILogger, and an
+  <li><strong>Purpose:</strong> This custom middleware catches exceptions and logs them using Serilog.</li>
+  <li><strong>Constructor Injection:</strong> It receives the <code>RequestDelegate</code> (_next), an <code>ILogger</code>, and an
 IDiagnosticContext (used for adding contextual information to Serilog logs) through
 constructor injection.</li>
   <li>Invoke Method:</li>
@@ -565,16 +565,16 @@ middleware, which will catch and log exceptions before they reach UseExceptionHa
 
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>Centralized Error Handling: Use exception handling middleware or UseExceptionHandler to
+  <li><strong>Centralized Error Handling:</strong> Use exception handling middleware or UseExceptionHandler to
 create a single point for managing exceptions.</li>
-  <li>Environment-Specific Behavior: Provide detailed error information in development, but use
+  <li><strong>Environment-Specific Behavior:</strong> Provide detailed error information in development, but use
 generic error pages in production for security.</li>
-  <li>Custom Exceptions: Consider creating custom exceptions to convey specific error conditions
+  <li><strong>Custom Exceptions:</strong> Consider creating custom exceptions to convey specific error conditions
 in your application.</li>
-  <li>Logging: Always log exceptions and their details for troubleshooting and analysis.</li>
-  <li>User-Friendly Error Messages: Provide clear and informative error messages to users,
+  <li><strong>Logging:</strong> Always log exceptions and their details for troubleshooting and analysis.</li>
+  <li><strong>User-Friendly Error Messages:</strong> Provide clear and informative error messages to users,
 guiding them on how to resolve the issue.</li>
-  <li>Testing: Write unit tests for your exception handling middleware and custom exception
+  <li><strong>Testing:</strong> Write unit tests for your exception handling middleware and custom exception
 classes to ensure they work as expected.</li>
 </ul>
 
@@ -582,10 +582,10 @@ classes to ensure they work as expected.</li>
 
 <h2 id="goals">Goals</h2>
 <ul>
-  <li>Graceful Recovery: Handle exceptions and errors smoothly, preventing application crashes.</li>
-  <li>User Experience: Provide informative and helpful error messages to users.</li>
-  <li>Security: Avoid exposing sensitive information in error responses.</li>
-  <li>Maintainability: Centralize error handling logic for easier maintenance.</li>
+  <li><strong>Graceful Recovery:</strong> Handle exceptions and errors smoothly, preventing application crashes.</li>
+  <li><strong>User Experience:</strong> Provide informative and helpful error messages to users.</li>
+  <li><strong>Security:</strong> Avoid exposing sensitive information in error responses.</li>
+  <li><strong>Maintainability:</strong> Centralize error handling logic for easier maintenance.</li>
 </ul>
 
 <h2 id="key-techniques">Key Techniques</h2>
@@ -609,28 +609,28 @@ classes to ensure they work as expected.</li>
 
 <h3 id="best-practices">Best Practices</h3>
 <ul>
-  <li>Centralized Handling: Use exception handling middleware or UseExceptionHandler to
+  <li><strong>Centralized Handling:</strong> Use exception handling middleware or UseExceptionHandler to
 manage exceptions in one place.</li>
   <li>Environment-Specific Errors:</li>
-  <li>Development: Use UseDeveloperExceptionPage for detailed errors.</li>
-  <li>Production: Use UseExceptionHandler for generic error pages, avoid exposing
+  <li><strong>Development:</strong> Use UseDeveloperExceptionPage for detailed errors.</li>
+  <li><strong>Production:</strong> Use UseExceptionHandler for generic error pages, avoid exposing
 sensitive details.</li>
-  <li>Custom Exceptions: Create custom exceptions for specific error scenarios.</li>
-  <li>Logging: Always log exceptions with relevant details for troubleshooting.</li>
-  <li>User-Friendly Messages: Provide clear and helpful error messages to users.</li>
-  <li>HTTP Status Codes: Use appropriate status codes to indicate the type of error (e.g., 400 Bad
+  <li><strong>Custom Exceptions:</strong> Create custom exceptions for specific error scenarios.</li>
+  <li><strong>Logging:</strong> Always log exceptions with relevant details for troubleshooting.</li>
+  <li><strong>User-Friendly Messages:</strong> Provide clear and helpful error messages to users.</li>
+  <li><strong>HTTP Status Codes:</strong> Use appropriate status codes to indicate the type of error (e.g., 400 Bad
 Request, 404 Not Found, 500 Internal Server Error).</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
 <ul>
-  <li>Explain the Flow: Articulate how exceptions are handled in ASP.NET Core MVC and the role
+  <li><strong>Explain the Flow:</strong> Articulate how exceptions are handled in ASP.NET Core MVC and the role
 of middleware.</li>
-  <li>Custom Middleware: Discuss scenarios where you would create custom exception handling
+  <li><strong>Custom Middleware:</strong> Discuss scenarios where you would create custom exception handling
 middleware.</li>
-  <li>Custom Exceptions: Explain when and how to create custom exception classes.</li>
-  <li>Security: Emphasize the importance of protecting sensitive information in error responses.</li>
-  <li>User Experience: Highlight the need for user-friendly error messages.</li>
+  <li><strong>Custom Exceptions:</strong> Explain when and how to create custom exception classes.</li>
+  <li><strong>Security:</strong> Emphasize the importance of protecting sensitive information in error responses.</li>
+  <li><strong>User Experience:</strong> Highlight the need for user-friendly error messages.</li>
 </ul>
 
 <hr style="margin: 3rem 0 2rem 0; border: none; border-top: 1px solid var(--border-subtle);" />
@@ -696,7 +696,7 @@ middleware.</li>
 }</code></pre>
     </div>
     <h3 id="useexceptionhandler">UseExceptionHandler()</h3>
-<p>The built-in UseExceptionHandler() middleware redirects to the specified route path, when an unhandled exception occurs during the application execution. Can be used as an alternative to custom exception handling middleware. Catches and logs unhandled exceptions. Re-executes the request in an alternative pipeline using the specified route path.</p>
+<p>The built-in <code>UseExceptionHandler()</code> middleware redirects to the specified route path, when an unhandled exception occurs during the application execution. Can be used as an alternative to custom exception handling middleware. Catches and logs unhandled exceptions. Re-executes the request in an alternative pipeline using the specified route path.</p>
 </section>
 
       </article>

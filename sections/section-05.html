@@ -420,10 +420,10 @@
 
 <h2 id="how-routing-works-in-aspnet-core">How Routing Works in ASP.NET Core</h2>
 <ol>
-  <li>Endpoint Registration: You define endpoints (routes) within your application, specifying:
+  <li><strong>Endpoint Registration:</strong> You define endpoints (routes) within your application, specifying:
 â€¢  The URL pattern (e.g., /products, /api/orders/{id}).
 â€¢  The HTTP method(s) the endpoint handles (GET, POST, etc.).
-â€¢  The code to execute when the endpoint is matched (RequestDelegate).</li>
+â€¢  The code to execute when the endpoint is matched (<code>RequestDelegate</code>).</li>
   <li>Request Matching (Middleware):
 â€¢  The <code>UseRouting</code> middleware component is added to the pipeline.
 â€¢  When a request arrives, <code>UseRouting</code> analyzes the incoming URL and HTTP method.
@@ -432,14 +432,14 @@
 â€¢  The <code>UseEndpoints</code> middleware component is added to the pipeline, following
 <code>UseRouting</code>.
 â€¢  If <code>UseRouting</code> found a matching endpoint, <code>UseEndpoints</code> executes the code (the
-RequestDelegate) associated with that endpoint.</li>
+<code>RequestDelegate</code>) associated with that endpoint.</li>
 </ol>
 
 <h2 id="userouting-vs-useendpoints">UseRouting vs. UseEndpoints</h2>
 <ul>
   <li><code>UseRouting</code>:
 â€¢  It&#39;s responsible for route matching - finding the right endpoint for a given request.
-â€¢  It adds route data to the HttpContext, which subsequent middleware can use to
+â€¢  It adds route data to the <code>HttpContext</code>, which subsequent middleware can use to
 make decisions.
 â€¢  It must come before <code>UseEndpoints</code>.</li>
   <li><code>UseEndpoints</code>:</li>
@@ -452,10 +452,10 @@ make decisions.
   <li><code>MapGet</code>: Creates an endpoint that only handles GET requests.</li>
   <li><code>MapPost</code>: Creates an endpoint that only handles POST requests.</li>
   <li><code>MapPut</code>, <code>MapDelete</code>: Create endpoints for PUT and DELETE requests, respectively.</li>
-  <li>MapMethods: Creates an endpoint that handles multiple HTTP methods.</li>
+  <li><strong>MapMethods:</strong> Creates an endpoint that handles multiple HTTP methods.</li>
   <li>MapControllerRoute, MapAreaControllerRoute: Used for configuring MVC/Razor Pages
 controllers.</li>
-  <li>MapFallbackToFile: Used to specify a default file to serve when no other endpoint matches.</li>
+  <li><strong>MapFallbackToFile:</strong> Used to specify a default file to serve when no other endpoint matches.</li>
 </ul>
 
 <h2 id="code-detailed-explanation">Code: Detailed Explanation</h2>
@@ -494,20 +494,20 @@ your application:
 &quot;/map1&quot; with the text &quot;In Map 1&quot;.
 â€¢  endpoints.<code>MapPost</code>(&quot;map2&quot;, ...);: Registers a POST endpoint for the path &quot;/map2&quot;,
 responding with &quot;In Map 2&quot;.</li>
-  <li>app.Run(async context =&gt; { ... });: This is a fallback terminal middleware. If no other
+  <li><code>app.Run(async context =&gt; { ... })</code>;: This is a fallback terminal middleware. If no other
 endpoint matches the request (e.g., if you visit &quot;/map3&quot;), it will execute this code, writing
 the requested path to the response.</li>
 </ol>
 
 <h2 id="getendpoint">GetEndpoint()</h2>
-<p>In ASP.NET Core, the GetEndpoint() method is a powerful tool for retrieving information about the specific endpoint that was selected to handle an incoming HTTP request. This method is an extension method available on the HttpContext object.</p>
+<p>In ASP.NET Core, the GetEndpoint() method is a powerful tool for retrieving information about the specific endpoint that was selected to handle an incoming HTTP request. This method is an extension method available on the <code>HttpContext</code> object.</p>
 <ul>
-  <li>Purpose: It allows you to access details about the matched endpoint, such as its display
+  <li><strong>Purpose:</strong> It allows you to access details about the matched endpoint, such as its display
 name, route pattern, metadata, and more.</li>
-  <li>When to Use It: You typically use GetEndpoint() within middleware components to make
+  <li><strong>When to Use It:</strong> You typically use GetEndpoint() within middleware components to make
 decisions based on the selected endpoint or to extract information that&#39;s relevant to your
 custom logic.</li>
-  <li>Middleware Placement: The GetEndpoint() method will return a valid Endpoint object only
+  <li><strong>Middleware Placement:</strong> The GetEndpoint() method will return a valid Endpoint object only
 after the <code>UseRouting</code> middleware has executed and successfully matched the request to an
 endpoint.</li>
 </ul>
@@ -592,17 +592,17 @@ writes the requested path to the response.</li>
 
 <h2 id="types-of-route-parameters">Types of Route Parameters</h2>
 <ol>
-  <li>Required Parameters:
+  <li><strong>Required Parameters:</strong>
 â€¢  Syntax: Enclosed in curly braces {}.
 â€¢  Behavior: Must be provided in the URL for the route to match. If not present, the
 request won&#39;t match this endpoint.
 â€¢  Example: /products/{id} (The id parameter is required).</li>
-  <li>Optional Parameters:
+  <li><strong>Optional Parameters:</strong>
 â€¢  Syntax: Enclosed in curly braces {} and followed by a question mark ?.
 â€¢  Behavior: Can be omitted from the URL. If not present, the parameter&#39;s value will be
 null.
 â€¢  Example: /products/details/{id?} (The id parameter is optional).</li>
-  <li>Parameters with Default Values:
+  <li><strong>Parameters with Default Values:</strong>
 â€¢  Syntax: Enclosed in curly braces {}, followed by an equals sign =, and then the
 default value.
 â€¢  Behavior: If not provided in the URL, the parameter will take the specified default
@@ -652,17 +652,17 @@ app.UseEndpoints(endpoints =&gt;
 // ... (Fallback middleware) ...</code></pre>
     </div>
   <ol>
-  <li>Required Parameters Example:
+  <li><strong>Required Parameters Example:</strong>
 â€¢  The route files/{filename}.{extension} expects both filename and extension to be
 present in the URL (e.g., /files/sample.txt).
-â€¢  The endpoint handler extracts these values from context.Request.RouteValues and
+â€¢  The endpoint handler extracts these values from <code>context.Request.RouteValues</code> and
 uses them in the response.</li>
-  <li>Default Parameter Example:
+  <li><strong>Default Parameter Example:</strong>
 â€¢  The route employee/profile/{EmployeeName=} has a default value for
 EmployeeName.
 â€¢  If you visit /employee/profile, the response will be &quot;In Employee profile - &quot;.
 â€¢  If you visit /employee/profile/john, the response will be &quot;In Employee profile - john&quot;.</li>
-  <li>Optional Parameter Example:
+  <li><strong>Optional Parameter Example:</strong>
 â€¢  The route products/details/{id?} allows the id parameter to be omitted.
 â€¢  If you visit /products/details/123, it will show the product details for ID 123.
 â€¢  If you visit /products/details, it will indicate that the ID was not provided.</li>
@@ -673,11 +673,11 @@ EmployeeName.
 
 <h2 id="why-use-route-constraints">Why Use Route Constraints?</h2>
 <ul>
-  <li>Enhanced Validation: Ensure that only requests with valid parameter values are handled.</li>
-  <li>Improved Security: Prevent malicious input by rejecting requests with potentially harmful
+  <li><strong>Enhanced Validation:</strong> Ensure that only requests with valid parameter values are handled.</li>
+  <li><strong>Improved Security:</strong> Prevent malicious input by rejecting requests with potentially harmful
 values.</li>
-  <li>Cleaner Code: Avoid cluttering your endpoint handlers with validation logic.</li>
-  <li>Explicit Routing: Make your routes more self-documenting and easier to understand.</li>
+  <li><strong>Cleaner Code:</strong> Avoid cluttering your endpoint handlers with validation logic.</li>
+  <li><strong>Explicit Routing:</strong> Make your routes more self-documenting and easier to understand.</li>
 </ul>
 
 <h2 id="common-route-constraints">Common Route Constraints</h2>
@@ -738,15 +738,15 @@ context =&gt;
 // ... (Fallback middleware) ...</code></pre>
     </div>
   <ol>
-  <li>Alphabetic and Length Constraint:
+  <li><strong>Alphabetic and Length Constraint:</strong>
 /employee/profile/{EmployeeName:length(4,7):alpha=}: Ensures EmployeeName is 4-
 7 characters long and consists only of alphabetic characters. If not supplied, it defaults to
 &quot;&quot;.</li>
   <li>Integer, Range, and Optional Constraint: /products/details/{id:int:range(1,1000)?}: Requires
 id to be an integer between 1 and 1000. The question mark makes it optional.</li>
-  <li>DateTime Constraint: /daily-digest-report/{reportdate:datetime}: Requires reportdate to be
+  <li><strong>DateTime Constraint:</strong> /daily-digest-report/{reportdate:datetime}: Requires reportdate to be
 a valid date-time string.</li>
-  <li>GUID Constraint: /cities/{cityid:guid}: Requires cityid to be a valid GUID.</li>
+  <li><strong>GUID Constraint:</strong> /cities/{cityid:guid}: Requires cityid to be a valid GUID.</li>
   <li>Integer, Min, and Regex Constraint: /sales-
 report/{year:int:min(1900)}/{month:regex(^(apr|jul|oct|jan)$)}: Requires year to be an
 integer greater than or equal to 1900, and month to be one of the specified values (apr, jul,
@@ -758,16 +758,16 @@ oct, jan).</li>
 
 <h2 id="key-requirements">Key Requirements</h2>
 <ol>
-  <li>Implement IRouteConstraint: Create a class that implements the IRouteConstraint interface.</li>
-  <li>Match Method: Implement the Match method, which will contain your custom validation
+  <li><strong>Implement IRouteConstraint:</strong> Create a class that implements the IRouteConstraint interface.</li>
+  <li><strong>Match Method:</strong> Implement the Match method, which will contain your custom validation
 logic. This method receives several parameters:
-â€¢  httpContext: The current HttpContext.
+â€¢  httpContext: The current <code>HttpContext</code>.
 â€¢  route: The IRouter object associated with the route.
 â€¢  routeKey: The name of the route parameter being validated.
 â€¢  values: A dictionary containing the route values.
 â€¢  routeDirection: Indicates whether the route is being matched for an incoming
 request or for generating a URL.</li>
-  <li>Return true or false: The Match method must return true if the parameter value is valid
+  <li><strong>Return true or false:</strong> The Match method must return true if the parameter value is valid
 according to your constraint, and false otherwise.</li>
 </ol>
 <p>Code</p>
@@ -803,9 +803,9 @@ public class MonthsCustomConstraint : IRouteConstraint
     </div>
   <p>Let&#39;s break this down:</p>
 <ol>
-  <li>Implementation of IRouteConstraint: The MonthsCustomConstraint class clearly
+  <li><strong>Implementation of IRouteConstraint:</strong> The MonthsCustomConstraint class clearly
 implements this interface, signaling that it&#39;s a custom route constraint.</li>
-  <li>Match Method:
+  <li><strong>Match Method:</strong>
 â€¢  It first checks if the values dictionary contains the route parameter being validated
 (routeKey). If not, it&#39;s an immediate mismatch, and false is returned.
 â€¢  A regular expression (^(apr|jul|oct|jan)$) is used to define the valid month values.
@@ -842,15 +842,15 @@ month should be validated against the MonthsCustomConstraint class.</li>
 
 <h2 id="endpoint-selection-algorithm">Endpoint Selection Algorithm</h2>
 <ol>
-  <li>Precedence:
+  <li><strong>Precedence:</strong>
 â€¢  Explicit Matches: Endpoints defined with more specific patterns (e.g.,
 /products/{id}) take precedence over those with broader patterns (e.g., /products).
 â€¢  Order of Registration: If multiple endpoints with equally specific patterns could
 match, the endpoint that was registered first wins.</li>
-  <li>HTTP Method:
+  <li><strong>HTTP Method:</strong>
 â€¢  Exact Match: If the request method (GET, POST, etc.) exactly matches the method
 specified for an endpoint, that endpoint is preferred.</li>
-  <li>Route Constraints:
+  <li><strong>Route Constraints:</strong>
 â€¢  More Specific Constraints: Endpoints with more restrictive route constraints (e.g.,
 id:int:range(1,100) vs. id:int) are favored.</li>
   <li>Catch-All (Fallback):
@@ -870,13 +870,13 @@ MapFallback), it will be selected.</li>
 
 <h2 id="practical-implications-and-tips">Practical Implications and Tips</h2>
 <ul>
-  <li>Mind Your Order: Be mindful of the order in which you register your endpoints, especially if
+  <li><strong>Mind Your Order:</strong> Be mindful of the order in which you register your endpoints, especially if
 they have similar patterns.</li>
-  <li>Specificity Wins: Define your routes as specifically as possible to avoid ambiguity.</li>
-  <li>Route Constraints: Use route constraints to narrow down the valid values for parameters.</li>
-  <li>Catch-All with Caution: Catch-all endpoints can be useful, but use them sparingly to avoid
+  <li><strong>Specificity Wins:</strong> Define your routes as specifically as possible to avoid ambiguity.</li>
+  <li><strong>Route Constraints:</strong> Use route constraints to narrow down the valid values for parameters.</li>
+  <li><strong>Catch-All with Caution:</strong> Catch-all endpoints can be useful, but use them sparingly to avoid
 unintended matches.</li>
-  <li>Endpoint Metadata: Explore the Endpoint object&#39;s metadata for insights into why a
+  <li><strong>Endpoint Metadata:</strong> Explore the Endpoint object&#39;s metadata for insights into why a
 particular endpoint was selected.</li>
 </ul>
 <p>Code</p>
@@ -909,21 +909,21 @@ particular endpoint was selected.</li>
 <h2 id="static-files-in-aspnet-core">Static Files in ASP.NET Core</h2>
 <p>Static files are the assets that make up the visual presentation and functionality of your web application:</p>
 <ul>
-  <li>HTML Files: The structure of your web pages.</li>
-  <li>CSS Stylesheets: The styling and appearance of your content.</li>
-  <li>JavaScript Files: The interactive elements and logic of your application.</li>
-  <li>Images: Visual elements that enhance the user experience.</li>
+  <li><strong>HTML Files:</strong> The structure of your web pages.</li>
+  <li><strong>CSS Stylesheets:</strong> The styling and appearance of your content.</li>
+  <li><strong>JavaScript Files:</strong> The interactive elements and logic of your application.</li>
+  <li><strong>Images:</strong> Visual elements that enhance the user experience.</li>
 </ul>
-<p>ASP.NET Core provides the UseStaticFiles() middleware component to efficiently serve these static files directly to the browser without requiring any server-side processing.</p>
+<p>ASP.NET Core provides the <code>UseStaticFiles()</code> middleware component to efficiently serve these static files directly to the browser without requiring any server-side processing.</p>
 
 <h2 id="webroot-the-default-location">WebRoot: The Default Location</h2>
 <p>The WebRoot property in ASP.NET Core specifies the default directory from which static files are served. By default, this directory is named &quot;wwwroot&quot; and is located at the root of your project. However, you can customize this location if needed.</p>
 
 <h2 id="usestaticfiles-middleware-enabling-static-file-serving">UseStaticFiles() Middleware: Enabling Static File Serving</h2>
 <ul>
-  <li>Basic Usage: Calling app.UseStaticFiles(); with no arguments will serve static files from the
+  <li><strong>Basic Usage:</strong> Calling <code>app.UseStaticFiles()</code>; with no arguments will serve static files from the
 default WebRoot directory.</li>
-  <li>Customization: You can customize the behavior of UseStaticFiles() by passing a
+  <li><strong>Customization:</strong> You can customize the behavior of <code>UseStaticFiles()</code> by passing a
 StaticFileOptions object:
 â€¢  FileProvider: Specify a different file provider (e.g., PhysicalFileProvider) to serve files
 from a custom location.
@@ -964,34 +964,34 @@ app.UseStaticFiles(new StaticFileOptions()
   
 <h2 id="explanation">Explanation</h2>
 <ol>
-  <li>Custom WebRoot: The WebRootPath property in WebApplicationOptions is set to &quot;myroot&quot;,
-making &quot;myroot&quot; the default location for static files served by the first app.UseStaticFiles().</li>
-  <li>Default Static Files: The initial app.UseStaticFiles(); call serves files directly from the
+  <li><strong>Custom WebRoot:</strong> The WebRootPath property in WebApplicationOptions is set to &quot;myroot&quot;,
+making &quot;myroot&quot; the default location for static files served by the first <code>app.UseStaticFiles()</code>.</li>
+  <li><strong>Default Static Files:</strong> The initial <code>app.UseStaticFiles()</code>; call serves files directly from the
 &quot;myroot&quot; directory. For instance, a request to /styles.css would look for a file named
 styles.css within &quot;myroot&quot;.</li>
-  <li>Custom Static Files Location: The second app.UseStaticFiles call configures a
+  <li><strong>Custom Static Files Location:</strong> The second <code>app.UseStaticFiles</code> call configures a
 PhysicalFileProvider to serve files from a custom location: &quot;mywebroot&quot;. This directory is
 located within the application&#39;s ContentRootPath (the project&#39;s root folder).</li>
 </ol>
 
 <h2 id="important-considerations">Important Considerations</h2>
 <ul>
-  <li>Security: Always be cautious about the files you expose as static content. Avoid placing
+  <li><strong>Security:</strong> Always be cautious about the files you expose as static content. Avoid placing
 sensitive information in your WebRoot or custom directories.</li>
-  <li>Performance: Consider using caching and compression techniques to optimize the delivery
+  <li><strong>Performance:</strong> Consider using caching and compression techniques to optimize the delivery
 of static files.</li>
   <li>Content Security Policy (CSP): Implement a CSP to mitigate cross-site scripting (XSS) attacks
 that could exploit your static files.</li>
 </ul>
-<p>By effectively managing your static files and utilizing the UseStaticFiles() middleware, you can enhance your ASP.NET Core application&#39;s performance and user experience.</p>
+<p>By effectively managing your static files and utilizing the <code>UseStaticFiles()</code> middleware, you can enhance your ASP.NET Core application&#39;s performance and user experience.</p>
 
 <h2 id="keypoints-to-remember">KeyPoints to remember</h2>
 
 <h2 id="routing-1">Routing</h2>
 <ul>
-  <li>Purpose: Matches incoming HTTP requests to specific endpoints (controllers, Razor Pages,
+  <li><strong>Purpose:</strong> Matches incoming HTTP requests to specific endpoints (controllers, Razor Pages,
 minimal APIs) in your application.</li>
-  <li>Middleware: <code>UseRouting</code> and <code>UseEndpoints</code> are essential middleware components for
+  <li><strong>Middleware:</strong> <code>UseRouting</code> and <code>UseEndpoints</code> are essential middleware components for
 routing.
 â€¢  <code>UseRouting</code>: Analyzes the request URL and matches it to an endpoint.
 â€¢  <code>UseEndpoints</code>: Executes the matched endpoint&#39;s code.</li>
@@ -1001,51 +1001,51 @@ routing.
 
 <h2 id="endpoint-selection-order">Endpoint Selection Order</h2>
 <ul>
-  <li>Specificity: More specific routes (with more parameters or constraints) take precedence
+  <li><strong>Specificity:</strong> More specific routes (with more parameters or constraints) take precedence
 over less specific ones.</li>
-  <li>Registration Order: If multiple routes are equally specific, the one registered first wins.</li>
-  <li>HTTP Method: Routes with an exact method match are preferred.</li>
-  <li>Route Constraints: Routes with more restrictive constraints are favored.</li>
-  <li>Catch-All: A fallback endpoint handles unmatched requests.</li>
+  <li><strong>Registration Order:</strong> If multiple routes are equally specific, the one registered first wins.</li>
+  <li><strong>HTTP Method:</strong> Routes with an exact method match are preferred.</li>
+  <li><strong>Route Constraints:</strong> Routes with more restrictive constraints are favored.</li>
+  <li><strong>Catch-All:</strong> A fallback endpoint handles unmatched requests.</li>
 </ul>
 
 <h2 id="route-parameters-1">Route Parameters</h2>
 <ul>
-  <li>Types: Required ({id}), optional ({id?}), default value ({id=123}).</li>
-  <li>Access: Parameter values are accessed through context.Request.RouteValues.</li>
+  <li><strong>Types:</strong> Required ({id}), optional ({id?}), default value ({id=123}).</li>
+  <li><strong>Access:</strong> Parameter values are accessed through <code>context.Request.RouteValues</code>.</li>
 </ul>
 
 <h2 id="route-constraints-1">Route Constraints</h2>
 <ul>
-  <li>Purpose: Restrict the allowed values for route parameters.</li>
-  <li>Built-in: int, bool, datetime, guid, regex, length, min, max, range, etc.</li>
-  <li>Custom: Create classes implementing IRouteConstraint to define your own validation logic.</li>
+  <li><strong>Purpose:</strong> Restrict the allowed values for route parameters.</li>
+  <li><strong>Built-in:</strong> int, bool, datetime, guid, regex, length, min, max, range, etc.</li>
+  <li><strong>Custom:</strong> Create classes implementing IRouteConstraint to define your own validation logic.</li>
 </ul>
 
 <h2 id="getendpoint-1">GetEndpoint()</h2>
 <ul>
-  <li>Purpose: Retrieves information about the matched endpoint.</li>
-  <li>Usage: Call context.GetEndpoint() within middleware after <code>UseRouting</code>.</li>
-  <li>Information: Access endpoint properties like DisplayName, route pattern, and metadata.</li>
+  <li><strong>Purpose:</strong> Retrieves information about the matched endpoint.</li>
+  <li><strong>Usage:</strong> Call <code>context.GetEndpoint()</code> within middleware after <code>UseRouting</code>.</li>
+  <li><strong>Information:</strong> Access endpoint properties like DisplayName, route pattern, and metadata.</li>
 </ul>
 
 <h2 id="static-files">Static Files</h2>
 <ul>
-  <li>WebRoot: The default directory from which static files are served (usually &quot;wwwroot&quot;).</li>
-  <li>UseStaticFiles(): Middleware for serving static files (HTML, CSS, JavaScript, images).</li>
-  <li>Customization: Use StaticFileOptions to change the file provider, request path, or other
+  <li><strong>WebRoot:</strong> The default directory from which static files are served (usually &quot;wwwroot&quot;).</li>
+  <li><code>UseStaticFiles()</code>: Middleware for serving static files (HTML, CSS, JavaScript, images).</li>
+  <li><strong>Customization:</strong> Use StaticFileOptions to change the file provider, request path, or other
 settings.</li>
 </ul>
 
 <h2 id="key-interview-tips">Key Interview Tips</h2>
 <ul>
-  <li>Explain the Flow: Clearly articulate how a request flows through the routing middleware and
+  <li><strong>Explain the Flow:</strong> Clearly articulate how a request flows through the routing middleware and
 how endpoints are selected.</li>
-  <li>Code Examples: Be prepared to write code snippets demonstrating endpoint registration,
+  <li><strong>Code Examples:</strong> Be prepared to write code snippets demonstrating endpoint registration,
 parameter usage, and constraint application.</li>
-  <li>Troubleshooting: Explain how you would diagnose and fix common routing issues (e.g., 404
+  <li><strong>Troubleshooting:</strong> Explain how you would diagnose and fix common routing issues (e.g., 404
 errors, ambiguous matches).</li>
-  <li>Best Practices: Discuss how to design clean, maintainable, and secure routes.</li>
+  <li><strong>Best Practices:</strong> Discuss how to design clean, maintainable, and secure routes.</li>
 </ul>
 
 <hr style="margin: 3rem 0 2rem 0; border: none; border-top: 1px solid var(--border-subtle);" />
@@ -1148,7 +1148,7 @@ endpoints.MapPost(&quot;path&quot;, async (HttpContext context) =&gt;
       </div>
       <pre><code class="language-csharp">context.GetEndpoint();</code></pre>
     </div>
-  <p>Returns an instance of Microsoft.AspNetCore.Http.Endpoint type, which represents an endpoint. That instance contains two important properties: DisplayName, RequestDelegate.</p>
+  <p>Returns an instance of Microsoft.AspNetCore.Http.Endpoint type, which represents an endpoint. That instance contains two important properties: DisplayName, <code>RequestDelegate</code>.</p>
   <h3 id="route-parameters-2">Route Parameters</h3>
 <p>&quot;{parameter}&quot; A route parameter can match with any value.</p>
   <h3 id="default-route-parameters">Default Route Parameters</h3>

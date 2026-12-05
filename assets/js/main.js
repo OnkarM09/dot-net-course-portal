@@ -396,20 +396,84 @@
       .replace(/"/g, '&quot;');
   }
 
+  function tokenizeJson(code) {
+    const regex = /(\/\/.*$)|("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/gm;
+    let result = '';
+    let lastIndex = 0;
+    let m;
+    while ((m = regex.exec(code)) !== null) {
+      if (m.index > lastIndex) result += escapeCodeHtml(code.slice(lastIndex, m.index));
+      lastIndex = regex.lastIndex;
+      const [, comment, str, colon, kw, num] = m;
+      if (comment) {
+        result += `<span class="token-comment">${escapeCodeHtml(comment)}</span>`;
+      } else if (str && colon) {
+        result += `<span class="token-property">${escapeCodeHtml(str)}</span>${escapeCodeHtml(colon)}`;
+      } else if (str) {
+        result += `<span class="token-string">${escapeCodeHtml(str)}</span>`;
+      } else if (kw) {
+        result += `<span class="token-keyword">${escapeCodeHtml(kw)}</span>`;
+      } else if (num) {
+        result += `<span class="token-number">${escapeCodeHtml(num)}</span>`;
+      }
+    }
+    if (lastIndex < code.length) result += escapeCodeHtml(code.slice(lastIndex));
+    return result;
+  }
+
+  function tokenizeRazorOrHtml(code) {
+    const regex = /(<!--[\s\S]*?-->)|(\/\/.*$|@\*[\s\S]*?\*@)|(<\/?[A-Za-z][A-Za-z0-9:_-]*(?:\s+[^<>]*)?\/?>)|(@[A-Za-z_][A-Za-z0-9_]*)|("(?:\\.|[^"\\])*")/gm;
+    let result = '';
+    let lastIndex = 0;
+    let m;
+    while ((m = regex.exec(code)) !== null) {
+      if (m.index > lastIndex) result += escapeCodeHtml(code.slice(lastIndex, m.index));
+      lastIndex = regex.lastIndex;
+      const [, htmlComment, razorComment, tag, directive, str] = m;
+      if (htmlComment || razorComment) {
+        result += `<span class="token-comment">${escapeCodeHtml(htmlComment || razorComment)}</span>`;
+      } else if (tag) {
+        result += tag.replace(/^(<\/?)([A-Za-z][A-Za-z0-9:_-]*)([\s\S]*?)(\/?>)$/, (_, open, name, attrs, close) => {
+          const coloredAttrs = attrs.replace(/([A-Za-z_:][A-Za-z0-9_.:-]*)(=)("[^"]*"|'[^']*')/g,
+            (_m, aName, eq, aVal) => `<span class="token-attr">${escapeCodeHtml(aName)}</span>${escapeCodeHtml(eq)}<span class="token-string">${escapeCodeHtml(aVal)}</span>`
+          );
+          return `${escapeCodeHtml(open)}<span class="token-tag">${escapeCodeHtml(name)}</span>${coloredAttrs}${escapeCodeHtml(close)}`;
+        });
+      } else if (directive) {
+        result += `<span class="token-keyword">${escapeCodeHtml(directive)}</span>`;
+      } else if (str) {
+        result += `<span class="token-string">${escapeCodeHtml(str)}</span>`;
+      }
+    }
+    if (lastIndex < code.length) result += escapeCodeHtml(code.slice(lastIndex));
+    return result;
+  }
+
   function tokenizeCode(code, lang) {
-    const csharpKeywords = '\\b(abstract|as|base|bool|break|byte|case|catch|char|checked|class|const|continue|decimal|default|delegate|do|double|else|enum|event|explicit|extern|false|finally|fixed|float|for|foreach|goto|if|implicit|in|int|interface|internal|is|lock|long|namespace|new|null|object|operator|out|override|params|private|protected|public|readonly|ref|return|sbyte|sealed|short|sizeof|stackalloc|static|string|struct|switch|this|throw|true|try|typeof|uint|ulong|unchecked|unsafe|ushort|using|virtual|void|volatile|while|async|await|record|var|get|set|init|value|yield|import|export|from|function|let|type|any)\\b';
-    const knownTypes = '\\b(Task|IResult|IActionResult|HttpContext|WebApplication|WebApplicationBuilder|IServiceCollection|DbContext|ClaimsPrincipal|ClaimsIdentity|Claim|StringValues|EndpointFilterInvocationContext|EndpointFilterInvocationDelegate|RouteValueDictionary|ActionContext|ControllerBase|Controller|ViewResult|JsonResult|ContentResult|StatusCodeResult|RedirectResult|RedirectToActionResult|LocalRedirectResult)\\b';
+    if (lang === 'bash' || lang === 'shell' || lang === 'plaintext' || lang === 'text') {
+      return escapeCodeHtml(code);
+    }
+    if (lang === 'json') {
+      return tokenizeJson(code);
+    }
+    if (lang === 'razor' || lang === 'html' || lang === 'xml') {
+      return tokenizeRazorOrHtml(code);
+    }
+
+    const csharpKeywords = '\\b(abstract|as|base|bool|break|byte|case|catch|char|checked|class|const|continue|decimal|default|delegate|do|double|else|enum|event|explicit|extern|false|finally|fixed|float|for|foreach|goto|if|implicit|in|int|interface|internal|is|lock|long|namespace|new|null|object|operator|out|override|params|private|protected|public|readonly|ref|return|sbyte|sealed|short|sizeof|stackalloc|static|string|struct|switch|this|throw|true|try|typeof|uint|ulong|unchecked|unsafe|ushort|using|virtual|void|volatile|while|async|await|record|var|get|set|init|value|yield|when|scoped|file|required|global|and|or|not|with|nameof|nint|nuint|import|export|from|function|let|type|any)\\b';
+    const knownTypes = '\\b(Task|ValueTask|IResult|IActionResult|HttpContext|HttpRequest|HttpResponse|RequestDelegate|WebApplication|WebApplicationBuilder|IServiceCollection|IConfiguration|IWebHostEnvironment|IHostEnvironment|ILogger|DbContext|DbSet|ClaimsPrincipal|ClaimsIdentity|Claim|StringValues|EndpointFilterInvocationContext|EndpointFilterInvocationDelegate|RouteValueDictionary|ActionContext|ControllerBase|Controller|ModelStateDictionary|ViewDataDictionary|ViewResult|JsonResult|ContentResult|StatusCodeResult|RedirectResult|RedirectToActionResult|LocalRedirectResult|ViewComponent|IHtmlContent|TagHelper|TagHelperContext|TagHelperOutput|JsonSerializer|JsonSerializerOptions|StringBuilder|CancellationToken|CancellationTokenSource|Console|List|Dictionary|IEnumerable|IQueryable|Exception|ArgumentNullException|ArgumentException|InvalidOperationException)\\b';
 
     const regex = new RegExp([
       '(?<comment>\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/)',
-      '(?<string>@"(?:""|[^"])*"|"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\')',
+      '(?<string>\\$*"{3,}[\\s\\S]*?"{3,}|@\\$"(?:""|[^"])*"|\\$@"(?:""|[^"])*"|@"(?:""|[^"])*"|\\$?"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\')',
+      '(?<preproc>^\\s*#[a-z]+)',
       '(?<directive>@[A-Za-z0-9_]+)',
-      '(?<number>\\b\\d+(\\.\\d+)?([fFdDmMuUlL])?\\b)',
+      '(?<number>\\b0x[0-9a-fA-F_]+\\b|\\b\\d[\\d_]*(?:\\.[\\d_]+)?(?:[fFdDmMuUlL]|UL)?\\b)',
       `(?<keyword>${csharpKeywords})`,
       `(?<type>${knownTypes})`,
-      '(?<method>\\b[A-Za-z0-9_]+(?=\\())',
+      '(?<method>\\b[A-Za-z0-9_]+(?=\\s*\\())',
       '(?<other>[\\s\\S])'
-    ].join('|'), 'g');
+    ].join('|'), 'gm');
 
     let result = '';
     let match;
@@ -418,13 +482,9 @@
       if (g.comment) {
         result += `<span class="token-comment">${escapeCodeHtml(g.comment)}</span>`;
       } else if (g.string) {
-        if (lang === 'json' && /:\s*$/.test(code.slice(match.index + g.string.length, match.index + g.string.length + 3))) {
-          result += `<span class="token-property">${escapeCodeHtml(g.string)}</span>`;
-        } else {
-          result += `<span class="token-string">${escapeCodeHtml(g.string)}</span>`;
-        }
-      } else if (g.directive) {
-        result += `<span class="token-keyword">${escapeCodeHtml(g.directive)}</span>`;
+        result += `<span class="token-string">${escapeCodeHtml(g.string)}</span>`;
+      } else if (g.preproc || g.directive) {
+        result += `<span class="token-keyword">${escapeCodeHtml(g.preproc || g.directive)}</span>`;
       } else if (g.number) {
         result += `<span class="token-number">${escapeCodeHtml(g.number)}</span>`;
       } else if (g.keyword) {
@@ -447,6 +507,13 @@
       const lang = langClass.replace('language-', '');
       const raw = block.textContent;
       if (!raw) return;
+
+      const container = block.closest('.code-block, .code-block-container');
+      const labelEl = container ? container.querySelector('.language-label, .code-lang-label') : null;
+      const labelText = labelEl ? labelEl.textContent : '';
+      if (container && (lang === 'bash' || lang === 'shell' || lang === 'plaintext' || lang === 'text' || /output|terminal|bash|cli/i.test(labelText))) {
+        container.classList.add('code-block-output');
+      }
 
       const highlighted = tokenizeCode(raw, lang);
       block.innerHTML = highlighted;

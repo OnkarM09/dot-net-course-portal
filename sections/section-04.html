@@ -431,17 +431,17 @@ response itself.</li>
 <h2 id="appuse-vs-apprun">app.Use vs. app.Run</h2>
 <p>These two methods are fundamental for adding middleware to your pipeline, but they have key differences:</p>
 <ul>
-  <li>app.Use(async (context, next) =&gt; { ... })</li>
-  <li>Non-Terminal Middleware: This type of middleware typically performs some action
+  <li><code>app.Use(async (context, next)</code> =&gt; { ... })</li>
+  <li><strong>Non-Terminal Middleware:</strong> This type of middleware typically performs some action
 and then calls the next delegate to pass control to the next middleware in the
 pipeline.</li>
-  <li>Can Modify Request/Response: It can change the request or response before
+  <li><strong>Can Modify Request/Response:</strong> It can change the request or response before
 passing it along.</li>
-  <li>Examples: Authentication, logging, custom headers, etc.</li>
-  <li>app.Run(async (context) =&gt; { ... })</li>
-  <li>Terminal Middleware: This middleware doesn&#39;t call next; it ends the pipeline and
+  <li><strong>Examples:</strong> Authentication, logging, custom headers, etc.</li>
+  <li><code>app.Run(async (context)</code> =&gt; { ... })</li>
+  <li><strong>Terminal Middleware:</strong> This middleware doesn&#39;t call next; it ends the pipeline and
 generates the response itself.</li>
-  <li>Often Used for the Final Response: It&#39;s commonly used for handling requests that
+  <li><strong>Often Used for the Final Response:</strong> It&#39;s commonly used for handling requests that
 don&#39;t need further processing (e.g., returning a simple message).</li>
   <li>Can&#39;t Modify Request: Since it&#39;s the end of the line, it cannot modify the request
 before passing it on.</li>
@@ -465,7 +465,7 @@ app.Run(async (HttpContext context) =&gt; {
 });
 app.Run();</code></pre>
     </div>
-  <p>In this code, only the first app.Run middleware will be executed. It terminates the pipeline by writing &quot;Hello&quot; to the response, and the subsequent app.Run (which would write &quot;Hello again&quot;) never gets a chance to run.</p>
+  <p>In this code, only the first <code>app.Run</code> middleware will be executed. It terminates the pipeline by writing &quot;Hello&quot; to the response, and the subsequent <code>app.Run</code> (which would write &quot;Hello again&quot;) never gets a chance to run.</p>
 
 <h2 id="code-2-chaining-middleware-with-appuse-and-apprun">Code 2: Chaining Middleware with app.Use and app.Run</h2>
 
@@ -494,42 +494,42 @@ app.Run(async (HttpContext context) =&gt; {
     </div>
   <p>This code demonstrates a correct way to chain middleware.</p>
 <ol>
-  <li>The first app.Use writes &quot;Hello &quot; to the response and then calls next to pass control to the
+  <li>The first <code>app.Use</code> writes &quot;Hello &quot; to the response and then calls next to pass control to the
 next middleware.</li>
-  <li>The second app.Use writes &quot;Hello again &quot; and also calls next.</li>
-  <li>The final app.Run (which is terminal) writes &quot;Hello again&quot; and ends the pipeline. The result
+  <li>The second <code>app.Use</code> writes &quot;Hello again &quot; and also calls next.</li>
+  <li>The final <code>app.Run</code> (which is terminal) writes &quot;Hello again&quot; and ends the pipeline. The result
 would be output of &quot;Hello Hello again Hello again&quot;.</li>
 </ol>
 
 <h3 id="key-points-to-remember">Key Points to Remember</h3>
 <ul>
-  <li>Middleware Order is Crucial: The order in which you register middleware matters, as they
+  <li><strong>Middleware Order is Crucial:</strong> The order in which you register middleware matters, as they
 are executed in sequence.</li>
-  <li>Use app.Use for Non-Terminal Actions: Use it for tasks like authentication, logging, or
+  <li>Use <code>app.Use</code> for Non-Terminal Actions: Use it for tasks like authentication, logging, or
 modifying headers/bodies.</li>
-  <li>Use app.Run to Terminate the Pipeline: Employ it when you want to generate the final
+  <li>Use <code>app.Run</code> to Terminate the Pipeline: Employ it when you want to generate the final
 response.</li>
-  <li>Short-Circuiting: Middleware can choose to short-circuit the pipeline (not call next) and
+  <li><strong>Short-Circuiting:</strong> Middleware can choose to short-circuit the pipeline (not call next) and
 return a response early if needed.</li>
 </ul>
 
 <h2 id="custom-middleware-in-aspnet-cor">Custom Middleware in ASP.NET Cor</h2>
 <p>While ASP.NET Core provides a plethora of built-in middleware components, sometimes you need to create your own to address specific requirements unique to your application. Custom middleware allows you to:</p>
 <ul>
-  <li>Encapsulate logic: Bundle related operations (e.g., logging, security checks, custom headers)
+  <li><strong>Encapsulate logic:</strong> Bundle related operations (e.g., logging, security checks, custom headers)
 into a reusable component.</li>
-  <li>Customize behavior: Tailor the request/response pipeline to precisely match your
+  <li><strong>Customize behavior:</strong> Tailor the request/response pipeline to precisely match your
 application&#39;s needs.</li>
-  <li>Improve code organization: Keep your middleware code clean and maintainable.</li>
+  <li><strong>Improve code organization:</strong> Keep your middleware code clean and maintainable.</li>
 </ul>
 
 <h2 id="anatomy-of-a-custom-middleware-class">Anatomy of a Custom Middleware Class</h2>
 <ul>
-  <li>1. Implement IMiddleware: This interface requires a single method: InvokeAsync(HttpContext
-context, RequestDelegate next). This is the heart of your middleware&#39;s logic.</li>
+  <li>1. Implement <code>IMiddleware</code>: This interface requires a single method: InvokeAsync(<code>HttpContext</code>
+context, <code>RequestDelegate</code> next). This is the heart of your middleware&#39;s logic.</li>
   <li>2. InvokeAsync or Invoke Method:</li>
-  <li>context: The HttpContext provides access to the request and response objects.</li>
-  <li>next: The RequestDelegate allows you to call the next middleware in the pipeline.</li>
+  <li>context: The <code>HttpContext</code> provides access to the request and response objects.</li>
+  <li>next: The <code>RequestDelegate</code> allows you to call the next middleware in the pipeline.</li>
 </ul>
 
 <h2 id="code-explanation">Code Explanation</h2>
@@ -565,12 +565,12 @@ context, RequestDelegate next). This is the heart of your middleware&#39;s logic
 }</code></pre>
     </div>
   <ul>
-  <li>MyCustomMiddleware Class: This class implements IMiddleware. Its InvokeAsync method:</li>
+  <li><strong>MyCustomMiddleware Class:</strong> This class implements <code>IMiddleware</code>. Its InvokeAsync method:</li>
   <li>Writes &quot;My Custom Middleware - Starts&quot; to the response.</li>
   <li>Calls next(context) to invoke the next middleware in the pipeline.</li>
   <li>Writes &quot;My Custom Middleware - Ends&quot; to the response after the next middleware
 has finished.</li>
-  <li>CustomMiddlewareExtension Class: This provides a convenient extension method
+  <li><strong>CustomMiddlewareExtension Class:</strong> This provides a convenient extension method
 UseMyCustomMiddleware to register your middleware in the Startup.Configure method.</li>
 </ul>
 
@@ -598,11 +598,11 @@ app.Run(async (HttpContext context) =&gt; {
   
 <h2 id="how-it-works">How It Works</h2>
 <ol>
-  <li>Registration: You register MyCustomMiddleware as a transient service so that ASP.NET Core
+  <li><strong>Registration:</strong> You register MyCustomMiddleware as a transient service so that ASP.NET Core
 can create instances of it when needed.</li>
-  <li>Pipeline Integration: The app.UseMyCustomMiddleware() extension method seamlessly
+  <li><strong>Pipeline Integration:</strong> The <code>app.UseMyCustomMiddleware()</code> extension method seamlessly
 adds your middleware to the pipeline.</li>
-  <li>Execution Order: Middleware components are executed in the order they are added to the
+  <li><strong>Execution Order:</strong> Middleware components are executed in the order they are added to the
 pipeline. In this case, the order would be Middleware 1, MyCustomMiddleware, then
 Middleware 3.</li>
 </ol>
@@ -615,13 +615,13 @@ Middleware 3.</li>
 
 <h2 id="key-characteristics">Key Characteristics</h2>
 <ul>
-  <li>Class-Based: Conventional middleware is implemented as a class.</li>
-  <li>Constructor Injection: It receives dependencies (if any) through its constructor.</li>
-  <li>Invoke Method: This is the heart of the middleware, containing the logic that handles each
+  <li><strong>Class-Based:</strong> Conventional middleware is implemented as a class.</li>
+  <li><strong>Constructor Injection:</strong> It receives dependencies (if any) through its constructor.</li>
+  <li><strong>Invoke Method:</strong> This is the heart of the middleware, containing the logic that handles each
 request.</li>
-  <li>RequestDelegate: The Invoke method takes a RequestDelegate parameter (_next in your
+  <li><strong>RequestDelegate:</strong> The Invoke method takes a <code>RequestDelegate</code> parameter (_next in your
 example). This delegate represents the next middleware in the pipeline.</li>
-  <li>Flexibility: You have full control over the request and response objects within the Invoke
+  <li><strong>Flexibility:</strong> You have full control over the request and response objects within the Invoke
 method.</li>
 </ul>
 
@@ -666,12 +666,12 @@ public static class HelloCustomModdleExtensions
     </div>
   <p>Let&#39;s analyze each part:</p>
 <ul>
-  <li>1. Constructor: The constructor receives the RequestDelegate, which is stored for later use to
+  <li>1. Constructor: The constructor receives the <code>RequestDelegate</code>, which is stored for later use to
 invoke the next middleware in the pipeline.</li>
   <li>2. Invoke Method:</li>
   <li>It checks if the query string contains both &quot;firstname&quot; and &quot;lastname&quot; parameters.</li>
   <li>If so, it combines the values into a fullName string and writes it to the response.</li>
-  <li>Crucially: It calls await _next(httpContext); to continue the middleware chain. This
+  <li><strong>Crucially:</strong> It calls await _next(httpContext); to continue the middleware chain. This
 line ensures that the request is passed on to subsequent middleware components,
 even if a full name is generated.</li>
   <li>By design, any code after this line, such as the comment &quot;//after logic&quot;, would not
@@ -709,66 +709,66 @@ the request along to the next middleware component in the pipeline.</li>
 
 <h3 id="key-points">Key Points</h3>
 <ul>
-  <li>Simplicity: Conventional middleware is easy to write and understand.</li>
-  <li>Control: You have fine-grained control over how the request is processed and how the
+  <li><strong>Simplicity:</strong> Conventional middleware is easy to write and understand.</li>
+  <li><strong>Control:</strong> You have fine-grained control over how the request is processed and how the
 response is generated.</li>
-  <li>Extension Methods: Use extension methods to make middleware registration clean and
+  <li><strong>Extension Methods:</strong> Use extension methods to make middleware registration clean and
 readable.</li>
 </ul>
 
 <h2 id="the-ideal-order-of-middleware-pipeline">The Ideal Order of Middleware Pipeline</h2>
 <ul>
   <li>1. Exception/Error Handling:</li>
-  <li>Purpose: Catches and handles exceptions that occur anywhere in the pipeline.</li>
-  <li>Examples: UseExceptionHandler, UseDeveloperExceptionPage (for development
+  <li><strong>Purpose:</strong> Catches and handles exceptions that occur anywhere in the pipeline.</li>
+  <li><strong>Examples:</strong> UseExceptionHandler, UseDeveloperExceptionPage (for development
 environments).</li>
   <li>2. HTTPS Redirection:</li>
-  <li>Purpose: Redirects HTTP requests to HTTPS for security.</li>
-  <li>Example: UseHttpsRedirection.</li>
+  <li><strong>Purpose:</strong> Redirects HTTP requests to HTTPS for security.</li>
+  <li><strong>Example:</strong> UseHttpsRedirection.</li>
   <li>3. Static Files:</li>
-  <li>Purpose: Serves static files like images, CSS, and JavaScript directly to the client.</li>
-  <li>Example: UseStaticFiles.</li>
+  <li><strong>Purpose:</strong> Serves static files like images, CSS, and JavaScript directly to the client.</li>
+  <li><strong>Example:</strong> UseStaticFiles.</li>
   <li>4. Routing:</li>
-  <li>Purpose: Matches incoming requests to specific endpoints based on their URLs.</li>
-  <li>Examples: <code>UseRouting</code>, <code>UseEndpoints</code>.</li>
+  <li><strong>Purpose:</strong> Matches incoming requests to specific endpoints based on their URLs.</li>
+  <li><strong>Examples:</strong> <code>UseRouting</code>, <code>UseEndpoints</code>.</li>
   <li>5. CORS (Cross-Origin Resource Sharing):</li>
-  <li>Purpose: Enables secure cross-origin requests from different domains.</li>
-  <li>Example: UseCors.</li>
+  <li><strong>Purpose:</strong> Enables secure cross-origin requests from different domains.</li>
+  <li><strong>Example:</strong> UseCors.</li>
   <li>6. Authentication:</li>
-  <li>Purpose: Verifies user identities and establishes a user principal.</li>
-  <li>Example: UseAuthentication.</li>
+  <li><strong>Purpose:</strong> Verifies user identities and establishes a user principal.</li>
+  <li><strong>Example:</strong> UseAuthentication.</li>
   <li>7. Authorization:</li>
-  <li>Purpose: Determines whether a user is allowed to access a particular resource or
+  <li><strong>Purpose:</strong> Determines whether a user is allowed to access a particular resource or
 perform a certain action.</li>
-  <li>Example: UseAuthorization.</li>
+  <li><strong>Example:</strong> UseAuthorization.</li>
   <li>8. Custom Middleware:</li>
-  <li>Purpose: Your application-specific middleware components to handle tasks like
+  <li><strong>Purpose:</strong> Your application-specific middleware components to handle tasks like
 logging, feature flags, etc.</li>
 </ul>
 
 <h2 id="reasoning-behind-the-order">Reasoning Behind the Order</h2>
 <ul>
-  <li>Early Exception Handling: Catching exceptions early prevents them from propagating and
+  <li><strong>Early Exception Handling:</strong> Catching exceptions early prevents them from propagating and
 causing further issues down the pipeline.</li>
-  <li>Security First: HTTPS redirection, authentication, and authorization are essential for securing
+  <li><strong>Security First:</strong> HTTPS redirection, authentication, and authorization are essential for securing
 your application.</li>
-  <li>Performance Optimization: Static files, response caching, and compression are placed early
+  <li><strong>Performance Optimization:</strong> Static files, response caching, and compression are placed early
 to optimize the response generation process.</li>
-  <li>Routing as a Foundation: Routing determines how requests are handled by your
+  <li><strong>Routing as a Foundation:</strong> Routing determines how requests are handled by your
 application&#39;s core logic.</li>
-  <li>CORS for Flexibility: CORS allows your application to be consumed by a wider range of
+  <li><strong>CORS for Flexibility:</strong> CORS allows your application to be consumed by a wider range of
 clients.</li>
-  <li>Custom Middleware: Your custom middleware can be placed strategically within the
+  <li><strong>Custom Middleware:</strong> Your custom middleware can be placed strategically within the
 pipeline to apply logic at the appropriate stage.</li>
 </ul>
 
 <h2 id="flexibility-and-exceptions">Flexibility and Exceptions</h2>
 <p>While this is the general recommended order, there might be exceptions based on your application&#39;s specific needs. For instance:</p>
 <ul>
-  <li>Health Checks: You might want to place health check middleware very early in the pipeline
+  <li><strong>Health Checks:</strong> You might want to place health check middleware very early in the pipeline
 to quickly determine the application&#39;s status without executing other middleware
 components.</li>
-  <li>Specialized Middleware: Some middleware components may have specific ordering
+  <li><strong>Specialized Middleware:</strong> Some middleware components may have specific ordering
 requirements documented by their providers.</li>
 </ul>
 
@@ -820,22 +820,22 @@ app =&gt; /* Middleware configuration for the branch */
 );</code></pre>
     </div>
   <ul>
-  <li>context: The HttpContext object representing the current request.</li>
-  <li>Predicate (Condition): A function that takes the HttpContext and returns true if the
+  <li>context: The <code>HttpContext</code> object representing the current request.</li>
+  <li>Predicate (Condition): A function that takes the <code>HttpContext</code> and returns true if the
 middleware branch should be executed, false otherwise.</li>
-  <li>Middleware Configuration: An action that configures the middleware components that
-should be executed if the condition is true. This is where you use app.Use(), app.Run(), or
+  <li><strong>Middleware Configuration:</strong> An action that configures the middleware components that
+should be executed if the condition is true. This is where you use <code>app.Use()</code>, <code>app.Run()</code>, or
 other middleware registration methods.</li>
 </ul>
 
 <h2 id="how-usewhen-works">How UseWhen() Works</h2>
 <ol>
-  <li>Predicate Evaluation: When a request comes in, the UseWhen() method first evaluates the
-predicate function against the HttpContext.</li>
+  <li><strong>Predicate Evaluation:</strong> When a request comes in, the UseWhen() method first evaluates the
+predicate function against the <code>HttpContext</code>.</li>
   <li>Branching (if true): If the predicate returns true, the middleware branch specified in the
 configuration action is executed. The request flows through this branch, potentially
 undergoing modifications or generating a response.</li>
-  <li>Rejoining the Main Pipeline: After the branch is executed (or skipped if the predicate was
+  <li><strong>Rejoining the Main Pipeline:</strong> After the branch is executed (or skipped if the predicate was
 false), the request flow rejoins the main pipeline, continuing with the next middleware
 components registered after the UseWhen() call.</li>
 </ol>
@@ -865,12 +865,12 @@ app.Run(async context =&gt;
 });</code></pre>
     </div>
   <ul>
-  <li>Condition: The predicate context.Request.Query.ContainsKey(&quot;username&quot;) checks if the
+  <li><strong>Condition:</strong> The predicate <code>context.Request.Query.ContainsKey(&quot;username&quot;)</code> checks if the
 query string contains a parameter named &quot;username&quot;.</li>
-  <li>Branch Middleware: If the &quot;username&quot; parameter is present, the branch middleware is
+  <li><strong>Branch Middleware:</strong> If the &quot;username&quot; parameter is present, the branch middleware is
 executed. It writes &quot;Hello from Middleware branch&quot; to the response and then calls next to
 allow the rest of the pipeline to continue.</li>
-  <li>Main Pipeline: The final app.Run middleware is part of the main pipeline. It writes &quot;Hello
+  <li><strong>Main Pipeline:</strong> The final <code>app.Run</code> middleware is part of the main pipeline. It writes &quot;Hello
 from middleware at main chain&quot; to the response.</li>
 </ul>
 
@@ -886,13 +886,13 @@ Hello from middleware at main chain</li>
 
 <h2 id="when-to-use-usewhen">When to Use UseWhen()</h2>
 <ul>
-  <li>Conditional Features: Enable or disable certain features based on the request (e.g., logging
+  <li><strong>Conditional Features:</strong> Enable or disable certain features based on the request (e.g., logging
 only for certain users, applying caching rules based on query parameters).</li>
-  <li>Dynamic Pipelines: Create pipelines that adapt to different requests (e.g., different
+  <li><strong>Dynamic Pipelines:</strong> Create pipelines that adapt to different requests (e.g., different
 authentication middleware for specific routes).</li>
-  <li>A/B Testing: Route a subset of users through alternative middleware branches for
+  <li><strong>A/B Testing:</strong> Route a subset of users through alternative middleware branches for
 experimentation.</li>
-  <li>Debugging and Diagnostics: Apply diagnostic middleware only in development
+  <li><strong>Debugging and Diagnostics:</strong> Apply diagnostic middleware only in development
 environments.</li>
 </ul>
 
@@ -905,21 +905,21 @@ component can inspect, modify, or terminate the flow.</li>
   <li>2. Order Matters: Middleware is executed in the order it&#39;s registered. Think carefully about the
 sequence.</li>
   <li>3. Types of Middleware:</li>
-  <li>Built-in: ASP.NET Core offers middleware for authentication, routing, static files, etc.</li>
-  <li>Custom: You can create your own to add specific logic to your app.</li>
+  <li><strong>Built-in:</strong> ASP.NET Core offers middleware for authentication, routing, static files, etc.</li>
+  <li><strong>Custom:</strong> You can create your own to add specific logic to your app.</li>
 </ul>
 
 <h2 id="appuse-vs-apprun-1">app.Use vs. app.Run</h2>
 <ol>
-  <li>app.Use: For non-terminal middleware. It calls next to pass control to the next component.</li>
-  <li>app.Run: For terminal middleware. It ends the pipeline and generates a response.</li>
+  <li><code>app.Use</code>: For non-terminal middleware. It calls next to pass control to the next component.</li>
+  <li><code>app.Run</code>: For terminal middleware. It ends the pipeline and generates a response.</li>
 </ol>
 
 <h2 id="custom-middleware">Custom Middleware</h2>
 <ul>
   <li>1. Two Ways:</li>
-  <li>Conventional: Class-based, using the Invoke method and constructor injection.</li>
-  <li>Factory-Based: Uses a delegate to create the middleware instance.</li>
+  <li><strong>Conventional:</strong> Class-based, using the Invoke method and constructor injection.</li>
+  <li><strong>Factory-Based:</strong> Uses a delegate to create the middleware instance.</li>
   <li>2. Benefits: Encapsulates logic, improves code organization, and allows you to tailor your
 application&#39;s behavior.</li>
 </ul>
@@ -938,9 +938,9 @@ application&#39;s behavior.</li>
 
 <h2 id="bonus-points">Bonus Points</h2>
 <ul>
-  <li>Short-Circuiting: Middleware can choose not to call next and return a response early.</li>
-  <li>UseWhen: Conditionally add middleware branches based on request criteria.</li>
-  <li>Middleware Ordering Flexibility: Understand the reasons behind the recommended order,
+  <li><strong>Short-Circuiting:</strong> Middleware can choose not to call next and return a response early.</li>
+  <li><strong>UseWhen:</strong> Conditionally add middleware branches based on request criteria.</li>
+  <li><strong>Middleware Ordering Flexibility:</strong> Understand the reasons behind the recommended order,
 but also know when to deviate from it based on your application&#39;s specific requirements.</li>
 </ul>
 

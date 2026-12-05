@@ -424,11 +424,11 @@
 â€¢  Purpose: The heart of your application, containing your business rules and domain
 models.
 â€¢  Contents:</li>
-  <li>Entities: Represent the core concepts of your domain (e.g., Person, Order,
+  <li><strong>Entities:</strong> Represent the core concepts of your domain (e.g., Person, Order,
 Product).</li>
-  <li>Value Objects: Immutable objects representing concepts like Money,
+  <li><strong>Value Objects:</strong> Immutable objects representing concepts like Money,
 Address, or EmailAddress.</li>
-  <li>Domain Services: Encapsulate complex business logic or operations that
+  <li><strong>Domain Services:</strong> Encapsulate complex business logic or operations that
 involve multiple entities.</li>
   <li>Interfaces (Contracts): Define the contracts for repositories and other
 dependencies.
@@ -448,34 +448,34 @@ repositories, email services).
 â€¢  Purpose: Implements the technical details of how your application interacts with
 external systems (databases, file systems, email services, etc.).
 â€¢  Contents:</li>
-  <li>Repositories: Implement the data access logic for your entities.</li>
-  <li>Services: Implement the interfaces defined in the application layer for
+  <li><strong>Repositories:</strong> Implement the data access logic for your entities.</li>
+  <li><strong>Services:</strong> Implement the interfaces defined in the application layer for
 interacting with external systems (e.g., EmailService, FileStorageService).
 â€¢  Dependencies: Depends on the Application Layer and any external libraries or
 frameworks needed for infrastructure tasks.</li>
   <li>4. Presentation Layer (UI)
 â€¢  Purpose: Handles user interaction and presentation logic.
 â€¢  Contents:</li>
-  <li>Controllers: Handle HTTP requests, interact with use cases, and return views
+  <li><strong>Controllers:</strong> Handle HTTP requests, interact with use cases, and return views
 or API responses.</li>
-  <li>Views: Render the user interface.</li>
-  <li>View Models: Shape data for presentation in views.
+  <li><strong>Views:</strong> Render the user interface.</li>
+  <li><strong>View Models:</strong> Shape data for presentation in views.
 â€¢  Dependencies: Depends on the Application Layer.</li>
   <li>5. Tests
 â€¢  Purpose: Ensures the correctness of your application&#39;s behavior.
 â€¢  Contents:</li>
-  <li>Unit Tests: Test individual units of code (e.g., domain models, services) in
+  <li><strong>Unit Tests:</strong> Test individual units of code (e.g., domain models, services) in
 isolation.</li>
-  <li>Integration Tests: Test the interaction between multiple components.</li>
-  <li>End-to-End Tests: Test the entire application flow from the user&#39;s
+  <li><strong>Integration Tests:</strong> Test the interaction between multiple components.</li>
+  <li><strong>End-to-End Tests:</strong> Test the entire application flow from the user&#39;s
 perspective.</li>
 </ul>
 
 <h2 id="dependency-direction">Dependency Direction</h2>
 <ul>
-  <li>Inner Layers to Outer Layers: Dependencies flow from the inner layers (Domain) to the
+  <li><strong>Inner Layers to Outer Layers:</strong> Dependencies flow from the inner layers (Domain) to the
 outer layers (Presentation).</li>
-  <li>Abstraction: Outer layers depend on abstractions (interfaces) defined in the inner layers.
+  <li><strong>Abstraction:</strong> Outer layers depend on abstractions (interfaces) defined in the inner layers.
 This allows you to easily swap implementations in the outer layers without affecting the core
 business logic.</li>
 </ul>
@@ -580,12 +580,12 @@ PersonsService, and returns appropriate responses.</li>
 
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>Separation of Concerns: Each layer has a distinct responsibility.</li>
-  <li>Dependency Direction: Dependencies flow inwards, towards the Domain layer.</li>
-  <li>Abstractions: Outer layers depend on abstractions (interfaces) defined in inner layers.</li>
-  <li>Testability: Each layer can be tested in isolation using mocks or stubs for its dependencies.</li>
-  <li>Maintainability: Changes to one layer have minimal impact on other layers.</li>
-  <li>Flexibility: You can easily swap out implementations in the outer layers (e.g., change the
+  <li><strong>Separation of Concerns:</strong> Each layer has a distinct responsibility.</li>
+  <li><strong>Dependency Direction:</strong> Dependencies flow inwards, towards the Domain layer.</li>
+  <li><strong>Abstractions:</strong> Outer layers depend on abstractions (interfaces) defined in inner layers.</li>
+  <li><strong>Testability:</strong> Each layer can be tested in isolation using mocks or stubs for its dependencies.</li>
+  <li><strong>Maintainability:</strong> Changes to one layer have minimal impact on other layers.</li>
+  <li><strong>Flexibility:</strong> You can easily swap out implementations in the outer layers (e.g., change the
 database provider) without affecting the core business logic.</li>
 </ul>
 
@@ -593,13 +593,13 @@ database provider) without affecting the core business logic.</li>
 
 <h2 id="clean-architecture-in-aspnet-core-1">Clean Architecture in ASP.NET Core</h2>
 <ul>
-  <li>Separation of Concerns: Decouples the different parts of your application into well-defined
+  <li><strong>Separation of Concerns:</strong> Decouples the different parts of your application into well-defined
 layers.</li>
   <li>Dependency Inversion Principle (DIP): Inner layers define abstractions (interfaces), outer
 layers depend on these abstractions, leading to loose coupling.</li>
-  <li>Testability: Each layer can be tested in isolation using mocks or stubs.</li>
-  <li>Maintainability: Easier to modify and extend the application as requirements evolve.</li>
-  <li>Flexibility: You can swap out implementations in outer layers without affecting the core
+  <li><strong>Testability:</strong> Each layer can be tested in isolation using mocks or stubs.</li>
+  <li><strong>Maintainability:</strong> Easier to modify and extend the application as requirements evolve.</li>
+  <li><strong>Flexibility:</strong> You can swap out implementations in outer layers without affecting the core
 business logic.</li>
 </ul>
 
@@ -609,12 +609,12 @@ business logic.</li>
 â€¢  Contains entities, value objects, and domain services.
 â€¢  Defines interfaces for repositories and other dependencies.
 â€¢  No external dependencies.</li>
-  <li>Application:
+  <li><strong>Application:</strong>
 â€¢  Contains use cases (application services) that orchestrate business logic.
 â€¢  Defines DTOs (Data Transfer Objects) for communication between layers.
 â€¢  Defines interfaces for infrastructure services (e.g., repositories).
 â€¢  Depends on the Domain layer.</li>
-  <li>Infrastructure:
+  <li><strong>Infrastructure:</strong>
 â€¢  Contains implementations of repositories, services for interacting with external
 systems (e.g., email, database).
 â€¢  Depends on the Application layer and external libraries/frameworks.</li>
@@ -622,39 +622,39 @@ systems (e.g., email, database).
 â€¢  Contains controllers, views, and view models.
 â€¢  Handles user interaction and presentation logic.
 â€¢  Depends on the Application layer.</li>
-  <li>Tests:
+  <li><strong>Tests:</strong>
 â€¢  Contains unit tests, integration tests, and end-to-end tests.
 â€¢  Ensures the correctness of each layer and the entire application.</li>
 </ol>
 
 <h2 id="benefits">Benefits</h2>
 <ul>
-  <li>Improved Maintainability: Changes are isolated to specific layers.</li>
-  <li>Testability: Each layer is easily testable in isolation.</li>
-  <li>Flexibility: Swapping implementations in outer layers doesn&#39;t affect the core.</li>
-  <li>Focus on Business Logic: The domain layer is at the center, emphasizing the core of your
+  <li><strong>Improved Maintainability:</strong> Changes are isolated to specific layers.</li>
+  <li><strong>Testability:</strong> Each layer is easily testable in isolation.</li>
+  <li><strong>Flexibility:</strong> Swapping implementations in outer layers doesn&#39;t affect the core.</li>
+  <li><strong>Focus on Business Logic:</strong> The domain layer is at the center, emphasizing the core of your
 application.</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
 <ul>
-  <li>Explain the Layers: Be able to clearly explain the purpose of each layer and how they
+  <li><strong>Explain the Layers:</strong> Be able to clearly explain the purpose of each layer and how they
 interact.</li>
-  <li>Dependency Direction: Emphasize that dependencies flow inwards towards the Domain
+  <li><strong>Dependency Direction:</strong> Emphasize that dependencies flow inwards towards the Domain
 layer.</li>
-  <li>Abstractions: Highlight the importance of using interfaces to achieve loose coupling.</li>
-  <li>Real-World Scenarios: Discuss how you&#39;ve used or would use Clean Architecture in a project.</li>
-  <li>Benefits: Articulate the advantages of Clean Architecture in terms of maintainability,
+  <li><strong>Abstractions:</strong> Highlight the importance of using interfaces to achieve loose coupling.</li>
+  <li><strong>Real-World Scenarios:</strong> Discuss how you&#39;ve used or would use Clean Architecture in a project.</li>
+  <li><strong>Benefits:</strong> Articulate the advantages of Clean Architecture in terms of maintainability,
 testability, and flexibility.</li>
 </ul>
 
 <h2 id="remember">Remember</h2>
 <ul>
-  <li>Trade-offs: Clean Architecture adds some complexity, so consider if it&#39;s appropriate for your
+  <li><strong>Trade-offs:</strong> Clean Architecture adds some complexity, so consider if it&#39;s appropriate for your
 project&#39;s size and requirements.</li>
-  <li>Focus on the Domain: The domain layer should be the most important and stable part of
+  <li><strong>Focus on the Domain:</strong> The domain layer should be the most important and stable part of
 your application.</li>
-  <li>Continuous Refactoring: As your application evolves, continuously refactor to maintain the
+  <li><strong>Continuous Refactoring:</strong> As your application evolves, continuously refactor to maintain the
 separation of concerns and keep your code clean.</li>
 </ul>
 

@@ -416,10 +416,10 @@
       <article class="docs-content">
         <p>Installing Visual Studio Community and Logging In</p>
 <ol>
-  <li>Download Visual Studio Community:
+  <li><strong>Download Visual Studio Community:</strong>
 â€¢  Go to Visual Studio Downloads.
 â€¢  Click on the &quot;Free Download&quot; button for Visual Studio Community.</li>
-  <li>Install Visual Studio Community:
+  <li><strong>Install Visual Studio Community:</strong>
 â€¢  Run the downloaded installer.
 â€¢  Choose the required workloads (for ASP.NET Core development, select &quot;.NET
 desktop development&quot; and &quot;ASP.NET and web development&quot;).
@@ -428,7 +428,7 @@ desktop development&quot; and &quot;ASP.NET and web development&quot;).
 â€¢  Go to Outlook Sign Up.
 â€¢  Click on &quot;Create free account.&quot;
 â€¢  Follow the prompts to set up a new email address.</li>
-  <li>Log In to Visual Studio:
+  <li><strong>Log In to Visual Studio:</strong>
 â€¢  Open Visual Studio Community.
 â€¢  If prompted, click &quot;Sign In.&quot;
 â€¢  Enter your new Outlook.com email and password.
@@ -437,17 +437,17 @@ desktop development&quot; and &quot;ASP.NET and web development&quot;).
 
 <h2 id="common-settings-in-visual-studio">Common Settings in Visual Studio</h2>
 <ol>
-  <li>Editor Font:
+  <li><strong>Editor Font:</strong>
 â€¢  Go to Tools &gt; Options.
 â€¢  Navigate to Environment &gt; Fonts and Colors.
 â€¢  Select Text Editor from the &quot;Show settings for&quot; dropdown.
 â€¢  Choose your desired font and size from the list.</li>
-  <li>Theme:
+  <li><strong>Theme:</strong>
 â€¢  Go to Tools &gt; Options.
 â€¢  Navigate to Environment &gt; General.
 â€¢  Select your preferred theme from the &quot;Color theme&quot; dropdown (e.g., Dark, Light,
 Blue).</li>
-  <li>Word Wrap:
+  <li><strong>Word Wrap:</strong>
 â€¢  Go to Tools &gt; Options.
 â€¢  Navigate to Text Editor &gt; All Languages.
 â€¢  Check the box for Word wrap.</li>
@@ -456,18 +456,18 @@ Blue).</li>
 
 <h2 id="creating-a-new-aspnet-core-empty-project">Creating a New ASP.NET Core Empty Project</h2>
 <ol>
-  <li>Open Visual Studio Community:
+  <li><strong>Open Visual Studio Community:</strong>
 â€¢  Launch Visual Studio.</li>
-  <li>Create a New Project:
+  <li><strong>Create a New Project:</strong>
 â€¢  Click on Create a new project.</li>
-  <li>Select Project Template:
+  <li><strong>Select Project Template:</strong>
 â€¢  In the search box, type &quot;ASP.NET Core Empty&quot;.
 â€¢  Select ASP.NET Core Empty and click Next.</li>
-  <li>Configure Your New Project:
+  <li><strong>Configure Your New Project:</strong>
 â€¢  Enter the project name (e.g., &quot;MyFirstApp&quot;).
 â€¢  Choose a location to save your project.
 â€¢  Click Next.</li>
-  <li>Additional Information:
+  <li><strong>Additional Information:</strong>
 â€¢  Ensure .NET 7.0 (or the latest version) is selected.</li>
 </ol>
 <p>â€¢ Uncheck Configure for HTTPS. â€¢ Uncheck Enable Docker. â€¢ Click Create.</p>
@@ -488,12 +488,12 @@ app.MapGet(&quot;/&quot;, () =&gt; &quot;Hello World!&quot;);
 app.Run();</code></pre>
     </div>
   <ul>
-  <li>1. var builder = WebApplication.CreateBuilder(args);
-â€¢  Purpose: Initializes a new instance of the WebApplicationBuilder class.
+  <li>1. var builder = <code>WebApplication</code>.CreateBuilder(args);
+â€¢  Purpose: Initializes a new instance of the <code>WebApplicationBuilder</code> class.
 â€¢  Details:</li>
-  <li>WebApplication.CreateBuilder(args):</li>
+  <li><code>WebApplication</code>.CreateBuilder(args):</li>
   <li>CreateBuilder is a static method that initializes a
-WebApplicationBuilder instance.</li>
+<code>WebApplicationBuilder</code> instance.</li>
   <li>args represents command-line arguments passed to the application.</li>
   <li>The builder sets up the default configuration, logging, and
 dependency injection (DI) services.</li>
@@ -504,16 +504,16 @@ dependency injection (DI) services.</li>
   <li>Configures default logging services.</li>
   <li>Dependency Injection:</li>
   <li>Registers services to be used by the application via DI.</li>
-  <li>2. var app = builder.Build();
-â€¢  Purpose: Builds the WebApplication instance.</li>
+  <li>2. var app = <code>builder.Build()</code>;
+â€¢  Purpose: Builds the <code>WebApplication</code> instance.</li>
 </ul>
 <p>â€¢ Details:</p>
 <ul>
-  <li>builder.Build():</li>
+  <li><code>builder.Build()</code>:</li>
   <li>Finalizes the app&#39;s configuration and prepares it for running.</li>
   <li>Compiles all middleware components added during the build
 process.</li>
-  <li>Creates the WebApplication object that will handle HTTP requests.</li>
+  <li>Creates the <code>WebApplication</code> object that will handle HTTP requests.</li>
   <li>3. app.<code>MapGet</code>(&quot;/&quot;, () =&gt; &quot;Hello World!&quot;);
 â€¢  Purpose: Sets up a route that maps HTTP GET requests to a specific path (in this
 case, the root URL).
@@ -525,10 +525,10 @@ case, the root URL).
 response to be returned when the route is accessed.</li>
   <li>The lambda returns a plain string &quot;Hello World!&quot; which is sent as the
 HTTP response body.</li>
-  <li>4. app.Run();
+  <li>4. <code>app.Run()</code>;
 â€¢  Purpose: Runs the application.
 â€¢  Details:</li>
-  <li>app.Run():</li>
+  <li><code>app.Run()</code>:</li>
   <li>Starts the Kestrel web server (or the configured server) and begins
 listening for incoming HTTP requests.</li>
   <li>This is a blocking call that keeps the application running until it is
@@ -540,11 +540,11 @@ the configured routes and middleware.</li>
 <h2 id="summary">Summary</h2>
 <ul>
   <li>The code creates and configures a minimal ASP.NET Core web application.</li>
-  <li>WebApplication.CreateBuilder(args) sets up the application with default settings.</li>
-  <li>builder.Build() finalizes the configuration and prepares the application.</li>
+  <li><code>WebApplication</code>.CreateBuilder(args) sets up the application with default settings.</li>
+  <li><code>builder.Build()</code> finalizes the configuration and prepares the application.</li>
   <li>app.<code>MapGet</code>(&quot;/&quot;, () =&gt; &quot;Hello World!&quot;) maps a GET request to the root URL and returns
 &quot;Hello World!&quot; as a response.</li>
-  <li>app.Run() starts the web server and runs the application, ready to handle incoming requests.</li>
+  <li><code>app.Run()</code> starts the web server and runs the application, ready to handle incoming requests.</li>
 </ul>
 
 <h2 id="kestrel-server-and-reverse-proxy-servers">Kestrel Server and Reverse Proxy Servers</h2>
@@ -559,9 +559,9 @@ the configured routes and middleware.</li>
 
 <h2 id="responsibilities">Responsibilities</h2>
 <ul>
-  <li>HTTP Requests Handling: Handles incoming HTTP requests and responses.</li>
-  <li>Hosting: Hosts the ASP.NET Core application.</li>
-  <li>Configuration: Supports various configurations such as HTTP/2, HTTPS, etc.</li>
+  <li><strong>HTTP Requests Handling:</strong> Handles incoming HTTP requests and responses.</li>
+  <li><strong>Hosting:</strong> Hosts the ASP.NET Core application.</li>
+  <li><strong>Configuration:</strong> Supports various configurations such as HTTP/2, HTTPS, etc.</li>
 </ul>
 
 <h2 id="use-case">Use Case</h2>
@@ -581,10 +581,10 @@ responses to the clients.</li>
 
 <h2 id="responsibilities-1">Responsibilities</h2>
 <ul>
-  <li>Load Balancing: Distributes incoming requests across multiple servers.</li>
-  <li>SSL Termination: Handles SSL/TLS encryption and decryption.</li>
-  <li>Caching: Caches responses to improve performance.</li>
-  <li>Security: Provides additional security features like request filtering, IP whitelisting, and rate
+  <li><strong>Load Balancing:</strong> Distributes incoming requests across multiple servers.</li>
+  <li><strong>SSL Termination:</strong> Handles SSL/TLS encryption and decryption.</li>
+  <li><strong>Caching:</strong> Caches responses to improve performance.</li>
+  <li><strong>Security:</strong> Provides additional security features like request filtering, IP whitelisting, and rate
 limiting.</li>
 </ul>
 
@@ -615,10 +615,10 @@ requirements.</li>
 <h3 id="1-application-start-log-listening-on-port">1. Application Start Log: Listening on Port</h3>
 <p>Info: Microsoft.Hosting.Lifetime[14] Now listening on: http://localhost:5117</p>
 <ul>
-  <li>Category: Microsoft.Hosting.Lifetime</li>
-  <li>Event ID: 14</li>
-  <li>Message: Now listening on: http://localhost:5117</li>
-  <li>Explanation:
+  <li><strong>Category:</strong> Microsoft.Hosting.Lifetime</li>
+  <li><strong>Event ID:</strong> 14</li>
+  <li><strong>Message:</strong> Now listening on: http://localhost:5117</li>
+  <li><strong>Explanation:</strong>
 â€¢  Indicates that the Kestrel server is now running and ready to accept HTTP requests
 on the specified URL and port (http://localhost:5117).
 â€¢  This log is crucial for knowing where your application is accessible.</li>
@@ -627,10 +627,10 @@ on the specified URL and port (http://localhost:5117).
 <h3 id="2-application-started-log">2. Application Started Log</h3>
 <p>Info: Microsoft.Hosting.Lifetime[0] Application started. Press Ctrl+C to shut down.</p>
 <ul>
-  <li>Category: Microsoft.Hosting.Lifetime</li>
-  <li>Event ID: 0</li>
-  <li>Message: Application started. Press Ctrl+C to shut down.</li>
-  <li>Explanation:
+  <li><strong>Category:</strong> Microsoft.Hosting.Lifetime</li>
+  <li><strong>Event ID:</strong> 0</li>
+  <li><strong>Message:</strong> Application started. Press Ctrl+C to shut down.</li>
+  <li><strong>Explanation:</strong>
 â€¢  Confirms that the ASP.NET Core application has successfully started.
 â€¢  Provides instructions for gracefully shutting down the application by pressing Ctrl+C
 in the terminal or command prompt where the application is running.</li>
@@ -639,10 +639,10 @@ in the terminal or command prompt where the application is running.</li>
 <h3 id="3-hosting-environment-log">3. Hosting Environment Log</h3>
 <p>Info: Microsoft.Hosting.Lifetime[0] Hosting environment: Development</p>
 <ul>
-  <li>Category: Microsoft.Hosting.Lifetime</li>
-  <li>Event ID: 0</li>
-  <li>Message: Hosting environment: Development</li>
-  <li>Explanation:
+  <li><strong>Category:</strong> Microsoft.Hosting.Lifetime</li>
+  <li><strong>Event ID:</strong> 0</li>
+  <li><strong>Message:</strong> Hosting environment: Development</li>
+  <li><strong>Explanation:</strong>
 â€¢  Specifies the current hosting environment of the application (in this case,
 Development).
 â€¢  The hosting environment can be Development, Staging, or Production, which affects
@@ -653,10 +653,10 @@ configuration settings.</li>
 <h3 id="4-content-root-path-log">4. Content Root Path Log</h3>
 <p>Info: Microsoft.Hosting.Lifetime[0] Content root path: c:\code\temp\MyFirstApp\MyFirstApp</p>
 <ul>
-  <li>Category: Microsoft.Hosting.Lifetime</li>
-  <li>Event ID: 0</li>
-  <li>Message: Content root path: c:\code\temp\MyFirstApp\MyFirstApp</li>
-  <li>Explanation:
+  <li><strong>Category:</strong> Microsoft.Hosting.Lifetime</li>
+  <li><strong>Event ID:</strong> 0</li>
+  <li><strong>Message:</strong> Content root path: c:\code\temp\MyFirstApp\MyFirstApp</li>
+  <li><strong>Explanation:</strong>
 â€¢  Indicates the content root path of the application, which is the base path where the
 application’s content files are located.
 â€¢  This path is used to locate static files, views, and other content.
@@ -665,12 +665,12 @@ application’s content files are located.
 
 <h2 id="summary-1">Summary</h2>
 <ul>
-  <li>Now listening on: Informs you where the application is accessible.</li>
-  <li>Application started: Confirms the successful start of the application and how to shut it
+  <li><strong>Now listening on:</strong> Informs you where the application is accessible.</li>
+  <li><strong>Application started:</strong> Confirms the successful start of the application and how to shut it
 down.</li>
-  <li>Hosting environment: Indicates the environment (Development, Staging, Production) the
+  <li><strong>Hosting environment:</strong> Indicates the environment (Development, Staging, Production) the
 application is running in.</li>
-  <li>Content root path: Shows the base path for the application&#39;s content files.</li>
+  <li><strong>Content root path:</strong> Shows the base path for the application&#39;s content files.</li>
 </ul>
 <p>These logs provide critical information about the state and configuration of your ASP.NET Core application, aiding in monitoring and troubleshooting.</p>
 
@@ -744,8 +744,8 @@ settings.</li>
   <p>â€¢ http profile:</p>
 <ul>
   <li>commandName: Specifies how the application should be launched. Project
-means it will use dotnet run.</li>
-  <li>dotnetRunMessages: If true, enables detailed messages from dotnet run.</li>
+means it will use <code>dotnet run</code>.</li>
+  <li>dotnetRunMessages: If true, enables detailed messages from <code>dotnet run</code>.</li>
   <li>launchBrowser: If true, launches the default web browser when the
 application starts.</li>
   <li>applicationUrl: The URL for the application when launched directly (e.g.,
@@ -812,8 +812,8 @@ ASPNETCORE_ENVIRONMENT set to Development.</li>
   <li>sslPort: HTTPS is disabled (sslPort is 0).</li>
   <li>3. profiles
 â€¢  http profile:</li>
-  <li>Launches using the dotnet run command.</li>
-  <li>Shows detailed dotnet run messages.</li>
+  <li>Launches using the <code>dotnet run</code> command.</li>
+  <li>Shows detailed <code>dotnet run</code> messages.</li>
   <li>Launches the default web browser automatically.</li>
   <li>Application URL is http://localhost:5117.</li>
   <li>Sets ASPNETCORE_ENVIRONMENT to Development.

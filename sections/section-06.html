@@ -421,30 +421,30 @@
 <h2 id="controllers-and-action-methods">Controllers and Action Methods</h2>
 <p>In the Model-View-Controller (MVC) architectural pattern, controllers serve as the orchestrators of your web application. They handle incoming HTTP requests, interact with the model (your data layer), and select the appropriate view to render the response back to the user.</p>
 <ul>
-  <li>Controllers: Classes that group related action methods and typically reside in the Controllers
+  <li><strong>Controllers:</strong> Classes that group related action methods and typically reside in the Controllers
 folder in your project.</li>
-  <li>Action Methods: Public methods within a controller that handle specific requests (e.g.,
+  <li><strong>Action Methods:</strong> Public methods within a controller that handle specific requests (e.g.,
 displaying a page, processing form data).</li>
 </ul>
 
 <h2 id="purpose">Purpose</h2>
 <ul>
-  <li>Organize Logic: Controllers provide a logical grouping for actions that work on the same type
+  <li><strong>Organize Logic:</strong> Controllers provide a logical grouping for actions that work on the same type
 of data or functionality.</li>
-  <li>Handle Requests: They are responsible for processing requests, retrieving necessary data,
+  <li><strong>Handle Requests:</strong> They are responsible for processing requests, retrieving necessary data,
 and preparing a response.</li>
-  <li>Select Views: Controllers often choose the appropriate view to render, passing data (the
+  <li><strong>Select Views:</strong> Controllers often choose the appropriate view to render, passing data (the
 model) to the view for presentation.</li>
 </ul>
 
 <h2 id="syntax-and-conventions">Syntax and Conventions</h2>
 <ul>
-  <li>Class Naming: Controller class names should end with &quot;Controller&quot; (e.g., HomeController,
+  <li><strong>Class Naming:</strong> Controller class names should end with &quot;Controller&quot; (e.g., HomeController,
 ProductsController).</li>
-  <li>Inheritance: Controllers inherit from the Controller base class (or ControllerBase for API
+  <li><strong>Inheritance:</strong> Controllers inherit from the Controller base class (or <code>ControllerBase</code> for API
 controllers).</li>
-  <li>Action Method Naming: Action methods can have any valid C# method name.</li>
-  <li>Return Types: Action methods can return various types, including:</li>
+  <li><strong>Action Method Naming:</strong> Action methods can have any valid C# method name.</li>
+  <li><strong>Return Types:</strong> Action methods can return various types, including:</li>
   <li><code>IActionResult</code>: A common interface that allows you to return different result types
 (views, content, redirects, etc.).</li>
   <li>string, int, etc.: For API controllers, you might return raw data.</li>
@@ -453,19 +453,19 @@ controllers).</li>
 <h2 id="attribute-routing">Attribute Routing</h2>
 <p>Attribute routing allows you to define routes directly on your controller classes and action methods using attributes:</p>
 <ul>
-  <li>[Route] Attribute: Specifies the base route template for the controller or action.</li>
-  <li>[HttpGet], [HttpPost], etc.: Indicate the HTTP method(s) the action should handle.</li>
+  <li><code>[Route]</code> Attribute: Specifies the base route template for the controller or action.</li>
+  <li><code>[HttpGet]</code>, <code>[HttpPost]</code>, etc.: Indicate the HTTP method(s) the action should handle.</li>
 </ul>
 
 <h2 id="controller-responsibilities">Controller Responsibilities</h2>
 <ul>
-  <li>Request Handling: Process incoming requests and extract relevant data (from route
+  <li><strong>Request Handling:</strong> Process incoming requests and extract relevant data (from route
 parameters, query strings, or the request body).</li>
-  <li>Model Interaction: Retrieve data from your model (database, services) or update the model
+  <li><strong>Model Interaction:</strong> Retrieve data from your model (database, services) or update the model
 based on the request.</li>
-  <li>View Selection: Determine which view should be rendered and provide the necessary model
+  <li><strong>View Selection:</strong> Determine which view should be rendered and provide the necessary model
 data to the view.</li>
-  <li>Error Handling: Handle errors gracefully and return appropriate responses.</li>
+  <li><strong>Error Handling:</strong> Handle errors gracefully and return appropriate responses.</li>
 </ul>
 <p>Code</p>
 
@@ -509,30 +509,30 @@ app.MapControllers(); // Connects controllers to the routing system
 app.Run();</code></pre>
     </div>
   <ul>
-  <li>HomeController: This is your controller class.</li>
+  <li><strong>HomeController:</strong> This is your controller class.</li>
   <li>Index, About, Contact: These are action methods within the controller, each with a
 corresponding route.</li>
-  <li>[Route] Attributes: Define the routes for each action method.</li>
-  <li>[Controller] Attribute: Marks the class as a controller, making it discoverable by the
+  <li><code>[Route]</code> Attributes: Define the routes for each action method.</li>
+  <li><code>[Controller]</code> Attribute: Marks the class as a controller, making it discoverable by the
 framework.</li>
-  <li>builder.Services.AddControllers();: Registers MVC services and makes controllers available
+  <li><code>builder.Services.AddControllers()</code>;: Registers MVC services and makes controllers available
 for dependency injection.</li>
-  <li>app.MapControllers();: Connects the routing system to your controllers, enabling them to
+  <li><code>app.MapControllers()</code>;: Connects the routing system to your controllers, enabling them to
 handle requests.</li>
 </ul>
 
 <h2 id="contentresult">ContentResult</h2>
-<p>In the realm of ASP.NET Core MVC, action methods often return different types of results: views (HTML), JSON data, or file streams. The ContentResult class caters to a specific need: returning raw content directly to the client, without the overhead of rendering a full view. This content could be plain text, XML, JSON, CSV, or any other format you specify.</p>
+<p>In the realm of ASP.NET Core MVC, action methods often return different types of results: views (HTML), JSON data, or file streams. The <code>ContentResult</code> class caters to a specific need: returning raw content directly to the client, without the overhead of rendering a full view. This content could be plain text, XML, JSON, CSV, or any other format you specify.</p>
 
 <h2 id="why-use-contentresult">Why Use ContentResult?</h2>
 <ul>
-  <li>Flexibility: You have complete control over the content you send and the Content-Type
+  <li><strong>Flexibility:</strong> You have complete control over the content you send and the Content-Type
 header, allowing you to tailor the response to specific client requirements.</li>
-  <li>Lightweight: ContentResult is efficient because it doesn&#39;t involve complex view rendering.</li>
-  <li>Directness: Ideal for scenarios where you want to return simple text messages, API
+  <li><strong>Lightweight:</strong> <code>ContentResult</code> is efficient because it doesn&#39;t involve complex view rendering.</li>
+  <li><strong>Directness:</strong> Ideal for scenarios where you want to return simple text messages, API
 responses, or custom content formats.</li>
 </ul>
-<p>The ContentResult class provides the following key properties to shape your response:</p>
+<p>The <code>ContentResult</code> class provides the following key properties to shape your response:</p>
 <ul>
   <li>1. Content: This is where you set the actual content that you want to send back to the client. It
 could be a simple string, a serialized object, or any data you want to transmit.</li>
@@ -549,10 +549,10 @@ sending. Here are some common examples:</li>
 </ul>
 
 <h2 id="creating-a-contentresult">Creating a ContentResult</h2>
-<p>You have a couple of options for creating a ContentResult in your action methods:</p>
+<p>You have a couple of options for creating a <code>ContentResult</code> in your action methods:</p>
 <ol>
-  <li>Instantiating ContentResult:
-return new ContentResult()</li>
+  <li><strong>Instantiating ContentResult:</strong>
+return new <code>ContentResult</code>()</li>
 </ol>
 
     <div class="code-block">
@@ -582,7 +582,7 @@ return new ContentResult()</li>
       </div>
       <pre><code class="language-csharp">return Content(&quot;Hello from Index&quot;, &quot;text/plain&quot;);</code></pre>
     </div>
-  <p>The Content() method is a shortcut provided by the Controller base class to conveniently create a ContentResult. Code</p>
+  <p>The Content() method is a shortcut provided by the Controller base class to conveniently create a <code>ContentResult</code>. Code</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -602,36 +602,36 @@ public ContentResult Index()
     </div>
   <p>In this modified Index action:</p>
 <ol>
-  <li>HTML Content: The content being returned is an HTML string containing heading tags.</li>
-  <li>Content Type: The ContentType is set to &quot;text/html&quot;, instructing the browser to render the
+  <li><strong>HTML Content:</strong> The content being returned is an HTML string containing heading tags.</li>
+  <li><strong>Content Type:</strong> The ContentType is set to &quot;text/html&quot;, instructing the browser to render the
 response as HTML.</li>
-  <li>Client Experience: When a user navigates to the /home or / route, they will see a webpage
+  <li><strong>Client Experience:</strong> When a user navigates to the /home or / route, they will see a webpage
 with a formatted heading &quot;Welcome&quot; and a subheading &quot;Hello from Index.&quot;
-While returning raw strings directly from action methods is often convenient, using ContentResult
+While returning raw strings directly from action methods is often convenient, using <code>ContentResult</code>
 gives you explicit control over the ContentType header, which is vital for ensuring the client correctly
 interprets the response data.</li>
 </ol>
 
 <h2 id="jsonresult">JsonResult</h2>
-<p>The JsonResult class in ASP.NET Core MVC is your go-to tool when you need to return structured data in JSON (JavaScript Object Notation) format from your controller actions. JSON has become the de facto standard for data exchange in web APIs and modern web applications due to its simplicity, readability, and wide support across platforms and languages.</p>
+<p>The <code>JsonResult</code> class in ASP.NET Core MVC is your go-to tool when you need to return structured data in JSON (JavaScript Object Notation) format from your controller actions. JSON has become the de facto standard for data exchange in web APIs and modern web applications due to its simplicity, readability, and wide support across platforms and languages.</p>
 
 <h2 id="why-use-jsonresult">Why Use JsonResult?</h2>
 <ul>
-  <li>Standardized Format: JSON is a well-established format for representing structured data,
+  <li><strong>Standardized Format:</strong> JSON is a well-established format for representing structured data,
 making it ideal for communication between web applications and APIs.</li>
-  <li>Serialization: ASP.NET Core seamlessly serializes your objects into JSON, saving you from
+  <li><strong>Serialization:</strong> ASP.NET Core seamlessly serializes your objects into JSON, saving you from
 manual formatting.</li>
-  <li>Content Type: JsonResult automatically sets the Content-Type header to application/json,
+  <li><strong>Content Type:</strong> <code>JsonResult</code> automatically sets the Content-Type header to application/json,
 ensuring that the client (e.g., a browser or another application) correctly interprets the
 response.</li>
-  <li>API-Friendly: Perfect for building RESTful APIs or returning data for client-side JavaScript to
+  <li><strong>API-Friendly:</strong> Perfect for building RESTful APIs or returning data for client-side JavaScript to
 consume.</li>
 </ul>
 
 <h2 id="creating-a-jsonresult">Creating a JsonResult</h2>
-<p>Similar to ContentResult, you have a couple of convenient ways to create a JsonResult in your action methods:</p>
+<p>Similar to <code>ContentResult</code>, you have a couple of convenient ways to create a <code>JsonResult</code> in your action methods:</p>
 <ol>
-  <li>Instantiating JsonResult:</li>
+  <li>Instantiating <code>JsonResult</code>:</li>
 </ol>
 
     <div class="code-block">
@@ -644,7 +644,7 @@ consume.</li>
       </div>
       <pre><code class="language-csharp">return new JsonResult(person);</code></pre>
     </div>
-  <p>Here, you pass the object (e.g., person) that you want to serialize into JSON directly to the JsonResult constructor.</p>
+  <p>Here, you pass the object (e.g., person) that you want to serialize into JSON directly to the <code>JsonResult</code> constructor.</p>
 <ol>
   <li>Using the Json() Helper Method:</li>
 </ol>
@@ -659,7 +659,7 @@ consume.</li>
       </div>
       <pre><code class="language-csharp">return Json(person);</code></pre>
     </div>
-  <p>The Json() method is a shorthand provided by the Controller base class, making it even easier to create a JsonResult. Code</p>
+  <p>The Json() method is a shorthand provided by the Controller base class, making it even easier to create a <code>JsonResult</code>. Code</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -695,9 +695,9 @@ public JsonResult Person()
     </div>
   <p>In this modified Person action:</p>
 <ol>
-  <li>Person Object: A Person object is created with some sample data (including a unique ID).</li>
-  <li>JSON Serialization: The Json(person) call serializes the person object into a JSON string.</li>
-  <li>Response: The resulting JSON string is returned as a JsonResult, with the Content-Type
+  <li><strong>Person Object:</strong> A Person object is created with some sample data (including a unique ID).</li>
+  <li><strong>JSON Serialization:</strong> The Json(person) call serializes the person object into a JSON string.</li>
+  <li><strong>Response:</strong> The resulting JSON string is returned as a <code>JsonResult</code>, with the Content-Type
 header automatically set to application/json.</li>
 </ol>
 
@@ -726,7 +726,7 @@ header automatically set to application/json.</li>
 <h2 id="types-of-file-results">Types of File Results</h2>
 <ul>
   <li>1. VirtualFileResult:</li>
-  <li>Purpose: Serves a file from the application&#39;s web root directory (wwwroot by
+  <li><strong>Purpose:</strong> Serves a file from the application&#39;s web root directory (wwwroot by
 default) or a virtual path.</li>
   <li>Parameters:</li>
   <li>virtualPath: The path to the file within the web root or the virtual path.</li>
@@ -734,10 +734,10 @@ default) or a virtual path.</li>
   <li>Usage:</li>
   <li>return new VirtualFileResult(&quot;/sample.pdf&quot;, &quot;application/pdf&quot;);</li>
   <li>return File(&quot;/sample.pdf&quot;, &quot;application/pdf&quot;); (Shorthand version)</li>
-  <li>Benefits: Provides security by restricting file access to the web root or configured
+  <li><strong>Benefits:</strong> Provides security by restricting file access to the web root or configured
 virtual paths.</li>
   <li>2. PhysicalFileResult:</li>
-  <li>Purpose: Serves a file from an absolute file path on the server&#39;s file system.</li>
+  <li><strong>Purpose:</strong> Serves a file from an absolute file path on the server&#39;s file system.</li>
   <li>Parameters:</li>
   <li>physicalPath: The absolute path to the file.</li>
   <li>contentType: The MIME type of the file.</li>
@@ -746,18 +746,18 @@ virtual paths.</li>
 &quot;application/pdf&quot;);</li>
   <li>return PhysicalFile(@&quot;c:\aspnetcore\sample.pdf&quot;, &quot;application/pdf&quot;);
 (Shorthand version)</li>
-  <li>Benefits: Allows serving files from locations outside the web root, but requires
+  <li><strong>Benefits:</strong> Allows serving files from locations outside the web root, but requires
 careful handling due to potential security risks.</li>
   <li>3. FileContentResult:</li>
-  <li>Purpose: Serves a file from an in-memory byte array.</li>
+  <li><strong>Purpose:</strong> Serves a file from an in-memory byte array.</li>
   <li>Parameters:</li>
   <li>fileContents: The file contents as a byte array.</li>
   <li>contentType: The MIME type of the file.</li>
   <li>Usage:</li>
-  <li>byte[] bytes = System.IO.File.ReadAllBytes(@&quot;c:\aspnetcore\sample.pdf&quot;);</li>
+  <li>byte[] bytes = System.IO.<code>File.ReadAllBytes(@&quot;c:\aspnetcore\sample.pdf&quot;)</code>;</li>
   <li>return new FileContentResult(bytes, &quot;application/pdf&quot;);</li>
   <li>return File(bytes, &quot;application/pdf&quot;); (Shorthand version)</li>
-  <li>Benefits: Useful for dynamically generated files or when you don&#39;t want to expose
+  <li><strong>Benefits:</strong> Useful for dynamically generated files or when you don&#39;t want to expose
 the file&#39;s actual path.</li>
 </ul>
 <p>Code</p>
@@ -791,55 +791,55 @@ public FileContentResult FileDownload3()
   
 <h2 id="key-considerations">Key Considerations</h2>
 <ul>
-  <li>Security: Be extremely cautious when using PhysicalFileResult to prevent unauthorized
+  <li><strong>Security:</strong> Be extremely cautious when using PhysicalFileResult to prevent unauthorized
 access to your server&#39;s file system. Validate paths rigorously and avoid exposing sensitive
 information.</li>
-  <li>Performance: Consider caching file results to improve performance, especially for larger files
+  <li><strong>Performance:</strong> Consider caching file results to improve performance, especially for larger files
 or frequently requested content.</li>
-  <li>Content Disposition: Use the FileDownloadName property of the file result to suggest a
+  <li><strong>Content Disposition:</strong> Use the FileDownloadName property of the file result to suggest a
 filename for the browser when the user downloads the file.</li>
 </ul>
 
 <h2 id="choosing-the-right-file-result">Choosing the Right File Result</h2>
 <ul>
-  <li>VirtualFileResult: When the file resides within your web root and you don&#39;t need to expose
+  <li><strong>VirtualFileResult:</strong> When the file resides within your web root and you don&#39;t need to expose
 its absolute path.</li>
-  <li>PhysicalFileResult: When you need to serve a file from an arbitrary location on the server&#39;s
+  <li><strong>PhysicalFileResult:</strong> When you need to serve a file from an arbitrary location on the server&#39;s
 file system (use with caution).</li>
-  <li>FileContentResult: When you have the file content in memory (e.g., dynamically generated)
+  <li><strong>FileContentResult:</strong> When you have the file content in memory (e.g., dynamically generated)
 or when you don&#39;t want to reveal the file&#39;s actual path.</li>
 </ul>
 
 <h2 id="iactionresult">IActionResult</h2>
-<p>The <code>IActionResult</code> interface is a core concept in ASP.NET Core MVC. It serves as the return type for action methods in your controllers, providing flexibility and enabling you to return different types of responses depending on the context of the request. Essentially, it&#39;s a contract that defines a single method: Task ExecuteResultAsync(ActionContext context); This method is responsible for executing the specific logic associated with the action result, generating the appropriate HTTP response that&#39;s sent back to the client.</p>
+<p>The <code>IActionResult</code> interface is a core concept in ASP.NET Core MVC. It serves as the return type for action methods in your controllers, providing flexibility and enabling you to return different types of responses depending on the context of the request. Essentially, it&#39;s a contract that defines a single method: Task ExecuteResultAsync(<code>ActionContext</code> context); This method is responsible for executing the specific logic associated with the action result, generating the appropriate HTTP response that&#39;s sent back to the client.</p>
 
 <h2 id="action-result-types">Action Result Types</h2>
 <p>Here&#39;s a breakdown of some of the most important action result types derived from <code>IActionResult</code>:</p>
 <ul>
-  <li>ContentResult: Returns a string as raw content (text, HTML, XML, etc.).</li>
-  <li>Example: return Content(&quot;Hello from Index&quot;, &quot;text/plain&quot;);</li>
-  <li>EmptyResult: Represents an empty response (204 No Content).</li>
-  <li>Example: return new EmptyResult();</li>
-  <li>FileResult: Used to send files to the client (PDF, images, etc.). This is a base class for several
+  <li><strong>ContentResult:</strong> Returns a string as raw content (text, HTML, XML, etc.).</li>
+  <li><strong>Example:</strong> return Content(&quot;Hello from Index&quot;, &quot;text/plain&quot;);</li>
+  <li><strong>EmptyResult:</strong> Represents an empty response (204 No Content).</li>
+  <li><strong>Example:</strong> return new EmptyResult();</li>
+  <li><strong>FileResult:</strong> Used to send files to the client (PDF, images, etc.). This is a base class for several
 more specific file result types.</li>
-  <li>VirtualFileResult: Serves a file from the web root or a virtual path.</li>
-  <li>PhysicalFileResult: Serves a file from a physical path on the server.</li>
-  <li>FileContentResult: Serves a file from an in-memory byte array.</li>
-  <li>JsonResult: Serializes an object into JSON format and sends it as the response.</li>
-  <li>Example: return Json(new { message = &quot;Success&quot; });</li>
-  <li>RedirectResult: Redirects the user to a different URL.</li>
-  <li>Example: return Redirect(&quot;/home&quot;);</li>
-  <li>RedirectToActionResult: Redirects to a specific action method in a controller.</li>
-  <li>Example: return RedirectToAction(&quot;Index&quot;, &quot;Home&quot;);</li>
-  <li>ViewResult: Renders a view, typically an HTML page, with optional model data.</li>
-  <li>Example: return View(&quot;Index&quot;, model);</li>
-  <li>PartialViewResult: Renders a partial view (a reusable portion of a view).</li>
-  <li>Example: return PartialView(&quot;_ProductCard&quot;, product);</li>
-  <li>StatusCodeResult: Returns a specific HTTP status code with an optional message.</li>
-  <li>Example: return StatusCode(404, &quot;Resource not found&quot;);</li>
-  <li>BadRequestResult: Shorthand for returning a 400 Bad Request response.</li>
-  <li>NotFoundResult: Shorthand for returning a 404 Not Found response.</li>
-  <li>OkResult: Shorthand for returning a 200 OK response.</li>
+  <li><strong>VirtualFileResult:</strong> Serves a file from the web root or a virtual path.</li>
+  <li><strong>PhysicalFileResult:</strong> Serves a file from a physical path on the server.</li>
+  <li><strong>FileContentResult:</strong> Serves a file from an in-memory byte array.</li>
+  <li><strong>JsonResult:</strong> Serializes an object into JSON format and sends it as the response.</li>
+  <li><strong>Example:</strong> return Json(new { message = &quot;Success&quot; });</li>
+  <li><strong>RedirectResult:</strong> Redirects the user to a different URL.</li>
+  <li><strong>Example:</strong> return Redirect(&quot;/home&quot;);</li>
+  <li><strong>RedirectToActionResult:</strong> Redirects to a specific action method in a controller.</li>
+  <li><strong>Example:</strong> return RedirectToAction(&quot;Index&quot;, &quot;Home&quot;);</li>
+  <li><strong>ViewResult:</strong> Renders a view, typically an HTML page, with optional model data.</li>
+  <li><strong>Example:</strong> return View(&quot;Index&quot;, model);</li>
+  <li><strong>PartialViewResult:</strong> Renders a partial view (a reusable portion of a view).</li>
+  <li><strong>Example:</strong> return PartialView(&quot;_ProductCard&quot;, product);</li>
+  <li><strong>StatusCodeResult:</strong> Returns a specific HTTP status code with an optional message.</li>
+  <li><strong>Example:</strong> return StatusCode(404, &quot;Resource not found&quot;);</li>
+  <li><strong>BadRequestResult:</strong> Shorthand for returning a 400 Bad Request response.</li>
+  <li><strong>NotFoundResult:</strong> Shorthand for returning a 404 Not Found response.</li>
+  <li><strong>OkResult:</strong> Shorthand for returning a 200 OK response.</li>
 </ul>
 <p>Code</p>
 
@@ -873,7 +873,7 @@ public IActionResult Index()
   <li>It checks if the parameter value is not null or empty.</li>
   <li>It checks if the parameter value is within a valid range (1-1000).</li>
   <li>It checks if the isloggedin query parameter is true.</li>
-  <li>2. Error Responses: If any validation fails, a ContentResult is returned with an appropriate
+  <li>2. Error Responses: If any validation fails, a <code>ContentResult</code> is returned with an appropriate
 error message and a 400 Bad Request or 401 Unauthorized status code.</li>
   <li>3. Successful Response: If all validation passes, a FileResult is returned, serving the sample.pdf
 file from the web root.</li>
@@ -881,7 +881,7 @@ file from the web root.</li>
 
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>Flexibility: <code>IActionResult</code> allows you to return different types of responses based on the logic
+  <li><strong>Flexibility:</strong> <code>IActionResult</code> allows you to return different types of responses based on the logic
 in your action.</li>
 </ul>
 
@@ -890,13 +890,13 @@ in your action.</li>
 
 <h2 id="common-status-code-results">Common Status Code Results</h2>
 <ul>
-  <li>OkResult: Indicates a successful request (HTTP 200).</li>
-  <li>BadRequestResult: Indicates a client error (HTTP 400). Often used for invalid input.</li>
-  <li>NotFoundResult: Indicates that the requested resource was not found (HTTP 404).</li>
-  <li>UnauthorizedResult: Indicates that the request requires authentication (HTTP 401).</li>
-  <li>ForbiddenResult: Indicates that the user is not authorized to access the resource (HTTP
+  <li><strong>OkResult:</strong> Indicates a successful request (HTTP 200).</li>
+  <li><strong>BadRequestResult:</strong> Indicates a client error (HTTP 400). Often used for invalid input.</li>
+  <li><strong>NotFoundResult:</strong> Indicates that the requested resource was not found (HTTP 404).</li>
+  <li><strong>UnauthorizedResult:</strong> Indicates that the request requires authentication (HTTP 401).</li>
+  <li><strong>ForbiddenResult:</strong> Indicates that the user is not authorized to access the resource (HTTP
 403).</li>
-  <li>StatusCodeResult: Allows you to return any arbitrary HTTP status code.</li>
+  <li><strong>StatusCodeResult:</strong> Allows you to return any arbitrary HTTP status code.</li>
 </ul>
 
 <h2 id="using-status-code-results">Using Status Code Results</h2>
@@ -993,15 +993,15 @@ Unauthorized(); as a shortcut.</li>
 
 <h2 id="notes-1">Notes</h2>
 <ul>
-  <li>Inform the Client: Status codes are essential for communicating the outcome of a request to
+  <li><strong>Inform the Client:</strong> Status codes are essential for communicating the outcome of a request to
 the client.</li>
-  <li>Standard Codes: Use the standard HTTP status codes whenever possible for consistency and
+  <li><strong>Standard Codes:</strong> Use the standard HTTP status codes whenever possible for consistency and
 interoperability.</li>
-  <li>Helper Methods: Leverage the helper methods (BadRequest, NotFound, etc.) for cleaner
+  <li><strong>Helper Methods:</strong> Leverage the helper methods (BadRequest, NotFound, etc.) for cleaner
 and more expressive code.</li>
-  <li>Customization: The StatusCode result allows you to return any HTTP status code you need,
+  <li><strong>Customization:</strong> The StatusCode result allows you to return any HTTP status code you need,
 but use it judiciously.</li>
-  <li>Beyond Validation: Status codes are not just for validation; use them to signal the result of
+  <li><strong>Beyond Validation:</strong> Status codes are not just for validation; use them to signal the result of
 any action in your API.</li>
 </ul>
 
@@ -1010,8 +1010,8 @@ any action in your API.</li>
 
 <h2 id="types-of-redirect-results">Types of Redirect Results</h2>
 <ul>
-  <li>1. RedirectResult:</li>
-  <li>Purpose: Redirects to a specified URL (either absolute or relative).</li>
+  <li>1. <code>RedirectResult</code>:</li>
+  <li><strong>Purpose:</strong> Redirects to a specified URL (either absolute or relative).</li>
   <li>Parameters:</li>
   <li>url: The URL to redirect to.</li>
   <li>permanent: A boolean indicating whether the redirect is permanent (301
@@ -1020,8 +1020,8 @@ Moved Permanently) or temporary (302 Found). Defaults to false
   <li>Usage:</li>
   <li>return Redirect(&quot;/home&quot;); (Temporary)</li>
   <li>return RedirectPermanent(&quot;/home&quot;); (Permanent)</li>
-  <li>2. RedirectToActionResult:</li>
-  <li>Purpose: Redirects to a specific action method within a controller.</li>
+  <li>2. <code>RedirectToActionResult</code>:</li>
+  <li><strong>Purpose:</strong> Redirects to a specific action method within a controller.</li>
   <li>Parameters:</li>
   <li>actionName: The name of the action method.</li>
   <li>controllerName: The name of the controller (optional, defaults to the
@@ -1035,8 +1035,8 @@ temporary (302).</li>
   <li>return RedirectToAction(&quot;Details&quot;, &quot;Products&quot;, new { id = 123 }); (Temporary,
 with route values)</li>
   <li>return RedirectToActionPermanent(&quot;About&quot;); (Permanent)</li>
-  <li>3. LocalRedirectResult:</li>
-  <li>Purpose: Redirects to a local URL within the same application.</li>
+  <li>3. <code>LocalRedirectResult</code>:</li>
+  <li><strong>Purpose:</strong> Redirects to a local URL within the same application.</li>
   <li>Parameters:</li>
   <li>localUrl: The local URL to redirect to.</li>
   <li>permanent: A boolean indicating whether the redirect is permanent (301) or
@@ -1075,14 +1075,14 @@ public IActionResult Index()
   
 <h2 id="explanation-of-redirect-types">Explanation of Redirect Types</h2>
 <ul>
-  <li>302 Found (RedirectResult or RedirectToActionResult with permanent: false):</li>
+  <li>302 Found (<code>RedirectResult</code> or <code>RedirectToActionResult</code> with permanent: false):</li>
   <li>The standard temporary redirect. Tells the browser to fetch the new resource, but
 future requests should still use the original URL.</li>
-  <li>301 Moved Permanently (RedirectResult, RedirectToActionResult, or LocalRedirectResult
+  <li>301 Moved Permanently (<code>RedirectResult</code>, <code>RedirectToActionResult</code>, or <code>LocalRedirectResult</code>
 with permanent: true):</li>
   <li>Indicates the resource has been permanently moved. The browser should update its
 bookmarks/links and future requests should use the new URL.</li>
-  <li>LocalRedirectResult:</li>
+  <li><code>LocalRedirectResult</code>:</li>
   <li>Specifically for redirects within the same application. Helps prevent open redirects,
 where a malicious actor could trick your site into redirecting to an external, harmful
 site.</li>
@@ -1090,13 +1090,13 @@ site.</li>
 
 <h2 id="choosing-the-right-redirect">Choosing the Right Redirect</h2>
 <ul>
-  <li>External vs. Internal: Use RedirectResult for external URLs and LocalRedirectResult for
+  <li>External vs. Internal: Use <code>RedirectResult</code> for external URLs and <code>LocalRedirectResult</code> for
 internal URLs.</li>
   <li>Temporary vs. Permanent: Use 301 for permanent moves, 302 for temporary ones (e.g.,
 after form submission).</li>
-  <li>Action-Specific: Use RedirectToActionResult when you want to redirect to a specific action
+  <li><strong>Action-Specific:</strong> Use <code>RedirectToActionResult</code> when you want to redirect to a specific action
 within your application.</li>
-  <li>Safety: Prefer LocalRedirectResult over RedirectResult for internal redirects to protect
+  <li><strong>Safety:</strong> Prefer <code>LocalRedirectResult</code> over <code>RedirectResult</code> for internal redirects to protect
 against open redirect attacks.</li>
 </ul>
 
@@ -1108,41 +1108,41 @@ against open redirect attacks.</li>
   <li>Handle HTTP requests.</li>
   <li>Interact with the model (data layer).</li>
   <li>Select appropriate views for rendering responses.</li>
-  <li>Naming: End with &quot;Controller&quot; (e.g., HomeController).</li>
-  <li>Inheritance: Inherit from Controller (or ControllerBase for APIs).</li>
-  <li>Action Methods: Public methods within controllers that handle specific requests.</li>
-  <li>Attribute Routing: Use [Route], [HttpGet], [HttpPost], etc., to define routes.</li>
+  <li><strong>Naming:</strong> End with &quot;Controller&quot; (e.g., HomeController).</li>
+  <li><strong>Inheritance:</strong> Inherit from Controller (or <code>ControllerBase</code> for APIs).</li>
+  <li><strong>Action Methods:</strong> Public methods within controllers that handle specific requests.</li>
+  <li><strong>Attribute Routing:</strong> Use <code>[Route]</code>, <code>[HttpGet]</code>, <code>[HttpPost]</code>, etc., to define routes.</li>
 </ul>
 
 <h3 id="2-iactionresult">2. IActionResult</h3>
 <ul>
-  <li>Purpose: Flexible return type for action methods, enabling various response types.</li>
+  <li><strong>Purpose:</strong> Flexible return type for action methods, enabling various response types.</li>
   <li>Types:</li>
   <li>Content-Based:</li>
-  <li>ContentResult: Raw content (text, HTML, JSON, etc.).</li>
-  <li>JsonResult: Serialized JSON data.</li>
+  <li><strong>ContentResult:</strong> Raw content (text, HTML, JSON, etc.).</li>
+  <li><strong>JsonResult:</strong> Serialized JSON data.</li>
   <li>FileResult (and subtypes): Files (PDF, images, etc.).</li>
   <li>Redirection:</li>
-  <li>RedirectResult: Redirect to any URL.</li>
-  <li>RedirectToActionResult: Redirect to a specific action within your app.</li>
-  <li>LocalRedirectResult: Redirect to a local URL within the same app.</li>
+  <li><strong>RedirectResult:</strong> Redirect to any URL.</li>
+  <li><strong>RedirectToActionResult:</strong> Redirect to a specific action within your app.</li>
+  <li><strong>LocalRedirectResult:</strong> Redirect to a local URL within the same app.</li>
   <li>Status Codes:</li>
-  <li>StatusCodeResult: Any arbitrary HTTP status code.</li>
-  <li>BadRequestResult, NotFoundResult, UnauthorizedResult, etc.: Specific
+  <li><strong>StatusCodeResult:</strong> Any arbitrary HTTP status code.</li>
+  <li>BadRequestResult, <code>NotFoundResult</code>, UnauthorizedResult, etc.: Specific
 status codes.</li>
   <li>Views:</li>
-  <li>ViewResult: Render a full view.</li>
-  <li>PartialViewResult: Render a partial view.</li>
+  <li><strong>ViewResult:</strong> Render a full view.</li>
+  <li><strong>PartialViewResult:</strong> Render a partial view.</li>
 </ul>
 
 <h2 id="key-interview-tips">Key Interview Tips</h2>
 <ul>
-  <li>Understand MVC: Be able to explain the roles of models, views, and controllers.</li>
-  <li>Choosing Action Results: Explain why you would choose one action result type over another
+  <li><strong>Understand MVC:</strong> Be able to explain the roles of models, views, and controllers.</li>
+  <li><strong>Choosing Action Results:</strong> Explain why you would choose one action result type over another
 based on the desired outcome.</li>
-  <li>Status Codes: Know the common HTTP status codes and their meanings (200 OK, 404 Not
+  <li><strong>Status Codes:</strong> Know the common HTTP status codes and their meanings (200 OK, 404 Not
 Found, etc.).</li>
-  <li>Attribute Routing: Demonstrate your ability to define routes using attributes.</li>
+  <li><strong>Attribute Routing:</strong> Demonstrate your ability to define routes using attributes.</li>
 </ul>
 
 <hr style="margin: 3rem 0 2rem 0; border: none; border-top: 1px solid var(--border-subtle);" />
@@ -1155,7 +1155,7 @@ Found, etc.).</li>
 <p>Controllers should be either or both:</p>
 <ul>
   <li>The class name should be suffixed with &quot;Controller&quot;. Eg: HomeController</li>
-  <li>The [Controller] attribute is applied to the same class or to its base class.</li>
+  <li>The <code>[Controller]</code> attribute is applied to the same class or to its base class.</li>
 </ul>
   <h3 id="controller">Controller</h3>
 
@@ -1191,7 +1191,7 @@ class ClassNameController
       </div>
       <pre><code class="language-csharp">builder.Services.AddControllers();</code></pre>
     </div>
-  <p>Adds all controllers as services in the IServiceCollection. So that, they can be accesed when a specific endpoint needs it.</p>
+  <p>Adds all controllers as services in the <code>IServiceCollection</code>. So that, they can be accesed when a specific endpoint needs it.</p>
   <h3 id="mapcontrollers">MapControllers()</h3>
 
     <div class="code-block">
@@ -1215,7 +1215,7 @@ class ClassNameController
   <h3 id="preparing-response">Preparing Response</h3>
 <p>Choosing what kind of response has to be sent to the client &amp; also preparing the response (action result ).</p>
   <h3 id="contentresult-1">ContentResult</h3>
-<p>ContentResult can represent any type of response, based on the specified MIME type. MIME type represents type of the content such as text/plain, text/html, application/json, application, xml, application/pdf etc.</p>
+<p><code>ContentResult</code> can represent any type of response, based on the specified MIME type. MIME type represents type of the content such as text/plain, text/html, application/json, application, xml, application/pdf etc.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1240,7 +1240,7 @@ class ClassNameController
       <pre><code class="language-csharp">return Content(&quot;content&quot;, &quot;content type&quot;);</code></pre>
     </div>
     <h3 id="jsonresult-1">JsonResult</h3>
-<p>JsonResult can represent an object in JavaScript Object Notation (JSON) format. Eg: { &quot;firstName&quot;: &quot;James&quot;, &quot;lastName&quot;: &quot;Smith&quot;, &quot;age&quot;: 25 }</p>
+<p><code>JsonResult</code> can represent an object in JavaScript Object Notation (JSON) format. Eg: { &quot;firstName&quot;: &quot;James&quot;, &quot;lastName&quot;: &quot;Smith&quot;, &quot;age&quot;: 25 }</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1312,7 +1312,7 @@ return PhysicalFile(&quot;file absolute path&quot;, &quot;content type&quot;);</
 return File(byte_array, &quot;content type&quot;);</code></pre>
     </div>
     <h3 id="iactionresult-1">IActionResult</h3>
-<p>It is the parent interface for all action result classes such as ContentResult, JsonResult, RedirectResult, StatusCodeResult, ViewResult etc. By mentioning the return type as <code>IActionResult</code>, you can return either of the subtypes of</p>
+<p>It is the parent interface for all action result classes such as <code>ContentResult</code>, <code>JsonResult</code>, <code>RedirectResult</code>, <code>StatusCodeResult</code>, <code>ViewResult</code> etc. By mentioning the return type as <code>IActionResult</code>, you can return either of the subtypes of</p>
   <h3 id="iactionresult-2">IActionResult</h3>
   <h3 id="status-code-results-1">Status Code Results</h3>
 <p>Status code result sends an empty response with specified status code. Eg: 200, 400, 401, 404, 500 etc.</p>

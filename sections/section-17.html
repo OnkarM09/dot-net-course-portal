@@ -420,41 +420,41 @@
 
 <h2 id="benefits-of-tag-helpers">Benefits of Tag Helpers</h2>
 <ul>
-  <li>HTML-Friendly Syntax: Tag helpers look like standard HTML elements, making them easier
+  <li><strong>HTML-Friendly Syntax:</strong> Tag helpers look like standard HTML elements, making them easier
 to read and write than traditional HTML helpers.</li>
-  <li>Strong Typing: Tag helpers offer compile-time type safety and IntelliSense support, catching
+  <li><strong>Strong Typing:</strong> Tag helpers offer compile-time type safety and IntelliSense support, catching
 errors early in development.</li>
-  <li>Code Reuse: They can be easily reused across different views and projects.</li>
-  <li>Reduced Server Roundtrips: Tag helpers execute on the server, allowing you to perform
+  <li><strong>Code Reuse:</strong> They can be easily reused across different views and projects.</li>
+  <li><strong>Reduced Server Roundtrips:</strong> Tag helpers execute on the server, allowing you to perform
 complex logic and data binding before the page is sent to the client.</li>
-  <li>Extensibility: You can create your own custom tag helpers to meet specific needs.</li>
+  <li><strong>Extensibility:</strong> You can create your own custom tag helpers to meet specific needs.</li>
 </ul>
 
 <h2 id="when-to-use-tag-helpers">When to Use Tag Helpers</h2>
 <ul>
-  <li>Form Handling: Create forms and bind them to your models easily.</li>
-  <li>Links and URLs: Generate links with correct routing information.</li>
-  <li>Caching: Control how your views are cached.</li>
-  <li>Conditional Rendering: Show or hide content based on conditions.</li>
-  <li>Custom Elements: Build reusable custom UI components.</li>
+  <li><strong>Form Handling:</strong> Create forms and bind them to your models easily.</li>
+  <li><strong>Links and URLs:</strong> Generate links with correct routing information.</li>
+  <li><strong>Caching:</strong> Control how your views are cached.</li>
+  <li><strong>Conditional Rendering:</strong> Show or hide content based on conditions.</li>
+  <li><strong>Custom Elements:</strong> Build reusable custom UI components.</li>
 </ul>
 
 <h3 id="best-practices">Best Practices</h3>
 <ul>
-  <li>Namespace Management: Keep tag helper namespaces organized (e.g., @addTagHelper *,
+  <li><strong>Namespace Management:</strong> Keep tag helper namespaces organized (e.g., <code>@addTagHelper</code> *,
 Microsoft.AspNetCore.Mvc.TagHelpers).</li>
-  <li>Readability: Keep tag helper attributes concise and self-explanatory.</li>
-  <li>Performance: Be mindful of the number of tag helpers used in a view, as they can impact
+  <li><strong>Readability:</strong> Keep tag helper attributes concise and self-explanatory.</li>
+  <li><strong>Performance:</strong> Be mindful of the number of tag helpers used in a view, as they can impact
 rendering performance.</li>
-  <li>Testing: Write unit tests for your custom tag helpers to ensure their correct behavior.</li>
+  <li><strong>Testing:</strong> Write unit tests for your custom tag helpers to ensure their correct behavior.</li>
 </ul>
 
 <h2 id="things-to-avoid">Things to Avoid</h2>
 <ul>
-  <li>Overusing Tag Helpers: Use them for appropriate tasks, not for every HTML element.</li>
-  <li>Excessive Nesting: Avoid deeply nested tag helpers, as it can make your code difficult to
+  <li><strong>Overusing Tag Helpers:</strong> Use them for appropriate tasks, not for every HTML element.</li>
+  <li><strong>Excessive Nesting:</strong> Avoid deeply nested tag helpers, as it can make your code difficult to
 read.</li>
-  <li>Mixing Tag Helpers and HTML Helpers: Try to use either tag helpers or HTML helpers
+  <li><strong>Mixing Tag Helpers and HTML Helpers:</strong> Try to use either tag helpers or HTML helpers
 consistently within a view to maintain a cleaner code structure.</li>
 </ul>
 
@@ -592,22 +592,22 @@ deploy updates.</li>
 <h2 id="controllers">Controllers</h2>
 <ul>
   <li>Index (Read):</li>
-  <li>HTTP Verb: GET</li>
-  <li>Purpose: Displays a list or table of entities (e.g., persons).</li>
+  <li><strong>HTTP Verb:</strong> GET</li>
+  <li><strong>Purpose:</strong> Displays a list or table of entities (e.g., persons).</li>
   <li>Logic:</li>
   <li>1. Retrieves data from the PersonsService using methods like
 GetFilteredPersons and GetSortedPersons.</li>
   <li>2. Populates ViewBag with:</li>
-  <li>SearchFields: A dictionary of searchable fields and their display
+  <li><strong>SearchFields:</strong> A dictionary of searchable fields and their display
 names.</li>
-  <li>CurrentSearchBy: The currently selected search field.</li>
-  <li>CurrentSearchString: The current search term.</li>
-  <li>CurrentSortBy: The current sorting field.</li>
-  <li>CurrentSortOrder: The current sort order (ASC or DESC).</li>
+  <li><strong>CurrentSearchBy:</strong> The currently selected search field.</li>
+  <li><strong>CurrentSearchString:</strong> The current search term.</li>
+  <li><strong>CurrentSortBy:</strong> The current sorting field.</li>
+  <li><strong>CurrentSortOrder:</strong> The current sort order (ASC or DESC).</li>
   <li>3. Returns the Index view with the filtered and sorted data.</li>
   <li>Create (Create):</li>
-  <li>HTTP Verbs: GET (Display form), POST (Process submission)</li>
-  <li>Purpose: Creates a new entity.</li>
+  <li><strong>HTTP Verbs:</strong> GET (Display form), POST (Process submission)</li>
+  <li><strong>Purpose:</strong> Creates a new entity.</li>
   <li>Logic:</li>
   <li>GET:</li>
   <li>1. Retrieves a list of countries from CountriesService for populating the
@@ -618,11 +618,11 @@ names.</li>
   <li>2. Validates the model state.</li>
   <li>3. If valid, calls _personsService.AddPerson to create the new person
 and redirects to the Index action.</li>
-  <li>4. If invalid, repopulates ViewBag.Countries and ViewBag.Errors and
+  <li>4. If invalid, repopulates <code>ViewBag.Countries</code> and <code>ViewBag.Errors</code> and
 returns the Create view with error messages.</li>
   <li>Edit (Update):</li>
-  <li>HTTP Verbs: GET (Display form), POST (Process submission)</li>
-  <li>Purpose: Updates an existing entity.</li>
+  <li><strong>HTTP Verbs:</strong> GET (Display form), POST (Process submission)</li>
+  <li><strong>Purpose:</strong> Updates an existing entity.</li>
   <li>Logic:</li>
   <li>GET:</li>
   <li>1. Retrieves the person to edit using
@@ -636,11 +636,11 @@ PersonUpdateRequest.</li>
   <li>2. Validates the model state.</li>
   <li>3. If valid, calls _personsService.UpdatePerson and redirects to the
 Index action.</li>
-  <li>4. If invalid, repopulates ViewBag.Countries and ViewBag.Errors and
+  <li>4. If invalid, repopulates <code>ViewBag.Countries</code> and <code>ViewBag.Errors</code> and
 returns the Edit view with error messages.</li>
   <li>Delete (Delete):</li>
-  <li>HTTP Verbs: GET (Display confirmation), POST (Perform deletion)</li>
-  <li>Purpose: Deletes an existing entity.</li>
+  <li><strong>HTTP Verbs:</strong> GET (Display confirmation), POST (Perform deletion)</li>
+  <li><strong>Purpose:</strong> Deletes an existing entity.</li>
   <li>Logic:</li>
   <li>GET:</li>
   <li>1. Retrieves the person to delete using
@@ -672,11 +672,11 @@ action.</li>
 </ul>
 
 <h2 id="client-side-validations">Client-Side Validations</h2>
-<p>Client-side validations are enabled in these views through the inclusion of jQuery, jQuery Validate, and jQuery Unobtrusive Validation libraries in the @section scripts block. These libraries work together to provide:</p>
+<p>Client-side validations are enabled in these views through the inclusion of jQuery, jQuery Validate, and jQuery Unobtrusive Validation libraries in the <code>@section</code> scripts block. These libraries work together to provide:</p>
 <ul>
-  <li>Instant Feedback: Validation messages appear immediately when the user interacts with the
+  <li><strong>Instant Feedback:</strong> Validation messages appear immediately when the user interacts with the
 form fields.</li>
-  <li>Reduced Server Load: Validations are performed on the client-side, reducing the number of
+  <li><strong>Reduced Server Load:</strong> Validations are performed on the client-side, reducing the number of
 round trips to the server.</li>
 </ul>
 
@@ -694,9 +694,9 @@ field names.</li>
   <li>5. Model Validation: Data annotations and custom validation rules are applied to the model
 object. If errors are found, they are added to the ModelState object.</li>
   <li>6. Controller Action Logic:</li>
-  <li>If ModelState.IsValid is true, the action performs the appropriate CRUD operation
+  <li>If <code>ModelState.IsValid</code> is true, the action performs the appropriate CRUD operation
 (create, update, delete) using the service layer.</li>
-  <li>If ModelState.IsValid is false, the action typically returns the view again,
+  <li>If <code>ModelState.IsValid</code> is false, the action typically returns the view again,
 repopulating the form with the user&#39;s input and displaying error messages.</li>
   <li>7. Redirect (Optional): After a successful POST request, the action often redirects to another
 page (e.g., the &quot;Index&quot; view) to prevent accidental re-submissions.</li>
@@ -706,7 +706,7 @@ page (e.g., the &quot;Index&quot; view) to prevent accidental re-submissions.</l
 
 <h2 id="tag-helpers-1">Tag Helpers</h2>
 <ul>
-  <li>Purpose: Server-side code that modifies HTML elements to include server-side logic.</li>
+  <li><strong>Purpose:</strong> Server-side code that modifies HTML elements to include server-side logic.</li>
   <li>Benefits:</li>
   <li>HTML-friendly syntax</li>
   <li>Strong typing and IntelliSense</li>
@@ -854,15 +854,15 @@ page (e.g., the &quot;Index&quot; view) to prevent accidental re-submissions.</l
   
 <h2 id="key">Key</h2>
 <ul>
-  <li>Understanding: Explain the benefits of tag helpers over traditional HTML helpers.</li>
-  <li>Usage: Demonstrate how to use common tag helpers in CRUD scenarios.</li>
-  <li>Model Binding and Validation: Show how to use tag helpers to bind to models and display
+  <li><strong>Understanding:</strong> Explain the benefits of tag helpers over traditional HTML helpers.</li>
+  <li><strong>Usage:</strong> Demonstrate how to use common tag helpers in CRUD scenarios.</li>
+  <li><strong>Model Binding and Validation:</strong> Show how to use tag helpers to bind to models and display
 validation errors.</li>
-  <li>Best Practices: Discuss how to write clean, maintainable, and reusable code with tag
+  <li><strong>Best Practices:</strong> Discuss how to write clean, maintainable, and reusable code with tag
 helpers.</li>
-  <li>Performance Considerations: Explain how tag helpers can impact performance and how to
+  <li><strong>Performance Considerations:</strong> Explain how tag helpers can impact performance and how to
 mitigate potential issues (e.g., caching).</li>
-  <li>Security: Emphasize the importance of input validation and output encoding to prevent XSS
+  <li><strong>Security:</strong> Emphasize the importance of input validation and output encoding to prevent XSS
 vulnerabilities.</li>
 </ul>
 

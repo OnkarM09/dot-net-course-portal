@@ -421,21 +421,21 @@
 <h3 id="1-structure-of-jwt">1. Structure of JWT</h3>
 <p>A JWT token consists of three parts separated by periods:</p>
 <ul>
-  <li>Header: Contains metadata about the token, including the type of token (JWT) and the
+  <li><strong>Header:</strong> Contains metadata about the token, including the type of token (JWT) and the
 hashing algorithm (e.g., HMAC, SHA256).</li>
-  <li>Payload: Holds the claims, or information, such as user ID and roles. Claims can be:</li>
-  <li>Registered Claims: Predefined claims, e.g., iss (issuer), sub (subject), and exp
+  <li><strong>Payload:</strong> Holds the claims, or information, such as user ID and roles. Claims can be:</li>
+  <li><strong>Registered Claims:</strong> Predefined claims, e.g., iss (issuer), sub (subject), and exp
 (expiration).</li>
-  <li>Public Claims: Custom claims that are not reserved, e.g., user_id.</li>
-  <li>Private Claims: Custom claims that are agreed upon between parties but are unique
+  <li><strong>Public Claims:</strong> Custom claims that are not reserved, e.g., user_id.</li>
+  <li><strong>Private Claims:</strong> Custom claims that are agreed upon between parties but are unique
 to that transaction.</li>
-  <li>Signature: Ensures that the token was not tampered with and verifies the authenticity.</li>
+  <li><strong>Signature:</strong> Ensures that the token was not tampered with and verifies the authenticity.</li>
 </ul>
 <p>Example JWT: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMjM0Iiwicm9sZSI6ImFkbWluIiwiaWF0Ijox NTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c Each part of the JWT is Base64Url-encoded:</p>
 <ol>
-  <li>Header: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</li>
-  <li>Payload: eyJ1c2VySWQiOiIxMjM0Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTE2MjM5MDIyfQ</li>
-  <li>Signature: SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</li>
+  <li><strong>Header:</strong> eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</li>
+  <li><strong>Payload:</strong> eyJ1c2VySWQiOiIxMjM0Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTE2MjM5MDIyfQ</li>
+  <li><strong>Signature:</strong> SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</li>
 </ol>
 
 <h3 id="2-steps-for-jwt-token-generation-and-validation">2. Steps for JWT Token Generation and Validation</h3>
@@ -472,11 +472,11 @@ expiration (exp).</li>
 
 <h2 id="pros-of-jwts-for-authentication-and-authorization">Pros of JWTs for Authentication and Authorization</h2>
 <ul>
-  <li>Stateless: No need to store sessions on the server, making it scalable.</li>
-  <li>Compact: The Base64Url-encoded format makes JWTs lightweight and fast to transmit.</li>
-  <li>Self-contained: Contains all necessary information about the user, like roles and
+  <li><strong>Stateless:</strong> No need to store sessions on the server, making it scalable.</li>
+  <li><strong>Compact:</strong> The Base64Url-encoded format makes JWTs lightweight and fast to transmit.</li>
+  <li><strong>Self-contained:</strong> Contains all necessary information about the user, like roles and
 permissions.</li>
-  <li>Cross-platform: Compatible with many languages and frameworks.</li>
+  <li><strong>Cross-platform:</strong> Compatible with many languages and frameworks.</li>
 </ul>
 
 <h2 id="jwt-algorithm-how-tokens-are-generated">JWT Algorithm &amp; How Tokens Are Generated</h2>
@@ -511,10 +511,10 @@ key.</li>
 <h3 id="2-generating-jwt-tokens">2. Generating JWT Tokens</h3>
 <p>To generate a JWT, the server:</p>
 <ol>
-  <li>Creates a Header: Defines the type (JWT) and algorithm (e.g., HS256).</li>
-  <li>Creates a Payload: This can include registered claims like iss (issuer), exp (expiration),
+  <li><strong>Creates a Header:</strong> Defines the type (JWT) and algorithm (e.g., HS256).</li>
+  <li><strong>Creates a Payload:</strong> This can include registered claims like iss (issuer), exp (expiration),
 custom claims such as user_id, role, etc.</li>
-  <li>Signs the Token: Based on the algorithm specified in the header, the server signs the header
+  <li><strong>Signs the Token:</strong> Based on the algorithm specified in the header, the server signs the header
 and payload.</li>
 </ol>
 <p>Let’s break down each component in the process with an example.</p>
@@ -859,7 +859,7 @@ builder.Services.AddAuthorization();</code></pre>
     </div>
   
 <h3 id="2-protecting-endpoints-with-jwt-authorization">2. Protecting Endpoints with JWT Authorization</h3>
-<p>After setting up authentication, you can protect specific endpoints by adding the [Authorize] attribute, which restricts access to authenticated users only.</p>
+<p>After setting up authentication, you can protect specific endpoints by adding the <code>[Authorize]</code> attribute, which restricts access to authenticated users only.</p>
 
 <h3 id="example-controller-with-secured-endpoints">Example Controller with Secured Endpoints</h3>
 
@@ -897,9 +897,9 @@ public class SecureDataController : ControllerBase
     </div>
   <p>In this code:</p>
 <ul>
-  <li>The [Authorize] attribute ensures that the user must be authenticated to access
+  <li>The <code>[Authorize]</code> attribute ensures that the user must be authenticated to access
 GetSecureInfo.</li>
-  <li>The [Authorize(Roles = &quot;Admin&quot;)] attribute restricts access to users with the Admin role,
+  <li>The <code>[Authorize(Roles = &quot;Admin&quot;)]</code> attribute restricts access to users with the Admin role,
 enforcing role-based authorization.</li>
 </ul>
 
@@ -1115,33 +1115,33 @@ public IActionResult RefreshToken([FromBody] RefreshTokenRequest request)
 <h2 id="step-3-store-and-validate-refresh-tokens-in-database">Step 3: Store and Validate Refresh Tokens in Database</h2>
 <p>To manage refresh tokens securely:</p>
 <ul>
-  <li>Save Tokens: Store tokens in a secure database table with fields such as Token, UserId,
+  <li><strong>Save Tokens:</strong> Store tokens in a secure database table with fields such as Token, UserId,
 ExpiryDate, and IsRevoked.</li>
-  <li>Expire and Revoke: Set expiration dates for refresh tokens, and revoke tokens on logout to
+  <li><strong>Expire and Revoke:</strong> Set expiration dates for refresh tokens, and revoke tokens on logout to
 prevent unauthorized access.</li>
 </ul>
 
 <h3 id="4-security-best-practices-for-refresh-tokens">4. Security Best Practices for Refresh Tokens</h3>
 <ul>
-  <li>Store Refresh Tokens Securely: Keep them in a secure HTTP-only cookie or local storage on
+  <li><strong>Store Refresh Tokens Securely:</strong> Keep them in a secure HTTP-only cookie or local storage on
 the client side.</li>
-  <li>Rotate Tokens: Issue a new refresh token each time a JWT is refreshed to reduce the risk of
+  <li><strong>Rotate Tokens:</strong> Issue a new refresh token each time a JWT is refreshed to reduce the risk of
 token reuse.</li>
-  <li>Limit Token Scope: Only allow the refresh token to request new JWTs, not access resources
+  <li><strong>Limit Token Scope:</strong> Only allow the refresh token to request new JWTs, not access resources
 directly.</li>
-  <li>Short Expiration for JWT: Keep JWTs short-lived, and use refresh tokens for session
+  <li><strong>Short Expiration for JWT:</strong> Keep JWTs short-lived, and use refresh tokens for session
 persistence.</li>
-  <li>Implement Logout: Invalidate refresh tokens on user logout to prevent further use.</li>
+  <li><strong>Implement Logout:</strong> Invalidate refresh tokens on user logout to prevent further use.</li>
 </ul>
 
 <h3 id="key-points-to-remember-for-jwt-authentication-and-refresh-tokens">Key Points to Remember for JWT Authentication and Refresh Tokens</h3>
 <ol>
-  <li>JWT Structure: Understand the structure (header, payload, signature) and how it ensures
+  <li><strong>JWT Structure:</strong> Understand the structure (header, payload, signature) and how it ensures
 data integrity.</li>
-  <li>Role of Refresh Tokens: Used to extend session duration without frequent re-
+  <li><strong>Role of Refresh Tokens:</strong> Used to extend session duration without frequent re-
 authentication.</li>
-  <li>Secure JWT and Refresh Tokens: Use best practices to store, validate, and revoke tokens.</li>
-  <li>Code Flow: Be familiar with code for generating JWTs, securing endpoints, and
+  <li><strong>Secure JWT and Refresh Tokens:</strong> Use best practices to store, validate, and revoke tokens.</li>
+  <li><strong>Code Flow:</strong> Be familiar with code for generating JWTs, securing endpoints, and
 implementing refresh logic.</li>
   <li>ASP.NET Core Integration: Master setup and configuration in ASP.NET Core, including
 authentication, authorization, and token validation.</li>

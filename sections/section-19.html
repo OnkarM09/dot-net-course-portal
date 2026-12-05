@@ -420,13 +420,13 @@
 
 <h2 id="benefits-of-fluent-assertions">Benefits of Fluent Assertions</h2>
 <ul>
-  <li>Readability: Tests become more self-explanatory and easier to understand, even for
+  <li><strong>Readability:</strong> Tests become more self-explanatory and easier to understand, even for
 developers who are not familiar with the codebase.</li>
-  <li>Maintainability: Changes to the underlying code often result in more understandable test
+  <li><strong>Maintainability:</strong> Changes to the underlying code often result in more understandable test
 failures due to the descriptive nature of the assertions.</li>
-  <li>Rich API: Offers a vast collection of assertion methods covering various scenarios
+  <li><strong>Rich API:</strong> Offers a vast collection of assertion methods covering various scenarios
 (collections, strings, exceptions, and more), making it easier to write comprehensive tests.</li>
-  <li>Extensibility: Allows you to create custom assertions for specific needs.</li>
+  <li><strong>Extensibility:</strong> Allows you to create custom assertions for specific needs.</li>
 </ul>
 
 <h2 id="important-fluent-assertions-methods-with-examples">Important Fluent Assertions Methods with Examples</h2>
@@ -485,7 +485,7 @@ name.Should().Contain(&quot;Middle&quot;); // name should contain &quot;Middle&q
 name.Should().MatchRegex(@&quot;\d{3}-\d{3}-\d{4}&quot;); // name should match a phone number pattern</code></pre>
     </div>
   <ul>
-  <li>Exception Assertions:
+  <li><strong>Exception Assertions:</strong>
 Action act = () =&gt; someMethod();</li>
 </ul>
 
@@ -523,15 +523,15 @@ obj.Should().BeAssignableTo&lt;object&gt;(); // obj should be assignable to obje
 
 <h2 id="benefits-of-autofixture">Benefits of AutoFixture</h2>
 <ul>
-  <li>Test Data Generation: Easily create instances of your classes with sensible default values for
+  <li><strong>Test Data Generation:</strong> Easily create instances of your classes with sensible default values for
 properties.</li>
-  <li>Customization: You can customize the generated data to fit specific test scenarios.</li>
-  <li>Reduced Boilerplate: Eliminates the need to manually create test data for each test.</li>
+  <li><strong>Customization:</strong> You can customize the generated data to fit specific test scenarios.</li>
+  <li><strong>Reduced Boilerplate:</strong> Eliminates the need to manually create test data for each test.</li>
 </ul>
 
 <h2 id="integrating-autofixture-with-xunit-in-aspnet-core">Integrating AutoFixture with xUnit in ASP.NET Core</h2>
 <ol>
-  <li>Install Package: Add the AutoFixture.Xunit2 NuGet package to your test project.</li>
+  <li><strong>Install Package:</strong> Add the AutoFixture.Xunit2 NuGet package to your test project.</li>
   <li>Use the [AutoData] Attribute: Decorate your test methods with [AutoData]. AutoFixture will
 automatically generate instances of the required types and pass them as arguments to your
 test methods.</li>
@@ -566,7 +566,7 @@ mockPersonsService)
 
 <h2 id="how-mocking-works-internally-with-moq">How Mocking Works Internally (with Moq)</h2>
 <ol>
-  <li>Create a Mock: You start by creating a mock object for the interface of the dependency you
+  <li><strong>Create a Mock:</strong> You start by creating a mock object for the interface of the dependency you
 want to replace.</li>
 </ol>
 
@@ -581,7 +581,7 @@ want to replace.</li>
       <pre><code class="language-csharp">var mockPersonRepository = new Mock&lt;IPersonsRepository&gt;();</code></pre>
     </div>
   <ol>
-  <li>Set Up Behavior: You configure how the mock should behave when its methods are called.
+  <li><strong>Set Up Behavior:</strong> You configure how the mock should behave when its methods are called.
 This typically involves specifying the return values, throwing exceptions, or verifying the
 arguments passed to the methods.
 mockPersonRepository.Setup(repo =&gt; repo.GetAllPersons())</li>
@@ -598,11 +598,11 @@ mockPersonRepository.Setup(repo =&gt; repo.GetAllPersons())</li>
       <pre><code class="language-csharp">.ReturnsAsync(new List&lt;Person&gt; { /* your test data */ });</code></pre>
     </div>
   <ol>
-  <li>Inject the Mock: You inject the mock object into the class you&#39;re testing, either through
+  <li><strong>Inject the Mock:</strong> You inject the mock object into the class you&#39;re testing, either through
 constructor injection or property injection.</li>
-  <li>Exercise Your Code: You call the methods of the class under test, which will interact with the
+  <li><strong>Exercise Your Code:</strong> You call the methods of the class under test, which will interact with the
 mock object instead of the real dependency.</li>
-  <li>Verify Interactions: You use Moq&#39;s verification features to check if the mock&#39;s methods were
+  <li><strong>Verify Interactions:</strong> You use Moq&#39;s verification features to check if the mock&#39;s methods were
 called as expected and with the correct parameters.</li>
 </ol>
 
@@ -640,7 +640,7 @@ public PersonsServiceTest(ITestOutputHelper testOutputHelper)
 <ol>
   <li>Creates mock objects for the IPersonsRepository interface and the ApplicationDbContext
 class.</li>
-  <li>Uses EntityFrameworkCoreMock to configure mock DbSet objects.</li>
+  <li>Uses EntityFrameworkCoreMock to configure mock <code>DbSet</code> objects.</li>
   <li>Initializes your services, passing the mock repository (_personsRepository) to your
 PersonsService.</li>
 </ol>
@@ -672,21 +672,21 @@ PersonsService.</li>
 
 <h3 id="best-practices">Best Practices</h3>
 <ul>
-  <li>Focus on Behavior: Mock only the interactions you need to control in your test. Avoid over-
+  <li><strong>Focus on Behavior:</strong> Mock only the interactions you need to control in your test. Avoid over-
 mocking.</li>
-  <li>Loose Coupling: Design your classes with dependency injection in mind, making it easy to
+  <li><strong>Loose Coupling:</strong> Design your classes with dependency injection in mind, making it easy to
 swap out real dependencies for mocks.</li>
   <li>Verification (Optional): Use Verify to ensure that your code interacts with the mock as
 expected.</li>
-  <li>Readability: Strive for clear and expressive setup and verification code.</li>
+  <li><strong>Readability:</strong> Strive for clear and expressive setup and verification code.</li>
 </ul>
 
 <h2 id="things-to-avoid">Things to Avoid</h2>
 <ul>
-  <li>Mocking Everything: Don&#39;t mock classes that you are testing directly. The goal is to isolate
+  <li><strong>Mocking Everything:</strong> Don&#39;t mock classes that you are testing directly. The goal is to isolate
 the unit under test, not eliminate all dependencies.</li>
-  <li>Excessive Setup: Avoid overly complex setups that obscure the intent of your tests.</li>
-  <li>Verifying Implementation Details: Focus on verifying behavior, not specific implementation
+  <li><strong>Excessive Setup:</strong> Avoid overly complex setups that obscure the intent of your tests.</li>
+  <li><strong>Verifying Implementation Details:</strong> Focus on verifying behavior, not specific implementation
 details.</li>
 </ul>
 
@@ -695,43 +695,43 @@ details.</li>
 
 <h2 id="why-integration-tests-matter">Why Integration Tests Matter</h2>
 <ul>
-  <li>Real-World Scenarios: Integration tests simulate real user interactions, revealing potential
+  <li><strong>Real-World Scenarios:</strong> Integration tests simulate real user interactions, revealing potential
 issues that might not be caught by unit tests.</li>
-  <li>End-to-End Testing: They help you verify that the entire flow of a request, from routing to
+  <li><strong>End-to-End Testing:</strong> They help you verify that the entire flow of a request, from routing to
 model binding, validation, service calls, and view rendering, works correctly.</li>
-  <li>Database Interaction Testing: Integration tests can test how your application interacts with
+  <li><strong>Database Interaction Testing:</strong> Integration tests can test how your application interacts with
 a real (or in-memory) database, ensuring data persistence and retrieval are accurate.</li>
-  <li>Confidence in Deployment: A strong suite of integration tests boosts your confidence when
+  <li><strong>Confidence in Deployment:</strong> A strong suite of integration tests boosts your confidence when
 deploying your application, reducing the likelihood of unexpected errors in production.</li>
 </ul>
 
 <h2 id="key-elements-of-integration-tests-with-xunit">Key Elements of Integration Tests with xUnit</h2>
 <ul>
-  <li>Test Server: You create a test server instance using a custom WebApplicationFactory, which
+  <li><strong>Test Server:</strong> You create a test server instance using a custom WebApplicationFactory, which
 allows you to simulate your application&#39;s behavior in a test environment.</li>
-  <li>HTTP Client: You use an HttpClient to send HTTP requests to the test server, mimicking how
+  <li><strong>HTTP Client:</strong> You use an HttpClient to send HTTP requests to the test server, mimicking how
 a real client (like a browser) would interact with your application.</li>
-  <li>Assertions: Use assertions (e.g., from FluentAssertions or xUnit&#39;s built-in assertions) to
+  <li><strong>Assertions:</strong> Use assertions (e.g., from FluentAssertions or xUnit&#39;s built-in assertions) to
 validate the responses received from the server.</li>
 </ul>
 
 <h3 id="best-practices-1">Best Practices</h3>
 <ul>
-  <li>Focus on Integration: Test the interactions between components, not the isolated behavior
+  <li><strong>Focus on Integration:</strong> Test the interactions between components, not the isolated behavior
 of individual units.</li>
   <li>Database:</li>
-  <li>In-Memory: Use an in-memory database (e.g., UseInMemoryDatabase) for faster
+  <li><strong>In-Memory:</strong> Use an in-memory database (e.g., UseInMemoryDatabase) for faster
 tests and data isolation.</li>
   <li>Real Database (Optional): For more realistic testing, use a test database with a
 separate schema or dataset.</li>
-  <li>Test Environment: Configure your test server to use a &quot;Test&quot; environment to avoid
+  <li><strong>Test Environment:</strong> Configure your test server to use a &quot;Test&quot; environment to avoid
 accidentally affecting your development or production databases.</li>
-  <li>Clean Up: If you&#39;re using a real database, ensure you clean up the test data after each test or
+  <li><strong>Clean Up:</strong> If you&#39;re using a real database, ensure you clean up the test data after each test or
 test class to maintain data consistency.</li>
-  <li>Avoid External Dependencies: If your application relies on external APIs or services, consider
+  <li><strong>Avoid External Dependencies:</strong> If your application relies on external APIs or services, consider
 mocking or stubbing them for integration tests to avoid network dependencies and keep
 tests fast and reliable.</li>
-  <li>Clear Test Names: Use descriptive names that explain the purpose and expected behavior of
+  <li><strong>Clear Test Names:</strong> Use descriptive names that explain the purpose and expected behavior of
 each test.</li>
 </ul>
 
@@ -776,11 +776,11 @@ each test.</li>
 <ol>
   <li>Inherits from WebApplicationFactory&lt;Program&gt;: This base class provides the core
 functionality for creating a test server instance.</li>
-  <li>ConfigureWebHost Override: You override this method to customize the configuration of
+  <li><strong>ConfigureWebHost Override:</strong> You override this method to customize the configuration of
 the test server.</li>
   <li>UseEnvironment(&quot;Test&quot;): Sets the ASPNETCORE_ENVIRONMENT variable to &quot;Test&quot;, ensuring
-that the application loads any test-specific configuration settings from appsettings.Test.json.</li>
-  <li>ConfigureServices: Replaces the default database context configuration with an in-memory
+that the application loads any test-specific configuration settings from <code>appsettings.Test.json</code>.</li>
+  <li><strong>ConfigureServices:</strong> Replaces the default database context configuration with an in-memory
 database provider for testing.</li>
 </ol>
 
@@ -841,7 +841,7 @@ ensures that the test server is created only once, improving performance.</li>
   <li>2. Constructor Injection: The constructor receives the factory and uses it to create an
 HttpClient that can send requests to the test server.</li>
   <li>3. Index_ToReturnView Test:</li>
-  <li>Act: Sends a GET request to the Persons/Index endpoint.</li>
+  <li><strong>Act:</strong> Sends a GET request to the Persons/Index endpoint.</li>
   <li>Assert:</li>
   <li>Checks if the response status code indicates success (2xx).</li>
   <li>Parses the HTML response body using HtmlAgilityPack.</li>
@@ -851,34 +851,34 @@ HttpClient that can send requests to the test server.</li>
 
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>Purpose: Integration tests verify interactions between components, not isolated unit
+  <li><strong>Purpose:</strong> Integration tests verify interactions between components, not isolated unit
 behavior.</li>
-  <li>Test Server: Use WebApplicationFactory to create a test server instance.</li>
-  <li>In-Memory Database: Use an in-memory database for testing to isolate data and improve
+  <li><strong>Test Server:</strong> Use WebApplicationFactory to create a test server instance.</li>
+  <li><strong>In-Memory Database:</strong> Use an in-memory database for testing to isolate data and improve
 speed.</li>
-  <li>Test Environment: Set the environment to &quot;Test&quot; for test-specific configurations.</li>
-  <li>Clean Up: Ensure proper cleanup of test data (especially if using a real database).</li>
-  <li>Mocking: Consider mocking external dependencies for faster and more reliable tests.</li>
+  <li><strong>Test Environment:</strong> Set the environment to &quot;Test&quot; for test-specific configurations.</li>
+  <li><strong>Clean Up:</strong> Ensure proper cleanup of test data (especially if using a real database).</li>
+  <li><strong>Mocking:</strong> Consider mocking external dependencies for faster and more reliable tests.</li>
 </ul>
 
 <h3 id="key-points-to-remember">Key Points to Remember</h3>
 
 <h2 id="xunit-advanced-topics">xUnit Advanced Topics</h2>
 <ul>
-  <li>[Theory] and [InlineData]:</li>
-  <li>[Theory] marks a test method that should be executed with multiple data sets.</li>
-  <li>[InlineData(...)] provides the data sets to use for the test.</li>
+  <li><code>[Theory]</code> and <code>[InlineData]</code>:</li>
+  <li><code>[Theory]</code> marks a test method that should be executed with multiple data sets.</li>
+  <li><code>[InlineData(...)]</code> provides the data sets to use for the test.</li>
   <li>[ClassFixture]:</li>
   <li>Shares a fixture instance (e.g., a test database connection) across all tests in a class.</li>
   <li>Improves performance by avoiding redundant setup/teardown.</li>
-  <li>Custom Assertions: Create your own assertions by extending the Xunit.Assert class.</li>
-  <li>Test Collections: Group related tests using [Collection] and [CollectionDefinition] attributes.</li>
-  <li>Parallelization: xUnit can run tests in parallel to improve execution speed.</li>
+  <li><strong>Custom Assertions:</strong> Create your own assertions by extending the Xunit.Assert class.</li>
+  <li><strong>Test Collections:</strong> Group related tests using [Collection] and [CollectionDefinition] attributes.</li>
+  <li><strong>Parallelization:</strong> xUnit can run tests in parallel to improve execution speed.</li>
 </ul>
 
 <h2 id="mocking-moq">Mocking (Moq)</h2>
 <ul>
-  <li>Purpose: Isolate the unit under test by simulating the behavior of dependencies.</li>
+  <li><strong>Purpose:</strong> Isolate the unit under test by simulating the behavior of dependencies.</li>
   <li>Key Methods:</li>
   <li>Setup(expression): Configures how a mock method should behave.</li>
   <li>Returns(value) or ReturnsAsync(value): Specifies the return value.</li>
@@ -894,10 +894,10 @@ times.</li>
 
 <h2 id="autofixture-1">AutoFixture</h2>
 <ul>
-  <li>Purpose: Automatically generates test data for your classes.</li>
+  <li><strong>Purpose:</strong> Automatically generates test data for your classes.</li>
   <li>Key Features:</li>
   <li>[AutoData] attribute: Provides auto-generated instances to your test methods.</li>
-  <li>Customization: Control how data is generated using customizations and builders.</li>
+  <li><strong>Customization:</strong> Control how data is generated using customizations and builders.</li>
   <li>Benefits:</li>
   <li>Saves time writing test data.</li>
   <li>Encourages testing with a variety of inputs.</li>
@@ -905,7 +905,7 @@ times.</li>
 
 <h2 id="fluentassertions">FluentAssertions</h2>
 <ul>
-  <li>Purpose: Provides a more fluent and readable syntax for assertions.</li>
+  <li><strong>Purpose:</strong> Provides a more fluent and readable syntax for assertions.</li>
   <li>Key Features:</li>
   <li>Method chaining for expressive assertions (e.g., result.Should().Be(5);)</li>
   <li>Rich API with assertions for various scenarios (collections, exceptions, strings, etc.).</li>
@@ -913,8 +913,8 @@ times.</li>
 
 <h2 id="repository-implementation-unit-testing">Repository Implementation &amp; Unit Testing</h2>
 <ul>
-  <li>Purpose: Repositories handle data access logic (interaction with the database).</li>
-  <li>Interfaces: Define interfaces (e.g., IPersonsRepository) to abstract data access and facilitate
+  <li><strong>Purpose:</strong> Repositories handle data access logic (interaction with the database).</li>
+  <li><strong>Interfaces:</strong> Define interfaces (e.g., IPersonsRepository) to abstract data access and facilitate
 mocking.</li>
   <li>Unit Tests:</li>
   <li>Focus on testing the repository&#39;s logic in isolation.</li>
@@ -924,8 +924,8 @@ mocking.</li>
 
 <h2 id="controller-unit-testing">Controller Unit Testing</h2>
 <ul>
-  <li>Purpose: Test controller actions and their interactions with services and models.</li>
-  <li>Mock Services: Use mocks to isolate controllers from external dependencies.</li>
+  <li><strong>Purpose:</strong> Test controller actions and their interactions with services and models.</li>
+  <li><strong>Mock Services:</strong> Use mocks to isolate controllers from external dependencies.</li>
   <li>Test Scenarios:</li>
   <li>Verify correct action results are returned (views, JSON data, redirects, etc.).</li>
   <li>Check if the controller interacts with services as expected.</li>
@@ -934,21 +934,21 @@ mocking.</li>
 
 <h2 id="integration-tests-1">Integration Tests</h2>
 <ul>
-  <li>Purpose: Test how multiple components (controllers, views, services, and sometimes even a
+  <li><strong>Purpose:</strong> Test how multiple components (controllers, views, services, and sometimes even a
 real database) work together.</li>
-  <li>WebApplicationFactory: Create a test server instance to simulate real requests.</li>
-  <li>HttpClient: Use an HTTP client to send requests to the test server.</li>
-  <li>In-Memory Database: Often use an in-memory database for testing.</li>
-  <li>Test Environment: Set the ASPNETCORE_ENVIRONMENT to &quot;Test&quot; for test-specific
+  <li><strong>WebApplicationFactory:</strong> Create a test server instance to simulate real requests.</li>
+  <li><strong>HttpClient:</strong> Use an HTTP client to send requests to the test server.</li>
+  <li><strong>In-Memory Database:</strong> Often use an in-memory database for testing.</li>
+  <li><strong>Test Environment:</strong> Set the ASPNETCORE_ENVIRONMENT to &quot;Test&quot; for test-specific
 configuration.</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
 <ul>
-  <li>Demonstrate Understanding: Explain the purpose and benefits of each tool and technique.</li>
-  <li>Code Examples: Be prepared to write or analyze code snippets showcasing these concepts.</li>
-  <li>Best Practices: Discuss the best practices for each topic and common pitfalls to avoid.</li>
-  <li>Real-World Scenarios: Connect these concepts to real-world testing challenges and how you
+  <li><strong>Demonstrate Understanding:</strong> Explain the purpose and benefits of each tool and technique.</li>
+  <li><strong>Code Examples:</strong> Be prepared to write or analyze code snippets showcasing these concepts.</li>
+  <li><strong>Best Practices:</strong> Discuss the best practices for each topic and common pitfalls to avoid.</li>
+  <li><strong>Real-World Scenarios:</strong> Connect these concepts to real-world testing challenges and how you
 would solve them.</li>
 </ul>
 

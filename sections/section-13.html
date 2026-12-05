@@ -420,11 +420,11 @@
 
 <h2 id="common-environments">Common Environments</h2>
 <ul>
-  <li>Development: Your local development environment. It&#39;s where you build and test your
+  <li><strong>Development:</strong> Your local development environment. It&#39;s where you build and test your
 application.</li>
-  <li>Staging: A pre-production environment that closely mirrors your production setup. You use
+  <li><strong>Staging:</strong> A pre-production environment that closely mirrors your production setup. You use
 it for final testing and validation.</li>
-  <li>Production: Your live environment where users interact with your application.</li>
+  <li><strong>Production:</strong> Your live environment where users interact with your application.</li>
 </ul>
 
 <h2 id="setting-the-environment">Setting the Environment</h2>
@@ -434,9 +434,9 @@ it for final testing and validation.</li>
 <ul>
   <li><code>launchSettings.json</code>: For Visual Studio, you can set the ASPNETCORE_ENVIRONMENT
 variable in the <code>launchSettings.json</code> file within your project&#39;s Properties folder.</li>
-  <li>Environment Variables: Set the ASPNETCORE_ENVIRONMENT variable directly in your
+  <li><strong>Environment Variables:</strong> Set the ASPNETCORE_ENVIRONMENT variable directly in your
 system&#39;s environment variables.</li>
-  <li>Command Line: When running your application from the command line, you can set the
+  <li><strong>Command Line:</strong> When running your application from the command line, you can set the
 environment variable using the --environment or -e flag:Bash</li>
 </ul>
 
@@ -469,7 +469,7 @@ var environment = builder.Environment;</code></pre>
     </div>
   <p>The environment object gives you access to the current environment&#39;s name and other properties.</p>
 <ol>
-  <li>Conditional Configuration: You can use conditional logic based on the environment name to
+  <li><strong>Conditional Configuration:</strong> You can use conditional logic based on the environment name to
 configure different settings or middleware.</li>
 </ol>
 <p>C#</p>
@@ -494,8 +494,8 @@ else
   <ul>
   <li>3. Environment-Specific Configuration Files:</li>
   <li>You can create environment-specific configuration files like
-appsettings.Development.json, appsettings.Staging.json, and
-appsettings.Production.json.</li>
+<code>appsettings.Development.json</code>, <code>appsettings.Staging.json</code>, and
+<code>appsettings.Production.json</code>.</li>
   <li>ASP.NET Core automatically loads the appropriate configuration file based on the
 current environment.</li>
   <li>Use these files to store settings that vary between environments, such as database
@@ -505,14 +505,14 @@ connection strings or API keys.</li>
 
 <h3 id="best-practices">Best Practices</h3>
 <ul>
-  <li>Environment-Specific Configuration: Separate your configuration into environment-specific
+  <li><strong>Environment-Specific Configuration:</strong> Separate your configuration into environment-specific
 files to avoid exposing sensitive data (like production database credentials) in your
 development environment.</li>
-  <li>Middleware Pipelines: Tailor your middleware pipelines for each environment. For example,
+  <li><strong>Middleware Pipelines:</strong> Tailor your middleware pipelines for each environment. For example,
 use UseDeveloperExceptionPage in development but UseExceptionHandler in production.</li>
-  <li>Logging: Configure different logging levels and targets for different environments (e.g., more
+  <li><strong>Logging:</strong> Configure different logging levels and targets for different environments (e.g., more
 verbose logging in development).</li>
-  <li>Feature Flags: Use environment variables or configuration values to toggle features on or off
+  <li><strong>Feature Flags:</strong> Use environment variables or configuration values to toggle features on or off
 depending on the environment.</li>
 </ul>
 
@@ -545,11 +545,11 @@ else // Production
   
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>Flexibility: Environments allow you to easily adapt your application to different scenarios.</li>
-  <li>Configuration: Use environment-specific configuration files (appsettings.{Environment}.json)
+  <li><strong>Flexibility:</strong> Environments allow you to easily adapt your application to different scenarios.</li>
+  <li><strong>Configuration:</strong> Use environment-specific configuration files (appsettings.{Environment}.json)
 for organization.</li>
-  <li>Middleware: Customize middleware pipelines based on the environment.</li>
-  <li>Best Practices: Follow the best practices mentioned above to ensure a smooth deployment
+  <li><strong>Middleware:</strong> Customize middleware pipelines based on the environment.</li>
+  <li><strong>Best Practices:</strong> Follow the best practices mentioned above to ensure a smooth deployment
 process and optimal behavior in each environment.</li>
 </ul>
 
@@ -589,9 +589,9 @@ process and optimal behavior in each environment.</li>
 <h2 id="setting-the-aspnetcore_environment-variable">Setting the ASPNETCORE_ENVIRONMENT Variable</h2>
 <p>Within the environmentVariables section of the desired profile (e.g., &quot;YourProjectName&quot;), you can set the ASPNETCORE_ENVIRONMENT variable to one of the standard values:</p>
 <ul>
-  <li>Development: For local development and debugging.</li>
-  <li>Staging: For pre-production testing.</li>
-  <li>Production: For the live environment.</li>
+  <li><strong>Development:</strong> For local development and debugging.</li>
+  <li><strong>Staging:</strong> For pre-production testing.</li>
+  <li><strong>Production:</strong> For the live environment.</li>
 </ul>
 <p>You can also use a custom environment name if needed.</p>
 
@@ -611,19 +611,19 @@ process and optimal behavior in each environment.</li>
     </div>
   
 <h2 id="how-it-works">How It Works</h2>
-<p>When you launch your application from Visual Studio using a specific profile, the environmentVariables settings are applied to the running process. This ensures that your application reads the correct value for ASPNETCORE_ENVIRONMENT, which in turn influences which configuration settings are loaded (from <code>appsettings.json</code>, appsettings.Development.json, etc.) and which middleware pipelines are used.</p>
+<p>When you launch your application from Visual Studio using a specific profile, the environmentVariables settings are applied to the running process. This ensures that your application reads the correct value for ASPNETCORE_ENVIRONMENT, which in turn influences which configuration settings are loaded (from <code>appsettings.json</code>, <code>appsettings.Development.json</code>, etc.) and which middleware pipelines are used.</p>
 
 <h2 id="important-considerations">Important Considerations</h2>
 <ul>
-  <li>Environment-Specific Configuration Files: Remember that you&#39;ll still need to create
-environment-specific configuration files (e.g., appsettings.Development.json) to store
+  <li><strong>Environment-Specific Configuration Files:</strong> Remember that you&#39;ll still need to create
+environment-specific configuration files (e.g., <code>appsettings.Development.json</code>) to store
 settings that vary between environments. <code>launchSettings.json</code> only sets the environment
 variable.</li>
-  <li>Local Development: The <code>launchSettings.json</code> file is primarily for local development with
+  <li><strong>Local Development:</strong> The <code>launchSettings.json</code> file is primarily for local development with
 Visual Studio. When you deploy your application to a server, you&#39;ll typically set the
 ASPNETCORE_ENVIRONMENT variable through the hosting environment&#39;s configuration
 (e.g., in the web server&#39;s configuration file or environment variables).</li>
-  <li>Multiple Profiles: <code>launchSettings.json</code> can contain multiple profiles, each with its own set of
+  <li><strong>Multiple Profiles:</strong> <code>launchSettings.json</code> can contain multiple profiles, each with its own set of
 environment variables. This allows you to easily switch between different configurations
 during development.</li>
 </ul>
@@ -640,22 +640,22 @@ This information is invaluable for identifying and fixing issues quickly.</li>
 
 <h2 id="environment-specific-behavior">Environment-Specific Behavior</h2>
 <ul>
-  <li>Development: The Developer Exception Page is enabled by default in the Development
+  <li><strong>Development:</strong> The Developer Exception Page is enabled by default in the Development
 environment. This makes sense because during development, you want as much information
 as possible to help you troubleshoot.</li>
-  <li>Production and Other Environments: In production or other non-development
+  <li><strong>Production and Other Environments:</strong> In production or other non-development
 environments, this page is typically disabled due to security concerns. Exposing detailed
 exception information to the public could reveal vulnerabilities or sensitive details about
 your application&#39;s internal workings.</li>
 </ul>
 
 <h2 id="iwebhostenvironment-interface-accessing-environment-information">IWebHostEnvironment Interface: Accessing Environment Information</h2>
-<p>The IWebHostEnvironment interface gives you access to information about the hosting environment of your ASP.NET Core application. It includes properties like:</p>
+<p>The <code>IWebHostEnvironment</code> interface gives you access to information about the hosting environment of your ASP.NET Core application. It includes properties like:</p>
 <ul>
-  <li>EnvironmentName: The name of the current environment (Development, Staging,
+  <li><strong>EnvironmentName:</strong> The name of the current environment (Development, Staging,
 Production, or a custom name).</li>
-  <li>WebRootPath: The path to the application&#39;s web root directory.</li>
-  <li>ContentRootPath: The path to the application&#39;s content root directory.</li>
+  <li><strong>WebRootPath:</strong> The path to the application&#39;s web root directory.</li>
+  <li><strong>ContentRootPath:</strong> The path to the application&#39;s content root directory.</li>
 </ul>
 
 <h2 id="using-iwebhostenvironment-and-appenvironment">Using IWebHostEnvironment and app.Environment</h2>
@@ -684,7 +684,7 @@ public class HomeController : Controller
     }
 }</code></pre>
     </div>
-  <p>In this code, the IWebHostEnvironment is injected into the HomeController. The current environment name (_webHostEnvironment.EnvironmentName) is then assigned to ViewBag.CurrentEnvironment and sent to the view to display.</p>
+  <p>In this code, the <code>IWebHostEnvironment</code> is injected into the HomeController. The current environment name (_webHostEnvironment.EnvironmentName) is then assigned to <code>ViewBag.CurrentEnvironment</code> and sent to the view to display.</p>
 
 <h2 id="enabling-the-developer-exception-page-in-specific-environments">Enabling the Developer Exception Page in Specific Environments</h2>
 
@@ -703,30 +703,30 @@ app.Environment.IsEnvironment(&quot;Beta&quot;))
     app.UseDeveloperExceptionPage();
 }</code></pre>
     </div>
-  <p>In this code snippet, the Developer Exception Page is only enabled if the environment is Development, Staging, or a custom environment named &quot;Beta&quot;. You can use app.Environment.IsDevelopment() etc. because they are just shorthands for app.Environment.EnvironmentName == &quot;Development&quot;. This can be helpful in scenarios where you want to include staging in your development processes.</p>
+  <p>In this code snippet, the Developer Exception Page is only enabled if the environment is Development, Staging, or a custom environment named &quot;Beta&quot;. You can use <code>app.Environment.IsDevelopment()</code> etc. because they are just shorthands for <code>app.Environment.EnvironmentName</code> == &quot;Development&quot;. This can be helpful in scenarios where you want to include staging in your development processes.</p>
 
 <h2 id="notes-1">Notes</h2>
 <ul>
-  <li>Purpose: The Developer Exception Page provides detailed error information during
+  <li><strong>Purpose:</strong> The Developer Exception Page provides detailed error information during
 development.</li>
-  <li>Environments: It&#39;s enabled by default in Development, but you can customize its behavior
+  <li><strong>Environments:</strong> It&#39;s enabled by default in Development, but you can customize its behavior
 based on other environments.</li>
-  <li>IWebHostEnvironment: Use this interface to access environment information within your
+  <li><strong>IWebHostEnvironment:</strong> Use this interface to access environment information within your
 controllers or middleware.</li>
-  <li>Security: Always disable the Developer Exception Page in production to avoid exposing
+  <li><strong>Security:</strong> Always disable the Developer Exception Page in production to avoid exposing
 sensitive details.</li>
-  <li>Custom Error Pages: For production, use app.UseExceptionHandler to create custom error
+  <li><strong>Custom Error Pages:</strong> For production, use <code>app.UseExceptionHandler</code> to create custom error
 pages that provide a user-friendly message without revealing internal information.</li>
 </ul>
 
 <h2 id="environment-tag-helper">&lt;environment&gt; Tag Helper</h2>
 <p>The &lt;environment&gt; tag helper is a versatile tool that allows you to include or exclude specific content in your views depending on the current environment your ASP.NET Core application is running in. This is particularly useful for scenarios where you want to:</p>
 <ul>
-  <li>Include Development Resources: Load unminified CSS or JavaScript files during
+  <li><strong>Include Development Resources:</strong> Load unminified CSS or JavaScript files during
 development to facilitate debugging and testing.</li>
-  <li>Optimize for Production: Load minified and bundled assets in production to improve
+  <li><strong>Optimize for Production:</strong> Load minified and bundled assets in production to improve
 performance.</li>
-  <li>Display Environment-Specific Content: Show different messages, warnings, or features
+  <li><strong>Display Environment-Specific Content:</strong> Show different messages, warnings, or features
 based on the environment.</li>
 </ul>
 
@@ -776,15 +776,15 @@ rendered.</li>
 
 <h2 id="environment-names">Environment Names</h2>
 <ul>
-  <li>Standard: Development, Staging, Production.</li>
-  <li>Custom: You can also define and use your own custom environment names.</li>
+  <li><strong>Standard:</strong> Development, Staging, Production.</li>
+  <li><strong>Custom:</strong> You can also define and use your own custom environment names.</li>
 </ul>
 
 <h2 id="how-it-works-1">How It Works</h2>
 <ol>
-  <li>Environment Check: The &lt;environment&gt; tag helper reads the value of the
+  <li><strong>Environment Check:</strong> The &lt;environment&gt; tag helper reads the value of the
 ASPNETCORE_ENVIRONMENT environment variable to determine the current environment.</li>
-  <li>Conditional Rendering: Based on the include or exclude attributes and the current
+  <li><strong>Conditional Rendering:</strong> Based on the include or exclude attributes and the current
 environment, it either renders or skips the content within the tag helper.</li>
 </ol>
 
@@ -813,32 +813,32 @@ environment, it either renders or skips the content within the tag helper.</li>
 
 <h2 id="notes-2">Notes</h2>
 <ul>
-  <li>Flexibility: Easily adapt your views to different environments without complex conditional
+  <li><strong>Flexibility:</strong> Easily adapt your views to different environments without complex conditional
 logic.</li>
-  <li>Performance Optimization: Serve optimized assets in production while retaining flexibility in
+  <li><strong>Performance Optimization:</strong> Serve optimized assets in production while retaining flexibility in
 development.</li>
-  <li>Environment-Specific Content: Display warnings, messages, or debug tools only when
+  <li><strong>Environment-Specific Content:</strong> Display warnings, messages, or debug tools only when
 needed.</li>
 </ul>
 
 <h3 id="best-practices-1">Best Practices</h3>
 <ul>
-  <li>Use for Static Assets: Primarily leverage the &lt;environment&gt; tag helper for including or
+  <li><strong>Use for Static Assets:</strong> Primarily leverage the &lt;environment&gt; tag helper for including or
 excluding static files (CSS, JavaScript) based on the environment.</li>
-  <li>Avoid Complex Logic: Keep the content within &lt;environment&gt; tags relatively simple. If you
+  <li><strong>Avoid Complex Logic:</strong> Keep the content within &lt;environment&gt; tags relatively simple. If you
 need more complex logic, consider using a partial view or a view component.</li>
-  <li>Custom Environments: If you need more than the standard environments, define and use
+  <li><strong>Custom Environments:</strong> If you need more than the standard environments, define and use
 your own.</li>
 </ul>
 
 <h2 id="set-the-environment-from-the-terminal">Set the Environment from the Terminal</h2>
 <ul>
-  <li>Flexibility: Setting the environment variable directly from the terminal allows you to easily
+  <li><strong>Flexibility:</strong> Setting the environment variable directly from the terminal allows you to easily
 switch between different environments (development, staging, production) without
 modifying configuration files or IDE settings.</li>
-  <li>Automation: This approach is easily scriptable, enabling you to automate deployment
+  <li><strong>Automation:</strong> This approach is easily scriptable, enabling you to automate deployment
 processes and seamlessly change configurations for different environments.</li>
-  <li>Non-Windows Environments: If you&#39;re working on macOS or Linux, the terminal is the
+  <li><strong>Non-Windows Environments:</strong> If you&#39;re working on macOS or Linux, the terminal is the
 primary way to manage environment variables.</li>
 </ul>
 
@@ -848,14 +848,14 @@ primary way to manage environment variables.</li>
 </ul>
 <p>$env:ASPNETCORE_ENVIRONMENT = &quot;Development&quot; # Set to Development $env:ASPNETCORE_ENVIRONMENT = &quot;Production&quot; # Set to Production</p>
 <ul>
-  <li>Scope: In PowerShell, environment variables set with $env: are typically limited to the
+  <li><strong>Scope:</strong> In PowerShell, environment variables set with $env: are typically limited to the
 current session. To make them persistent, you need to modify the system or user
 environment variables (see below).</li>
 </ul>
 
 <h2 id="setting-aspnetcore_environment-in-command-prompt">Setting ASPNETCORE_ENVIRONMENT in Command Prompt</h2>
 <ul>
-  <li>Windows:
+  <li><strong>Windows:</strong>
 set ASPNETCORE_ENVIRONMENT=Development # Set to Development
 set ASPNETCORE_ENVIRONMENT=Production # Set to Production
 Scope: By default, variables set with the set command are temporary and only apply to the current
@@ -885,12 +885,12 @@ shell) to reload the configuration.</li>
 
 <h2 id="important-considerations-1">Important Considerations</h2>
 <ul>
-  <li>Overriding: When multiple ways of setting the environment are used, the most specific one
+  <li><strong>Overriding:</strong> When multiple ways of setting the environment are used, the most specific one
 takes precedence. For example, a value set in the terminal will override the value in
 <code>launchSettings.json</code>.</li>
   <li>Case-Sensitivity (Linux/macOS): Environment variable names are case-sensitive on Linux
 and macOS. Be sure to use the correct capitalization (ASPNETCORE_ENVIRONMENT).</li>
-  <li>Environment-Specific Configuration Files: Even after setting the environment variable,
+  <li><strong>Environment-Specific Configuration Files:</strong> Even after setting the environment variable,
 ensure you have the corresponding appsettings.{Environment}.json files in your project to
 load the correct settings for that environment.</li>
 </ul>
@@ -935,7 +935,7 @@ load the correct settings for that environment.</li>
   
 <h3 id="key-points-to-remember">Key Points to Remember</h3>
 <ul>
-  <li>Purpose: Provide named configurations to tailor your app&#39;s behavior for different scenarios
+  <li><strong>Purpose:</strong> Provide named configurations to tailor your app&#39;s behavior for different scenarios
 (development, staging, production, etc.).</li>
   <li>Environment Variable:</li>
   <li>ASPNETCORE_ENVIRONMENT is the key environment variable.</li>
@@ -943,10 +943,10 @@ load the correct settings for that environment.</li>
   <li>Setting the Environment:</li>
   <li><code>launchSettings.json</code> (Development): Set within the environmentVariables section of
 a profile.</li>
-  <li>System Environment Variables: Set directly on your machine (persistent).</li>
-  <li>Command Line: Use --environment or -e flag when running the app (e.g., dotnet run
---environment Staging).</li>
-  <li>IWebHostEnvironment Interface:</li>
+  <li><strong>System Environment Variables:</strong> Set directly on your machine (persistent).</li>
+  <li><strong>Command Line:</strong> Use --environment or -e flag when running the app (e.g., <code>dotnet run
+--environment Staging</code>).</li>
+  <li><code>IWebHostEnvironment</code> Interface:</li>
   <li>Use it in your code to access environment information (e.g., EnvironmentName,
 WebRootPath).</li>
   <li>Inject it into your controllers or middleware:</li>
@@ -968,11 +968,11 @@ public MyController(IWebHostEnvironment env)
     </div>
   <ul>
   <li>Environment-Specific Configuration:</li>
-  <li>Create files like appsettings.Development.json, appsettings.Staging.json, etc.</li>
+  <li>Create files like <code>appsettings.Development.json</code>, <code>appsettings.Staging.json</code>, etc.</li>
   <li>ASP.NET Core automatically loads the appropriate file based on the environment.</li>
   <li>Override base settings in <code>appsettings.json</code>.</li>
   <li>Conditional Configuration (In <code>Program.cs</code>):</li>
-  <li>Use if (app.Environment.IsDevelopment()) or similar methods to apply settings or
+  <li>Use if (<code>app.Environment.IsDevelopment()</code>) or similar methods to apply settings or
 middleware based on the environment.</li>
 </ul>
 
@@ -991,27 +991,27 @@ middleware based on the environment.</li>
     </div>
   <ul>
   <li>Default Environments:</li>
-  <li>Development: Default for local development.</li>
-  <li>Staging: Typically used for pre-production testing.</li>
-  <li>Production: The live environment.</li>
-  <li>Custom Environments: You can define and use your own environment names.</li>
+  <li><strong>Development:</strong> Default for local development.</li>
+  <li><strong>Staging:</strong> Typically used for pre-production testing.</li>
+  <li><strong>Production:</strong> The live environment.</li>
+  <li><strong>Custom Environments:</strong> You can define and use your own environment names.</li>
   <li>Best Practices:</li>
-  <li>Separate Configurations: Keep environment-specific settings in separate files.</li>
-  <li>Tailor Middleware: Use different middleware pipelines for different environments
+  <li><strong>Separate Configurations:</strong> Keep environment-specific settings in separate files.</li>
+  <li><strong>Tailor Middleware:</strong> Use different middleware pipelines for different environments
 (e.g., enable DeveloperExceptionPage only in development).</li>
-  <li>Logging: Adjust logging levels based on the environment.</li>
-  <li>Feature Flags: Use environment variables to toggle features on/off.</li>
+  <li><strong>Logging:</strong> Adjust logging levels based on the environment.</li>
+  <li><strong>Feature Flags:</strong> Use environment variables to toggle features on/off.</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
 <ul>
-  <li>Explain the Why: Be able to articulate the reasons for using environments (configuration,
+  <li><strong>Explain the Why:</strong> Be able to articulate the reasons for using environments (configuration,
 security, flexibility).</li>
-  <li>Configuration: Show how you would use appsettings.{Environment}.json files to manage
+  <li><strong>Configuration:</strong> Show how you would use appsettings.{Environment}.json files to manage
 environment-specific settings.</li>
-  <li>Middleware: Explain how you would customize middleware pipelines based on the
+  <li><strong>Middleware:</strong> Explain how you would customize middleware pipelines based on the
 environment.</li>
-  <li>Deployment: Discuss how you would set the environment variable when deploying to
+  <li><strong>Deployment:</strong> Discuss how you would set the environment variable when deploying to
 different servers.</li>
 </ul>
 

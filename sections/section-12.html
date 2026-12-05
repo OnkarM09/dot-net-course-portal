@@ -420,11 +420,11 @@
 
 <h2 id="key-purposes-of-services">Key Purposes of Services</h2>
 <ol>
-  <li>Encapsulation of Business Logic: Services provide a clean way to encapsulate complex
+  <li><strong>Encapsulation of Business Logic:</strong> Services provide a clean way to encapsulate complex
 operations and keep them separate from your presentation layer (controllers and views).</li>
-  <li>Reusability: A single service can be used by multiple controllers, promoting DRY (Don&#39;t
+  <li><strong>Reusability:</strong> A single service can be used by multiple controllers, promoting DRY (Don&#39;t
 Repeat Yourself) principles and making your code more maintainable.</li>
-  <li>Testability: Services can be easily unit tested in isolation, allowing you to verify the
+  <li><strong>Testability:</strong> Services can be easily unit tested in isolation, allowing you to verify the
 correctness of your business logic without the overhead of running the entire application.</li>
   <li>Dependency Injection (DI): Services are typically registered in the DI container, making them
 easily accessible to controllers and other components within your application.</li>
@@ -432,13 +432,13 @@ easily accessible to controllers and other components within your application.</
 
 <h2 id="typical-responsibilities-of-services">Typical Responsibilities of Services</h2>
 <ul>
-  <li>Data Access: Communicating with databases or other data sources to fetch, insert, update,
+  <li><strong>Data Access:</strong> Communicating with databases or other data sources to fetch, insert, update,
 or delete data.</li>
-  <li>Business Rules: Implementing the rules that govern how your application behaves (e.g.,
+  <li><strong>Business Rules:</strong> Implementing the rules that govern how your application behaves (e.g.,
 validation, calculations, transformations).</li>
-  <li>Integration: Interacting with external systems or APIs.</li>
-  <li>Notifications: Sending emails, SMS messages, or other notifications.</li>
-  <li>Logging: Recording events and errors for troubleshooting and analysis.</li>
+  <li><strong>Integration:</strong> Interacting with external systems or APIs.</li>
+  <li><strong>Notifications:</strong> Sending emails, SMS messages, or other notifications.</li>
+  <li><strong>Logging:</strong> Recording events and errors for troubleshooting and analysis.</li>
 </ul>
 <p>Code</p>
 
@@ -490,10 +490,10 @@ public class HomeController : Controller
   <li>1. CitiesService Class: This class represents a simple service that holds a list of city names and
 provides a GetCities method to retrieve them.</li>
   <li>2. HomeController Class:</li>
-  <li>Dependency: It has a dependency on the CitiesService class.</li>
-  <li>Instantiation: In this simplified example, the CitiesService object is created directly
+  <li><strong>Dependency:</strong> It has a dependency on the CitiesService class.</li>
+  <li><strong>Instantiation:</strong> In this simplified example, the CitiesService object is created directly
 within the controller&#39;s constructor.</li>
-  <li>Action Method: The Index action method calls the GetCities method of the
+  <li><strong>Action Method:</strong> The Index action method calls the GetCities method of the
 _citiesService to retrieve the list of cities and then passes this data to the view.</li>
 </ul>
 
@@ -501,23 +501,23 @@ _citiesService to retrieve the list of cities and then passes this data to the v
 <ul>
   <li>Single Responsibility Principle (SRP): Design your services to have a single responsibility to
 keep them focused and maintainable.</li>
-  <li>Dependency Injection: Use dependency injection to manage service lifetimes and
+  <li><strong>Dependency Injection:</strong> Use dependency injection to manage service lifetimes and
 dependencies, making your code loosely coupled and easier to test.</li>
-  <li>Interface-Based Programming: Define interfaces for your services to create abstraction
+  <li><strong>Interface-Based Programming:</strong> Define interfaces for your services to create abstraction
 layers and facilitate testing with mocks.</li>
-  <li>Clear Naming: Use descriptive names for your services and their methods to make your code
+  <li><strong>Clear Naming:</strong> Use descriptive names for your services and their methods to make your code
 self-documenting.</li>
-  <li>Testing: Write unit tests for your services to ensure that your business logic works correctly
+  <li><strong>Testing:</strong> Write unit tests for your services to ensure that your business logic works correctly
 in isolation.</li>
 </ul>
 
 <h3 id="key-points-to-remember">Key Points to Remember</h3>
 <ul>
-  <li>Encapsulation: Services encapsulate the &quot;how&quot; of your application logic, separating it from
+  <li><strong>Encapsulation:</strong> Services encapsulate the &quot;how&quot; of your application logic, separating it from
 the presentation layer.</li>
-  <li>Reusability: Services can be reused across multiple controllers.</li>
-  <li>Testability: Services are designed to be easily unit tested.</li>
-  <li>Dependency Injection: Services are typically managed by the DI container and injected into
+  <li><strong>Reusability:</strong> Services can be reused across multiple controllers.</li>
+  <li><strong>Testability:</strong> Services are designed to be easily unit tested.</li>
+  <li><strong>Dependency Injection:</strong> Services are typically managed by the DI container and injected into
 controllers.</li>
 </ul>
 
@@ -543,13 +543,13 @@ implementations, they should depend on abstractions (interfaces or abstract clas
 
 <h2 id="benefits-of-dip-ioc-and-di">Benefits of DIP, IoC, and DI</h2>
 <ul>
-  <li>Loose Coupling: Reduces the direct dependencies between classes, making them easier to
+  <li><strong>Loose Coupling:</strong> Reduces the direct dependencies between classes, making them easier to
 change and test independently.</li>
-  <li>Flexibility: You can easily swap out different implementations of dependencies without
+  <li><strong>Flexibility:</strong> You can easily swap out different implementations of dependencies without
 affecting the consuming class.</li>
-  <li>Testability: Unit testing becomes much easier, as you can provide mock dependencies to
+  <li><strong>Testability:</strong> Unit testing becomes much easier, as you can provide mock dependencies to
 isolate the code under test.</li>
-  <li>Maintainability: Code becomes more modular, easier to understand, and less prone to
+  <li><strong>Maintainability:</strong> Code becomes more modular, easier to understand, and less prone to
 ripple effects from changes.</li>
 </ul>
 <p>Code</p>
@@ -629,12 +629,12 @@ CitiesService when the controller is created.</li>
 
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>Abstractions: Focus on designing interfaces or abstract classes to represent your
+  <li><strong>Abstractions:</strong> Focus on designing interfaces or abstract classes to represent your
 dependencies.</li>
-  <li>Loose Coupling: Your classes should depend on abstractions, not concrete implementations.</li>
-  <li>Dependency Injection: Use DI containers (like the one built into ASP.NET Core) to manage
+  <li><strong>Loose Coupling:</strong> Your classes should depend on abstractions, not concrete implementations.</li>
+  <li><strong>Dependency Injection:</strong> Use DI containers (like the one built into ASP.NET Core) to manage
 and resolve dependencies.</li>
-  <li>Service Lifetimes: Understand the different service lifetimes (Transient, Scoped, Singleton)
+  <li><strong>Service Lifetimes:</strong> Understand the different service lifetimes (Transient, Scoped, Singleton)
 and choose the right one for each service.</li>
 </ul>
 
@@ -719,11 +719,11 @@ LightSwitch will work with it.</li>
 
 <h3 id="key-points">Key Points</h3>
 <ul>
-  <li>DIP: Depend on abstractions (interfaces) to make your code more flexible and maintainable.</li>
-  <li>IoC: Let a framework or container manage object creation and dependencies.</li>
-  <li>DI: Implement IoC by having dependencies provided to your classes (often through
+  <li><strong>DIP:</strong> Depend on abstractions (interfaces) to make your code more flexible and maintainable.</li>
+  <li><strong>IoC:</strong> Let a framework or container manage object creation and dependencies.</li>
+  <li><strong>DI:</strong> Implement IoC by having dependencies provided to your classes (often through
 constructors).</li>
-  <li>Benefits: Achieve loose coupling, flexibility, testability, and maintainability in your code.</li>
+  <li><strong>Benefits:</strong> Achieve loose coupling, flexibility, testability, and maintainability in your code.</li>
 </ul>
 
 <h2 id="service-lifetimes">Service Lifetimes</h2>
@@ -732,37 +732,37 @@ constructors).</li>
 <h2 id="three-main-lifetime-options">Three Main Lifetime Options</h2>
 <ul>
   <li>1. Transient:</li>
-  <li>Creation: A new instance is created each time the service is requested (injected).</li>
-  <li>Lifetime: The instance lives only as long as it&#39;s needed to fulfill the current request.</li>
-  <li>Usage: Ideal for lightweight, stateless services where each request requires a fresh
+  <li><strong>Creation:</strong> A new instance is created each time the service is requested (injected).</li>
+  <li><strong>Lifetime:</strong> The instance lives only as long as it&#39;s needed to fulfill the current request.</li>
+  <li><strong>Usage:</strong> Ideal for lightweight, stateless services where each request requires a fresh
 instance.</li>
-  <li>Example: Database context, logger, helper classes.</li>
+  <li><strong>Example:</strong> Database context, logger, helper classes.</li>
   <li>2. Scoped:</li>
-  <li>Creation: A single instance is created per HTTP request (or scope) within your
+  <li><strong>Creation:</strong> A single instance is created per HTTP request (or scope) within your
 application.</li>
-  <li>Lifetime: The instance is shared throughout the request and disposed of when the
+  <li><strong>Lifetime:</strong> The instance is shared throughout the request and disposed of when the
 request ends.</li>
-  <li>Usage: The most common lifetime for web applications. Ensures consistency within
+  <li><strong>Usage:</strong> The most common lifetime for web applications. Ensures consistency within
 a request while avoiding long-lived objects.</li>
-  <li>Example: User-specific data, transaction handling, shopping carts.</li>
+  <li><strong>Example:</strong> User-specific data, transaction handling, shopping carts.</li>
   <li>3. Singleton:</li>
-  <li>Creation: A single instance is created for the entire lifetime of your application.</li>
-  <li>Lifetime: The instance is shared across all requests and components.</li>
-  <li>Usage: Suitable for stateless services, caches, background tasks, or configurations
+  <li><strong>Creation:</strong> A single instance is created for the entire lifetime of your application.</li>
+  <li><strong>Lifetime:</strong> The instance is shared across all requests and components.</li>
+  <li><strong>Usage:</strong> Suitable for stateless services, caches, background tasks, or configurations
 that you want to load once and share globally.</li>
-  <li>Example: Application-wide configuration settings, shared caches, singleton design
+  <li><strong>Example:</strong> Application-wide configuration settings, shared caches, singleton design
 pattern implementations.</li>
 </ul>
 
 <h2 id="choosing-the-right-lifetime">Choosing the Right Lifetime</h2>
 <p>The lifetime you choose for a service depends on its purpose and how you intend to use it:</p>
 <ul>
-  <li>State: If your service holds state that needs to be unique per request, use Scoped. If the
+  <li><strong>State:</strong> If your service holds state that needs to be unique per request, use Scoped. If the
 state needs to be shared globally, use Singleton. If state is irrelevant, Transient is often
 sufficient.</li>
-  <li>Resource Usage: Singleton services consume memory for the entire application lifetime, so
+  <li><strong>Resource Usage:</strong> Singleton services consume memory for the entire application lifetime, so
 use them judiciously.</li>
-  <li>Concurrency: Be mindful of concurrency issues when using singleton services in multi-
+  <li><strong>Concurrency:</strong> Be mindful of concurrency issues when using singleton services in multi-
 threaded environments.</li>
 </ul>
 
@@ -784,11 +784,11 @@ builder.Services.AddSingleton&lt;ISingletonService, SingletonService&gt;();</cod
   
 <h2 id="lifetime-best-practices">Lifetime Best Practices</h2>
 <ul>
-  <li>Prefer Scoped for Web Apps: In most cases, Scoped is the recommended lifetime for
+  <li><strong>Prefer Scoped for Web Apps:</strong> In most cases, Scoped is the recommended lifetime for
 services in web applications.</li>
-  <li>Avoid Captive Dependencies: Don&#39;t inject a shorter-lived service (e.g., Transient) into a
+  <li><strong>Avoid Captive Dependencies:</strong> Don&#39;t inject a shorter-lived service (e.g., Transient) into a
 longer-lived one (e.g., Singleton). This can lead to unexpected behavior and memory leaks.</li>
-  <li>Consider Thread Safety: If you use a singleton service, ensure it&#39;s thread-safe if it will be
+  <li><strong>Consider Thread Safety:</strong> If you use a singleton service, ensure it&#39;s thread-safe if it will be
 accessed concurrently.</li>
 </ul>
 
@@ -796,7 +796,7 @@ accessed concurrently.</li>
 <p>ASP.NET Core provides a robust built-in dependency injection (DI) container that allows you to inject services into your application&#39;s components (controllers, middleware, view components, etc.). Here are the primary ways you can inject dependencies:</p>
 <ul>
   <li>1. Constructor Injection (Most Common):</li>
-  <li>Mechanism: Dependencies are passed as parameters to the class&#39;s constructor.</li>
+  <li><strong>Mechanism:</strong> Dependencies are passed as parameters to the class&#39;s constructor.</li>
   <li>Benefits:</li>
   <li>Easy to understand and use.</li>
   <li>Encourages loose coupling and testability.</li>
@@ -823,7 +823,7 @@ accessed concurrently.</li>
     </div>
   <ul>
   <li>2. Property Injection (Less Common):</li>
-  <li>Mechanism: Dependencies are assigned to public properties with a [FromServices]
+  <li><strong>Mechanism:</strong> Dependencies are assigned to public properties with a <code>[FromServices]</code>
 attribute.</li>
   <li>Benefits:</li>
   <li>Can be useful when you have optional dependencies or want to avoid
@@ -848,7 +848,7 @@ constructor clutter.</li>
     </div>
   <ul>
   <li>3. Method Injection (Least Common):</li>
-  <li>Mechanism: Dependencies are passed as parameters to individual methods.</li>
+  <li><strong>Mechanism:</strong> Dependencies are passed as parameters to individual methods.</li>
   <li>Benefits:</li>
   <li>Provides fine-grained control over when dependencies are resolved.</li>
   <li>Can be useful in cases where you only need a dependency within a specific
@@ -872,7 +872,7 @@ method.</li>
   <ul>
   <li>Use this injection technique if you require a service in one or few actions.</li>
   <li>4. Action Method Injection:</li>
-  <li>Mechanism: Injects services directly into action methods as parameters.</li>
+  <li><strong>Mechanism:</strong> Injects services directly into action methods as parameters.</li>
   <li>Benefits:</li>
   <li>Simplifies dependency management within specific actions.</li>
   <li>Useful for scenarios where a dependency is needed only in a particular action
@@ -896,25 +896,25 @@ method.</li>
   
 <h2 id="choosing-the-right-injection-technique">Choosing the Right Injection Technique</h2>
 <ul>
-  <li>Constructor Injection: The recommended and most common approach for mandatory
+  <li><strong>Constructor Injection:</strong> The recommended and most common approach for mandatory
 dependencies.</li>
-  <li>Property Injection: Use for optional dependencies or when constructor injection is
+  <li><strong>Property Injection:</strong> Use for optional dependencies or when constructor injection is
 cumbersome.</li>
-  <li>Method Injection: Consider this for dependencies that are only needed within specific
+  <li><strong>Method Injection:</strong> Consider this for dependencies that are only needed within specific
 methods or for finer control over dependency resolution.</li>
-  <li>Action Method Injection: Ideal for scenarios where a dependency is required only within a
+  <li><strong>Action Method Injection:</strong> Ideal for scenarios where a dependency is required only within a
 specific action method.</li>
 </ul>
 
 <h3 id="key-points-to-remember-1">Key Points to Remember</h3>
 <ul>
-  <li>Loose Coupling: Regardless of the injection type, the core principle of DI is to achieve loose
+  <li><strong>Loose Coupling:</strong> Regardless of the injection type, the core principle of DI is to achieve loose
 coupling between components.</li>
   <li>Dependency Inversion Principle (DIP): Ensure that your classes depend on abstractions
 (interfaces) rather than concrete implementations.</li>
-  <li>Dependency Injection Container: ASP.NET Core&#39;s built-in DI container handles the
+  <li><strong>Dependency Injection Container:</strong> ASP.NET Core&#39;s built-in DI container handles the
 registration and resolution of services.</li>
-  <li>Service Lifetimes: Understand the different service lifetimes (Transient, Scoped, Singleton)
+  <li><strong>Service Lifetimes:</strong> Understand the different service lifetimes (Transient, Scoped, Singleton)
 and choose the appropriate one for each dependency.</li>
 </ul>
 
@@ -922,10 +922,10 @@ and choose the appropriate one for each dependency.</li>
 
 <h3 id="1-constructor-injection-as-the-default">1. Constructor Injection as the Default</h3>
 <ul>
-  <li>Why: Constructor injection is the most straightforward and reliable way to inject
+  <li><strong>Why:</strong> Constructor injection is the most straightforward and reliable way to inject
 dependencies. It ensures that a class has all its required dependencies before it can be used,
 promoting object validity.</li>
-  <li>How: Declare all the necessary dependencies as constructor parameters.</li>
+  <li><strong>How:</strong> Declare all the necessary dependencies as constructor parameters.</li>
 </ul>
 
     <div class="code-block">
@@ -950,9 +950,9 @@ promoting object validity.</li>
   
 <h3 id="2-use-interfaces-for-dependencies">2. Use Interfaces for Dependencies</h3>
 <ul>
-  <li>Why: Interfaces promote loose coupling, enabling you to easily swap implementations
+  <li><strong>Why:</strong> Interfaces promote loose coupling, enabling you to easily swap implementations
 during testing or when using different environments.</li>
-  <li>How: Define interfaces for your services and have your classes depend on the interfaces, not
+  <li><strong>How:</strong> Define interfaces for your services and have your classes depend on the interfaces, not
 concrete implementations.</li>
 </ul>
 <p>C#</p>
@@ -971,68 +971,68 @@ public class ProductRepository : IProductRepository { /* ... */ }</code></pre>
   
 <h3 id="3-avoid-service-locator-anti-pattern">3. Avoid Service Locator Anti-Pattern</h3>
 <ul>
-  <li>Why: The Service Locator pattern involves directly accessing the DI container from within
+  <li><strong>Why:</strong> The Service Locator pattern involves directly accessing the DI container from within
 your classes (e.g., using IServiceProvider.GetService()). This tightly couples your code to the
 DI container and makes testing harder.</li>
-  <li>How: Instead, have the DI container inject dependencies directly into your classes.</li>
+  <li><strong>How:</strong> Instead, have the DI container inject dependencies directly into your classes.</li>
 </ul>
 
 <h3 id="4-register-dependencies-at-the-composition-root">4. Register Dependencies at the Composition Root</h3>
 <ul>
-  <li>Why: The composition root (typically the <code>Program.cs</code> or <code>Startup.cs</code> file) is where you should
+  <li><strong>Why:</strong> The composition root (typically the <code>Program.cs</code> or <code>Startup.cs</code> file) is where you should
 configure your DI container. This centralizes dependency registration and makes it easier to
 manage and understand your application&#39;s structure.</li>
-  <li>How: Use the IServiceCollection.Add* methods (e.g., AddTransient, AddScoped,
+  <li><strong>How:</strong> Use the <code>IServiceCollection</code>.Add* methods (e.g., AddTransient, AddScoped,
 AddSingleton) to register your services and their lifetimes.</li>
 </ul>
 
 <h3 id="5-choose-the-appropriate-service-lifetime">5. Choose the Appropriate Service Lifetime</h3>
 <ul>
-  <li>Transient: A new instance is created each time the service is requested.</li>
-  <li>Scoped: A single instance is created per request.</li>
-  <li>Singleton: A single instance is created for the entire application lifetime.</li>
-  <li>How: Carefully consider the nature of your service (stateful vs. stateless) and its usage
+  <li><strong>Transient:</strong> A new instance is created each time the service is requested.</li>
+  <li><strong>Scoped:</strong> A single instance is created per request.</li>
+  <li><strong>Singleton:</strong> A single instance is created for the entire application lifetime.</li>
+  <li><strong>How:</strong> Carefully consider the nature of your service (stateful vs. stateless) and its usage
 patterns to choose the right lifetime.</li>
 </ul>
 
 <h3 id="6-avoid-captive-dependencies">6. Avoid Captive Dependencies</h3>
 <ul>
-  <li>Why: A captive dependency occurs when you inject a shorter-lived service (e.g., Transient)
+  <li><strong>Why:</strong> A captive dependency occurs when you inject a shorter-lived service (e.g., Transient)
 into a longer-lived service (e.g., Singleton). This can lead to unexpected behavior and
 memory leaks.</li>
-  <li>How: Ensure that your service lifetimes are compatible and that you don&#39;t inadvertently
+  <li><strong>How:</strong> Ensure that your service lifetimes are compatible and that you don&#39;t inadvertently
 capture a transient instance within a singleton.</li>
 </ul>
 
 <h3 id="7-use-decorators-to-add-cross-cutting-concerns">7. Use Decorators to Add Cross-Cutting Concerns</h3>
 <ul>
-  <li>Why: Decorators wrap existing services and allow you to add additional behavior (e.g.,
+  <li><strong>Why:</strong> Decorators wrap existing services and allow you to add additional behavior (e.g.,
 logging, caching) without modifying the original service.</li>
-  <li>How: Implement the same interface as the service you want to decorate and inject the
+  <li><strong>How:</strong> Implement the same interface as the service you want to decorate and inject the
 original service into the decorator.</li>
 </ul>
 
 <h3 id="8-leverage-options-pattern-for-configuration">8. Leverage Options Pattern for Configuration</h3>
 <ul>
-  <li>Why: The Options pattern provides a strongly typed way to access configuration settings in
+  <li><strong>Why:</strong> The Options pattern provides a strongly typed way to access configuration settings in
 your services.</li>
-  <li>How: Create classes that represent your configuration sections and use the IOptions
+  <li><strong>How:</strong> Create classes that represent your configuration sections and use the IOptions
 interface to inject them.</li>
 </ul>
 
 <h3 id="9-consider-pure-di-for-testability">9. Consider Pure DI for Testability</h3>
 <ul>
-  <li>Why: Pure DI (avoiding the IServiceProvider altogether) makes your classes more testable,
+  <li><strong>Why:</strong> Pure DI (avoiding the IServiceProvider altogether) makes your classes more testable,
 as you can easily provide mock dependencies during unit testing.</li>
-  <li>How: Design your classes so that all their dependencies are passed through the constructor
+  <li><strong>How:</strong> Design your classes so that all their dependencies are passed through the constructor
 or other injection points.</li>
 </ul>
 
 <h3 id="10-dont-overuse-di">10. Don&#39;t Overuse DI</h3>
 <ul>
-  <li>Why: Dependency injection is a powerful tool, but it should be used judiciously. Overusing it
+  <li><strong>Why:</strong> Dependency injection is a powerful tool, but it should be used judiciously. Overusing it
 can lead to complex object graphs and make code harder to reason about.</li>
-  <li>How: Don&#39;t inject every single class in your application. Use DI for services and components
+  <li><strong>How:</strong> Don&#39;t inject every single class in your application. Use DI for services and components
 with clear dependencies and where you need flexibility and testability.</li>
 </ul>
 
@@ -1041,20 +1041,20 @@ with clear dependencies and where you need flexibility and testability.</li>
 
 <h2 id="key-advantages-of-autofac">Key Advantages of Autofac</h2>
 <ul>
-  <li>Flexibility: Offers a wider range of component lifetime scopes and registration options
+  <li><strong>Flexibility:</strong> Offers a wider range of component lifetime scopes and registration options
 compared to the built-in container.</li>
-  <li>Customization: Provides more fine-grained control over how dependencies are resolved and
+  <li><strong>Customization:</strong> Provides more fine-grained control over how dependencies are resolved and
 managed.</li>
-  <li>Advanced Features: Supports features like module-based registration, property injection,
+  <li><strong>Advanced Features:</strong> Supports features like module-based registration, property injection,
 assembly scanning, and interception (for cross-cutting concerns).</li>
-  <li>Performance: Generally considered to have a good performance profile.</li>
+  <li><strong>Performance:</strong> Generally considered to have a good performance profile.</li>
 </ul>
 
 <h2 id="integrating-autofac-with-aspnet-core">Integrating Autofac with ASP.NET Core</h2>
 <ol>
-  <li>Install Package: Add the Autofac.Extensions.DependencyInjection NuGet package to your
+  <li><strong>Install Package:</strong> Add the Autofac.Extensions.DependencyInjection NuGet package to your
 project.</li>
-  <li>Configure Container: In your <code>Program.cs</code> (or <code>Startup.cs</code> in older versions), replace the default
+  <li><strong>Configure Container:</strong> In your <code>Program.cs</code> (or <code>Startup.cs</code> in older versions), replace the default
 service provider factory with Autofac&#39;s:</li>
 </ol>
 
@@ -1069,9 +1069,9 @@ service provider factory with Autofac&#39;s:</li>
       <pre><code class="language-csharp">builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());</code></pre>
     </div>
   <ol>
-  <li>Register Services: Use the builder.Host.ConfigureContainer&lt;ContainerBuilder&gt; method to
+  <li><strong>Register Services:</strong> Use the <code>builder.Host.ConfigureContainer</code>&lt;ContainerBuilder&gt; method to
 access Autofac&#39;s ContainerBuilder and register your services: C#</li>
-  <li>builder.Host.ConfigureContainer&lt;ContainerBuilder&gt;(containerBuilder =&gt;</li>
+  <li><code>builder.Host.ConfigureContainer</code>&lt;ContainerBuilder&gt;(containerBuilder =&gt;</li>
   <li>{</li>
   <li>// Your Autofac registration logic here</li>
 </ol>
@@ -1110,11 +1110,11 @@ var app = builder.Build();
     </div>
   <p>In this code:</p>
 <ol>
-  <li>UseServiceProviderFactory: This line tells ASP.NET Core to use Autofac as the service
+  <li><strong>UseServiceProviderFactory:</strong> This line tells ASP.NET Core to use Autofac as the service
 provider.</li>
-  <li>AddControllersWithViews: This registers the necessary services for MVC (models, views,
+  <li><strong>AddControllersWithViews:</strong> This registers the necessary services for MVC (models, views,
 controllers).</li>
-  <li>ConfigureContainer: This lambda expression gives you access to Autofac&#39;s ContainerBuilder.</li>
+  <li><strong>ConfigureContainer:</strong> This lambda expression gives you access to Autofac&#39;s ContainerBuilder.</li>
   <li>RegisterType&lt;CitiesService&gt;().As&lt;ICitiesService&gt;().InstancePerLifetimeScope();: This
 registers the CitiesService class as an implementation of the ICitiesService interface with a
 scoped lifetime.</li>
@@ -1135,10 +1135,10 @@ scoped lifetime.</li>
   <li>Why Autofac?</li>
   <li>More flexibility and control over dependency resolution.</li>
   <li>Additional features (modules, property injection, etc.).</li>
-  <li>Integration: Replace the default service provider factory with Autofac&#39;s.</li>
-  <li>Registration: Use Autofac&#39;s syntax (RegisterType, As, lifetime scopes) within the
+  <li><strong>Integration:</strong> Replace the default service provider factory with Autofac&#39;s.</li>
+  <li><strong>Registration:</strong> Use Autofac&#39;s syntax (RegisterType, As, lifetime scopes) within the
 ConfigureContainer lambda.</li>
-  <li>Familiar Concepts: The underlying concepts of DI (abstractions, lifetimes) remain the same,
+  <li><strong>Familiar Concepts:</strong> The underlying concepts of DI (abstractions, lifetimes) remain the same,
 just with different syntax.</li>
 </ul>
 
@@ -1152,7 +1152,7 @@ request scope. A new scope is automatically created at the beginning of each HTT
 All scoped services are resolved from this request scope and remain alive throughout the
 entire request-response cycle. Once the request is processed, the scope is disposed, and all
 scoped services within it are also disposed.</li>
-  <li>Explicitly Creating Scopes: You can also create custom scopes manually. This is useful in
+  <li><strong>Explicitly Creating Scopes:</strong> You can also create custom scopes manually. This is useful in
 scenarios where you need a scoped lifetime for operations that don&#39;t directly correspond to
 an HTTP request (e.g., background tasks, unit testing). You can create a scope using the
 IServiceProvider.CreateScope() method.</li>
@@ -1176,21 +1176,21 @@ IServiceProvider.CreateScope() method.</li>
   
 <h2 id="lifetime-of-scoped-services">Lifetime of Scoped Services</h2>
 <ul>
-  <li>Creation: A new instance of a scoped service is created the first time it&#39;s requested within a
+  <li><strong>Creation:</strong> A new instance of a scoped service is created the first time it&#39;s requested within a
 scope.</li>
-  <li>Sharing: Subsequent requests for the same scoped service within the same scope will
+  <li><strong>Sharing:</strong> Subsequent requests for the same scoped service within the same scope will
 receive the same instance.</li>
-  <li>Disposal: When the scope is disposed (e.g., at the end of an HTTP request), all scoped
+  <li><strong>Disposal:</strong> When the scope is disposed (e.g., at the end of an HTTP request), all scoped
 services within that scope are also disposed.</li>
 </ul>
 
 <h2 id="benefits-of-service-scopes">Benefits of Service Scopes</h2>
 <ul>
-  <li>State Management: Scoped services are perfect for managing state that needs to persist
+  <li><strong>State Management:</strong> Scoped services are perfect for managing state that needs to persist
 throughout a request but should not leak across different requests.</li>
-  <li>Efficient Resource Usage: Scopes ensure that you don&#39;t create unnecessary instances of
+  <li><strong>Efficient Resource Usage:</strong> Scopes ensure that you don&#39;t create unnecessary instances of
 services, leading to better memory management.</li>
-  <li>Consistency: Scoped services provide a consistent view of data and state within a single
+  <li><strong>Consistency:</strong> Scoped services provide a consistent view of data and state within a single
 request.</li>
 </ul>
 
@@ -1198,20 +1198,20 @@ request.</li>
 <ul>
   <li>Database Contexts (EF Core): A new database context instance is usually created per
 request to ensure data isolation and avoid concurrency issues.</li>
-  <li>User-Specific Data: Services holding data specific to the current user (e.g., shopping cart) are
+  <li><strong>User-Specific Data:</strong> Services holding data specific to the current user (e.g., shopping cart) are
 often scoped to the request.</li>
-  <li>Logging with Context: If you need to log information with request-specific context, a scoped
+  <li><strong>Logging with Context:</strong> If you need to log information with request-specific context, a scoped
 logger is beneficial.</li>
-  <li>Transactions: If you need to maintain transactional integrity within a request, you can use a
+  <li><strong>Transactions:</strong> If you need to maintain transactional integrity within a request, you can use a
 scoped service to manage the transaction.</li>
 </ul>
 
 <h2 id="important-considerations">Important Considerations</h2>
 <ul>
-  <li>Avoid Captive Dependencies: Be cautious of injecting a scoped service into a singleton
+  <li><strong>Avoid Captive Dependencies:</strong> Be cautious of injecting a scoped service into a singleton
 service. This can lead to unexpected behavior and memory leaks because the scoped service
 will be held alive for the entire application lifetime.</li>
-  <li>Explicit Disposal: When you create custom scopes, remember to dispose them properly
+  <li><strong>Explicit Disposal:</strong> When you create custom scopes, remember to dispose them properly
 using a using statement or by manually calling Dispose() on the IServiceScope object.</li>
 </ul>
 
@@ -1219,28 +1219,28 @@ using a using statement or by manually calling Dispose() on the IServiceScope ob
 
 <h2 id="dependency-inversion-principle-dip-1">Dependency Inversion Principle (DIP)</h2>
 <ul>
-  <li>Core Idea: High-level modules shouldn&#39;t depend on low-level modules; both should depend
+  <li><strong>Core Idea:</strong> High-level modules shouldn&#39;t depend on low-level modules; both should depend
 on abstractions (interfaces/abstract classes).</li>
-  <li>Goal: Loose coupling, flexibility, testability.</li>
+  <li><strong>Goal:</strong> Loose coupling, flexibility, testability.</li>
 </ul>
 
 <h2 id="inversion-of-control-ioc">Inversion of Control (IoC)</h2>
 <ul>
-  <li>Core Idea: Transfer control of object creation and management from your code to a
+  <li><strong>Core Idea:</strong> Transfer control of object creation and management from your code to a
 framework or container (e.g., the DI container).</li>
-  <li>Goal: Decoupling, simplified configuration, improved testability.</li>
+  <li><strong>Goal:</strong> Decoupling, simplified configuration, improved testability.</li>
 </ul>
 
 <h2 id="dependency-injection-di">Dependency Injection (DI)</h2>
 <ul>
-  <li>Core Idea: Dependencies are provided (injected) into a class from an external source (usually
+  <li><strong>Core Idea:</strong> Dependencies are provided (injected) into a class from an external source (usually
 a DI container).</li>
   <li>Types in ASP.NET Core:</li>
-  <li>Constructor Injection: Dependencies are passed as constructor parameters (most
+  <li><strong>Constructor Injection:</strong> Dependencies are passed as constructor parameters (most
 common).</li>
-  <li>Property Injection: Dependencies are assigned to properties with the [FromServices]
+  <li><strong>Property Injection:</strong> Dependencies are assigned to properties with the <code>[FromServices]</code>
 attribute.</li>
-  <li>Method Injection: Dependencies are passed as method parameters.</li>
+  <li><strong>Method Injection:</strong> Dependencies are passed as method parameters.</li>
   <li>Benefits:</li>
   <li>Loose coupling</li>
   <li>Flexibility</li>
@@ -1250,42 +1250,42 @@ attribute.</li>
 
 <h2 id="service-lifetimes-in-aspnet-core-di">Service Lifetimes in ASP.NET Core DI</h2>
 <ul>
-  <li>Transient: A new instance created each time a service is requested.</li>
-  <li>Scoped: A single instance created per request/scope.</li>
-  <li>Singleton: A single instance created once and shared throughout the application&#39;s lifetime.</li>
+  <li><strong>Transient:</strong> A new instance created each time a service is requested.</li>
+  <li><strong>Scoped:</strong> A single instance created per request/scope.</li>
+  <li><strong>Singleton:</strong> A single instance created once and shared throughout the application&#39;s lifetime.</li>
 </ul>
 
 <h2 id="autofac-a-powerful-ioc-container">Autofac: A Powerful IoC Container</h2>
 <ul>
-  <li>Purpose: Alternative to the built-in ASP.NET Core DI container.</li>
+  <li><strong>Purpose:</strong> Alternative to the built-in ASP.NET Core DI container.</li>
   <li>Benefits:</li>
   <li>More flexible component registration and lifetime options</li>
   <li>Advanced features (modules, property injection, interception)</li>
   <li>Good performance</li>
   <li>Integration:</li>
   <li>Install Autofac.Extensions.DependencyInjection.</li>
-  <li>Use builder.Host.UseServiceProviderFactory(new
+  <li>Use <code>builder.Host.UseServiceProviderFactory</code>(new
 AutofacServiceProviderFactory()) in <code>Program.cs</code>.</li>
-  <li>Register services in builder.Host.ConfigureContainer&lt;ContainerBuilder&gt;.</li>
+  <li>Register services in <code>builder.Host.ConfigureContainer</code>&lt;ContainerBuilder&gt;.</li>
 </ul>
 
 <h2 id="autofac-registration">Autofac Registration</h2>
 <ul>
   <li>containerBuilder.RegisterType&lt;T&gt;().As&lt;TInterface&gt;().InstancePerLifetimeScope();</li>
-  <li>Equivalent to services.AddScoped&lt;TInterface, T&gt;().</li>
+  <li>Equivalent to <code>services.AddScoped</code>&lt;TInterface, T&gt;().</li>
   <li>InstancePerDependency() (Transient), SingleInstance() (Singleton)</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
 <ul>
-  <li>Conceptual Understanding: Be able to explain the principles of DIP, IoC, and DI and how
+  <li><strong>Conceptual Understanding:</strong> Be able to explain the principles of DIP, IoC, and DI and how
 they relate to each other.</li>
-  <li>Practical Application: Demonstrate your ability to choose the right lifetime for a given
+  <li><strong>Practical Application:</strong> Demonstrate your ability to choose the right lifetime for a given
 service and explain the implications of each choice.</li>
-  <li>Best Practices: Discuss the advantages of using interfaces and constructor injection.</li>
-  <li>Autofac: Highlight the benefits of using Autofac over the built-in container and showcase
+  <li><strong>Best Practices:</strong> Discuss the advantages of using interfaces and constructor injection.</li>
+  <li><strong>Autofac:</strong> Highlight the benefits of using Autofac over the built-in container and showcase
 your knowledge of its registration syntax.</li>
-  <li>Troubleshooting: Explain how you would diagnose common DI issues (e.g., circular
+  <li><strong>Troubleshooting:</strong> Explain how you would diagnose common DI issues (e.g., circular
 dependencies, incorrect lifetimes).</li>
 </ul>
 
@@ -1318,7 +1318,7 @@ which suggests &quot;IoC container&quot; for implementation of Dependency Invers
   <li>It can be implemented by other design patterns such as events, service locator, dependency
 injection etc.</li>
 </ul>
-<p>All dependencies should be added into the IServiceCollection (acts as IoC container).</p>
+<p>All dependencies should be added into the <code>IServiceCollection</code> (acts as IoC container).</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1347,9 +1347,9 @@ in a method.</li>
   <h3 id="service-lifetime">Service Lifetime</h3>
 <p>(Transient, Scoped, Singleton) A service lifetime indicates when a new object of the service has to be created by the IoC / DI container.</p>
 <ol>
-  <li>Transient: Per injection</li>
-  <li>Scoped: Per scope (browser request)</li>
-  <li>Singleton: For entire application lifetime.</li>
+  <li><strong>Transient:</strong> Per injection</li>
+  <li><strong>Scoped:</strong> Per scope (browser request)</li>
+  <li><strong>Singleton:</strong> For entire application lifetime.</li>
 </ol>
   <h3 id="transient">Transient</h3>
 <p>Transient lifetime service objects are created each time when they are injected. Service instances are disposed at the end of the scope (usually, a browser request)</p>
@@ -1399,7 +1399,7 @@ in a method.</li>
   <h3 id="global-state-in-services">Global state in services</h3>
 <p>Avoid using static classes to store some data globally for all users / all requests. You may use Singleton services for simple scenarios / simple amount of data. In this case, prefer ConcurrentDictionary instead of Dictionary, which better handles concurrent access via multiple threads. Alternatively, prefer to use Distributed Cache / Redis for any significant amount of data or complex scenarios.</p>
   <h3 id="request-state-in-services">Request state in services</h3>
-<p>Don&#39;t use scoped services to share data among services within the same request, because they are NOT thread-safe. Use HttpContext.Items instead.</p>
+<p>Don&#39;t use scoped services to share data among services within the same request, because they are NOT thread-safe. Use <code>HttpContext.Items</code> instead.</p>
   <h3 id="service-locator-pattern">Service Locator Pattern</h3>
 <p>Avoid using service locator pattern, without creating a child scope, because it will be harder to know about dependencies of a class. For example, don&#39;t invoke GetService() in the default scope that is created when a new request is received. But you can use the IServiceScopeFactory.ServiceProvider. GetService() within a child scope.</p>
   <h3 id="calling-dispose-method">Calling Dispose() method</h3>
@@ -1418,17 +1418,17 @@ in a method.</li>
   <h3 id="microsoftextensionsdependencyinjection">Microsoft.Extensions.DependencyInjection</h3>
 <ul>
   <li>Built-in IoC container in asp.net core</li>
-  <li>Lifetimes: Transient, Scoped, Singleton</li>
-  <li>Metadata for services: Not supported</li>
-  <li>Decorators: Not supported</li>
+  <li><strong>Lifetimes:</strong> Transient, Scoped, Singleton</li>
+  <li><strong>Metadata for services:</strong> Not supported</li>
+  <li><strong>Decorators:</strong> Not supported</li>
 </ul>
   <h3 id="autofac-2">Autofac</h3>
 <ul>
   <li>Alternative to the Microsoft.Extensions</li>
-  <li>Lifetimes: InstancePerDependency, InstancePerLifetimeScope, SingleInstance,
+  <li><strong>Lifetimes:</strong> InstancePerDependency, InstancePerLifetimeScope, SingleInstance,
 InstancePerOwned, InstancePerMatchingLifetimeScope</li>
-  <li>Metadata for services: Supported</li>
-  <li>Decorators: Supported</li>
+  <li><strong>Metadata for services:</strong> Supported</li>
+  <li><strong>Decorators:</strong> Supported</li>
 </ul>
 </section>
 
