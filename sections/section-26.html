@@ -478,7 +478,7 @@ request body, etc. The server doesn’t store any session data.</li>
       </div>
       <pre><code class="language-bash">dotnet new webapi -n ProductApi</code></pre>
     </div>
-  <p>Step 2: Define the Product Model In ASP.NET Core, resources are often represented by models. For our API, a Product model might look like this:</p>
+  <p><strong>Step 2:</strong> Define the Product Model In ASP.NET Core, resources are often represented by models. For our API, a Product model might look like this:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -496,7 +496,7 @@ request body, etc. The server doesn’t store any session data.</li>
     public string Description { get; set; }
 }</code></pre>
     </div>
-  <p>Step 3: Create a ProductsController Controllers in ASP.NET Core Web API are the entry points for handling HTTP requests.</p>
+  <p><strong>Step 3:</strong> Create a ProductsController Controllers in ASP.NET Core Web API are the entry points for handling HTTP requests.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -897,7 +897,7 @@ public class ProductsController : ControllerBase
     }
 }</code></pre>
     </div>
-  <p>In <code>Program.cs</code>, register the service: eservices.AddScoped&lt;IProductService, ProductService&gt;(); Dependency injection helps in writing testable, maintainable code and keeps concerns separated.</p>
+  <p>In <code>Program.cs</code>, register the service: eservices.<code>AddScoped</code>&lt;IProductService, ProductService&gt;(); Dependency injection helps in writing testable, maintainable code and keeps concerns separated.</p>
 
 <h3 id="key-points-to-remember-1">Key Points to Remember</h3>
 <ul>
@@ -974,7 +974,8 @@ MVC).</li>
 </ul>
 
 <h3 id="3-differences-between-api-and-mvc-controllers">3. Differences Between API and MVC Controllers</h3>
-<p>Base Class: API controllers inherit from <code>ControllerBase</code>, which is specifically designed for APIs. It provides core features for handling HTTP requests without view support. On the other hand, MVC controllers inherit from Controller, which includes all the features of <code>ControllerBase</code> plus additional methods for handling views, making it suitable for traditional web applications. Return Types: API controllers typically return data in formats like JSON or XML. They often use <code>ActionResult</code> or <code>ActionResult</code>&lt;T&gt; to provide flexible HTTP responses. In contrast, MVC controllers generally return HTML views using the View() method, or other specific formats like PartialView().</p>
+<p><strong>Base Class:</strong> API controllers inherit from <code>ControllerBase</code>, which is specifically designed for APIs. It provides core features for handling HTTP requests without view support. On the other hand, MVC controllers inherit from Controller, which includes all the features of <code>ControllerBase</code> plus additional methods for handling views, making it suitable for traditional web applications.</p>
+<p><strong>Return Types:</strong> API controllers typically return data in formats like JSON or XML. They often use <code>ActionResult</code> or <code>ActionResult&lt;T&gt;</code> to provide flexible HTTP responses. In contrast, MVC controllers generally return HTML views using the View() method, or other specific formats like PartialView().</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -987,7 +988,7 @@ MVC).</li>
       <pre><code class="language-csharp">[ApiController] Attribute:</code></pre>
     </div>
   <p>API controllers use the <code>[ApiController]</code> attribute, which enhances Web API behavior by adding features like automatic model validation and automatic BadRequest responses. MVC controllers do not use this attribute, as it is tailored to APIs and not needed for rendering views.</p>
-<p>View Support: API controllers do not support returning views such as Razor or cshtml files. They are focused on handling and returning data. MVC controllers, on the other hand, are built to return views (HTML) and handle server-side rendering of web pages. Purpose: API controllers are designed for building RESTful services that return data, which is typically consumed by front-end applications or other services. MVC controllers are used for traditional web applications where the server generates HTML views that are sent to the client. Automatic Model Validation: In API controllers, model validation is automatic. When the <code>[ApiController]</code> attribute is used, the framework automatically checks the validity of the model and returns a 400 Bad Request if validation fails. In MVC controllers, however, you need to manually check the model’s validity by using <code>ModelState.IsValid</code>.</p>
+<p><strong>View Support:</strong> API controllers do not support returning views such as Razor or cshtml files. They are focused on handling and returning data. MVC controllers, on the other hand, are built to return views (HTML) and handle server-side rendering of web pages. Purpose: API controllers are designed for building RESTful services that return data, which is typically consumed by front-end applications or other services. MVC controllers are used for traditional web applications where the server generates HTML views that are sent to the client. Automatic Model Validation: In API controllers, model validation is automatic. When the <code>[ApiController]</code> attribute is used, the framework automatically checks the validity of the model and returns a 400 Bad Request if validation fails. In MVC controllers, however, you need to manually check the model’s validity by using <code>ModelState.IsValid</code>.</p>
 
 <h3 id="4-controllerbase-vs-controller">4. ControllerBase vs. Controller</h3>
 <p>The <code>ControllerBase</code> class is a base class for API controllers that provides core features, but without view support. On the other hand, Controller inherits from <code>ControllerBase</code> and includes additional functionalities for MVC features like views and Razor Pages.</p>
@@ -1047,7 +1048,7 @@ PartialView()).</li>
 <h2 id="in-api-controllers">In API Controllers</h2>
 <ul>
   <li><strong>JSON or XML:</strong> API controllers typically return data serialized in JSON or XML.</li>
-  <li><code>ActionResult</code>&lt;T&gt;: Introduced in ASP.NET Core 2.1, it provides type safety while allowing
+  <li><code>ActionResult&lt;T&gt;</code>: Introduced in ASP.NET Core 2.1, it provides type safety while allowing
 flexible HTTP responses.</li>
 </ul>
 
@@ -1505,7 +1506,7 @@ consistency.</li>
 <ol>
   <li><code>DbContext</code> represents the session with the database and is the main class for interacting
 with data using EF Core.</li>
-  <li><code>DbSet</code>&lt;T&gt; represents a table in the database, and each <code>DbSet</code> in the <code>DbContext</code> is mapped to
+  <li><code>DbSet&lt;T&gt;</code> represents a table in the database, and each <code>DbSet</code> in the <code>DbContext</code> is mapped to
 a model class.</li>
   <li>Use <code>[FromBody]</code> to bind the incoming JSON data to the model when creating or updating
 records.</li>
@@ -1568,7 +1569,7 @@ public int GetUserId(int id)
 </ul>
 
 <h3 id="3-ienumerablet-or-listt">3. IEnumerable&lt;T&gt; or List&lt;T&gt;</h3>
-<p>When retrieving a collection of items, it’s common to return an <code>IEnumerable</code>&lt;T&gt; or List&lt;T&gt;. This is used for operations like GET /products where multiple items are fetched.</p>
+<p>When retrieving a collection of items, it’s common to return an <code>IEnumerable&lt;T&gt;</code> or List&lt;T&gt;. This is used for operations like GET /products where multiple items are fetched.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1634,7 +1635,7 @@ public async Task&lt;Product&gt; GetProductAsync(int id)
 </ul>
 
 <h3 id="6-actionresultt">6. ActionResult&lt;T&gt;</h3>
-<p>This is a flexible return type that allows you to return either a specific type (like an object) or an HTTP response (like NotFound, BadRequest, etc.). <code>ActionResult</code>&lt;T&gt; is a combination of both <code>ActionResult</code> and the specific return type T.</p>
+<p>This is a flexible return type that allows you to return either a specific type (like an object) or an HTTP response (like NotFound, BadRequest, etc.). <code>ActionResult&lt;T&gt;</code> is a combination of both <code>ActionResult</code> and the specific return type T.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1763,11 +1764,11 @@ public IActionResult DownloadFile(string fileName)
 <ol>
   <li><strong>Primitive Types:</strong> Suitable for returning simple data like strings or numbers. The data will be
 automatically serialized to JSON.</li>
-  <li><code>IEnumerable</code>&lt;T&gt; or List&lt;T&gt;: Ideal for returning collections of data, such as lists of products
+  <li><code>IEnumerable&lt;T&gt;</code> or List&lt;T&gt;: Ideal for returning collections of data, such as lists of products
 or users.</li>
   <li><strong>Object:</strong> When you need to return a single entity (e.g., a product or user), use an object
 return type.</li>
-  <li><code>ActionResult</code>&lt;T&gt;: Provides flexibility, allowing you to return either a specific result or an
+  <li><code>ActionResult&lt;T&gt;</code>: Provides flexibility, allowing you to return either a specific result or an
 error status code (like 404 NotFound).</li>
   <li><code>IActionResult</code>: The most flexible return type, giving you full control over the HTTP response
 (e.g., Ok, BadRequest, NotFound).</li>
@@ -1906,7 +1907,7 @@ used in MVC applications.</li>
 <h2 id="summary">Summary</h2>
 
 <h2 id="in-this-section-weve-covered-several-foundational-concepts-related-to-aspnet-core-web-api">In this section, we’ve covered several foundational concepts related to ASP.NET Core Web API</h2>
-<p>Development, including RESTful principles, the role of Web API controllers, differences between API and MVC controllers, integration with Entity Framework Core, return types for Web API methods, and the use of <code>IActionResult</code> vs <code>ActionResult</code>&lt;T&gt;.</p>
+<p>Development, including RESTful principles, the role of Web API controllers, differences between API and MVC controllers, integration with Entity Framework Core, return types for Web API methods, and the use of <code>IActionResult</code> vs <code>ActionResult&lt;T&gt;</code>.</p>
 
 <h2 id="heres-a-consolidated-overview-of-each-concept">Here’s a consolidated overview of each concept</h2>
 
@@ -1961,7 +1962,7 @@ operations.</li>
   <li><code>IActionResult</code>:</li>
   <li>Provides flexibility to return various types of responses and HTTP status codes.</li>
   <li><strong>Example:</strong> Ok(), NotFound(), BadRequest(), Redirect(), File().</li>
-  <li><code>ActionResult</code>&lt;T&gt;:</li>
+  <li><code>ActionResult&lt;T&gt;</code>:</li>
   <li>Combines <code>IActionResult</code> with a specific return type, allowing you to return both data
 and status codes from the same action method.</li>
   <li><strong>Example:</strong> Returning a Product object with Ok(product).</li>
@@ -1972,7 +1973,7 @@ and status codes from the same action method.</li>
   <li><code>IActionResult</code>:</li>
   <li>Provides control over different HTTP responses and status codes.</li>
   <li>Suitable for scenarios requiring diverse response types.</li>
-  <li><code>ActionResult</code>&lt;T&gt;:</li>
+  <li><code>ActionResult&lt;T&gt;</code>:</li>
   <li>Simplifies returning data and status codes together.</li>
   <li>Ideal for methods returning a specific type along with potential status codes.</li>
 </ul>
@@ -1997,9 +1998,9 @@ responses.</li>
 controllers manage both data and view rendering.</li>
   <li><strong>Entity Framework Core:</strong> Used for ORM in ASP.NET Core, enabling CRUD operations and data
 management.</li>
-  <li><strong>Return Types:</strong> <code>IActionResult</code> provides flexible responses, while <code>ActionResult</code>&lt;T&gt; combines
+  <li><strong>Return Types:</strong> <code>IActionResult</code> provides flexible responses, while <code>ActionResult&lt;T&gt;</code> combines
 data and status codes.</li>
-  <li><strong>ControllerBase:</strong> Core class for Web API controllers, focusing on HTTP request handling and
+  <li><code>ControllerBase</code>: Core class for Web API controllers, focusing on HTTP request handling and
 response generation.</li>
 </ol>
 

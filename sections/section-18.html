@@ -584,7 +584,7 @@ appropriate SQL commands (INSERT, UPDATE, DELETE) to persist them to the databas
 </ol>
 
 <h2 id="dbset-your-entity-collection">DbSet: Your Entity Collection</h2>
-<p><code>DbSet</code>&lt;TEntity&gt; represents a collection of a specific entity type within your <code>DbContext</code>. It exposes methods for querying, adding, updating, and deleting entities of that type.</p>
+<p><code>DbSet&lt;TEntity&gt;</code> represents a collection of a specific entity type within your <code>DbContext</code>. It exposes methods for querying, adding, updating, and deleting entities of that type.</p>
 <ul>
   <li><strong>Mapping:</strong> Each <code>DbSet</code> property in your <code>DbContext</code> is mapped to a corresponding table in
 your database. EF Core takes care of this mapping based on conventions or explicit
@@ -969,8 +969,8 @@ application code.</li>
   <li><strong>Purpose:</strong> Displays a list of Person entities, optionally filtered and sorted.</li>
   <li>Key Steps:</li>
   <li>1. Retrieval: Gets filtered and sorted person data from the PersonsService.</li>
-  <li>2. ViewBag Preparation:</li>
-  <li>Populates ViewBag with search field options (SearchFields), the
+  <li>2. <code>ViewBag</code> Preparation:</li>
+  <li>Populates <code>ViewBag</code> with search field options (SearchFields), the
 currently applied search filter (CurrentSearchBy,
 CurrentSearchString), and sorting information (CurrentSortBy,
 CurrentSortOrder).</li>
@@ -989,7 +989,7 @@ object.</li>
   <li>2. Validation: Checks if the model state is valid (using data annotations).</li>
   <li>3. Creation and Redirect (if valid): Calls _personsService.AddPerson to create
 the new person and redirects to the Index action.</li>
-  <li>4. Error Handling (if invalid): Repopulates ViewBag with countries and error
+  <li>4. Error Handling (if invalid): Repopulates <code>ViewBag</code> with countries and error
 messages, then returns the Create view with the errors displayed.</li>
   <li>Edit (Update):</li>
   <li>Similar to the Create action, it handles both GET (displaying the edit form) and POST
@@ -1013,7 +1013,7 @@ parameter.</li>
   <li>Employs a partial view (_GridColumnHeader) to render sortable column headers.</li>
   <li>Utilizes tag helpers for form creation and link generation.</li>
   <li>Create.cshtml and Edit.cshtml:</li>
-  <li>Render forms for creating/editing a person, using tag helpers (asp-for, asp-
+  <li>Render forms for creating/editing a person, using tag helpers (<code>asp-for</code>, asp-
 validation-for, etc.) for model binding and validation.</li>
   <li>Includes a dropdown for country selection, populated from the <code>ViewBag.Countries</code>.</li>
   <li>Delete.cshtml:</li>
@@ -1354,7 +1354,7 @@ inconsistency and unexpected behavior.</li>
   <li><strong>Purpose:</strong> Display a list of entities.</li>
   <li><strong>Data Source:</strong> Retrieves Person entities using _personsService.GetAllPersons(),
 applying filters and sorting based on query parameters if provided.</li>
-  <li>ViewBag: Populates ViewBag with:</li>
+  <li><code>ViewBag</code>: Populates <code>ViewBag</code> with:</li>
   <li>Search fields and their display names.</li>
   <li>The current search and sort criteria for display in the view.</li>
   <li>View: Returns the &quot;Index&quot; view with the retrieved and processed data.</li>
@@ -1374,7 +1374,7 @@ immediate feedback in the browser.</li>
   <li>Logic:</li>
   <li>(POST-Valid): Calls _personsService.AddPerson to create the new person
 and redirects to the Index action.</li>
-  <li>(POST-Invalid): Repopulates the ViewBag (countries and errors) and re-
+  <li>(POST-Invalid): Repopulates the <code>ViewBag</code> (countries and errors) and re-
 renders the Create view with validation errors.</li>
   <li>Edit (Update):</li>
   <li>Purpose:</li>
@@ -1477,7 +1477,7 @@ PDF
   <li>2. ViewAsPdf Action Result: Creates a ViewAsPdf action result:</li>
   <li>&quot;PersonsPDF&quot;: Specifies the name of the view to render as a PDF.</li>
   <li>persons: Passes the list of persons as the model to the view.</li>
-  <li>ViewData: Passes the ViewData object containing the page title.</li>
+  <li><code>ViewData</code>: Passes the <code>ViewData</code> object containing the page title.</li>
   <li>3. Customization: Configures the PDF&#39;s margins and orientation.</li>
 </ul>
 
@@ -1674,7 +1674,7 @@ security measures.</li>
   <li><strong>Purpose:</strong> Object-Relational Mapper (ORM) that simplifies database interaction in .NET.</li>
   <li>Core Concepts:</li>
   <li><code>DbContext</code>: A session with the database, tracks changes, handles queries.</li>
-  <li><code>DbSet</code>&lt;T&gt;: Represents a collection of a specific entity type.</li>
+  <li><code>DbSet&lt;T&gt;</code>: Represents a collection of a specific entity type.</li>
   <li><strong>Entities:</strong> C# classes that model your database tables.</li>
   <li><strong>Mapping:</strong> Defines how entities and database tables/columns correspond.</li>
   <li><strong>LINQ Queries:</strong> Query the database using C#.</li>
@@ -2107,7 +2107,7 @@ await</li>
       <pre><code class="language-csharp">using Rotativa.AspNetCore;
 using Rotativa.AspNetCore.Options;</code></pre>
     </div>
-  <p>Return new ViewAsPdf(&quot;ViewName&quot;, ModelObject, ViewData)</p>
+  <p>Return new ViewAsPdf(&quot;ViewName&quot;, ModelObject, <code>ViewData</code>)</p>
 
     <div class="code-block">
       <div class="code-toolbar">

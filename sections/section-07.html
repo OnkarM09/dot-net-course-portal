@@ -805,7 +805,7 @@ are invalid and why.</li>
 </ul>
 
 <h2 id="model-state-in-controllers">Model State in Controllers</h2>
-<p>The ModelState object in your controllers is crucial for validation. It tracks the validation state of your model after the model binder has attempted to populate it from the request.</p>
+<p>The <code>ModelState</code> object in your controllers is crucial for validation. It tracks the validation state of your model after the model binder has attempted to populate it from the request.</p>
 <ul>
   <li><code>ModelState.IsValid</code>: A boolean property that indicates whether all validation rules passed
 (true) or if there were any errors (false).</li>
@@ -966,17 +966,17 @@ to the user.</li>
 </ul>
 
 <h2 id="ivalidatableobject">IValidatableObject</h2>
-<p>While data annotations (<code>[Required]</code>, <code>[StringLength]</code>, etc.) provide a concise way to define validation rules on individual model properties, the IValidatableObject interface allows you to perform more complex, model-level validation logic that spans multiple properties or depends on the entire model&#39;s state.</p>
+<p>While data annotations (<code>[Required]</code>, <code>[StringLength]</code>, etc.) provide a concise way to define validation rules on individual model properties, the <code>IValidatableObject</code> interface allows you to perform more complex, model-level validation logic that spans multiple properties or depends on the entire model&#39;s state.</p>
 
 <h2 id="notes-3">Notes</h2>
 <ul>
-  <li><strong>Interface:</strong> IValidatableObject is an interface with a single method:
+  <li><strong>Interface:</strong> <code>IValidatableObject</code> is an interface with a single method:
 Validate(ValidationContext context).</li>
   <li><strong>Validate Method:</strong> This method is called by the model binder after individual property-level
 validations (data annotations) have been checked.</li>
   <li><strong>Yielding Errors:</strong> Within the Validate method, you can yield ValidationResult objects for any
 errors you find. This allows you to report multiple errors for the entire model at once.</li>
-  <li><strong>Model State Integration:</strong> The errors you yield are automatically added to the ModelState
+  <li><strong>Model State Integration:</strong> The errors you yield are automatically added to the <code>ModelState</code>
 object, making them available for error display in your views.</li>
 </ul>
 
@@ -1018,8 +1018,8 @@ nameof(Age) }); // Yield an error
     </div>
   <p>In this example:</p>
 <ul>
-  <li>1. Implementation of IValidatableObject: The Person class now implements
-IValidatableObject.</li>
+  <li>1. Implementation of <code>IValidatableObject</code>: The Person class now implements
+<code>IValidatableObject</code>.</li>
   <li>2. Validate Method:</li>
   <li>It checks if either DateOfBirth or Age is provided. If neither is present, it yields a
 ValidationResult indicating that at least one of these properties must be supplied.</li>
@@ -1027,18 +1027,18 @@ ValidationResult indicating that at least one of these properties must be suppli
 new[] { nameof(Age) }. This helps target the error message to the correct field in
 your view.</li>
   <li>3. Model State Update: When you use this model in your controller, the validation errors from
-the Validate method will automatically be added to the ModelState, and you can check
+the Validate method will automatically be added to the <code>ModelState</code>, and you can check
 <code>ModelState.IsValid</code> to determine if the model is valid.</li>
 </ul>
 
 <h2 id="notes-4">Notes</h2>
 <ul>
-  <li><strong>Model-Level Validation:</strong> IValidatableObject is ideal for validation logic that goes beyond
+  <li><strong>Model-Level Validation:</strong> <code>IValidatableObject</code> is ideal for validation logic that goes beyond
 individual properties.</li>
   <li><strong>Yielding Errors:</strong> Use the yield return statement to return multiple validation errors from the
 Validate method.</li>
   <li><strong>Error Targeting:</strong> Associate error messages with specific properties for clear user feedback.</li>
-  <li><strong>Integration with Data Annotations:</strong> IValidatableObject works in conjunction with data
+  <li><strong>Integration with Data Annotations:</strong> <code>IValidatableObject</code> works in conjunction with data
 annotations, providing a comprehensive validation approach.</li>
 </ul>
 
@@ -1620,7 +1620,7 @@ processing.</li>
   <li>Approaches:</li>
   <li><strong>Data Annotations:</strong> Use attributes like <code>[Required]</code>, <code>[StringLength]</code>, <code>[Range]</code>, etc. (from
 System.ComponentModel.DataAnnotations) to decorate model properties.</li>
-  <li><strong>IValidatableObject:</strong> Implement this interface to perform custom model-level
+  <li><code>IValidatableObject</code>: Implement this interface to perform custom model-level
 validation logic.</li>
   <li><strong>Custom Validation Attributes:</strong> Create your own attributes inheriting from
 ValidationAttribute for more complex rules.</li>
@@ -1628,11 +1628,11 @@ ValidationAttribute for more complex rules.</li>
 
 <h3 id="3-model-state">3. Model State</h3>
 <ul>
-  <li><strong>Centralized Validation:</strong> The ModelState object tracks the validation state of your model
+  <li><strong>Centralized Validation:</strong> The <code>ModelState</code> object tracks the validation state of your model
 after binding.</li>
   <li><code>ModelState.IsValid</code>: A boolean property indicating whether the model is valid or contains
 errors.</li>
-  <li><code>ModelState.AddModelError</code>: Add custom error messages to the ModelState.</li>
+  <li><code>ModelState.AddModelError</code>: Add custom error messages to the <code>ModelState</code>.</li>
 </ul>
 
 <h3 id="4-attributes-fine-tuning-model-binding-and-validation">4. Attributes: Fine-Tuning Model Binding and Validation</h3>
@@ -1828,7 +1828,7 @@ but doesn&#39;t execute if at least one property-level validations result error.
 </ul>
   <h3 id="validationcontext-1">ValidationContext</h3>
 <ul>
-  <li>Acts as a parameter for &quot;Validate()&quot; method of model classes with IValidatableObject.</li>
+  <li>Acts as a parameter for &quot;Validate()&quot; method of model classes with <code>IValidatableObject</code>.</li>
   <li>Provides properties such as ObjectType, ObjectInstance.</li>
 </ul>
   <h3 id="bind-and-bindnever">[Bind] and [BindNever]</h3>
@@ -1925,7 +1925,7 @@ method.</li>
   <h3 id="modelbindingcontext">ModelBindingContext</h3>
 <ul>
   <li>Acts as a parameter for &quot;BindModelAsync()&quot; method of custom model binder classes.</li>
-  <li>Provides properties such as <code>HttpContext</code>, ModelState, ValueProvider, Result etc..</li>
+  <li>Provides properties such as <code>HttpContext</code>, <code>ModelState</code>, ValueProvider, Result etc..</li>
 </ul>
   <h3 id="custom-model-binder-providers">Custom Model Binder Providers</h3>
 

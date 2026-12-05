@@ -447,7 +447,7 @@ the request (query string, route values, form data, body) and attempts to conver
 types expected by the parameters.</li>
   <li><strong>Model Validation:</strong> The model binder validates the bound data using data annotations and
 any custom validation logic you&#39;ve implemented. If validation fails, errors are added to the
-ModelState object.</li>
+<code>ModelState</code> object.</li>
   <li><strong>Controller Action Execution:</strong> If the model is valid, the controller action method executes its
 logic, which might involve:
 â€¢  Interacting with business models to retrieve or update data.
@@ -932,7 +932,7 @@ following HTML in the output:</li>
     </div>
   <ol>
   <li><strong>Client-Side Execution:</strong> When the browser parses this HTML, it will execute the JavaScript
-code inside the &lt;script&gt; tag, triggering an alert box.</li>
+code inside the <code>&lt;script&gt;</code> tag, triggering an alert box.</li>
   <li><strong>No sanitization:</strong> In this example, since the number of people is not user input, there is no
 risk of XSS attack. However, if the content of the alert message is coming from user input, it
 is essential to santize it before displaying it to prevent XSS attacks.</li>
@@ -950,25 +950,25 @@ XSS attacks.</li>
 </ul>
 
 <h2 id="viewdata-and-viewbag">ViewData and ViewBag</h2>
-<p>Both ViewData and ViewBag are mechanisms in ASP.NET Core MVC for passing data from your controller actions to your views. While they serve the same purpose, they differ in their implementation and syntax.</p>
+<p>Both <code>ViewData</code> and <code>ViewBag</code> are mechanisms in ASP.NET Core MVC for passing data from your controller actions to your views. While they serve the same purpose, they differ in their implementation and syntax.</p>
 <ul>
-  <li>ViewData (Dictionary-Based):
+  <li><code>ViewData</code> (Dictionary-Based):
 â€¢  It&#39;s a dictionary-like object (<code>ViewDataDictionary</code>) that stores key-value pairs.
 â€¢  Keys are strings, and values can be of any type.</li>
 </ul>
-<p>â€¢ Access data using string keys: ViewData[&quot;keyName&quot;]. â€¢ Requires casting when retrieving non-string values.</p>
+<p>â€¢ Access data using string keys: <code>ViewData</code>[&quot;keyName&quot;]. â€¢ Requires casting when retrieving non-string values.</p>
 <ul>
-  <li>ViewBag (Dynamic):
-â€¢  It&#39;s a dynamic wrapper around the ViewData dictionary.
-â€¢  Allows you to access data using dot notation: ViewBag.keyName.
+  <li><code>ViewBag</code> (Dynamic):
+â€¢  It&#39;s a dynamic wrapper around the <code>ViewData</code> dictionary.
+â€¢  Allows you to access data using dot notation: <code>ViewBag</code>.keyName.
 â€¢  No explicit casting is needed for non-string values.</li>
 </ul>
 
 <h2 id="availability-in-controllers-and-views">Availability in Controllers and Views</h2>
-<p>Both ViewData and ViewBag are accessible in:</p>
+<p>Both <code>ViewData</code> and <code>ViewBag</code> are accessible in:</p>
 <ul>
   <li><strong>Controllers:</strong> You set values in the controller action and they are passed to the view.</li>
-  <li><strong>Views:</strong> You retrieve values from the ViewData dictionary or the ViewBag dynamic object in
+  <li><strong>Views:</strong> You retrieve values from the <code>ViewData</code> dictionary or the <code>ViewBag</code> dynamic object in
 the view to render content.</li>
 </ul>
 
@@ -1010,12 +1010,12 @@ ViewBag.people = people;
   
 <h3 id="best-practices">Best Practices</h3>
 <ul>
-  <li><strong>Choose One:</strong> It&#39;s generally recommended to pick either ViewData or ViewBag and use it
+  <li><strong>Choose One:</strong> It&#39;s generally recommended to pick either <code>ViewData</code> or <code>ViewBag</code> and use it
 consistently throughout your project to maintain a clear and unified approach.</li>
-  <li><strong>Strong Typing with View Models:</strong> While ViewData and ViewBag offer flexibility, they lack
+  <li><strong>Strong Typing with View Models:</strong> While <code>ViewData</code> and <code>ViewBag</code> offer flexibility, they lack
 compile-time type safety. For larger applications, prefer strongly typed view models to pass
 data to views.</li>
-  <li><strong>Limited Scope:</strong> Understand that ViewData and ViewBag data exists only for the duration of
+  <li><strong>Limited Scope:</strong> Understand that <code>ViewData</code> and <code>ViewBag</code> data exists only for the duration of
 the current request and response cycle. It&#39;s not meant for persisting data between requests.</li>
   <li><strong>Meaningful Keys:</strong> Use descriptive and meaningful keys for your data to improve code
 readability.</li>
@@ -1023,12 +1023,12 @@ readability.</li>
 
 <h2 id="things-to-avoid">Things to Avoid</h2>
 <ul>
-  <li><strong>Overuse:</strong> Don&#39;t overstuff ViewData or ViewBag with excessive data. Keep it concise and
+  <li><strong>Overuse:</strong> Don&#39;t overstuff <code>ViewData</code> or <code>ViewBag</code> with excessive data. Keep it concise and
 focused on the specific information needed by the view.</li>
   <li><strong>Magic Strings:</strong> Avoid hardcoding strings for keys. Use constants or enums for better
 maintainability.</li>
   <li><strong>Sensitive Data:</strong> Never pass sensitive data like passwords or authentication tokens through
-ViewData or ViewBag.</li>
+<code>ViewData</code> or <code>ViewBag</code>.</li>
 </ul>
 
 <h2 id="strongly-typed-views">Strongly Typed Views</h2>
@@ -1568,8 +1568,8 @@ rendering.</li>
 <h3 id="5-viewdata-and-viewbag">5. ViewData and ViewBag</h3>
 <ul>
   <li><strong>Purpose:</strong> Pass data from controllers to views.</li>
-  <li>ViewData: Dictionary-based (ViewData[&quot;key&quot;]).</li>
-  <li>ViewBag: Dynamic wrapper around ViewData (ViewBag.key).</li>
+  <li><code>ViewData</code>: Dictionary-based (<code>ViewData</code>[&quot;key&quot;]).</li>
+  <li><code>ViewBag</code>: Dynamic wrapper around <code>ViewData</code> (<code>ViewBag</code>.key).</li>
   <li><strong>Recommendation:</strong> Prefer strongly typed views or view models for better type safety and
 maintainability.</li>
 </ul>
@@ -1849,8 +1849,8 @@ return_type method_name(arguments) {
 @Html.Raw(variable) //prints the html markup without encoding (converting html tags into plain text)</code></pre>
     </div>
     <h3 id="viewdata">ViewData</h3>
-<p>ViewData is a dictionary object that is automatically created up on receiving a request and will be automatically deleted before sending response to the client. It is mainly used to send data from controller to view.</p>
-<p>ViewData is a property of Microsoft.AspNetCore.Mvc.Controller class and Microsoft.AspNetCore.Mvc.Razor.RazorPage class. It is of Microsoft.AspNet.Mvc.ViewFeatures.<code>ViewDataDictionary</code> type.</p>
+<p><code>ViewData</code> is a dictionary object that is automatically created up on receiving a request and will be automatically deleted before sending response to the client. It is mainly used to send data from controller to view.</p>
+<p><code>ViewData</code> is a property of Microsoft.AspNetCore.Mvc.Controller class and Microsoft.AspNetCore.Mvc.Razor.RazorPage class. It is of Microsoft.AspNet.Mvc.ViewFeatures.<code>ViewDataDictionary</code> type.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1883,8 +1883,8 @@ return_type method_name(arguments) {
   <li>Clear() //Clears (removes) all elements.</li>
 </ul>
   <h3 id="viewbag">ViewBag</h3>
-<p>ViewBag is a property of Controller and View, that is used to access the ViewData easily. ViewBag is &#39;dynamic&#39; type.</p>
-<p>ViewBag is a property of Microsoft.AspNetCore.Mvc.Controller class and Microsoft.AspNetCore.Mvc.Razor.RazorPageBase class. It is of dynamic type.</p>
+<p><code>ViewBag</code> is a property of Controller and View, that is used to access the <code>ViewData</code> easily. <code>ViewBag</code> is &#39;dynamic&#39; type.</p>
+<p><code>ViewBag</code> is a property of Microsoft.AspNetCore.Mvc.Controller class and Microsoft.AspNetCore.Mvc.Razor.RazorPageBase class. It is of dynamic type.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1902,11 +1902,11 @@ return_type method_name(arguments) {
   }
 }</code></pre>
     </div>
-  <p>The &#39;dynamic&#39; type similar to &#39;var&#39; keyword. But, it checks the data type and at run time, rather than at compilation time. If you try to access a non-existing property in the ViewBag, it returns null. [string Key] //Gets or sets an element.</p>
+  <p>The &#39;dynamic&#39; type similar to &#39;var&#39; keyword. But, it checks the data type and at run time, rather than at compilation time. If you try to access a non-existing property in the <code>ViewBag</code>, it returns null. [string Key] //Gets or sets an element.</p>
   <h3 id="benefits-of-viewbag-over-viewdata">Benefits of &#39;ViewBag&#39; over ViewData</h3>
-<p>ViewBag&#39;s syntax is easier to access its properties than ViewData. Eg: ViewBag.property [vs] ViewData[&quot;key&quot;] You need NOT type-cast the values while reading it. Eg: ViewBag.object_name.property</p>
+<p><code>ViewBag</code>&#39;s syntax is easier to access its properties than <code>ViewData</code>. Eg: <code>ViewBag</code>.property [vs] <code>ViewData</code>[&quot;key&quot;] You need NOT type-cast the values while reading it. Eg: <code>ViewBag</code>.object_name.property</p>
   <h3 id="vs">[vs]</h3>
-<p>(ViewData[&quot;key&quot;] as ClassName).Property</p>
+<p>(<code>ViewData</code>[&quot;key&quot;] as ClassName).Property</p>
   <h3 id="strongly-typed-views-1">Strongly Typed Views</h3>
 <p>Strongly Typed View is a view that is bound to a specified model class. It is mainly used to access the model object / model collection easily in the view.</p>
   <h3 id="benefits-of-strongly-typed-views">Benefits of Strongly Typed Views</h3>

@@ -436,7 +436,7 @@ ProductListViewComponent).</li>
 should be placed in Views/Shared/Components/{<code>ViewComponent</code> Name}/{View
 Name}.cshtml.</li>
   <li><strong>Data:</strong> Pass data to the View Component using a strongly typed model or view model.</li>
-  <li><strong>Asynchronous:</strong> Use asynchronous methods (InvokeAsync) to avoid blocking threads when
+  <li><strong>Asynchronous:</strong> Use asynchronous methods (<code>InvokeAsync</code>) to avoid blocking threads when
 performing data access or other I/O operations.</li>
   <li><strong>Simplicity:</strong> Keep the View Component&#39;s logic focused on rendering the UI element. Avoid
 complex business logic within the component.</li>
@@ -467,10 +467,10 @@ parts of your application.</li>
 <h2 id="how-to-implement-view-components">How to Implement View Components</h2>
 <ol>
   <li><strong>Create a View Component Class:</strong> Derive from <code>ViewComponent</code> and implement an Invoke or
-InvokeAsync method.</li>
+<code>InvokeAsync</code> method.</li>
   <li><strong>Create a View:</strong> Create a Razor view file (.cshtml) within the
 Views/Shared/Components/{<code>ViewComponent</code> Name} folder.</li>
-  <li><strong>Invoke in Your View:</strong> Use the @await Component.InvokeAsync(&quot;<code>ViewComponent</code> Name&quot;,
+  <li><strong>Invoke in Your View:</strong> Use the @await Component.<code>InvokeAsync</code>(&quot;<code>ViewComponent</code> Name&quot;,
 arguments) helper in your main view to render the View Component.</li>
 </ol>
 <p>Code</p>
@@ -516,7 +516,7 @@ return View(&quot;Sample&quot;); // This will look for the view in</code></pre>
 }
 // Views/Home/Index.cshtml (Main View)</code></pre>
     </div>
-  <p>@await Component.InvokeAsync(&quot;Grid&quot;) // Invokes the &quot;Grid&quot; view component</p>
+  <p>@await Component.<code>InvokeAsync</code>(&quot;Grid&quot;) // Invokes the &quot;Grid&quot; view component</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -528,14 +528,14 @@ return View(&quot;Sample&quot;); // This will look for the view in</code></pre>
       </div>
       <pre><code class="language-csharp">// Views/Home/About.cshtml</code></pre>
     </div>
-  <p>@await Component.InvokeAsync(&quot;Grid&quot;) &lt;vc:grid&gt;&lt;/vc:grid&gt; // alternative syntax (not preferred, as it is not strongly typed)</p>
+  <p>@await Component.<code>InvokeAsync</code>(&quot;Grid&quot;) &lt;vc:grid&gt;&lt;/vc:grid&gt; // alternative syntax (not preferred, as it is not strongly typed)</p>
 
 <h2 id="explanation">Explanation</h2>
 <ul>
   <li>The GridViewComponent class is a view component that fetches a list of people and passes it
-to the &quot;Sample&quot; partial view along with a grid title using ViewBag.</li>
+to the &quot;Sample&quot; partial view along with a grid title using <code>ViewBag</code>.</li>
   <li>Views/Home/Index.cshtml and Views/Home/About.cshtml invoke the Grid view component
-using @await Component.InvokeAsync(&quot;Grid&quot;) (or, less ideally, the vc:grid tag helper),
+using @await Component.<code>InvokeAsync</code>(&quot;Grid&quot;) (or, less ideally, the vc:grid tag helper),
 rendering the person list in a grid format.</li>
 </ul>
 
@@ -545,8 +545,8 @@ rendering the person list in a grid format.</li>
   <li><strong>Naming:</strong> <code>ViewComponent</code> classes end with <code>ViewComponent</code>.</li>
   <li><strong>Location:</strong> ViewComponents folder for classes, Views/Shared/Components/{<code>ViewComponent</code>
 Name} for views.</li>
-  <li><strong>Data Passing:</strong> Use strongly typed models or view models (preferable over ViewBag).</li>
-  <li><strong>Rendering:</strong> @await Component.InvokeAsync(&quot;<code>ViewComponent</code> Name&quot;, arguments)</li>
+  <li><strong>Data Passing:</strong> Use strongly typed models or view models (preferable over <code>ViewBag</code>).</li>
+  <li><strong>Rendering:</strong> @await Component.<code>InvokeAsync</code>(&quot;<code>ViewComponent</code> Name&quot;, arguments)</li>
 </ul>
 
 <h2 id="strongly-typed-view-components">Strongly Typed View Components</h2>
@@ -572,7 +572,7 @@ component. This class should contain all the necessary properties that the view 
 will use to render its output.</li>
   <li>Use <code>@model</code> in the View: In your view component&#39;s Razor view file (e.g., Default.cshtml),
 use the <code>@model</code> directive to specify the view model class.</li>
-  <li><strong>Return the Model from InvokeAsync:</strong> In your view component&#39;s InvokeAsync method,
+  <li><strong>Return the Model from InvokeAsync:</strong> In your view component&#39;s <code>InvokeAsync</code> method,
 create an instance of your view model, populate it with the required data, and return it
 using View(model).</li>
 </ol>
@@ -670,7 +670,7 @@ Model.GridTitle and Model.Persons.</li>
   <li><strong>Strongly Typed:</strong> Use <code>@model</code> in the view component&#39;s view file to specify the view model
 type.</li>
   <li><strong>Pass the Model:</strong> Pass an instance of your view model class when returning the view from the
-InvokeAsync method: return View(&quot;ViewName&quot;, model);</li>
+<code>InvokeAsync</code> method: return View(&quot;ViewName&quot;, model);</li>
   <li><strong>Naming:</strong> View components should be named with the suffix &quot;<code>ViewComponent</code>&quot; (e.g.,
 ProductListViewComponent).</li>
   <li><strong>Location:</strong> View component classes go in a ViewComponents folder, and their associated
@@ -683,12 +683,12 @@ views go in Views/Shared/Components/{<code>ViewComponent</code> Name}/.</li>
 <h2 id="how-to-pass-parameters-to-view-components">How to Pass Parameters to View Components</h2>
 <ol>
   <li><strong>Define Parameters in InvokeAsync:</strong> In your view component class, define the parameters
-that you want to receive within the InvokeAsync (or Invoke) method. These parameters will
+that you want to receive within the <code>InvokeAsync</code> (or Invoke) method. These parameters will
 become part of the method&#39;s signature.</li>
   <li><strong>Pass Arguments When Invoking:</strong> When invoking the view component using @await
-Component.InvokeAsync(&quot;<code>ViewComponent</code> Name&quot;, arguments) or the &lt;vc:grid&gt; tag helper,
+Component.<code>InvokeAsync</code>(&quot;<code>ViewComponent</code> Name&quot;, arguments) or the &lt;vc:grid&gt; tag helper,
 pass an anonymous object containing the parameter values. The property names in the
-anonymous object must match the parameter names in the InvokeAsync method.</li>
+anonymous object must match the parameter names in the <code>InvokeAsync</code> method.</li>
 </ol>
 <p>Code</p>
 
@@ -710,7 +710,7 @@ anonymous object must match the parameter names in the InvokeAsync method.</li>
     }
 }</code></pre>
     </div>
-  <p>Parameter: The InvokeAsync method now takes a parameter of type PersonGridModel. This means the view component expects to receive a model containing grid data when it&#39;s invoked.</p>
+  <p>Parameter: The <code>InvokeAsync</code> method now takes a parameter of type PersonGridModel. This means the view component expects to receive a model containing grid data when it&#39;s invoked.</p>
 
 <h2 id="viewshomeindexcshtml">Views/Home/Index.cshtml</h2>
 
@@ -726,7 +726,7 @@ anonymous object must match the parameter names in the InvokeAsync method.</li>
     PersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };
 }</code></pre>
     </div>
-  <p>@await Component.InvokeAsync(&quot;Grid&quot;, new { grid = personGridModel })</p>
+  <p>@await Component.<code>InvokeAsync</code>(&quot;Grid&quot;, new { grid = personGridModel })</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -741,7 +741,7 @@ anonymous object must match the parameter names in the InvokeAsync method.</li>
 ... */ };
 }</code></pre>
     </div>
-  <p>@await Component.InvokeAsync(&quot;Grid&quot;, new { grid = personGridModel2 }) Two instances of PersonGridModel are created and passed as an argument to the view component when invoking it.</p>
+  <p>@await Component.<code>InvokeAsync</code>(&quot;Grid&quot;, new { grid = personGridModel2 }) Two instances of PersonGridModel are created and passed as an argument to the view component when invoking it.</p>
 
 <h2 id="viewshomeaboutcshtml">Views/Home/About.cshtml</h2>
 
@@ -778,7 +778,7 @@ views.</li>
 <h2 id="notes-2">Notes</h2>
 <ul>
   <li><strong>Define Parameters:</strong> Clearly define the parameters your view component expects in its
-InvokeAsync method.</li>
+<code>InvokeAsync</code> method.</li>
   <li><strong>Pass Parameters:</strong> When invoking the view component, pass an anonymous object with
 properties matching the parameter names and types.</li>
   <li><strong>Strongly Typed:</strong> Use a view model (like PersonGridModel) to pass structured data to your
@@ -817,7 +817,7 @@ applications where you need to combine server-side rendering with client-side Ja
   <li><strong>ViewComponent Name:</strong> The name of the view component you want to invoke. This should
 match the class name of your view component (without the &quot;<code>ViewComponent</code>&quot; suffix).</li>
   <li>arguments (Optional): An anonymous object containing the parameters you want to pass to
-the view component&#39;s InvokeAsync method.</li>
+the view component&#39;s <code>InvokeAsync</code> method.</li>
 </ul>
 <p>Code</p>
 
@@ -852,7 +852,7 @@ list of friends.</li>
 ViewComponentResult. It takes two arguments:</li>
   <li>&quot;Grid&quot;: This indicates that we want to invoke the GridViewComponent.</li>
   <li>new { grid = personGridModel }: This anonymous object passes the
-personGridModel as the grid parameter to the InvokeAsync method of the
+personGridModel as the grid parameter to the <code>InvokeAsync</code> method of the
 GridViewComponent.</li>
 </ul>
 
@@ -861,7 +861,7 @@ GridViewComponent.</li>
   <li><strong>Request:</strong> A request to /friends-list triggers the LoadFriendsList action.</li>
   <li><strong>View Component Invocation:</strong> The ViewComponentResult returned from the action causes
 ASP.NET Core MVC to locate and invoke the GridViewComponent.</li>
-  <li><strong>View Component Execution:</strong> The InvokeAsync method within the GridViewComponent
+  <li><strong>View Component Execution:</strong> The <code>InvokeAsync</code> method within the GridViewComponent
 receives the personGridModel and uses it to render the &quot;Sample&quot; partial view.</li>
   <li><strong>Response:</strong> The rendered output of the GridViewComponent (the HTML for the grid of
 friends) is returned as the HTTP response.</li>
@@ -903,7 +903,7 @@ Name}.cshtml.</li>
 <h3 id="3-invoking-view-components">3. Invoking View Components</h3>
 <ul>
   <li>In Views:</li>
-  <li>@await Component.InvokeAsync(&quot;<code>ViewComponent</code> Name&quot;, arguments)</li>
+  <li>@await Component.<code>InvokeAsync</code>(&quot;<code>ViewComponent</code> Name&quot;, arguments)</li>
   <li>&lt;vc:view-component-name&gt;&lt;/vc:view-component-name&gt; (Tag Helper syntax, less
 preferred)</li>
   <li>In Controllers:</li>
@@ -917,12 +917,12 @@ preferred)</li>
   <li>How to Use:</li>
   <li>1. Create a view model class.</li>
   <li>2. Use <code>@model</code> YourViewModel in the view component&#39;s view file.</li>
-  <li>3. Return the view model from InvokeAsync: return View(model);</li>
+  <li>3. Return the view model from <code>InvokeAsync</code>: return View(model);</li>
 </ul>
 
 <h3 id="5-passing-parameters">5. Passing Parameters</h3>
 <ul>
-  <li><strong>InvokeAsync Parameters:</strong> Define parameters in the InvokeAsync method signature.</li>
+  <li><strong>InvokeAsync Parameters:</strong> Define parameters in the <code>InvokeAsync</code> method signature.</li>
   <li><strong>Invocation Arguments:</strong> Pass arguments as an anonymous object when invoking the
 component.</li>
 </ul>
@@ -945,7 +945,7 @@ public async Task&lt;IViewComponentResult&gt; InvokeAsync(int categoryId)
 }
 // View</code></pre>
     </div>
-  <p>@await Component.InvokeAsync(&quot;ProductList&quot;, new { categoryId = 5 })</p>
+  <p>@await Component.<code>InvokeAsync</code>(&quot;ProductList&quot;, new { categoryId = 5 })</p>
 
 <h3 id="7-best-practices">7. Best Practices</h3>
 <ul>
@@ -954,7 +954,7 @@ public async Task&lt;IViewComponentResult&gt; InvokeAsync(int categoryId)
   <li>View components in the ViewComponents folder.</li>
   <li>Views in Views/Shared/Components/{<code>ViewComponent</code> Name}/.</li>
   <li><strong>Strongly Typed:</strong> Use strongly typed view models.</li>
-  <li><strong>Async Operations:</strong> Use InvokeAsync for asynchronous tasks.</li>
+  <li><strong>Async Operations:</strong> Use <code>InvokeAsync</code> for asynchronous tasks.</li>
   <li><strong>Limit Logic:</strong> Keep logic focused on UI rendering, not business operations.</li>
   <li><strong>Avoid Direct Database Access:</strong> Use services for data access.</li>
 </ul>
@@ -980,7 +980,7 @@ public async Task&lt;IViewComponentResult&gt; InvokeAsync(int categoryId)
   <h3 id="view-components-1">View Components</h3>
 <p>View Component is a combination of a class (derived from Microsoft.AspNetCore.<code>ViewComponent</code>) that supplied data, and a partial view to render that data.</p>
   <h3 id="invoking-view-component">Invoking View Component</h3>
-<p>@await Component.InvokeAsync(&quot;view component name&quot;); --or-- &lt;vc:view-component-name /&gt;</p>
+<p>@await Component.<code>InvokeAsync</code>(&quot;view component name&quot;); --or-- &lt;vc:view-component-name /&gt;</p>
   <h3 id="view-components-2">View Components</h3>
 <ul>
   <li>View component renders a chunk rather than a whole response.</li>
@@ -1003,13 +1003,13 @@ and view.</li>
   <li>Optionally, it can inherit from System.AspNetCore.Mvc.<code>ViewComponent</code>.</li>
 </ul>
   <h3 id="view-components-with-viewdata">View Components with ViewData</h3>
-<p>The <code>ViewComponent</code> class can share ViewData object to the <code>ViewComponent</code> view.</p>
+<p>The <code>ViewComponent</code> class can share <code>ViewData</code> object to the <code>ViewComponent</code> view.</p>
   <h3 id="strongly-typed-viewcomponent">Strongly Typed ViewComponent</h3>
 <p>Strongly Typed <code>ViewComponent</code>&#39;s view is tightly bound to a specified model class. So, it gets all the benefits of a strongly typed view.</p>
   <h3 id="viewcomponents-with-parameters">ViewComponents with Parameters</h3>
-<p>You can supply one or more parameters to the view component class. The parameters are received by InvokeAsync method of the view component class. All the parameters of view component are mandatory (must supply a value).</p>
+<p>You can supply one or more parameters to the view component class. The parameters are received by <code>InvokeAsync</code> method of the view component class. All the parameters of view component are mandatory (must supply a value).</p>
   <h3 id="invoking-viewcomponent-with-parameters">Invoking ViewComponent with parameters</h3>
-<p>@await Component.InvokeAsync(&quot;view component name&quot;, new { param = value }); -- or -- &lt;vc:view-component-name param=&quot;value&quot; /&gt;</p>
+<p>@await Component.<code>InvokeAsync</code>(&quot;view component name&quot;, new { param = value }); -- or -- &lt;vc:view-component-name param=&quot;value&quot; /&gt;</p>
   <h3 id="viewcomponentresult-1">ViewComponentResult</h3>
 <p><code>ViewComponent</code> can represent the content of a view component . Generally useful to fetch view component&#39;s content into the browser, by making an asynchronous request (XMLHttpRequest / fetch request) from the browser.</p>
 

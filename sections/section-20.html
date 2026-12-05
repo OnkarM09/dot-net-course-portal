@@ -485,7 +485,7 @@ allows the DI container to provide the correct implementation based on your conf
 }</code></pre>
     </div>
   <ul>
-  <li><strong>Generic Type Argument:</strong> The generic type parameter (e.g., <code>ILogger</code>&lt;PersonsController&gt;)
+  <li><strong>Generic Type Argument:</strong> The generic type parameter (e.g., <code>ILogger&lt;PersonsController&gt;</code>)
 specifies the category name for the logger, which is often the class name where the logger is
 being used. This allows you to configure logging levels and filtering rules for specific parts of
 your application.</li>
@@ -580,7 +580,7 @@ display a detailed error page when exceptions occur.</li>
 <h2 id="controller">Controller</h2>
 <p>In your PersonsController:</p>
 <ul>
-  <li><code>ILogger</code>&lt;PersonsController&gt; _logger: The controller receives an <code>ILogger</code> instance through
+  <li><code>ILogger&lt;PersonsController&gt;</code> _logger: The controller receives an <code>ILogger</code> instance through
 constructor injection. The generic type PersonsController sets the category name for the
 logger, allowing you to configure logging behavior specifically for this controller.
 <code>appsettings.json</code></li>
@@ -668,7 +668,7 @@ presenting a detailed error page when exceptions arise, facilitating efficient d
 <h2 id="controller-leveraging-the-injected-logger">Controller: Leveraging the Injected Logger</h2>
 <p>In your PersonsController:</p>
 <ul>
-  <li><code>ILogger</code>&lt;PersonsController&gt; _logger;: An instance of <code>ILogger</code> is gracefully injected into the
+  <li><code>ILogger&lt;PersonsController&gt;</code> _logger;: An instance of <code>ILogger</code> is gracefully injected into the
 controller via its constructor. The type parameter PersonsController designates the category
 for log messages emitted from this controller, enabling tailored configuration.
 <code>appsettings.json</code></li>
@@ -703,7 +703,7 @@ configuration sources).</li>
   <li>Key Concepts:</li>
   <li><strong>Sinks:</strong> Destinations for your logs (console, file, database, Seq, etc.).</li>
   <li><strong>Enrichers:</strong> Add context to your log events (e.g., user ID, machine name).</li>
-  <li><strong>IDiagnosticContext:</strong> Attach temporary properties to log events (e.g., transaction
+  <li><code>IDiagnosticContext</code>: Attach temporary properties to log events (e.g., transaction
 IDs).</li>
   <li><strong>Serilog Timings:</strong> Measure and log the duration of operations.</li>
 </ul>

@@ -504,12 +504,27 @@
     const codeElements = document.querySelectorAll('.code-block pre code, .code-block-container pre code');
     codeElements.forEach(block => {
       const langClass = Array.from(block.classList).find(c => c.startsWith('language-')) || 'language-csharp';
-      const lang = langClass.replace('language-', '');
+      let lang = langClass.replace('language-', '');
       const raw = block.textContent;
       if (!raw) return;
 
       const container = block.closest('.code-block, .code-block-container');
       const labelEl = container ? container.querySelector('.language-label, .code-lang-label') : null;
+
+      // Render-time detection for mis-tagged JSON / Razor / TypeScript blocks without altering stored HTML
+      if (lang === 'csharp') {
+        const trimmed = raw.trim();
+        if (/^(?:\/\/\s*appsettings\.json|"iisSettings"\s*:|\{\s*"[^"]+"\s*:)/m.test(trimmed)) {
+          lang = 'json';
+          if (labelEl) labelEl.textContent = 'JSON';
+        } else if (/^@model\b|^@using\b[\s\S]*<(?:div|h[1-6]|ul|li|form|table|partial|p|section)\b/m.test(trimmed)) {
+          lang = 'razor';
+          if (labelEl) labelEl.textContent = 'Razor / HTML';
+        } else if (/\bconstructor\s*\(\s*(?:private|public|readonly)\s+\w+:|\bprivate\s+\w+\s*=\s*'https?:|\bexport\s+class\b/.test(trimmed)) {
+          if (labelEl) labelEl.textContent = 'TypeScript';
+        }
+      }
+
       const labelText = labelEl ? labelEl.textContent : '';
       if (container && (lang === 'bash' || lang === 'shell' || lang === 'plaintext' || lang === 'text' || /output|terminal|bash|cli/i.test(labelText))) {
         container.classList.add('code-block-output');

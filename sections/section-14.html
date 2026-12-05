@@ -1483,7 +1483,7 @@ perform other tasks while waiting for network responses.</li>
 </ul>
 
 <h2 id="using-httpclient-in-aspnet-core">Using HttpClient in ASP.NET Core</h2>
-<p>While you can create and manage HttpClient instances directly, ASP.NET Core offers a more robust approach through the IHttpClientFactory interface. The factory handles the following for you:</p>
+<p>While you can create and manage HttpClient instances directly, ASP.NET Core offers a more robust approach through the <code>IHttpClientFactory</code> interface. The factory handles the following for you:</p>
 <ul>
   <li><strong>Connection Pooling:</strong> Manages a pool of HTTP connections, optimizing performance and
 preventing socket exhaustion.</li>
@@ -1494,10 +1494,10 @@ own settings (base address, headers, etc.).</li>
 </ul>
 
 <h2 id="integrating-httpclient-with-your-stock-app">Integrating HttpClient with Your Stock App</h2>
-<p>Let&#39;s analyze how your stock application uses HttpClient and IHttpClientFactory:</p>
+<p>Let&#39;s analyze how your stock application uses HttpClient and <code>IHttpClientFactory</code>:</p>
 <ul>
   <li>1. FinnhubService:</li>
-  <li><strong>Injection:</strong> The constructor injects IHttpClientFactory to create HttpClient instances.</li>
+  <li><strong>Injection:</strong> The constructor injects <code>IHttpClientFactory</code> to create HttpClient instances.</li>
   <li><strong>Request Building:</strong> The GetStockPriceQuote method constructs an
 HttpRequestMessage object, specifying the URL (including the Finnhub API token)
 and the HTTP method (GET).</li>
@@ -1518,7 +1518,7 @@ stock data.</li>
 
 <h2 id="code-breakdown">Code Breakdown</h2>
 <ul>
-  <li><strong>IFinnhubService:</strong> Defines an interface for the Finnhub service, allowing for different
+  <li><code>IFinnhubService</code>: Defines an interface for the Finnhub service, allowing for different
 implementations if needed.</li>
   <li><strong>FinnhubService:</strong> Implements the interface and uses HttpClient to interact with the Finnhub
 API.</li>
@@ -1530,7 +1530,7 @@ from <code>appsettings.json</code>).</li>
 
 <h3 id="best-practices-5">Best Practices</h3>
 <ul>
-  <li><strong>IHttpClientFactory:</strong> Always use IHttpClientFactory instead of directly creating HttpClient
+  <li><code>IHttpClientFactory</code>: Always use <code>IHttpClientFactory</code> instead of directly creating HttpClient
 instances to benefit from connection pooling and proper lifetime management.</li>
   <li><strong>Named Clients:</strong> For multiple APIs, use named clients
 (_httpClientFactory.CreateClient(&quot;name&quot;);) to configure different settings for each API.</li>
@@ -1785,7 +1785,7 @@ dotnet user-secrets list</code></pre>
     <h3 id="http-client">Http Client</h3>
 <p>HttpClient is a class for sending HTTP requests to a specific HTTP resource (using its URL) and receiving HTTP responses from the same. Examples: Making a request to a third-party weather API, ChatGPT etc.</p>
   <h3 id="ihttpclientfactory">IHttpClientFactory</h3>
-<p>IHttpClientFactory is an interface that provides a method called CreateClient() that creates a new instance of HttpClient class and also automatically disposes the same instance (closes the connection) immediately after usage.</p>
+<p><code>IHttpClientFactory</code> is an interface that provides a method called CreateClient() that creates a new instance of HttpClient class and also automatically disposes the same instance (closes the connection) immediately after usage.</p>
   <h3 id="httpclient-1">HttpClient</h3>
   <h3 id="properties">Properties</h3>
 <ul>

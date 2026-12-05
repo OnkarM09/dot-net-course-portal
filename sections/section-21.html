@@ -453,7 +453,7 @@ order and how to customize it using the Order property if necessary.</li>
 </ul>
 
 <h2 id="action-filters">Action Filters</h2>
-<p>Action filters, implemented using the IActionFilter interface, are invoked before and after an action method executes. They provide hooks where you can:</p>
+<p>Action filters, implemented using the <code>IActionFilter</code> interface, are invoked before and after an action method executes. They provide hooks where you can:</p>
 <ul>
   <li>Pre-Action Logic (OnActionExecuting):</li>
   <li>Inspect and modify the action arguments or the ActionExecutingContext object.</li>
@@ -465,9 +465,9 @@ context).</li>
 </ul>
 
 <h2 id="viewdata-in-action-filters">ViewData in Action Filters</h2>
-<p>While not as common as using strongly typed models or view models, you can use the ViewData dictionary within action filters to pass additional data to your views.</p>
+<p>While not as common as using strongly typed models or view models, you can use the <code>ViewData</code> dictionary within action filters to pass additional data to your views.</p>
 <ul>
-  <li><strong>Setting Values:</strong> In the OnActionExecuting method, you can add data to the ViewData
+  <li><strong>Setting Values:</strong> In the OnActionExecuting method, you can add data to the <code>ViewData</code>
 dictionary using <code>context.Controller.ViewData</code>[&quot;key&quot;] = value.</li>
   <li><strong>Accessing in Views:</strong> This data will then be available in the corresponding view.</li>
 </ul>
@@ -672,7 +672,7 @@ public void OnActionExecuted(ActionExecutedContext context)
   <li>It also validates the searchBy parameter to ensure it&#39;s one of the allowed values.</li>
   <li>OnActionExecuted:</li>
   <li>Retrieves the action arguments from <code>HttpContext.Items</code>.</li>
-  <li>Populates ViewData with the values of the action arguments (if present).</li>
+  <li>Populates <code>ViewData</code> with the values of the action arguments (if present).</li>
   <li>Sets up <code>ViewBag.SearchFields</code> with a dictionary of search options.</li>
 </ul>
 
@@ -763,9 +763,9 @@ Order = 3. It will be executed for all actions in this controller.</li>
 
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>ActionArguments vs. ViewData:</li>
+  <li>ActionArguments vs. <code>ViewData</code>:</li>
   <li>ActionArguments represent the original input parameters to the action method.</li>
-  <li>ViewData is used to pass data from the controller (or filters) to the view.</li>
+  <li><code>ViewData</code> is used to pass data from the controller (or filters) to the view.</li>
   <li><code>HttpContext.Items</code>: This dictionary is a useful way to pass data between different
 middleware components or filters within the same request.</li>
   <li><strong>Serilog:</strong> Use structured logging to capture valuable context information in your filters (e.g.,
@@ -808,7 +808,7 @@ response immediately.</li>
 circuit and return an appropriate response.</li>
   <li><strong>Caching:</strong> If a cached response is available, you can short-circuit and return it directly.</li>
   <li>How to Short-Circuit:</li>
-  <li>In an IActionFilter, set the <code>context.Result</code> property to an <code>IActionResult</code>.</li>
+  <li>In an <code>IActionFilter</code>, set the <code>context.Result</code> property to an <code>IActionResult</code>.</li>
   <li>In an IAsyncResultFilter, set the <code>context.Cancel</code> property to true and provide a new
 <code>context.Result</code>.</li>
 </ul>
@@ -860,7 +860,7 @@ for asynchronous operation.</li>
   <li><strong>OnActionExecutionAsync:</strong> This method is called asynchronously during the action execution
 pipeline.</li>
   <li><strong>Controller Check:</strong> It checks if the controller is of type PersonsController.</li>
-  <li><strong>Model State Validation:</strong> If the ModelState is invalid, it prepares the necessary data for the
+  <li><strong>Model State Validation:</strong> If the <code>ModelState</code> is invalid, it prepares the necessary data for the
 view (<code>ViewBag.Countries</code>, <code>ViewBag.Errors</code>) and short-circuits the pipeline by setting
 <code>context.Result</code> to the View result with the original request data (personRequest).</li>
   <li><strong>Continue Pipeline:</strong> If the model state is valid or the controller is not PersonsController, it
@@ -875,22 +875,22 @@ asynchronous tasks within your filters.</li>
 certain conditions are met.</li>
   <li><code>HttpContext.Items</code>: This is a useful dictionary for passing data between middleware
 components or filters within the same request.</li>
-  <li>ActionArguments vs. ViewData:</li>
+  <li>ActionArguments vs. <code>ViewData</code>:</li>
   <li>ActionArguments are the original input parameters passed to the action.</li>
-  <li>ViewData is used to pass additional data from the controller or filters to the view.</li>
+  <li><code>ViewData</code> is used to pass additional data from the controller or filters to the view.</li>
   <li><strong>Testing:</strong> Remember to write unit tests for your filters, including scenarios that test short-
 circuiting behavior.</li>
 </ul>
 
 <h2 id="result-filters">Result Filters</h2>
-<p>Result filters, implemented by the IResultFilter or IAsyncResultFilter interfaces, are triggered just before and after the execution of an action result (the <code>IActionResult</code> returned by the action method). They give you the opportunity to:</p>
+<p>Result filters, implemented by the <code>IResultFilter</code> or IAsyncResultFilter interfaces, are triggered just before and after the execution of an action result (the <code>IActionResult</code> returned by the action method). They give you the opportunity to:</p>
 <ul>
   <li><strong>Inspect and Modify the Result:</strong> You can examine and potentially modify the result before it
 is sent to the client. This is useful for adding headers, transforming the result&#39;s content, or
 making other adjustments based on specific conditions.</li>
   <li><strong>Perform Post-Processing:</strong> After the result has been executed (sent to the client), you can
 carry out tasks like logging or cleaning up resources.</li>
-  <li>IResultFilter:</li>
+  <li><code>IResultFilter</code>:</li>
   <li><strong>Methods:</strong> OnResultExecuting(ResultExecutingContext context) (before),
 OnResultExecuted(ResultExecutedContext context) (after)</li>
   <li><strong>Synchronous execution:</strong> Best suited for synchronous operations on the result.</li>
@@ -902,12 +902,12 @@ await.</li>
 </ul>
 
 <h2 id="resource-filters">Resource Filters</h2>
-<p>Resource filters, implementing IResourceFilter or IAsyncResourceFilter, are executed before and after model binding and action execution. They are ideal for tasks related to resource access and management.</p>
+<p>Resource filters, implementing <code>IResourceFilter</code> or <code>IAsyncResourceFilter</code>, are executed before and after model binding and action execution. They are ideal for tasks related to resource access and management.</p>
 <ul>
   <li>Methods:</li>
-  <li><strong>IResourceFilter:</strong> OnResourceExecuting(ResourceExecutingContext context),
+  <li><code>IResourceFilter</code>: OnResourceExecuting(ResourceExecutingContext context),
 OnResourceExecuted(ResourceExecutedContext context)</li>
-  <li><strong>IAsyncResourceFilter:</strong> OnResourceExecutionAsync(ResourceExecutingContext
+  <li><code>IAsyncResourceFilter</code>: OnResourceExecutionAsync(ResourceExecutingContext
 context, ResourceExecutionDelegate next)</li>
   <li>Common Use Cases:</li>
   <li><strong>Caching:</strong> Implement caching logic to avoid unnecessary action execution.</li>
@@ -916,7 +916,7 @@ context, ResourceExecutionDelegate next)</li>
 </ul>
 
 <h2 id="authorization-filters-guarding-your-actions">Authorization Filters: Guarding Your Actions</h2>
-<p>Authorization filters, implementing the IAuthorizationFilter interface, are responsible for determining whether a user is allowed to access a particular action method. They run before model binding and action execution.</p>
+<p>Authorization filters, implementing the <code>IAuthorizationFilter</code> interface, are responsible for determining whether a user is allowed to access a particular action method. They run before model binding and action execution.</p>
 <ul>
   <li><strong>Method:</strong> OnAuthorization(AuthorizationFilterContext context)</li>
   <li><strong>Purpose:</strong> Check authentication and authorization policies.</li>
@@ -925,7 +925,7 @@ result (e.g., 401 Unauthorized or a redirect to the login page).</li>
 </ul>
 
 <h2 id="exception-filters">Exception Filters</h2>
-<p>Exception filters, implemented through the IExceptionFilter interface, handle exceptions thrown during the execution of action methods or other filters.</p>
+<p>Exception filters, implemented through the <code>IExceptionFilter</code> interface, handle exceptions thrown during the execution of action methods or other filters.</p>
 <ul>
   <li><strong>Method:</strong> OnException(ExceptionContext context)</li>
   <li><strong>Purpose:</strong> Log exceptions, create custom error responses, or perform other error-handling
@@ -984,17 +984,17 @@ using the Order property or IOrderedFilter.</li>
 </ul>
 
 <h2 id="ialwaysrunresultfilter">IAlwaysRunResultFilter</h2>
-<p>The IAlwaysRunResultFilter interface inherits from the standard IResultFilter interface and introduces a crucial distinction: its methods (OnResultExecuting and OnResultExecuted) are guaranteed to execute even if another filter in the pipeline short-circuits the result. This makes it an indispensable tool for scenarios where you need to perform actions or modifications on the response regardless of whether the action method or other filters completed successfully.</p>
+<p>The <code>IAlwaysRunResultFilter</code> interface inherits from the standard <code>IResultFilter</code> interface and introduces a crucial distinction: its methods (OnResultExecuting and OnResultExecuted) are guaranteed to execute even if another filter in the pipeline short-circuits the result. This makes it an indispensable tool for scenarios where you need to perform actions or modifications on the response regardless of whether the action method or other filters completed successfully.</p>
 
 <h2 id="notes-3">Notes</h2>
 <ul>
-  <li><strong>Inheritance:</strong> IAlwaysRunResultFilter extends IResultFilter, inheriting its two methods:</li>
+  <li><strong>Inheritance:</strong> <code>IAlwaysRunResultFilter</code> extends <code>IResultFilter</code>, inheriting its two methods:</li>
   <li>OnResultExecuting(ResultExecutingContext context): Called before the action result
 is executed.</li>
   <li>OnResultExecuted(ResultExecutedContext context): Called after the action result has
 been executed.</li>
   <li>Guaranteed Execution:</li>
-  <li>The core feature of IAlwaysRunResultFilter is that its methods are always invoked,
+  <li>The core feature of <code>IAlwaysRunResultFilter</code> is that its methods are always invoked,
 even if:</li>
   <li>An exception occurs in the action method or a previous filter.</li>
   <li>Another filter short-circuits the pipeline by setting <code>context.Cancel</code> = true and
@@ -1089,10 +1089,10 @@ occurs.</li>
 
 <h2 id="caveats">Caveats</h2>
 <ul>
-  <li>Can&#39;t Change the Result: While IAlwaysRunResultFilter guarantees execution, it cannot
+  <li>Can&#39;t Change the Result: While <code>IAlwaysRunResultFilter</code> guarantees execution, it cannot
 change the <code>IActionResult</code> once it has been set by another filter or the action method itself.
 Its primary purpose is to observe or modify the response or perform cleanup tasks.</li>
-  <li><strong>Order:</strong> IAlwaysRunResultFilter is executed at the very end of the result filter pipeline, after
+  <li><strong>Order:</strong> <code>IAlwaysRunResultFilter</code> is executed at the very end of the result filter pipeline, after
 all other result filters, regardless of their specified order.</li>
 </ul>
 
@@ -1217,7 +1217,7 @@ the DI container.</li>
 </ul>
 
 <h2 id="filter-attribute-classes-encapsulating-filter-metadata">Filter Attribute Classes: Encapsulating Filter Metadata</h2>
-<p>Filter attribute classes serve as a convenient way to package metadata about a filter and apply it declaratively to controllers or actions. They typically inherit from the Attribute class and implement one or more filter interfaces (e.g., IActionFilter, IAuthorizationFilter, etc.).</p>
+<p>Filter attribute classes serve as a convenient way to package metadata about a filter and apply it declaratively to controllers or actions. They typically inherit from the Attribute class and implement one or more filter interfaces (e.g., <code>IActionFilter</code>, <code>IAuthorizationFilter</code>, etc.).</p>
 <ul>
   <li>Purpose:</li>
   <li>Provide a concise and readable way to apply filters.</li>
@@ -1243,7 +1243,7 @@ properties.</li>
     </div>
   
 <h2 id="ifilterfactory-interface">IFilterFactory Interface</h2>
-<p>The IFilterFactory interface allows you to create filter instances dynamically at runtime, offering flexibility and customization beyond what&#39;s possible with simple attribute classes.</p>
+<p>The <code>IFilterFactory</code> interface allows you to create filter instances dynamically at runtime, offering flexibility and customization beyond what&#39;s possible with simple attribute classes.</p>
 <ul>
   <li><strong>IsReusable Property:</strong> Indicates whether the created filter instance can be reused across
 multiple requests (if true) or should be a new instance for each request (if false).</li>
@@ -1257,16 +1257,16 @@ resolve dependencies from the DI container.</li>
 
 <h2 id="personslistactionfilter-1">PersonsListActionFilter</h2>
 <ul>
-  <li>This is a standard action filter (IActionFilter) that performs some logic before and after the
+  <li>This is a standard action filter (<code>IActionFilter</code>) that performs some logic before and after the
 action method executes.</li>
   <li>It utilizes an <code>ILogger</code> (injected through the constructor) for logging and modifies the
-ViewData in the OnActionExecuted method.</li>
+<code>ViewData</code> in the OnActionExecuted method.</li>
 </ul>
 
 <h2 id="responseheaderfilterfactoryattribute-and-responseheaderactionfilter">ResponseHeaderFilterFactoryAttribute and ResponseHeaderActionFilter</h2>
 <ul>
   <li>ResponseHeaderFilterFactoryAttribute:</li>
-  <li>Implements the IFilterFactory interface.</li>
+  <li>Implements the <code>IFilterFactory</code> interface.</li>
   <li>IsReusable is set to false, meaning a new filter instance will be created for each
 request.</li>
   <li>The CreateInstance method:</li>
@@ -1318,7 +1318,7 @@ demonstrated in a previous example).</li>
   <li><strong>ServiceFilter:</strong> Use for filters that require dependencies from the DI container.</li>
   <li><strong>Filter Attribute Classes:</strong> A convenient way to encapsulate filter metadata and apply filters
 declaratively.</li>
-  <li><strong>IFilterFactory:</strong> Enables dynamic filter creation and customization.</li>
+  <li><code>IFilterFactory</code>: Enables dynamic filter creation and customization.</li>
   <li><strong>IsReusable:</strong> Control whether filter instances are reused or created anew for each request.</li>
   <li><strong>CreateInstance:</strong> Implement this method to create and configure your filter instances.</li>
 </ul>
@@ -1335,22 +1335,22 @@ Pages.</li>
   <li>Reusability</li>
   <li>Extensibility</li>
   <li>Types:</li>
-  <li><strong>IActionFilter:</strong> Before and after action execution.</li>
-  <li><strong>IAuthorizationFilter:</strong> Authorization checks before action execution.</li>
-  <li><strong>IResourceFilter:</strong> Before and after model binding and action execution.</li>
-  <li><strong>IExceptionFilter:</strong> Handles exceptions.</li>
-  <li><strong>IResultFilter:</strong> Before and after action result execution.</li>
+  <li><code>IActionFilter</code>: Before and after action execution.</li>
+  <li><code>IAuthorizationFilter</code>: Authorization checks before action execution.</li>
+  <li><code>IResourceFilter</code>: Before and after model binding and action execution.</li>
+  <li><code>IExceptionFilter</code>: Handles exceptions.</li>
+  <li><code>IResultFilter</code>: Before and after action result execution.</li>
 </ul>
 
 <h2 id="key-filter-interfaces-and-attributes">Key Filter Interfaces and Attributes</h2>
 <ul>
-  <li>IActionFilter, IAsyncResultFilter: Intercept action execution (sync and async).</li>
-  <li><strong>IAuthorizationFilter:</strong> Perform authorization checks.</li>
-  <li>IResourceFilter, IAsyncResourceFilter: Manage resource access and lifecycle (sync and
+  <li><code>IActionFilter</code>, IAsyncResultFilter: Intercept action execution (sync and async).</li>
+  <li><code>IAuthorizationFilter</code>: Perform authorization checks.</li>
+  <li><code>IResourceFilter</code>, <code>IAsyncResourceFilter</code>: Manage resource access and lifecycle (sync and
 async).</li>
-  <li><strong>IExceptionFilter:</strong> Handle exceptions gracefully.</li>
-  <li>IResultFilter, IAsyncResultFilter: Work with the action result (sync and async).</li>
-  <li><strong>IAlwaysRunResultFilter:</strong> Guaranteed execution, even if other filters short-circuit.</li>
+  <li><code>IExceptionFilter</code>: Handle exceptions gracefully.</li>
+  <li><code>IResultFilter</code>, IAsyncResultFilter: Work with the action result (sync and async).</li>
+  <li><code>IAlwaysRunResultFilter</code>: Guaranteed execution, even if other filters short-circuit.</li>
   <li>[TypeFilter]: Apply a filter by its type, with optional arguments.</li>
   <li>[ServiceFilter]: Resolve a filter from the DI container.</li>
 </ul>
@@ -1410,7 +1410,7 @@ how you would implement them.</li>
   <h3 id="invoking-custom-model-binder-explicitly">Invoking custom model binder explicitly</h3>
 <p>Caching the response.</p>
   <h3 id="action-filter">Action Filter</h3>
-<p>Manipulating &amp; validating the action method parameters. Manipulating the ViewData. Overriding the <code>IActionResult</code> provided by action method.</p>
+<p>Manipulating &amp; validating the action method parameters. Manipulating the <code>ViewData</code>. Overriding the <code>IActionResult</code> provided by action method.</p>
   <h3 id="exception-filter">Exception Filter</h3>
 <p>Handling unhandled exception that occur in model binding, action filters or action methods.</p>
   <h3 id="result-filter">Result Filter</h3>
@@ -1425,7 +1425,7 @@ them.</li>
   <li>It can short-circuit the action (prevent action method from execution) and return a different
 <code>IActionResult</code>.
 &#39;OnActionExecuted&#39; method</li>
-  <li>It can manipulate the ViewData.</li>
+  <li>It can manipulate the <code>ViewData</code>.</li>
   <li>It can change the result returned from the action method.</li>
 </ul>
   <h3 id="filter-arguments-1">Filter Arguments</h3>
@@ -1519,7 +1519,7 @@ them.</li>
   <li>It can short-circuit the action (prevent action method from execution) and return a different
 <code>IActionResult</code>.
 &#39;OnActionExecuted&#39; method</li>
-  <li>It can manipulate the ViewData.</li>
+  <li>It can manipulate the <code>ViewData</code>.</li>
   <li>It can change the result returned from the action method.</li>
   <li>It can throw exceptions to either return the exception to the exception filter (if exists); or
 return the error response to the browser.</li>
@@ -2026,13 +2026,13 @@ instances are scoped.</li>
     </div>
     <h3 id="filter-interfaces">Filter interfaces</h3>
 <ul>
-  <li>IAuthorizationFilter</li>
-  <li>IResourceFilter</li>
-  <li>IActionFilter</li>
-  <li>IExceptionFilter</li>
-  <li>IResultFilter</li>
+  <li><code>IAuthorizationFilter</code></li>
+  <li><code>IResourceFilter</code></li>
+  <li><code>IActionFilter</code></li>
+  <li><code>IExceptionFilter</code></li>
+  <li><code>IResultFilter</code></li>
   <li>IAsyncAuthorizationFilter</li>
-  <li>IAsyncResourceFilter</li>
+  <li><code>IAsyncResourceFilter</code></li>
   <li>IAsyncActionFilter</li>
   <li>IAsyncExceptionFilter</li>
   <li>IAsyncResultFilter</li>
@@ -2309,12 +2309,12 @@ properties.</li>
   <li>Filter class CAN receive arguments only through filter class&#39;s properties, if it is instantiated
 through ServiceProvider (using DI).</li>
 </ul>
-<p>Alternatively, if you don&#39;t need to inject services using DI in the filter class; you can instantiate the filter class with &#39;new&#39; keyword, in the CreateInstance() method of IFilterFactory; then the filter class can receive arguments either as constructor parameters or properties.</p>
+<p>Alternatively, if you don&#39;t need to inject services using DI in the filter class; you can instantiate the filter class with &#39;new&#39; keyword, in the CreateInstance() method of <code>IFilterFactory</code>; then the filter class can receive arguments either as constructor parameters or properties.</p>
   <h3 id="filters-vs-middleware">Filters [vs] Middleware</h3>
   <h3 id="middleware">Middleware</h3>
 <p>Middleware pipeline is a superset of Filter pipeline, which contains the full-set of all middlewares added to the ApplicationBuilder in the application&#39;s startup code (<code>Program.cs</code>). Middleware pipeline execute for all requests. Middleware handles application-level functionality such as Logging, HTTPS redirection, Performance profiling, Exception handling, Static files, Authentication etc., by accessing low-level abstractions such as <code>HttpContext</code>.</p>
   <h3 id="filter">Filter</h3>
-<p>Filter pipeline is a subset of Middleware pipeline which executes under &quot;EndPoint Middleware&quot;. In addition, filter pipeline executes for requests that reach &quot;EndPoint Middleware&quot;. Filters handle MVC-specific functionality such as manipulating or accessing ViewData, ViewBag, ModleState, Action result, Action parameters etc.</p>
+<p>Filter pipeline is a subset of Middleware pipeline which executes under &quot;EndPoint Middleware&quot;. In addition, filter pipeline executes for requests that reach &quot;EndPoint Middleware&quot;. Filters handle MVC-specific functionality such as manipulating or accessing <code>ViewData</code>, <code>ViewBag</code>, ModleState, Action result, Action parameters etc.</p>
   <h3 id="middleware-pipeline">Middleware Pipeline</h3>
 </section>
 

@@ -478,7 +478,7 @@ Html.PartialAsync(&quot;_ListPartialView&quot;, yourModel)</code></li>
     &lt;/ul&gt;
 &lt;/div&gt;</code></pre>
     </div>
-  <p>ViewBag: This example uses ViewBag to pass the ListTitle and ListItems data to the partial view. However, it is generally recommended to use a strongly typed model to pass data to partial views for better type safety and maintainability.</p>
+  <p><code>ViewBag</code>: This example uses <code>ViewBag</code> to pass the ListTitle and ListItems data to the partial view. However, it is generally recommended to use a strongly typed model to pass data to partial views for better type safety and maintainability.</p>
 
 <h2 id="viewshomeindexcshtml-main-view">Views/Home/Index.cshtml (Main View)</h2>
 
@@ -514,7 +514,7 @@ before the partial view is rendered).</li>
 list of countries) to the partial view.</li>
   <li>The partial view will display the list of countries because <code>ViewBag.ListItems</code> is not
 null.</li>
-  <li>After the partial view has rendered, the ViewData[&quot;ListTitle&quot;] still refers to the
+  <li>After the partial view has rendered, the <code>ViewData</code>[&quot;ListTitle&quot;] still refers to the
 original value (&quot;Asp.Net Core Demo App&quot;) set in the controller. This is because the
 myViewData dictionary is a separate instance of <code>ViewDataDictionary</code>.</li>
 </ul>
@@ -570,7 +570,7 @@ your partial view.</li>
   <li>Use <code>@model</code> in the Partial View: Add the <code>@model</code> directive at the top of your partial view,
 specifying the model class: <code>@model</code> YourNamespace.YourModel.</li>
   <li><strong>Pass the Model:</strong> When rendering the partial view from your main view, pass an instance of
-your model class using the model attribute of the &lt;partial&gt; tag helper or the model
+your model class using the model attribute of the <code>&lt;partial&gt;</code> tag helper or the model
 parameter of the <code>Html.PartialAsync</code> method.</li>
 </ol>
 
@@ -644,7 +644,7 @@ ListModel.</li>
     </div>
   <ul>
   <li><strong>Creating the Model:</strong> An instance of ListModel is created and populated with data.</li>
-  <li><strong>Passing the Model:</strong> The model attribute in the &lt;partial&gt; tag helper is used to pass the
+  <li><strong>Passing the Model:</strong> The model attribute in the <code>&lt;partial&gt;</code> tag helper is used to pass the
 listModel to the _ListPartialView partial view.</li>
 </ul>
 
@@ -683,23 +683,23 @@ prone code.</li>
 </ul>
 
 <h2 id="partialviewresult">PartialViewResult</h2>
-<p>In ASP.NET Core MVC, a PartialViewResult is a specific type of <code>ActionResult</code> designed for returning partial views from your controller actions. Partial views, as you know, are reusable chunks of Razor markup (.cshtml) that can be embedded within other views. However, instead of being rendered as a full page, they&#39;re intended to be a fragment of HTML that can be inserted into a larger view.</p>
+<p>In ASP.NET Core MVC, a <code>PartialViewResult</code> is a specific type of <code>ActionResult</code> designed for returning partial views from your controller actions. Partial views, as you know, are reusable chunks of Razor markup (.cshtml) that can be embedded within other views. However, instead of being rendered as a full page, they&#39;re intended to be a fragment of HTML that can be inserted into a larger view.</p>
 
 <h2 id="why-use-partialviewresult">Why Use PartialViewResult?</h2>
 <ul>
-  <li><strong>Dynamic Content Delivery:</strong> You can use PartialViewResult to load content dynamically into
+  <li><strong>Dynamic Content Delivery:</strong> You can use <code>PartialViewResult</code> to load content dynamically into
 your main view using AJAX or other client-side techniques.</li>
   <li><strong>Separation of Concerns:</strong> This result type helps keep your controller actions focused on
 returning data and leaves the rendering of that data to the view.</li>
-  <li><strong>Simplified Testing:</strong> Since PartialViewResult doesn&#39;t involve rendering a complete page, it&#39;s
+  <li><strong>Simplified Testing:</strong> Since <code>PartialViewResult</code> doesn&#39;t involve rendering a complete page, it&#39;s
 often easier to unit test your action methods that return partial views.</li>
 </ul>
 
 <h2 id="creating-a-partialviewresult">Creating a PartialViewResult</h2>
-<p>In your controller actions, you can return a PartialViewResult in a couple of ways:</p>
+<p>In your controller actions, you can return a <code>PartialViewResult</code> in a couple of ways:</p>
 <ol>
   <li><strong>Direct Instantiation:</strong>
-return new PartialViewResult</li>
+return new <code>PartialViewResult</code></li>
 </ol>
 
     <div class="code-block">
@@ -729,7 +729,7 @@ return new PartialViewResult</li>
       </div>
       <pre><code class="language-csharp">return PartialView(&quot;_ListPartialView&quot;, model); // Much simpler way</code></pre>
     </div>
-  <p>The PartialView() method is a shorthand provided by the Controller base class for conveniently creating a PartialViewResult.</p>
+  <p>The PartialView() method is a shorthand provided by the Controller base class for conveniently creating a <code>PartialViewResult</code>.</p>
 
 <h2 id="code-example-2">Code Example</h2>
 
@@ -791,7 +791,7 @@ public IActionResult ProgrammingLanguages()
 <ul>
   <li>1. Data Preparation: A ListModel object is created and populated with data for the list (title
 and items).</li>
-  <li>2. Partial View Returned: The PartialView() method is used to return a PartialViewResult. The
+  <li>2. Partial View Returned: The PartialView() method is used to return a <code>PartialViewResult</code>. The
 method takes two arguments:</li>
   <li>&quot;_ListPartialView&quot;: The name of the partial view file (located in Views/Shared by
 default).</li>
@@ -804,7 +804,7 @@ javascript.</li>
 
 <h2 id="important-points">Important Points</h2>
 <ul>
-  <li><strong>AJAX and Dynamic Loading:</strong> PartialViewResult is frequently used in conjunction with AJAX to
+  <li><strong>AJAX and Dynamic Loading:</strong> <code>PartialViewResult</code> is frequently used in conjunction with AJAX to
 load content dynamically without full page refreshes.</li>
   <li>View Model (Best Practice): Always try to use a view model to pass data to your partial
 views for better type safety and maintainability.</li>
@@ -846,9 +846,9 @@ repetition.</li>
 <ul>
   <li><strong>Purpose:</strong> Pass data to partial views from the parent view or controller.</li>
   <li>Usage:</li>
-  <li><strong>In the parent view or controller:</strong> ViewData[&quot;key&quot;] = value</li>
+  <li><strong>In the parent view or controller:</strong> <code>ViewData</code>[&quot;key&quot;] = value</li>
   <li><strong>In the partial view:</strong> <code>@ViewData[&quot;key&quot;]</code></li>
-  <li><strong>Caveat:</strong> ViewData is not strongly typed; be careful with type casting and null checks.</li>
+  <li><strong>Caveat:</strong> <code>ViewData</code> is not strongly typed; be careful with type casting and null checks.</li>
 </ul>
 
 <h2 id="strongly-typed-partial-views-1">Strongly Typed Partial Views</h2>
@@ -870,7 +870,7 @@ Html.PartialAsync(&quot;_PartialName&quot;, yourModelInstance)</code></li>
   <li><strong>Purpose:</strong> Return a partial view from a controller action (often for AJAX requests).</li>
   <li>Creation:</li>
   <li>return PartialView(&quot;_PartialName&quot;, model); (preferred)</li>
-  <li>return new PartialViewResult { ViewName = &quot;_PartialName&quot;, ViewData = ... };</li>
+  <li>return new <code>PartialViewResult</code> { ViewName = &quot;_PartialName&quot;, <code>ViewData</code> = ... };</li>
 </ul>
 
 <hr style="margin: 3rem 0 2rem 0; border: none; border-top: 1px solid var(--border-subtle);" />
@@ -905,7 +905,7 @@ Html.PartialAsync(&quot;_PartialName&quot;, yourModelInstance)</code></li>
     </div>
   <p>Streams the content to the browser.</p>
   <h3 id="partial-views-with-viewdata">Partial Views with ViewData</h3>
-<p>When partial view is invoked, it receives a copy of the parent view&#39;s ViewData object. So, any changes made in the ViewData in the partial view, do NOT effect the ViewData of the parent view. Optionally, you can supply a custom ViewData object to the partial view, if you don&#39;t want the partial view to access the entire ViewData of the parent view.</p>
+<p>When partial view is invoked, it receives a copy of the parent view&#39;s <code>ViewData</code> object. So, any changes made in the <code>ViewData</code> in the partial view, do NOT effect the <code>ViewData</code> of the parent view. Optionally, you can supply a custom <code>ViewData</code> object to the partial view, if you don&#39;t want the partial view to access the entire <code>ViewData</code> of the parent view.</p>
   <h3 id="invoking-partial-views-with-view-data">Invoking Partial Views with View Data</h3>
 
     <div class="code-block">
@@ -957,7 +957,7 @@ Html.PartialAsync(&quot;_PartialName&quot;, yourModelInstance)</code></li>
       <pre><code class="language-razor">&lt;partial name=&quot;partial view name&quot; model=&quot;Model&quot; /&gt;</code></pre>
     </div>
     <h3 id="partialviewresult-2">PartialViewResult</h3>
-<p>PartialViewResult can represent the content of a partial . Generally useful to fetch partial view&#39;s content into the browser, by making an asynchronous request (XMLHttpRequest / fetch request) from the browser.</p>
+<p><code>PartialViewResult</code> can represent the content of a partial . Generally useful to fetch partial view&#39;s content into the browser, by making an asynchronous request (XMLHttpRequest / fetch request) from the browser.</p>
 
     <div class="code-block">
       <div class="code-toolbar">

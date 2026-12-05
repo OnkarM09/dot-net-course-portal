@@ -525,9 +525,9 @@ application&#39;s needs.</li>
 
 <h2 id="anatomy-of-a-custom-middleware-class">Anatomy of a Custom Middleware Class</h2>
 <ul>
-  <li>1. Implement <code>IMiddleware</code>: This interface requires a single method: InvokeAsync(<code>HttpContext</code>
+  <li>1. Implement <code>IMiddleware</code>: This interface requires a single method: <code>InvokeAsync</code>(<code>HttpContext</code>
 context, <code>RequestDelegate</code> next). This is the heart of your middleware&#39;s logic.</li>
-  <li>2. InvokeAsync or Invoke Method:</li>
+  <li>2. <code>InvokeAsync</code> or Invoke Method:</li>
   <li>context: The <code>HttpContext</code> provides access to the request and response objects.</li>
   <li>next: The <code>RequestDelegate</code> allows you to call the next middleware in the pipeline.</li>
 </ul>
@@ -565,7 +565,7 @@ context, <code>RequestDelegate</code> next). This is the heart of your middlewar
 }</code></pre>
     </div>
   <ul>
-  <li><strong>MyCustomMiddleware Class:</strong> This class implements <code>IMiddleware</code>. Its InvokeAsync method:</li>
+  <li><strong>MyCustomMiddleware Class:</strong> This class implements <code>IMiddleware</code>. Its <code>InvokeAsync</code> method:</li>
   <li>Writes &quot;My Custom Middleware - Starts&quot; to the response.</li>
   <li>Calls next(context) to invoke the next middleware in the pipeline.</li>
   <li>Writes &quot;My Custom Middleware - Ends&quot; to the response after the next middleware
@@ -923,7 +923,7 @@ sequence.</li>
   <li>2. Benefits: Encapsulates logic, improves code organization, and allows you to tailor your
 application&#39;s behavior.</li>
 </ul>
-<p>Recommended Order: (Not strict, but a good guideline)</p>
+<p><strong>Recommended Order:</strong> (Not strict, but a good guideline)</p>
 <ol>
   <li>Exception Handling</li>
   <li>HTTPS Redirection</li>

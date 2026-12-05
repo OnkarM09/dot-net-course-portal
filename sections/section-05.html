@@ -744,11 +744,11 @@ context =&gt;
 &quot;&quot;.</li>
   <li>Integer, Range, and Optional Constraint: /products/details/{id:int:range(1,1000)?}: Requires
 id to be an integer between 1 and 1000. The question mark makes it optional.</li>
-  <li><strong>DateTime Constraint:</strong> /daily-digest-report/{reportdate:datetime}: Requires reportdate to be
+  <li><strong>DateTime Constraint:</strong> /daily-digest-report/<code>{reportdate:datetime}</code>: Requires reportdate to be
 a valid date-time string.</li>
-  <li><strong>GUID Constraint:</strong> /cities/{cityid:guid}: Requires cityid to be a valid GUID.</li>
+  <li><strong>GUID Constraint:</strong> /cities/<code>{cityid:guid}</code>: Requires cityid to be a valid GUID.</li>
   <li>Integer, Min, and Regex Constraint: /sales-
-report/{year:int:min(1900)}/{month:regex(^(apr|jul|oct|jan)$)}: Requires year to be an
+report/<code>{year:int:min(1900)}</code>/{month:regex(^(apr|jul|oct|jan)$)}: Requires year to be an
 integer greater than or equal to 1900, and month to be one of the specified values (apr, jul,
 oct, jan).</li>
 </ol>
@@ -1157,9 +1157,9 @@ endpoints.MapPost(&quot;path&quot;, async (HttpContext context) =&gt;
 <p>&quot;{parameter?}&quot; &quot;?&quot; indicates an optional parameter. That means, it matches with a value or empty value also.</p>
   <h3 id="route-constraints-2">Route Constraints</h3>
   <h3 id="route-parameter-with-constraint">Route Parameter with Constraint</h3>
-<p>&quot;{parameter:constraint}&quot; A route parameter that has a constraint can match with a value that satisfies the given constraint.</p>
+<p>&quot;<code>{parameter:constraint}</code>&quot; A route parameter that has a constraint can match with a value that satisfies the given constraint.</p>
   <h3 id="multiple-constraints">Multiple Constraints</h3>
-<p>&quot;{parameter:constraint1:constraint2}&quot; A route parameter can have more than one constraint, separated with colon ( : ). int Matches with any integer. Eg: {id:int} matches with 123456789, -123456789 bool Matches with true or false. Case-insensitive. Eg: {active:bool} matches with true, false, TRUE, FALSE datetime Matches a valid DateTime value with formats &quot;yyyy-MM-dd hh:mm:ss tt&quot; and &quot;MM/dd/yyyy hh:mm:ss tt&quot;. Eg: {id:datetime} matches with 2030-01-01%2011:59%20pm</p>
+<p>&quot;{parameter:constraint1:constraint2}&quot; A route parameter can have more than one constraint, separated with colon ( : ). int Matches with any integer. Eg: <code>{id:int}</code> matches with 123456789, -123456789 bool Matches with true or false. Case-insensitive. Eg: <code>{active:bool}</code> matches with true, false, TRUE, FALSE datetime Matches a valid DateTime value with formats &quot;yyyy-MM-dd hh:mm:ss tt&quot; and &quot;MM/dd/yyyy hh:mm:ss tt&quot;. Eg: <code>{id:datetime}</code> matches with 2030-01-01%2011:59%20pm</p>
 
     <div class="callout callout-original">
       <div class="callout-header">
@@ -1167,10 +1167,23 @@ endpoints.MapPost(&quot;path&quot;, async (HttpContext context) =&gt;
         <span>Core Concept</span>
       </div>
       <div class="callout-content">
-        <p>Note: &#39;%20&#39; is equal to space.</p>
+        <p><strong>Note:</strong> &#39;%20&#39; is equal to space.</p>
       </div>
     </div>
-  <p>Decimal Matches with a valid decimal value. Eg: {price:decimal} matches with 49.99, -1, 0.01 long Matches a valid long value. Eg: {id:long} matches with 123456789, -123456789 guid Matches with a valid Guid value (Globally Unique Identifier - A hexadecimal number that is universally unique). Eg: {id:guid} matches with 123E4567-E89B-12D3-A456-426652340000 minlength(value) Matches with a string that has at least specified number of characters. Eg: {username:minlength(4)} matches with John, Allen, William maxlength(value) Matches with a string that has less than or equal to the specified number of characters. Eg: {username:maxlength(7)} matches with John, Allen, William length(min,max) Matches with a string that has number of characters between given minimum and maximum length (both numbers including). Eg: {username:length(4, 7)} matches with John, Allen, William length(value) Matches with a string that has exactly specified number of characters. Eg: {tin:length(9)} matches with 987654321 min(value) Matches with an integer value greater than or equal to the specified value. Eg: {age:min(18)} matches with 18, 19, 100 max(value) Matches with an integer value less than or equal to the specified value. Eg: {age:max(100)} matches with -1, 1, 18, 100 range(min,max) Matches with an integer value between the specified minimum and maximum values (both numbers including). Eg: {age:range(18,100)} matches with 18, 19, 99, 100 alpha Matches with a string that contains only alphabets (A-Z) and (a-z). Eg: {username:alpha} matches with rick, william regex(expression) Matches with a string that matches with the specified regular expression. Eg 1: {age:regex(^[0-9]{2}$)} matches with any two-digit number, such as 10, 11, 98, 99 Eg 2: {age:regex(^\d{3}-\d{3}$)} matches with any three-digit number, then hyphen, and then three- digit number, such as 123-456</p>
+  <ul>
+  <li><code>Decimal</code> Matches with a valid decimal value. Eg: <code>{price:decimal}</code> matches with 49.99, -1, 0.01</li>
+  <li><code>long</code> Matches a valid long value. Eg: <code>{id:long}</code> matches with 123456789, -123456789</li>
+  <li><code>guid</code> Matches with a valid Guid value (Globally Unique Identifier - A hexadecimal number that is universally unique). Eg: <code>{id:guid}</code> matches with 123E4567-E89B-12D3-A456-426652340000</li>
+  <li><code>minlength(value)</code> Matches with a string that has at least specified number of characters. Eg: <code>{username:minlength(4)}</code> matches with John, Allen, William</li>
+  <li><code>maxlength(value)</code> Matches with a string that has less than or equal to the specified number of characters. Eg: <code>{username:maxlength(7)}</code> matches with John, Allen, William</li>
+  <li><code>length(min,max)</code> Matches with a string that has number of characters between given minimum and maximum length (both numbers including). Eg: <code>{username:length(4, 7)}</code> matches with John, Allen, William</li>
+  <li><code>length(value)</code> Matches with a string that has exactly specified number of characters. Eg: <code>{tin:length(9)}</code> matches with 987654321</li>
+  <li><code>min(value)</code> Matches with an integer value greater than or equal to the specified value. Eg: <code>{age:min(18)}</code> matches with 18, 19, 100</li>
+  <li><code>max(value)</code> Matches with an integer value less than or equal to the specified value. Eg: <code>{age:max(100)}</code> matches with -1, 1, 18, 100</li>
+  <li><code>range(min,max)</code> Matches with an integer value between the specified minimum and maximum values (both numbers including). Eg: <code>{age:range(18,100)}</code> matches with 18, 19, 99, 100</li>
+  <li><code>alpha</code> Matches with a string that contains only alphabets (A-Z) and (a-z). Eg: <code>{username:alpha}</code> matches with rick, william</li>
+  <li><code>regex(expression)</code> Matches with a string that matches with the specified regular expression. Eg 1: <code>{age:regex(^[0-9]{2}$)}</code> matches with any two-digit number, such as 10, 11, 98, 99 Eg 2: <code>{age:regex(^\d{3}-\d{3}$)}</code> matches with any three-digit number, then hyphen, and then three- digit number, such as 123-456</li>
+</ul>
   <h3 id="custom-route-constraint-classes-1">Custom Route Constraint Classes</h3>
   <h3 id="custom-route-constraint-class">Custom Route Constraint Class</h3>
 
