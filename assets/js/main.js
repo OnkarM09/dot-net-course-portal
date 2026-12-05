@@ -260,7 +260,7 @@
               </span>
               <span class="continue-meta">${escapeCodeHtml(lastVisited.module || 'Masterclass Curriculum')}</span>
             </div>
-            <h3 class="continue-title">Section ${escapeCodeHtml(lastVisited.sectionNum)}: ${escapeCodeHtml(lastVisited.title)}</h3>
+            <h2 class="continue-title">Section ${escapeCodeHtml(lastVisited.sectionNum)}: ${escapeCodeHtml(lastVisited.title)}</h2>
             <p class="continue-sub">Pick up right where you left off. Continue mastering ASP.NET Core with verbatim course notes and cheat sheets.</p>
             <div class="continue-progress-row">
               <div class="progress-bar-bg" title="${completedPercent}% completed">
@@ -288,7 +288,7 @@
               </span>
               <span class="continue-meta">Module 1 &bull; Foundations &amp; HTTP</span>
             </div>
-            <h3 class="continue-title">Section 01: Introduction &amp; Course Architecture</h3>
+            <h2 class="continue-title">Section 01: Introduction &amp; Course Architecture</h2>
             <p class="continue-sub">Master the HTTP request processing pipeline, Kestrel web server internals, middleware chaining, and endpoint routing.</p>
             <div class="continue-progress-row">
               <span class="progress-badge">30 In-Depth Sections</span>
