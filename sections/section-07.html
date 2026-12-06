@@ -6,6 +6,7 @@
   <title>Section 07: Model Binding and Validations &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -477,9 +478,7 @@ limitations.</li>
   <li><strong>Constraints:</strong> Apply route constraints (e.g., int, guid) to ensure valid data types.</li>
   <li><strong>Custom Constraints:</strong> Create custom constraints for more complex validation.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -500,9 +499,7 @@ public IActionResult Index(int? bookid, bool? isloggedin)
   <li>bookid and isloggedin parameters are automatically bound from the query string and route
 data.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -568,9 +565,7 @@ public IActionResult Details([FromRoute] int id) { ... }
 In this example, the id parameter would be bound to the value of the id segment in the URL (e.g.,
 /products/123).</code></pre>
     </div>
-  <p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -664,20 +659,8 @@ correspond to the fields or attributes of your data entities.</li>
   <li>1. Action Parameter: Declare an action method parameter of your model class type.</li>
   <li>2. Model Binding: The model binder automatically maps incoming request data to the
 properties of your model class based on their names.</li>
-  <li>3. Attribute Usage: You can use attributes like <code>[FromQuery]</code>, <code>[FromRoute]</code>, and</li>
+  <li>3. Attribute Usage: You can use attributes like <code>[FromQuery]</code>, <code>[FromRoute]</code>, and <code>[FromBody]</code> to specify where the model binder should look for the data for each property.</li>
 </ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[FromBody] to specify where the model binder should look for the data for each</code></pre>
-    </div>
-  <p>Property. Code</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -811,9 +794,7 @@ are invalid and why.</li>
   <li><code>ModelState.AddModelError</code>: Manually add a model error for a specific property.</li>
   <li><strong>Error Messages:</strong> Retrieve error messages associated with specific properties.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -865,9 +846,7 @@ additional information about the model).</li>
   <li>If the value is invalid, return a new ValidationResult object with your custom error
 message.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -922,9 +901,7 @@ fromDate.</li>
   <li>The error message includes the names of both properties, providing clear feedback
 to the user.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -970,7 +947,7 @@ to the user.</li>
 <h2 id="notes-3">Notes</h2>
 <ul>
   <li><strong>Interface:</strong> <code>IValidatableObject</code> is an interface with a single method:
-Validate(ValidationContext context).</li>
+<code>Validate(ValidationContext context)</code>.</li>
   <li><strong>Validate Method:</strong> This method is called by the model binder after individual property-level
 validations (data annotations) have been checked.</li>
   <li><strong>Yielding Errors:</strong> Within the Validate method, you can yield ValidationResult objects for any
@@ -988,9 +965,7 @@ lookups.</li>
   <li><strong>Customizable Errors:</strong> When you want more control over the error messages displayed to the
 user.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -1023,7 +998,7 @@ nameof(Age) }); // Yield an error
   <li>It checks if either DateOfBirth or Age is provided. If neither is present, it yields a
 ValidationResult indicating that at least one of these properties must be supplied.</li>
   <li>Notice how the error message is specifically associated with the Age property using
-new[] { nameof(Age) }. This helps target the error message to the correct field in
+new[] { <code>nameof(Age)</code> }. This helps target the error message to the correct field in
 your view.</li>
   <li>3. Model State Update: When you use this model in your controller, the validation errors from
 the Validate method will automatically be added to the <code>ModelState</code>, and you can check
@@ -1091,7 +1066,7 @@ from the request.</li>
     public DateTime CreatedAt { get; set; } // Never bind from request
 }</code></pre>
     </div>
-  <p>In this example, the CreatedAt property will always retain its default value, regardless of whether the incoming request contains data for it. Code</p>
+  <p>In this example, the CreatedAt property will always retain its default value, regardless of whether the incoming request contains data for it. </p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1163,9 +1138,7 @@ actions clean.</li>
   <li><strong>API-Friendly:</strong> Aligns well with RESTful API practices, where data is often transmitted in the
 request body.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -1243,9 +1216,7 @@ formatter.</li>
 XmlSerializerInputFormatter) by explicitly registering them in your application&#39;s startup
 configuration.</li>
 </ol>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -1296,7 +1267,7 @@ populating your model object.</li>
 </ul>
 
 <h2 id="implementing-imodelbinder">Implementing IModelBinder</h2>
-<p>To create a custom model binder, you implement the IModelBinder interface:</p>
+<p>To create a custom model binder, you implement the <code>IModelBinder</code> interface:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1307,30 +1278,18 @@ populating your model object.</li>
         </button>
       </div>
       <pre><code class="language-csharp">public interface IModelBinder
-{</code></pre>
-    </div>
-  <p>Task BindModelAsync(ModelBindingContext bindingContext);</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">}</code></pre>
+{
+    Task BindModelAsync(ModelBindingContext bindingContext);
+}</code></pre>
     </div>
   <p>The core of your custom logic resides in the BindModelAsync method, where you:</p>
 <ol>
   <li>Retrieve raw data from the bindingContext.ValueProvider.</li>
   <li>Parse and validate the data according to your requirements.</li>
   <li>Create an instance of your model class and populate its properties.</li>
-  <li>Set the bindingContext.Result to ModelBindingResult.Success(yourModelInstance).</li>
+  <li>Set the bindingContext.Result to <code>ModelBindingResult.Success(yourModelInstance)</code>.</li>
 </ol>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -1350,7 +1309,7 @@ public class PersonModelBinder : IModelBinder
     }
 }</code></pre>
     </div>
-  <p>In this example, PersonModelBinder:</p>
+  <p>In this example, <code>PersonModelBinder</code>:</p>
 <ol>
   <li>Creates a new Person object.</li>
   <li>Extracts values for different properties (e.g., PersonName, Email, Phone) from the
@@ -1360,7 +1319,7 @@ ValueProvider (which can access form data, query string, route data, etc.).</li>
 </ol>
 
 <h2 id="model-binder-providers">Model Binder Providers</h2>
-<p>To inform ASP.NET Core that you want to use your custom model binder for a specific type, you create a model binder provider. This provider implements the IModelBinderProvider interface. Code</p>
+<p>To inform ASP.NET Core that you want to use your custom model binder for a specific type, you create a model binder provider. This provider implements the IModelBinderProvider interface. </p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1383,7 +1342,7 @@ public class PersonBinderProvider : IModelBinderProvider
     }
 }</code></pre>
     </div>
-  <p>This provider checks if the model type is Person, and if so, it returns an instance of your PersonModelBinder.</p>
+  <p>This provider checks if the model type is Person, and if so, it returns an instance of your <code>PersonModelBinder</code>.</p>
 
 <h2 id="registration-and-usage">Registration and Usage</h2>
 
@@ -1445,7 +1404,7 @@ a simpler model binder might be a more suitable approach.</li>
 <h2 id="how-collection-binding-works">How Collection Binding Works</h2>
 <ol>
   <li><strong>Collection Property in the Model:</strong> Your model class should have a property that&#39;s a
-collection type (e.g., List&lt;T&gt;, T[]).</li>
+collection type (e.g., <code>List&lt;T&gt;</code>, T[]).</li>
   <li><strong>Naming Convention:</strong> The incoming request parameters should follow a specific naming
 convention to indicate which values belong to the collection.</li>
   <li><strong>Model Binder Magic:</strong> The model binder automatically recognizes the naming convention
@@ -1455,7 +1414,7 @@ and populates the collection property accordingly.</li>
 <h2 id="naming-conventions-for-collection-binding">Naming Conventions for Collection Binding</h2>
 <ul>
   <li><strong>Indexed:</strong> items[0], items[1], items[2], ... (Used for lists and arrays)</li>
-  <li><strong>Same Name:</strong> items, items, items, ... (Used for collections like ICollection&lt;T&gt;)
+  <li><strong>Same Name:</strong> items, items, items, ... (Used for collections like <code>ICollection&lt;T&gt;</code>)
 Code</li>
 </ul>
 
@@ -1507,7 +1466,7 @@ public IActionResult Index(Person person)
 
 <h3 id="detailed-explanation">Detailed Explanation</h3>
 <ol>
-  <li><strong>Collection Property:</strong> The Person model has a Tags property, which is a List&lt;string?&gt;.</li>
+  <li><strong>Collection Property:</strong> The Person model has a Tags property, which is a <code>List&lt;string?&gt;</code>.</li>
   <li><strong>JSON Data:</strong> The request body includes a Tags array with string values.</li>
   <li><strong>Model Binding:</strong> The model binder automatically recognizes the Tags array in the JSON data
 and populates the Person.Tags list with the corresponding values.</li>
@@ -1518,7 +1477,7 @@ and populates the Person.Tags list with the corresponding values.</li>
   <li><strong>Naming:</strong> Follow the correct naming convention (indexed or same name) for your collection
 parameters in the request data.</li>
   <li><strong>Flexibility:</strong> You can bind to a variety of collection types, including lists, arrays, and custom
-collections that implement ICollection&lt;T&gt;.</li>
+collections that implement <code>ICollection&lt;T&gt;</code>.</li>
   <li><strong>Validation:</strong> Apply validation attributes to your collection properties (e.g., <code>[Required]</code>,
 [MaxLength]) to ensure data integrity.</li>
   <li><strong>Custom Model Binders:</strong> If you have complex collection binding scenarios, you can create
@@ -1549,9 +1508,7 @@ related information.</li>
   <li><strong>Content Negotiation:</strong> Headers like Accept are used to determine the preferred format for
 the response (e.g., JSON, XML).</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -1648,7 +1605,7 @@ errors.</li>
 <ul>
   <li><strong>Purpose:</strong> Create your own logic to extract and map data to models when the default
 behavior is insufficient.</li>
-  <li><strong>IModelBinder Interface:</strong> Implement this interface to define your custom binding logic.</li>
+  <li><strong><code>IModelBinder</code> Interface:</strong> Implement this interface to define your custom binding logic.</li>
   <li><strong>ModelBindingContext:</strong> This context object provides access to the value providers, model
 metadata, and other relevant information.</li>
 </ul>
@@ -1718,12 +1675,25 @@ public IActionResult ActionMethodName( [FromRoute] type parameter)
 <p>Param1=value1&amp;param2=value2 form-data</p>
   <h3 id="request-headers-1">Request Headers</h3>
   <h3 id="content-type-multipartform-data">Content-Type: multipart/form-data</h3>
-  <h3 id="request-body-1">Request Body</h3>
-<p>--------------------------d74496d66958873e</p>
-  <h3 id="content-disposition-form-data-nameparam1">Content-Disposition: form-data; name=&quot;param1&quot;</h3>
-<p>Value1 --------------------------d74496d66958873e</p>
-  <h3 id="content-disposition-form-data-nameparam2">Content-Disposition: form-data; name=&quot;param2&quot;</h3>
-<p>Value2</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">HTTP Request Body</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-plaintext">--------------------------d74496d66958873e
+Content-Disposition: form-data; name=&quot;param1&quot;
+
+Value1
+--------------------------d74496d66958873e
+Content-Disposition: form-data; name=&quot;param2&quot;
+
+Value2
+--------------------------d74496d66958873e--</code></pre>
+    </div>
   <h3 id="model-validation-1">Model Validation</h3>
 
     <div class="code-block">
@@ -1789,11 +1759,11 @@ public IActionResult ActionMethodName( [FromRoute] type parameter)
 <ul>
   <li>Base class for all validation attributes such as RequiredAttribute,
 RegularExpressionAttribute, RangeAttribute, StringLengthAttribute, CompareAttribute etc.</li>
-  <li>Provides properties such as ErrorMessage &amp; methods such as Validate(), IsValid() etc.</li>
+  <li>Provides properties such as ErrorMessage &amp; methods such as <code>Validate()</code>, <code>IsValid()</code> etc.</li>
 </ul>
   <h3 id="validationcontext">ValidationContext</h3>
 <ul>
-  <li>Acts as a parameter for &quot;IsValid()&quot; method of custom validation attribute classes.</li>
+  <li>Acts as a parameter for &quot;<code>IsValid()</code>&quot; method of custom validation attribute classes.</li>
   <li>Provides properties such as ObjectType, ObjectInstance.</li>
 </ul>
   <h3 id="custom-validations-with-multiple-properties">Custom Validations with Multiple Properties</h3>
@@ -1821,13 +1791,13 @@ RegularExpressionAttribute, RangeAttribute, StringLengthAttribute, CompareAttrib
     </div>
   <ul>
   <li>Base class for model classes with validation.</li>
-  <li>Provides a method called Validate() to define class level validation logic.</li>
-  <li>The Validate() method executes after validating all property-level validations are executed;
+  <li>Provides a method called <code>Validate()</code> to define class level validation logic.</li>
+  <li>The <code>Validate()</code> method executes after validating all property-level validations are executed;
 but doesn&#39;t execute if at least one property-level validations result error.</li>
 </ul>
   <h3 id="validationcontext-1">ValidationContext</h3>
 <ul>
-  <li>Acts as a parameter for &quot;Validate()&quot; method of model classes with <code>IValidatableObject</code>.</li>
+  <li>Acts as a parameter for &quot;<code>Validate()</code>&quot; method of model classes with <code>IValidatableObject</code>.</li>
   <li>Provides properties such as ObjectType, ObjectInstance.</li>
 </ul>
   <h3 id="bind-and-bindnever">[Bind] and [BindNever]</h3>
@@ -1923,7 +1893,7 @@ method.</li>
 </ul>
   <h3 id="modelbindingcontext">ModelBindingContext</h3>
 <ul>
-  <li>Acts as a parameter for &quot;BindModelAsync()&quot; method of custom model binder classes.</li>
+  <li>Acts as a parameter for &quot;<code>BindModelAsync()</code>&quot; method of custom model binder classes.</li>
   <li>Provides properties such as <code>HttpContext</code>, <code>ModelState</code>, ValueProvider, Result etc..</li>
 </ul>
   <h3 id="custom-model-binder-providers">Custom Model Binder Providers</h3>
@@ -1952,7 +1922,7 @@ method.</li>
 </ul>
   <h3 id="modelbinderprovidercontext">ModelBinderProviderContext</h3>
 <ul>
-  <li>Acts as a parameter for &quot;GetBinder()&quot; method of custom model binder provider classes.</li>
+  <li>Acts as a parameter for &quot;<code>GetBinder()</code>&quot; method of custom model binder provider classes.</li>
   <li>Provides properties such as BindingInfo, Services etc.</li>
 </ul>
 </section>
@@ -1998,7 +1968,7 @@ method.</li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#model-binding" class="toc-link">Model Binding</a>
         </li>
@@ -2282,7 +2252,6 @@ method.</li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

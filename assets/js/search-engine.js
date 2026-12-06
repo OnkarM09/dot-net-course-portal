@@ -295,7 +295,7 @@
     }
   }
 
-  // Keyboard shortcut listener Ctrl+K / Cmd+K
+  // Keyboard shortcut listener Ctrl+K / Cmd+K and Escape
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -304,6 +304,12 @@
         closeSearchModal();
       } else {
         openSearchModal();
+      }
+    } else if (e.key === 'Escape') {
+      const modal = document.querySelector('.search-modal-backdrop.open');
+      if (modal) {
+        e.preventDefault();
+        closeSearchModal();
       }
     }
   });

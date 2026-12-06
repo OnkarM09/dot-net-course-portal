@@ -6,6 +6,7 @@
   <title>Section 04: Middleware &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -564,13 +565,13 @@ context, <code>RequestDelegate</code> next). This is the heart of your middlewar
 }</code></pre>
     </div>
   <ul>
-  <li><strong>MyCustomMiddleware Class:</strong> This class implements <code>IMiddleware</code>. Its <code>InvokeAsync</code> method:</li>
+  <li><strong><code>MyCustomMiddleware</code> Class:</strong> This class implements <code>IMiddleware</code>. Its <code>InvokeAsync</code> method:</li>
   <li>Writes &quot;My Custom Middleware - Starts&quot; to the response.</li>
-  <li>Calls next(context) to invoke the next middleware in the pipeline.</li>
+  <li>Calls <code>next(context)</code> to invoke the next middleware in the pipeline.</li>
   <li>Writes &quot;My Custom Middleware - Ends&quot; to the response after the next middleware
 has finished.</li>
   <li><strong>CustomMiddlewareExtension Class:</strong> This provides a convenient extension method
-UseMyCustomMiddleware to register your middleware in the Startup.Configure method.</li>
+<code>UseMyCustomMiddleware</code> to register your middleware in the Startup.Configure method.</li>
 </ul>
 
     <div class="code-block">
@@ -597,12 +598,12 @@ app.Run(async (HttpContext context) =&gt; {
   
 <h2 id="how-it-works">How It Works</h2>
 <ol>
-  <li><strong>Registration:</strong> You register MyCustomMiddleware as a transient service so that ASP.NET Core
+  <li><strong>Registration:</strong> You register <code>MyCustomMiddleware</code> as a transient service so that ASP.NET Core
 can create instances of it when needed.</li>
   <li><strong>Pipeline Integration:</strong> The <code>app.UseMyCustomMiddleware()</code> extension method seamlessly
 adds your middleware to the pipeline.</li>
   <li><strong>Execution Order:</strong> Middleware components are executed in the order they are added to the
-pipeline. In this case, the order would be Middleware 1, MyCustomMiddleware, then
+pipeline. In this case, the order would be Middleware 1, <code>MyCustomMiddleware</code>, then
 Middleware 3.</li>
 </ol>
 
@@ -618,7 +619,7 @@ Middleware 3.</li>
   <li><strong>Constructor Injection:</strong> It receives dependencies (if any) through its constructor.</li>
   <li><strong>Invoke Method:</strong> This is the heart of the middleware, containing the logic that handles each
 request.</li>
-  <li><strong>RequestDelegate:</strong> The Invoke method takes a <code>RequestDelegate</code> parameter (_next in your
+  <li><strong>RequestDelegate:</strong> The Invoke method takes a <code>RequestDelegate</code> parameter (<code>_next</code> in your
 example). This delegate represents the next middleware in the pipeline.</li>
   <li><strong>Flexibility:</strong> You have full control over the request and response objects within the Invoke
 method.</li>
@@ -670,14 +671,14 @@ invoke the next middleware in the pipeline.</li>
   <li>2. Invoke Method:</li>
   <li>It checks if the query string contains both &quot;firstname&quot; and &quot;lastname&quot; parameters.</li>
   <li>If so, it combines the values into a fullName string and writes it to the response.</li>
-  <li><strong>Crucially:</strong> It calls await _next(httpContext); to continue the middleware chain. This
+  <li><strong>Crucially:</strong> It calls await <code>_next(httpContext);</code> to continue the middleware chain. This
 line ensures that the request is passed on to subsequent middleware components,
 even if a full name is generated.</li>
   <li>By design, any code after this line, such as the comment &quot;//after logic&quot;, would not
 execute for requests containing both &quot;firstname&quot; and &quot;lastname&quot;, as the await
-_next(httpContext); line immediately transfers control to the next middleware in the
+<code>_next(httpContext);</code> line immediately transfers control to the next middleware in the
 pipeline.</li>
-  <li>3. UseHelloCustomMiddleware Extension: This extension method simplifies the registration
+  <li>3. <code>UseHelloCustomMiddleware</code> Extension: This extension method simplifies the registration
 process by hiding the details of instantiating and using your custom middleware class.</li>
 </ul>
 
@@ -700,9 +701,9 @@ app.UseHelloCustomMiddleware();
 <h2 id="how-it-works-1">How It Works</h2>
 <ol>
   <li>When a request arrives, ASP.NET Core traverses the middleware pipeline.</li>
-  <li>It reaches HelloCustomMiddleware, which checks for the specific query parameters.</li>
+  <li>It reaches <code>HelloCustomMiddleware</code>, which checks for the specific query parameters.</li>
   <li>If the parameters are present, the middleware generates a personalized greeting.</li>
-  <li>Regardless of whether it generates the greeting, the middleware calls next(context) to pass
+  <li>Regardless of whether it generates the greeting, the middleware calls <code>next(context)</code> to pass
 the request along to the next middleware component in the pipeline.</li>
 </ol>
 
@@ -801,7 +802,7 @@ app.UseEndpoints(endpoints =&gt;
   <p>By adhering to this recommended order, you&#39;ll create a well-structured and efficient ASP.NET Core application that&#39;s easier to maintain, debug, and secure.</p>
 
 <h2 id="usewhen">UseWhen()</h2>
-<p>UseWhen() is a powerful extension method in ASP.NET Core&#39;s IApplicationBuilder interface. It allows you to conditionally add middleware to your request pipeline based on a predicate (a condition). This means you can create dynamic pipelines where specific middleware components are executed only when certain conditions are met.</p>
+<p><code>UseWhen()</code> is a powerful extension method in ASP.NET Core&#39;s IApplicationBuilder interface. It allows you to conditionally add middleware to your request pipeline based on a predicate (a condition). This means you can create dynamic pipelines where specific middleware components are executed only when certain conditions are met.</p>
 
 <h2 id="syntax">Syntax</h2>
 
@@ -829,14 +830,14 @@ other middleware registration methods.</li>
 
 <h2 id="how-usewhen-works">How UseWhen() Works</h2>
 <ol>
-  <li><strong>Predicate Evaluation:</strong> When a request comes in, the UseWhen() method first evaluates the
+  <li><strong>Predicate Evaluation:</strong> When a request comes in, the <code>UseWhen()</code> method first evaluates the
 predicate function against the <code>HttpContext</code>.</li>
   <li>Branching (if true): If the predicate returns true, the middleware branch specified in the
 configuration action is executed. The request flows through this branch, potentially
 undergoing modifications or generating a response.</li>
   <li><strong>Rejoining the Main Pipeline:</strong> After the branch is executed (or skipped if the predicate was
 false), the request flow rejoins the main pipeline, continuing with the next middleware
-components registered after the UseWhen() call.</li>
+components registered after the <code>UseWhen()</code> call.</li>
 </ol>
 
 <h2 id="code-example-explained">Code Example: Explained</h2>
@@ -932,7 +933,7 @@ application&#39;s behavior.</li>
   <li>Authentication</li>
   <li>Authorization</li>
   <li>Custom Middleware</li>
-  <li>MVC/Razor Pages/Minimal APIs</li>
+  <li>MVC/Razor <code>Pages/Minimal</code> APIs</li>
 </ol>
 
 <h2 id="bonus-points">Bonus Points</h2>
@@ -1165,7 +1166,7 @@ app =&gt;
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#middleware" class="toc-link">Middleware</a>
         </li>
@@ -1297,7 +1298,6 @@ app =&gt;
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

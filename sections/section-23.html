@@ -6,6 +6,7 @@
   <title>Section 23: SOLID Principles &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -418,23 +419,38 @@
 <p>SOLID is an acronym representing five key principles of object-oriented design:</p>
 <ol>
   <li>Single Responsibility Principle (SRP)
-â€¢  A class should have only one reason to change.
-â€¢  Promotes focused and maintainable classes.</li>
+    <ul>
+      <li>A class should have only one reason to change.</li>
+      <li>Promotes focused and maintainable classes.</li>
+    </ul>
+  </li>
   <li>Open/Closed Principle (OCP)
-â€¢  Software entities should be open for extension but closed for modification.
-â€¢  Encourage adding new features without changing existing code.</li>
+    <ul>
+      <li>Software entities should be open for extension but closed for modification.</li>
+      <li>Encourage adding new features without changing existing code.</li>
+    </ul>
+  </li>
   <li>Liskov Substitution Principle (LSP)
-â€¢  Objects of a derived class should be substitutable for objects of the base class
-without affecting the correctness of the program.
-â€¢  Ensures that inheritance relationships are used appropriately.</li>
+    <ul>
+      <li>Objects of a derived class should be substitutable for objects of the base class
+without affecting the correctness of the program.</li>
+      <li>Ensures that inheritance relationships are used appropriately.</li>
+    </ul>
+  </li>
   <li>Interface Segregation Principle (ISP)
-â€¢  Clients should not be forced to depend on interfaces they do not use.
-â€¢  Promotes smaller, more focused interfaces.</li>
+    <ul>
+      <li>Clients should not be forced to depend on interfaces they do not use.</li>
+      <li>Promotes smaller, more focused interfaces.</li>
+    </ul>
+  </li>
   <li>Dependency Inversion Principle (DIP)
-â€¢  High-level modules should not depend on low-level modules. Both should depend
-on abstractions.
-â€¢  Abstractions should not depend on details. Details should depend on abstractions.
-â€¢  Encourages loose coupling and flexibility.</li>
+    <ul>
+      <li>High-level modules should not depend on low-level modules. Both should depend
+on abstractions.</li>
+      <li>Abstractions should not depend on details. Details should depend on abstractions.</li>
+      <li>Encourages loose coupling and flexibility.</li>
+    </ul>
+  </li>
 </ol>
 
 <h2 id="benefits-of-solid-principles">Benefits of SOLID Principles</h2>
@@ -636,15 +652,15 @@ the dependency problem.</li>
   <li><strong>Benefit:</strong> Makes it easy to create alternative implementation for a specific functionality,
 rather than recreating entire class.</li>
 </ul>
-<p>Eg: Assume, a class has two methods: GetPersons() and AddPerson(). Instead of creating both methods in a single interface, create them as two different interfaces:</p>
+<p>Eg: Assume, a class has two methods: <code>GetPersons()</code> and <code>AddPerson()</code>. Instead of creating both methods in a single interface, create them as two different interfaces:</p>
   <h3 id="ipersongetter-ipersonadder">IPersonGetter, IPersonAdder</h3>
 <ol>
   <li>interface IPersonsGetter (methods to get persons data)</li>
-  <li>interface IPersonsAdder(methods to create person)</li>
+  <li>interface <code>IPersonsAdder(methods to create person)</code></li>
 </ol>
   <h3 id="openclosed-principle-ocp">Open/Closed Principle (OCP)</h3>
 <p>A class is closed for modifications; but open for extension. You should treat each class as readonly for development means; unless for bug-fixing. If you want to extend / modify the functionality of an existing class; you need to recreate it as a separate &amp; alternative implementation; rather than modifying existing code of the class.</p>
-<p>Eg: Assume, a class has a method: GetPersons(). The new requirement is to get list of sorted persons. Instead of modifying existing GetPersons() method, you need to create an alternative class that gets sorted persons list. Benefit: Not modifying existing code of a class doesn&#39;t introduce new bugs; and keeps the existing unit tests stay relavant and needs no changes.</p>
+<p>Eg: Assume, a class has a method: <code>GetPersons()</code>. The new requirement is to get list of sorted persons. Instead of modifying existing <code>GetPersons()</code> method, you need to create an alternative class that gets sorted persons list. Benefit: Not modifying existing code of a class doesn&#39;t introduce new bugs; and keeps the existing unit tests stay relavant and needs no changes.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -704,9 +720,9 @@ class SortedPersonGetter : IPersonGetter (GetPersons() method retrieves sorted l
     <h3 id="violates-lsp">[Violates LSP]</h3>
 <p>Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior.</p>
   <h3 id="using-object-of-parent-class">Using object of parent class</h3>
-<p>ParentClass variable = new ParentClass(); variable.Method(); //executes ParentClass.Method</p>
+<p>ParentClass variable = new <code>ParentClass();</code> <code>variable.Method();</code> //executes ParentClass.Method</p>
   <h3 id="using-object-of-child-class">Using object of child class</h3>
-<p>ParentClass variable = new ChildClass(); variable.Method(); //executes ChildClass.Method</p>
+<p>ParentClass variable = new <code>ChildClass();</code> <code>variable.Method();</code> //executes ChildClass.Method</p>
   <h3 id="both-methods-should-offer-same-functionality">[Both methods should offer same functionality]</h3>
 <p>Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior. If a derived class overrides a method of base class; then the method of derived class should provide same behavior: With same input, it should provide same output (return value).</p>
 <p>The child class&#39;s method should not introduce (throw) any new exceptions than what were thrown in the base implementation. The child class&#39;s method should not implement stricter rules than base class&#39;s implementation. Benefit: Prevents code to break - if by mistake or wantedly, someone has replaced the derived class with its base class (or even vice versa), as its behavior doesn&#39;t change.</p>
@@ -753,7 +769,7 @@ class SortedPersonGetter : IPersonGetter (GetPersons() method retrieves sorted l
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#solid-principles" class="toc-link">SOLID Principles</a>
         </li>
@@ -773,7 +789,6 @@ class SortedPersonGetter : IPersonGetter (GetPersons() method retrieves sorted l
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

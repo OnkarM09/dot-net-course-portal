@@ -449,12 +449,40 @@
     return result;
   }
 
+  function tokenizeSql(code) {
+    const regex = /(--.*$|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*')|(\b(?:SELECT|FROM|WHERE|ORDER BY|GROUP BY|HAVING|JOIN|INNER|LEFT|RIGHT|ON|AS|INSERT INTO|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE PROCEDURE|CREATE|PROCEDURE|ALTER|DROP|BEGIN|END|EXECUTE|EXEC|DECLARE|RETURN|AND|OR|NOT|IN|IS|NULL|TOP|DISTINCT)\b)|(@[A-Za-z0-9_]+)|(\b\d+(?:\.\d+)?\b)/gim;
+    let result = '';
+    let lastIndex = 0;
+    let m;
+    while ((m = regex.exec(code)) !== null) {
+      if (m.index > lastIndex) result += escapeCodeHtml(code.slice(lastIndex, m.index));
+      lastIndex = regex.lastIndex;
+      const [, comment, str, kw, param, num] = m;
+      if (comment) {
+        result += `<span class="token-comment">${escapeCodeHtml(comment)}</span>`;
+      } else if (str) {
+        result += `<span class="token-string">${escapeCodeHtml(str)}</span>`;
+      } else if (kw) {
+        result += `<span class="token-keyword">${escapeCodeHtml(kw)}</span>`;
+      } else if (param) {
+        result += `<span class="token-property">${escapeCodeHtml(param)}</span>`;
+      } else if (num) {
+        result += `<span class="token-number">${escapeCodeHtml(num)}</span>`;
+      }
+    }
+    if (lastIndex < code.length) result += escapeCodeHtml(code.slice(lastIndex));
+    return result;
+  }
+
   function tokenizeCode(code, lang) {
     if (lang === 'bash' || lang === 'shell' || lang === 'plaintext' || lang === 'text') {
       return escapeCodeHtml(code);
     }
     if (lang === 'json') {
       return tokenizeJson(code);
+    }
+    if (lang === 'sql') {
+      return tokenizeSql(code);
     }
     if (lang === 'razor' || lang === 'html' || lang === 'xml') {
       return tokenizeRazorOrHtml(code);
@@ -824,5 +852,10 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+
+    // Enable smooth CSS transitions strictly after first paint to eliminate FOUC sweep
+    requestAnimationFrame(() => {
+      document.documentElement.classList.add('theme-ready');
+    });
   });
 })();

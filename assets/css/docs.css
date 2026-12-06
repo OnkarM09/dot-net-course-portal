@@ -163,6 +163,14 @@ html {
   pointer-events: none;
 }
 
+html:not(.theme-ready) body,
+html:not(.theme-ready) .top-header,
+html:not(.theme-ready) .docs-sidebar,
+html:not(.theme-ready) .sidebar-link,
+html:not(.theme-ready) * {
+  transition: none !important;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-app);
@@ -272,6 +280,11 @@ a:hover {
   background: var(--bg-surface-elevated);
   border-color: var(--accent-primary);
   color: var(--accent-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.sidebar-toggle-btn:active {
+  transform: scale(0.96);
 }
 
 .brand-link {
@@ -329,11 +342,14 @@ a:hover {
   align-items: center;
   min-height: 26px;
   padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
   gap: 4px;
-  transition: color 0.15s ease;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .header-nav-link:hover {
   color: var(--text-main);
+  background: var(--bg-surface-elevated);
+  transform: translateY(-1px);
 }
 .header-nav-link.active {
   color: var(--accent-primary);
@@ -358,12 +374,17 @@ a:hover {
   padding: 6px 12px;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.2s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .search-trigger-btn:hover {
   background: var(--bg-surface-elevated);
-  border-color: var(--border-strong);
+  border-color: var(--accent-primary);
   color: var(--text-main);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+  transform: translateY(-1px);
+}
+.search-trigger-btn:active {
+  transform: scale(0.97);
 }
 
 .search-icon {
@@ -400,12 +421,22 @@ a:hover {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme-toggle-btn svg {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .theme-toggle-btn:hover {
   background: var(--bg-surface-elevated);
-  border-color: var(--border-strong);
+  border-color: var(--accent-primary);
   color: var(--text-main);
+  transform: translateY(-1px);
+}
+.theme-toggle-btn:hover svg {
+  transform: rotate(24deg) scale(1.1);
+}
+.theme-toggle-btn:active {
+  transform: scale(0.94);
 }
 
 /* Nav toggle button for mobile */
@@ -893,7 +924,15 @@ a:hover {
   border: 1px solid var(--border-subtle);
 }
 
-.module-card-body {
+.module-card-html:not(.theme-ready) body,
+html:not(.theme-ready) .top-header,
+html:not(.theme-ready) .docs-sidebar,
+html:not(.theme-ready) .sidebar-link,
+html:not(.theme-ready) * {
+  transition: none !important;
+}
+
+body {
   margin-bottom: 0.85rem;
 }
 
@@ -1277,6 +1316,7 @@ tbody td {
   padding: 12px 16px;
   vertical-align: middle;
   color: var(--text-muted);
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .directory-sec-num {
@@ -1449,6 +1489,7 @@ tbody td {
 .sidebar-subindex-link:hover {
   background: var(--bg-sidebar-active);
   color: var(--text-main);
+  transform: translateX(3px);
 }
 
 .sidebar-subindex-link.active {
@@ -1532,6 +1573,7 @@ tbody td {
   background: var(--bg-sidebar-active);
   color: var(--text-main);
   text-decoration: none;
+  transform: translateX(3px);
 }
 .sidebar-link.active {
   background: var(--bg-surface-elevated);
@@ -1737,6 +1779,11 @@ body.sidebar-collapsed .docs-main-container {
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.callout:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 .callout-header {
@@ -1802,6 +1849,11 @@ body.sidebar-collapsed .docs-main-container {
   box-shadow: var(--shadow-sm);
   max-width: 100%;
   width: 100%;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.code-block-container:hover, .code-block:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .code-block.code-block-output,
@@ -1866,7 +1918,12 @@ body.sidebar-collapsed .docs-main-container {
 }
 .copy-btn:hover, .copy-code-btn:hover {
   background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-primary);
   color: #ffffff;
+  transform: translateY(-1px);
+}
+.copy-btn:active, .copy-code-btn:active {
+  transform: scale(0.95);
 }
 [data-theme="light"] .copy-btn:hover,
 [data-theme="light"] .copy-code-btn:hover {
@@ -2097,7 +2154,7 @@ p code, li code, td code, th code {
   min-height: 24px;
   padding: 0.18rem 0;
   line-height: 1.4;
-  transition: all 0.15s ease;
+  transition: color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .toc-link.toc-sub {
   padding-left: 0.85rem;
@@ -2105,6 +2162,7 @@ p code, li code, td code, th code {
 }
 .toc-link:hover {
   color: var(--text-main);
+  transform: translateX(3px);
 }
 .toc-link.active {
   color: var(--accent-primary);
@@ -2157,13 +2215,20 @@ p code, li code, td code, th code {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 100;
-  display: none;
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.22s;
   align-items: flex-start;
   justify-content: center;
   padding: 4.5rem 1.5rem;
 }
 .search-modal-backdrop.open {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
 }
 
 .search-modal {
@@ -2174,12 +2239,11 @@ p code, li code, td code, th code {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg), var(--shadow-glow);
   overflow: hidden;
-  animation: modalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(-0.75rem) scale(0.97);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-@keyframes modalEnter {
-  from { opacity: 0; transform: scale(0.96) translateY(-10px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+.search-modal-backdrop.open .search-modal {
+  transform: translateY(0) scale(1);
 }
 
 .search-modal-header {

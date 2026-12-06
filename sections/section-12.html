@@ -6,6 +6,7 @@
   <title>Section 12: Dependency Injection &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -439,9 +440,7 @@ validation, calculations, transformations).</li>
   <li><strong>Notifications:</strong> Sending emails, SMS messages, or other notifications.</li>
   <li><strong>Logging:</strong> Recording events and errors for troubleshooting and analysis.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -488,12 +487,12 @@ public class HomeController : Controller
 <ul>
   <li>1. CitiesService Class: This class represents a simple service that holds a list of city names and
 provides a GetCities method to retrieve them.</li>
-  <li>2. HomeController Class:</li>
+  <li>2. <code>HomeController</code> Class:</li>
   <li><strong>Dependency:</strong> It has a dependency on the CitiesService class.</li>
   <li><strong>Instantiation:</strong> In this simplified example, the CitiesService object is created directly
 within the controller&#39;s constructor.</li>
   <li><strong>Action Method:</strong> The Index action method calls the GetCities method of the
-_citiesService to retrieve the list of cities and then passes this data to the view.</li>
+<code>_citiesService</code> to retrieve the list of cities and then passes this data to the view.</li>
 </ul>
 
 <h3 id="best-practices">Best Practices</h3>
@@ -551,9 +550,7 @@ isolate the code under test.</li>
   <li><strong>Maintainability:</strong> Code becomes more modular, easier to understand, and less prone to
 ripple effects from changes.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -576,7 +573,7 @@ ripple effects from changes.</li>
         }
 }</code></pre>
     </div>
-  <p>The interface ICitiesService defines the abstraction for a service that can retrieve a list of cities. The class CitiesService provides the concrete implementation, but it depends on the ICitiesService interface, not on a concrete class. Code</p>
+  <p>The interface ICitiesService defines the abstraction for a service that can retrieve a list of cities. The class CitiesService provides the concrete implementation, but it depends on the ICitiesService interface, not on a concrete class. </p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -588,10 +585,11 @@ ripple effects from changes.</li>
       </div>
       <pre><code class="language-csharp">// Program.cs (or Startup.cs)
 builder.Services.Add(new ServiceDescriptor(
-typeof(ICitiesService), // Interface to register
-typeof(CitiesService), // Concrete implementation</code></pre>
+    typeof(ICitiesService), // Interface to register
+    typeof(CitiesService),  // Concrete implementation
+    ServiceLifetime.Transient // Lifetime of the service (more on this later)
+));</code></pre>
     </div>
-  <p>ServiceLifetime.Transient // Lifetime of the service (more on this later) ));</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -621,7 +619,7 @@ method. The ServiceDescriptor specifies:</li>
   <li>The concrete implementation type (CitiesService) that the container will create.</li>
   <li>The lifetime of the service (ServiceLifetime.Transient means a new instance is
 created for each request).</li>
-  <li>2. Constructor Injection: The HomeController constructor has a parameter of type
+  <li>2. Constructor Injection: The <code>HomeController</code> constructor has a parameter of type
 ICitiesService. This means the DI container will automatically provide an instance of
 CitiesService when the controller is created.</li>
 </ul>
@@ -971,7 +969,7 @@ public class ProductRepository : IProductRepository { /* ... */ }</code></pre>
 <h3 id="3-avoid-service-locator-anti-pattern">3. Avoid Service Locator Anti-Pattern</h3>
 <ul>
   <li><strong>Why:</strong> The Service Locator pattern involves directly accessing the DI container from within
-your classes (e.g., using IServiceProvider.GetService()). This tightly couples your code to the
+your classes (e.g., using <code>IServiceProvider.GetService()</code>). This tightly couples your code to the
 DI container and makes testing harder.</li>
   <li><strong>How:</strong> Instead, have the DI container inject dependencies directly into your classes.</li>
 </ul>
@@ -1068,11 +1066,7 @@ service provider factory with Autofac&#39;s:</li>
       <pre><code class="language-csharp">builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());</code></pre>
     </div>
   <ol>
-  <li><strong>Register Services:</strong> Use the <code>builder.Host.ConfigureContainer</code>&lt;ContainerBuilder&gt; method to
-access Autofac&#39;s ContainerBuilder and register your services: C#</li>
-  <li><code>builder.Host.ConfigureContainer</code>&lt;ContainerBuilder&gt;(containerBuilder =&gt;</li>
-  <li>{</li>
-  <li>// Your Autofac registration logic here</li>
+  <li><strong>Register Services:</strong> Use the <code>builder.Host.ConfigureContainer&lt;ContainerBuilder&gt;</code> method to access Autofac&#39;s <code>ContainerBuilder</code> and register your services:</li>
 </ol>
 
     <div class="code-block">
@@ -1083,11 +1077,12 @@ access Autofac&#39;s ContainerBuilder and register your services: C#</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">});</code></pre>
+      <pre><code class="language-csharp">builder.Host.ConfigureContainer&lt;ContainerBuilder&gt;(containerBuilder =&gt;
+{
+    // Your Autofac registration logic here
+});</code></pre>
     </div>
-  <p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -1114,19 +1109,19 @@ provider.</li>
   <li><strong>AddControllersWithViews:</strong> This registers the necessary services for MVC (models, views,
 controllers).</li>
   <li><strong>ConfigureContainer:</strong> This lambda expression gives you access to Autofac&#39;s ContainerBuilder.</li>
-  <li>RegisterType&lt;CitiesService&gt;().As&lt;ICitiesService&gt;().InstancePerLifetimeScope();: This
+  <li><code>RegisterType&lt;CitiesService&gt;()</code>.<code>As&lt;ICitiesService&gt;()</code>.<code>InstancePerLifetimeScope();</code>: This
 registers the CitiesService class as an implementation of the ICitiesService interface with a
 scoped lifetime.</li>
 </ol>
 
 <h2 id="autofac-registration-methods">Autofac Registration Methods</h2>
 <ul>
-  <li>RegisterType&lt;T&gt;(): Registers a specific type.</li>
-  <li>As&lt;T&gt;(): Specifies the interface or base type that the registered type should be resolved as.</li>
+  <li><code>RegisterType&lt;T&gt;()</code>: Registers a specific type.</li>
+  <li><code>As&lt;T&gt;()</code>: Specifies the interface or base type that the registered type should be resolved as.</li>
   <li>Lifetime Scopes:</li>
-  <li>InstancePerDependency() (equivalent to Transient)</li>
-  <li>InstancePerLifetimeScope() (equivalent to Scoped)</li>
-  <li>SingleInstance() (equivalent to Singleton)</li>
+  <li><code>InstancePerDependency()</code> (equivalent to Transient)</li>
+  <li><code>InstancePerLifetimeScope()</code> (equivalent to Scoped)</li>
+  <li><code>SingleInstance()</code> (equivalent to Singleton)</li>
 </ul>
 
 <h2 id="notes-1">Notes</h2>
@@ -1154,11 +1149,9 @@ scoped services within it are also disposed.</li>
   <li><strong>Explicitly Creating Scopes:</strong> You can also create custom scopes manually. This is useful in
 scenarios where you need a scoped lifetime for operations that don&#39;t directly correspond to
 an HTTP request (e.g., background tasks, unit testing). You can create a scope using the
-IServiceProvider.CreateScope() method.</li>
+<code>IServiceProvider.CreateScope()</code> method.</li>
 </ol>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -1211,7 +1204,7 @@ scoped service to manage the transaction.</li>
 service. This can lead to unexpected behavior and memory leaks because the scoped service
 will be held alive for the entire application lifetime.</li>
   <li><strong>Explicit Disposal:</strong> When you create custom scopes, remember to dispose them properly
-using a <code>using</code> statement or by manually calling Dispose() on the IServiceScope object.</li>
+using a <code>using</code> statement or by manually calling <code>Dispose()</code> on the IServiceScope object.</li>
 </ul>
 
 <h3 id="key-points-to-remember-2">Key Points to Remember</h3>
@@ -1264,15 +1257,15 @@ attribute.</li>
   <li>Integration:</li>
   <li>Install Autofac.Extensions.DependencyInjection.</li>
   <li>Use <code>builder.Host.UseServiceProviderFactory</code>(new
-AutofacServiceProviderFactory()) in <code>Program.cs</code>.</li>
+<code>AutofacServiceProviderFactory()</code>) in <code>Program.cs</code>.</li>
   <li>Register services in <code>builder.Host.ConfigureContainer</code>&lt;ContainerBuilder&gt;.</li>
 </ul>
 
 <h2 id="autofac-registration">Autofac Registration</h2>
 <ul>
-  <li>containerBuilder.RegisterType&lt;T&gt;().As&lt;TInterface&gt;().InstancePerLifetimeScope();</li>
+  <li><code>containerBuilder.RegisterType&lt;T&gt;()</code>.<code>As&lt;TInterface&gt;()</code>.<code>InstancePerLifetimeScope();</code></li>
   <li>Equivalent to <code>services.AddScoped</code>&lt;TInterface, T&gt;().</li>
-  <li>InstancePerDependency() (Transient), SingleInstance() (Singleton)</li>
+  <li><code>InstancePerDependency()</code> (Transient), <code>SingleInstance()</code> (Singleton)</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
@@ -1328,11 +1321,13 @@ injection etc.</li>
         </button>
       </div>
       <pre><code class="language-csharp">builder.Services.Add(
-  new ServiceDescriptor(
-  typeof (Interface),
-  typeof (Service)</code></pre>
+    new ServiceDescriptor(
+        typeof(Interface),
+        typeof(Service),
+        ServiceLifetime.LifeTime // Transient, Scoped, Singleton
+    )
+);</code></pre>
     </div>
-  <p>ServiceLifetime.LifeTime //Transient, Scoped, Singleton ) );</p>
   <h3 id="dependency-injection-di-1">Dependency Injection (DI)</h3>
 <ul>
   <li>Dependency injection (DI) is a design pattern, which is a technique for achieving &quot;Inversion
@@ -1400,9 +1395,9 @@ in a method.</li>
   <h3 id="request-state-in-services">Request state in services</h3>
 <p>Don&#39;t use scoped services to share data among services within the same request, because they are NOT thread-safe. Use <code>HttpContext.Items</code> instead.</p>
   <h3 id="service-locator-pattern">Service Locator Pattern</h3>
-<p>Avoid using service locator pattern, without creating a child scope, because it will be harder to know about dependencies of a class. For example, don&#39;t invoke GetService() in the default scope that is created when a new request is received. But you can use the IServiceScopeFactory.ServiceProvider. GetService() within a child scope.</p>
+<p>Avoid using service locator pattern, without creating a child scope, because it will be harder to know about dependencies of a class. For example, don&#39;t invoke <code>GetService()</code> in the default scope that is created when a new request is received. But you can use the IServiceScopeFactory.ServiceProvider. <code>GetService()</code> within a child scope.</p>
   <h3 id="calling-dispose-method">Calling Dispose() method</h3>
-<p>Don&#39;t invoke the Dispose() method manually for the services injected via DI. The IoC container automatically invoke Dispose(), at the end of its scope.</p>
+<p>Don&#39;t invoke the <code>Dispose()</code> method manually for the services injected via DI. The IoC container automatically invoke <code>Dispose()</code>, at the end of its scope.</p>
   <h3 id="captive-dependencies">Captive Dependencies</h3>
 <p>Don&#39;t inject scoped or transient services in singleton services. Because, in this case, transient or scoped services act as singleton services, inside of singleton service.</p>
   <h3 id="storing-reference-of-service-instance">Storing reference of service instance</h3>
@@ -1472,7 +1467,7 @@ InstancePerOwned, InstancePerMatchingLifetimeScope</li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#services" class="toc-link">Services</a>
         </li>
@@ -1688,7 +1683,6 @@ InstancePerOwned, InstancePerMatchingLifetimeScope</li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

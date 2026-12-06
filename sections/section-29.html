@@ -6,6 +6,7 @@
   <title>Section 29: JWT with Web API &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -542,7 +543,7 @@ and payload.</li>
   <li>Using the HS256 algorithm, the server signs the token using a secret key, say
 my_secret_key.</li>
 </ul>
-<p><strong>Signature Creation:</strong> HMACSHA256( base64UrlEncode(header) + &quot;.&quot; + base64UrlEncode(payload), my_secret_key ) The result is a token that looks like: JhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMTIzNDUiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3M DQwNjcxOTl9.pxE2T5jzz73YQDd_6YYKTYGFlAlySeyxTWmXaDsX6IM</p>
+<p><strong>Signature Creation:</strong> HMACSHA256( <code>base64UrlEncode(header)</code> + &quot;.&quot; + <code>base64UrlEncode(payload)</code>, my_secret_key ) The result is a token that looks like: JhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMTIzNDUiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3M DQwNjcxOTl9.pxE2T5jzz73YQDd_6YYKTYGFlAlySeyxTWmXaDsX6IM</p>
 
 <h3 id="3-token-verification">3. Token Verification</h3>
 <p>When the client presents this JWT to the server:</p>
@@ -903,10 +904,10 @@ enforcing role-based authorization.</li>
 </ul>
 
 <h3 id="3-generating-jwt-tokens-for-users">3. Generating JWT Tokens for Users</h3>
-<p>For authentication to work, you’ll need a way to issue JWT tokens. Typically, this is handled by an AuthController where users authenticate with credentials and receive a token upon successful login.</p>
+<p>For authentication to work, you’ll need a way to issue JWT tokens. Typically, this is handled by an <code>AuthController</code> where users authenticate with credentials and receive a token upon successful login.</p>
 
 <h2 id="creating-an-authcontroller-for-login-and-token-generation">Creating an AuthController for Login and Token Generation</h2>
-<p>In AuthController, implement a login method to verify user credentials and generate a JWT:</p>
+<p>In <code>AuthController</code>, implement a login method to verify user credentials and generate a JWT:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -968,7 +969,7 @@ private string GenerateJwtToken(string username)
 <ul>
   <li>The Login action checks credentials, and if they’re correct, calls GenerateJwtToken.</li>
   <li>GenerateJwtToken generates a JWT with claims such as sub (subject, or username) and role.</li>
-  <li>JwtSecurityTokenHandler.WriteToken(token) serializes the JWT, making it ready to send as a
+  <li><code>JwtSecurityTokenHandler.WriteToken(token)</code> serializes the JWT, making it ready to send as a
 response.</li>
 </ul>
 
@@ -1078,7 +1079,7 @@ public IActionResult Login([FromBody] LoginModel model)
     </div>
   
 <h2 id="step-2-implement-refresh-token-endpoint">Step 2: Implement Refresh Token Endpoint</h2>
-<p>Create an endpoint in AuthController to allow clients to refresh their JWT using the refresh token:</p>
+<p>Create an endpoint in <code>AuthController</code> to allow clients to refresh their JWT using the refresh token:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1182,7 +1183,7 @@ authentication, authorization, and token validation.</li>
 &quot;alg&quot;: &quot;HS256&quot;
 }</code></pre>
     </div>
-  <p>Payload</p>
+  <p><strong>Payload</strong></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1198,7 +1199,7 @@ authentication, authorization, and token validation.</li>
     </div>
   <p>Secret MySecret</p>
   <h3 id="algorithm">Algorithm</h3>
-<p>Data = base64Encode( header ) + &quot;.&quot; + base64Encode( payload ) hashedData = hash( data, secret ) signature = base64encode( hashedData ) jwtToken = data + &quot;.&quot; + signature</p>
+<p>Data = <code>base64Encode( header )</code> + &quot;.&quot; + <code>base64Encode( payload )</code> hashedData = <code>hash( data, secret )</code> signature = <code>base64encode( hashedData )</code> jwtToken = data + &quot;.&quot; + signature</p>
   <h3 id="example-jwt-token">Example JWT token</h3>
 <p>EyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOiJiMDhmODZhZi0zNWRhLTQ4ZjItOO TA0NjYwYmQifQ.-xN_h82PHVTCMA9vdoHrcZxH-x5mb11y1537t3rGzcM</p>
   <h3 id="refresh-tokens-jwt">Refresh Tokens - JWT</h3>
@@ -1246,7 +1247,7 @@ authentication, authorization, and token validation.</li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#jwt-tokens-and-how-they-work-internally" class="toc-link">JWT Tokens and How They Work Internally</a>
         </li>
@@ -1410,7 +1411,6 @@ authentication, authorization, and token validation.</li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

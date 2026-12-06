@@ -6,6 +6,7 @@
   <title>Section 11: View Components &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -430,9 +431,9 @@ rendering.</li>
 <h3 id="best-practices">Best Practices</h3>
 <ul>
   <li><strong>Naming:</strong> View Component classes should end with the suffix <code>ViewComponent</code> (e.g.,
-ProductListViewComponent).</li>
+<code>ProductListViewComponent</code>).</li>
   <li><strong>Structure:</strong> Place View Components in the ViewComponents folder. The associated view file
-should be placed in Views/Shared/Components/{<code>ViewComponent</code> Name}/{View
+should be placed in <code>Views/Shared/Components</code>/{<code>ViewComponent</code> Name}/{View
 Name}.cshtml.</li>
   <li><strong>Data:</strong> Pass data to the View Component using a strongly typed model or view model.</li>
   <li><strong>Asynchronous:</strong> Use asynchronous methods (<code>InvokeAsync</code>) to avoid blocking threads when
@@ -468,13 +469,11 @@ parts of your application.</li>
   <li><strong>Create a View Component Class:</strong> Derive from <code>ViewComponent</code> and implement an Invoke or
 <code>InvokeAsync</code> method.</li>
   <li><strong>Create a View:</strong> Create a Razor view file (.cshtml) within the
-Views/Shared/Components/{<code>ViewComponent</code> Name} folder.</li>
+<code>Views/Shared/Components</code>/{<code>ViewComponent</code> Name} folder.</li>
   <li><strong>Invoke in Your View:</strong> Use the @await Component.<code>InvokeAsync</code>(&quot;<code>ViewComponent</code> Name&quot;,
 arguments) helper in your main view to render the View Component.</li>
 </ol>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -499,41 +498,32 @@ public class GridViewComponent : ViewComponent
 };
 // ViewBag is not ideal; prefer using a strongly typed model
 ViewData[&quot;Grid&quot;] = model;
-return View(&quot;Sample&quot;); // This will look for the view in</code></pre>
+        return View(&quot;Sample&quot;); // Looks for Views/Shared/Components/Grid/Sample.cshtml
+    }
+}</code></pre>
     </div>
-  <p>Views/Shared/Components/Grid/Sample.cshtml</p>
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">C#</span>
+        <span class="language-label">Razor / HTML</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">}
-}
-// Views/Home/Index.cshtml (Main View)</code></pre>
-    </div>
-  <p>@await Component.<code>InvokeAsync</code>(&quot;Grid&quot;) // Invokes the &quot;Grid&quot; view component</p>
+      <pre><code class="language-razor">// Views/Home/Index.cshtml (Main View)
+@await Component.InvokeAsync(&quot;Grid&quot;) // Invokes the &quot;Grid&quot; view component
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">// Views/Home/About.cshtml</code></pre>
+// Views/Home/About.cshtml
+@await Component.InvokeAsync(&quot;Grid&quot;)
+@* Alternative tag helper syntax: &lt;vc:grid&gt;&lt;/vc:grid&gt; *@</code></pre>
     </div>
-  <p>@await Component.<code>InvokeAsync</code>(&quot;Grid&quot;) &lt;vc:grid&gt;&lt;/vc:grid&gt; // alternative syntax (not preferred, as it is not strongly typed)</p>
 
 <h2 id="explanation">Explanation</h2>
 <ul>
-  <li>The GridViewComponent class is a view component that fetches a list of people and passes it
+  <li>The <code>GridViewComponent</code> class is a view component that fetches a list of people and passes it
 to the &quot;Sample&quot; partial view along with a grid title using <code>ViewBag</code>.</li>
-  <li>Views/Home/Index.cshtml and Views/Home/About.cshtml invoke the Grid view component
+  <li><code>Views/Home/Index.cshtml</code> and <code>Views/Home/About.cshtml</code> invoke the Grid view component
 using @await Component.<code>InvokeAsync</code>(&quot;Grid&quot;) (or, less ideally, the vc:grid tag helper),
 rendering the person list in a grid format.</li>
 </ul>
@@ -542,7 +532,7 @@ rendering the person list in a grid format.</li>
 <ul>
   <li><strong>Purpose:</strong> Encapsulate complex, reusable UI rendering logic.</li>
   <li><strong>Naming:</strong> <code>ViewComponent</code> classes end with <code>ViewComponent</code>.</li>
-  <li><strong>Location:</strong> ViewComponents folder for classes, Views/Shared/Components/{<code>ViewComponent</code>
+  <li><strong>Location:</strong> ViewComponents folder for classes, <code>Views/Shared/Components</code>/{<code>ViewComponent</code>
 Name} for views.</li>
   <li><strong>Data Passing:</strong> Use strongly typed models or view models (preferable over <code>ViewBag</code>).</li>
   <li><strong>Rendering:</strong> @await Component.<code>InvokeAsync</code>(&quot;<code>ViewComponent</code> Name&quot;, arguments)</li>
@@ -569,13 +559,12 @@ data structure expected by the view component.</li>
   <li><strong>Create a View Model:</strong> Define a class that represents the data you want to pass to your view
 component. This class should contain all the necessary properties that the view component
 will use to render its output.</li>
-  <li>Use <code>@model</code> in the View: In your view component&#39;s Razor view file (e.g., Default.cshtml),
+  <li>Use <code>@model</code> in the View: In your view component&#39;s Razor view file (e.g., <code>Default.cshtml</code>),
 use the <code>@model</code> directive to specify the view model class.</li>
   <li><strong>Return the Model from InvokeAsync:</strong> In your view component&#39;s <code>InvokeAsync</code> method,
 create an instance of your view model, populate it with the required data, and return it
-using View(model).</li>
+using <code>View(model)</code>.</li>
 </ol>
-<p>Code</p>
 
 <h2 id="persongridmodelcs-view-model">PersonGridModel.cs (View Model)</h2>
 
@@ -623,7 +612,7 @@ public class GridViewComponent : ViewComponent
     }
 }</code></pre>
     </div>
-  <p>The method now creates a PersonGridModel object, populates it, and passes it as the second argument of the View() method.</p>
+  <p>The method now creates a PersonGridModel object, populates it, and passes it as the second argument of the <code>View()</code> method.</p>
 
 <h2 id="viewssharedcomponentsgridsamplecshtml">Views/Shared/Components/Grid/Sample.cshtml</h2>
 
@@ -669,11 +658,11 @@ Model.GridTitle and Model.Persons.</li>
   <li><strong>Strongly Typed:</strong> Use <code>@model</code> in the view component&#39;s view file to specify the view model
 type.</li>
   <li><strong>Pass the Model:</strong> Pass an instance of your view model class when returning the view from the
-<code>InvokeAsync</code> method: return View(&quot;ViewName&quot;, model);</li>
+<code>InvokeAsync</code> method: return <code>View(&quot;ViewName&quot;, model);</code></li>
   <li><strong>Naming:</strong> View components should be named with the suffix &quot;<code>ViewComponent</code>&quot; (e.g.,
-ProductListViewComponent).</li>
+<code>ProductListViewComponent</code>).</li>
   <li><strong>Location:</strong> View component classes go in a ViewComponents folder, and their associated
-views go in Views/Shared/Components/{<code>ViewComponent</code> Name}/.</li>
+views go in <code>Views/Shared/Components</code>/{<code>ViewComponent</code> Name}/.</li>
 </ul>
 
 <h2 id="view-components-with-parameters">View Components with Parameters</h2>
@@ -689,7 +678,6 @@ Component.<code>InvokeAsync</code>(&quot;<code>ViewComponent</code> Name&quot;, 
 pass an anonymous object containing the parameter values. The property names in the
 anonymous object must match the parameter names in the <code>InvokeAsync</code> method.</li>
 </ol>
-<p>Code</p>
 
 <h2 id="gridviewcomponentcs-1">GridViewComponent.cs</h2>
 
@@ -725,7 +713,17 @@ anonymous object must match the parameter names in the <code>InvokeAsync</code> 
     PersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };
 }</code></pre>
     </div>
-  <p>@await Component.<code>InvokeAsync</code>(&quot;Grid&quot;, new { grid = personGridModel })</p>
+  
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">@await Component.InvokeAsync(&quot;Grid&quot;, new { grid = personGridModel })</code></pre>
+    </div>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -818,9 +816,7 @@ match the class name of your view component (without the &quot;<code>ViewCompone
   <li>arguments (Optional): An anonymous object containing the parameters you want to pass to
 the view component&#39;s <code>InvokeAsync</code> method.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -849,20 +845,20 @@ public IActionResult LoadFriendsList()
 list of friends.</li>
   <li>2. ViewComponentResult: The <code>ViewComponent</code>() method is used to return a
 ViewComponentResult. It takes two arguments:</li>
-  <li>&quot;Grid&quot;: This indicates that we want to invoke the GridViewComponent.</li>
+  <li>&quot;Grid&quot;: This indicates that we want to invoke the <code>GridViewComponent</code>.</li>
   <li>new { grid = personGridModel }: This anonymous object passes the
 personGridModel as the grid parameter to the <code>InvokeAsync</code> method of the
-GridViewComponent.</li>
+<code>GridViewComponent</code>.</li>
 </ul>
 
 <h2 id="how-it-works">How It Works</h2>
 <ol>
   <li><strong>Request:</strong> A request to /friends-list triggers the LoadFriendsList action.</li>
   <li><strong>View Component Invocation:</strong> The ViewComponentResult returned from the action causes
-ASP.NET Core MVC to locate and invoke the GridViewComponent.</li>
-  <li><strong>View Component Execution:</strong> The <code>InvokeAsync</code> method within the GridViewComponent
+ASP.NET Core MVC to locate and invoke the <code>GridViewComponent</code>.</li>
+  <li><strong>View Component Execution:</strong> The <code>InvokeAsync</code> method within the <code>GridViewComponent</code>
 receives the personGridModel and uses it to render the &quot;Sample&quot; partial view.</li>
-  <li><strong>Response:</strong> The rendered output of the GridViewComponent (the HTML for the grid of
+  <li><strong>Response:</strong> The rendered output of the <code>GridViewComponent</code> (the HTML for the grid of
 friends) is returned as the HTTP response.</li>
 </ol>
 
@@ -886,8 +882,8 @@ ViewComponentResult.</li>
   <li>Separation of concerns (UI logic from controllers)</li>
   <li>Improved testability</li>
   <li>Structure:</li>
-  <li><strong>Class:</strong> Inherits from <code>ViewComponent</code> (e.g., ProductListViewComponent).</li>
-  <li>View: Razor file in Views/Shared/Components/{<code>ViewComponent</code> Name}/{View
+  <li><strong>Class:</strong> Inherits from <code>ViewComponent</code> (e.g., <code>ProductListViewComponent</code>).</li>
+  <li><strong>View:</strong> Razor file in <code>Views/Shared/Components</code>/{<code>ViewComponent</code> Name}/{View
 Name}.cshtml.</li>
 </ul>
 
@@ -916,7 +912,7 @@ preferred)</li>
   <li>How to Use:</li>
   <li>1. Create a view model class.</li>
   <li>2. Use <code>@model</code> YourViewModel in the view component&#39;s view file.</li>
-  <li>3. Return the view model from <code>InvokeAsync</code>: return View(model);</li>
+  <li>3. Return the view model from <code>InvokeAsync</code>: return <code>View(model);</code></li>
 </ul>
 
 <h3 id="5-passing-parameters">5. Passing Parameters</h3>
@@ -951,7 +947,7 @@ public async Task&lt;IViewComponentResult&gt; InvokeAsync(int categoryId)
   <li><strong>Naming:</strong> Use the suffix &quot;<code>ViewComponent</code>&quot; for class names.</li>
   <li>Folder Structure:</li>
   <li>View components in the ViewComponents folder.</li>
-  <li>Views in Views/Shared/Components/{<code>ViewComponent</code> Name}/.</li>
+  <li>Views in <code>Views/Shared/Components</code>/{<code>ViewComponent</code> Name}/.</li>
   <li><strong>Strongly Typed:</strong> Use strongly typed view models.</li>
   <li><strong>Async Operations:</strong> Use <code>InvokeAsync</code> for asynchronous tasks.</li>
   <li><strong>Limit Logic:</strong> Keep logic focused on UI rendering, not business operations.</li>
@@ -1023,7 +1019,7 @@ and view.</li>
       <pre><code class="language-csharp">return new ViewComponentResult() { ViewName = &quot;view component name&quot;, Arguments = new {
 param1 = value, param2 = value } };</code></pre>
     </div>
-    <h3 id="or">[or]</h3>
+    <p class="code-or-divider"><strong>— or —</strong></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1033,7 +1029,7 @@ param1 = value, param2 = value } };</code></pre>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">return ViewComponent(&quot;view component name&quot;, new { param1 = value, param2 = value } });</code></pre>
+      <pre><code class="language-csharp">return ViewComponent(&quot;view component name&quot;, new { param1 = value, param2 = value });</code></pre>
     </div>
   </section>
 
@@ -1078,7 +1074,7 @@ param1 = value, param2 = value } };</code></pre>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#view-components" class="toc-link">View Components</a>
         </li>
@@ -1230,7 +1226,6 @@ param1 = value, param2 = value } };</code></pre>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

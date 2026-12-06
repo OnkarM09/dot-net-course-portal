@@ -6,6 +6,7 @@
   <title>Section 09: Layout Views &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -429,32 +430,16 @@ automatically apply to all views that use it.</li>
 <h2 id="how-layout-views-work">How Layout Views Work</h2>
 <ul>
   <li>1. The <code>_Layout.cshtml</code> File: The main layout view is typically named <code>_Layout.cshtml</code> and placed
-in the Views/Shared folder. You can also have multiple layout files if needed.</li>
-  <li>2. RenderBody() Method: The layout view contains a special Razor method called
-RenderBody(). This is a placeholder where the content of the specific view (e.g.,
-Index.cshtml, About.cshtml) will be inserted.</li>
+in the <code>Views/Shared</code> folder. You can also have multiple layout files if needed.</li>
+  <li>2. <code>RenderBody()</code> Method: The layout view contains a special Razor method called
+<code>RenderBody()</code>. This is a placeholder where the content of the specific view (e.g.,
+<code>Index.cshtml</code>, <code>About.cshtml</code>) will be inserted.</li>
   <li>3. Specifying the Layout: In your individual views, you use the Layout property to indicate
 which layout view to use. This can be done in two ways:</li>
   <li>Implicitly (Convention-based): If you don&#39;t explicitly specify a layout, ASP.NET Core
-MVC automatically uses the <code>_Layout.cshtml</code> file in the Views/Shared folder.</li>
-  <li><strong>Explicitly:</strong> Use the Layout property at the top of your view:</li>
-  <li>@{</li>
-  <li>Layout = &quot;~/Views/Shared/<code>_Layout.cshtml</code>&quot;;</li>
+MVC automatically uses the <code>_Layout.cshtml</code> file in the <code>Views/Shared</code> folder.</li>
+  <li><strong>Explicitly:</strong> Use the <code>Layout</code> property at the top of your view:</li>
 </ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">}</code></pre>
-    </div>
-  
-<h2 id="code-example">Code Example</h2>
-<p><code>_Layout.cshtml</code> (Layout View) &lt;!DOCTYPE html&gt;</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -464,7 +449,24 @@ MVC automatically uses the <code>_Layout.cshtml</code> file in the Views/Shared 
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;html&gt;
+      <pre><code class="language-razor">@{
+    Layout = &quot;~/Views/Shared/_Layout.cshtml&quot;;
+}</code></pre>
+    </div>
+  
+<h2 id="code-example">Code Example</h2>
+<p><code>_Layout.cshtml</code> (Layout View)</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
 &lt;head&gt;
     &lt;title&gt;@ViewData[&quot;Title&quot;]&lt;/title&gt;
     &lt;link href=&quot;~/StyleSheet.css&quot; rel=&quot;stylesheet&quot; /&gt;
@@ -475,21 +477,11 @@ MVC automatically uses the <code>_Layout.cshtml</code> file in the Views/Shared 
             &lt;div class=&quot;navbar-brand&quot;&gt;AspNet Core App&lt;/div&gt;
             &lt;ul&gt;
                 &lt;li&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
-                &lt;/ul&gt;
+            &lt;/ul&gt;
         &lt;/div&gt;
-        &lt;div class=&quot;page-content&quot;&gt;</code></pre>
-    </div>
-  <p><code>@RenderBody()</code></p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;/div&gt;
+        &lt;div class=&quot;page-content&quot;&gt;
+            @RenderBody()
+        &lt;/div&gt;
     &lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
@@ -497,7 +489,7 @@ MVC automatically uses the <code>_Layout.cshtml</code> file in the Views/Shared 
   <ul>
   <li><code>@ViewData[&quot;Title&quot;]</code>: Dynamically sets the title of the page. This value will be provided by
 the individual views.</li>
-  <li>RenderBody(): This placeholder will be replaced by the content of the specific view being
+  <li><code>RenderBody()</code>: This placeholder will be replaced by the content of the specific view being
 rendered.</li>
 </ul>
 
@@ -544,7 +536,7 @@ view.</li>
   <p>This view follows the same structure, setting the title to &quot;About&quot;.</p>
 
 <h2 id="controller-homecontrollercs">Controller (HomeController.cs)</h2>
-<p>The controller actions simply return the View() result, which triggers the view rendering process. Because the layout is not defined within the action, the default <code>_Layout.cshtml</code> is used.</p>
+<p>The controller actions simply return the <code>View()</code> result, which triggers the view rendering process. Because the layout is not defined within the action, the default <code>_Layout.cshtml</code> is used.</p>
 
 <h2 id="notes">Notes</h2>
 <ul>
@@ -552,7 +544,7 @@ view.</li>
 throughout your application.</li>
   <li><strong>DRY Principle:</strong> Don&#39;t Repeat Yourself (DRY) by avoiding duplication of common elements in
 your views.</li>
-  <li>RenderBody(): This method is essential for inserting the specific view&#39;s content into the
+  <li><code>RenderBody()</code>: This method is essential for inserting the specific view&#39;s content into the
 layout.</li>
   <li><strong>Layout Property:</strong> Use it to explicitly specify or override the layout for a particular view.</li>
   <li><strong>Partial Views:</strong> You can use partial views within layout views to further break down your UI
@@ -566,19 +558,19 @@ and have individual views provide content for them.</li>
 <p>The primary purpose of <code>_ViewStart.cshtml</code> is to specify the default layout for your views. You can also use it to set other common properties for your views, but using it for the layout is the most common practice.</p>
 <ul>
   <li><strong>Layout Property:</strong> Sets the default layout for all views in the directory and its subdirectories.</li>
-  <li>@{</li>
-  <li>Layout = &quot;_Layout&quot;; // Sets the default layout to <code>_Layout.cshtml</code></li>
 </ul>
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">C#</span>
+        <span class="language-label">Razor / HTML</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">}</code></pre>
+      <pre><code class="language-razor">@{
+    Layout = &quot;_Layout&quot;; // Sets the default layout to _Layout.cshtml
+}</code></pre>
     </div>
   <p>You can specify the full path to the layout view if needed.</p>
 <ul>
@@ -600,7 +592,7 @@ explicitly set.</li>
 </ol>
 
 <h2 id="code-example-1">Code Example</h2>
-<p>Imagine you have the following file structure: Views/ <code>_ViewStart.cshtml</code> (Layout = &quot;_Layout&quot;) Home/ Index.cshtml About.cshtml Products/ <code>_ViewStart.cshtml</code> (Layout = &quot;_ProductLayout&quot;) Index.cshtml Details.cshtml</p>
+<p>Imagine you have the following file structure: Views/ <code>_ViewStart.cshtml</code> (Layout = &quot;_Layout&quot;) Home/ <code>Index.cshtml</code> <code>About.cshtml</code> Products/ <code>_ViewStart.cshtml</code> (Layout = &quot;_ProductLayout&quot;) <code>Index.cshtml</code> <code>Details.cshtml</code></p>
 <ul>
   <li>The Home/Index.cshtml and Home/About.cshtml views will use <code>_Layout.cshtml</code> as their
 layout (inherited from the root Views folder&#39;s <code>_ViewStart.cshtml</code>).</li>
@@ -748,25 +740,15 @@ o</li>
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">&lt;div class=&quot;footer-content&quot;&gt;</code></pre>
-    </div>
-  <p><code>@RenderSection(&quot;footer_section&quot;, false)</code> // Optional footer section</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
         <span class="language-label">Razor / HTML</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;/div&gt;</code></pre>
+      <pre><code class="language-razor">&lt;div class=&quot;footer-content&quot;&gt;
+    @RenderSection(&quot;footer_section&quot;, false) // Optional footer section
+&lt;/div&gt;</code></pre>
     </div>
   <p><code>@RenderSection(&quot;footer_section&quot;, false)</code>: This line defines a section named footer_section. The false argument indicates that this section is optional. Views using this layout can choose whether or not to provide content for it.</p>
 
@@ -791,7 +773,7 @@ o</li>
 <ol>
   <li>When ASP.NET Core renders a view that uses the <code>_Layout.cshtml</code> layout, it encounters the
 <code>@RenderSection(&quot;footer_section&quot;, false)</code> line.</li>
-  <li>If the content view (e.g., Contact.cshtml) provides a <code>@section</code> footer_section block, that
+  <li>If the content view (e.g., <code>Contact.cshtml</code>) provides a <code>@section</code> footer_section block, that
 content is inserted into the layout at the @RenderSection location.</li>
   <li>If the content view does not provide a <code>@section</code> footer_section block, and the section is
 marked as optional (false), no content is rendered in that section. If the section is required
@@ -829,7 +811,7 @@ the appropriate level in the layout hierarchy.</li>
 <h2 id="implementing-nested-layouts">Implementing Nested Layouts</h2>
 <ul>
   <li>1. Parent Layout: Create a parent layout view that defines the main structure and common
-elements. Typically, this is your <code>_Layout.cshtml</code> file in the Views/Shared folder.</li>
+elements. Typically, this is your <code>_Layout.cshtml</code> file in the <code>Views/Shared</code> folder.</li>
   <li>2. Child Layout: Create a child layout view that inherits from the parent layout. In the child
 layout, you can:</li>
   <li>Add new sections or content.</li>
@@ -840,7 +822,7 @@ will automatically inherit from the parent layout if you don&#39;t set a Layout 
 </ul>
 
 <h2 id="code-example-in-depth">Code Example: In-Depth</h2>
-<p><code>_MasterLayout.cshtml</code> (Parent Layout) &lt;!DOCTYPE html&gt;</p>
+<p><code>_MasterLayout.cshtml</code> (Parent Layout)</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -850,56 +832,23 @@ will automatically inherit from the parent layout if you don&#39;t set a Layout 
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;html&gt;
+      <pre><code class="language-razor">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
 &lt;head&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;container&quot;&gt;
-    &lt;div class=&quot;header&quot;&gt;</code></pre>
-    </div>
-  <p>ASP.NET Core Demo App</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;/div&gt;
+    &lt;div class=&quot;header&quot;&gt;
+        ASP.NET Core Demo App
+    &lt;/div&gt;
 &lt;/div&gt;
-&lt;div&gt;</code></pre>
-    </div>
-  <p><code>@RenderBody()</code></p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;/div&gt;
+&lt;div&gt;
+    @RenderBody()
+&lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
     </div>
-  <p>RenderBody(): The key placeholder where the child layout&#39;s content will be inserted. <code>_Layout.cshtml</code> (Child Layout)</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">@{
-    Layout = &quot;~/Views/Shared/_MasterLayout.cshtml&quot;; // Inherit from _MasterLayout.cshtml
-}</code></pre>
-    </div>
-  <p>&lt;!DOCTYPE html&gt;</p>
+  <p><code>RenderBody()</code>: The key placeholder where the child layout&#39;s content will be inserted. <code>_Layout.cshtml</code> (Child Layout)</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -909,47 +858,31 @@ will automatically inherit from the parent layout if you don&#39;t set a Layout 
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;html&gt;
+      <pre><code class="language-razor">@{
+    Layout = &quot;~/Views/Shared/_MasterLayout.cshtml&quot;; // Inherit from _MasterLayout.cshtml
+}
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
 &lt;head&gt;
 &lt;/head&gt;
 &lt;body&gt;
-    &lt;div class=&quot;container&quot;&gt;
-        &lt;div class=&quot;navbar&quot;&gt;
-            &lt;/div&gt;
-        &lt;div class=&quot;page-content&quot;&gt;</code></pre>
-    </div>
-  <p><code>@RenderBody()</code></p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;/div&gt;
-&lt;div class=&quot;footer-content&quot;&gt;</code></pre>
-    </div>
-  <p><code>@RenderSection(&quot;footer_section&quot;, false)</code></p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;/div&gt;
+&lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;navbar&quot;&gt;
     &lt;/div&gt;
+    &lt;div class=&quot;page-content&quot;&gt;
+        @RenderBody()
+    &lt;/div&gt;
+    &lt;div class=&quot;footer-content&quot;&gt;
+        @RenderSection(&quot;footer_section&quot;, false)
+    &lt;/div&gt;
+&lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
     </div>
   <ul>
   <li>Layout = &quot;~/Views/Shared/<code>_MasterLayout.cshtml</code>&quot;: Specifies the parent layout.</li>
   <li><strong>Additional Content:</strong> The child layout adds the navbar, page content area, and footer section.</li>
-  <li>RenderBody(): Inherits this placeholder from the parent layout, so the content view&#39;s
+  <li><code>RenderBody()</code>: Inherits this placeholder from the parent layout, so the content view&#39;s
 content will ultimately be rendered here.</li>
 </ul>
 <p><code>_ViewStart.cshtml</code></p>
@@ -997,8 +930,8 @@ pages.</li>
   <li><strong>Reusability:</strong> Avoid code duplication.</li>
   <li><strong>Consistency:</strong> Maintain a uniform look and feel across pages.</li>
   <li><strong>Maintainability:</strong> Update the layout once, and changes apply everywhere.</li>
-  <li><code>_Layout.cshtml</code>: The main layout file, usually placed in the Views/Shared folder.</li>
-  <li>RenderBody(): Placeholder in the layout view where the specific view&#39;s content is inserted.</li>
+  <li><code>_Layout.cshtml</code>: The main layout file, usually placed in the <code>Views/Shared</code> folder.</li>
+  <li><code>RenderBody()</code>: Placeholder in the layout view where the specific view&#39;s content is inserted.</li>
   <li>Layout Property:</li>
   <li>Used in content views to specify which layout to use.</li>
   <li>Can be set dynamically based on conditions in the view.</li>
@@ -1110,7 +1043,7 @@ content of view will be merged into the layout view at run time.</li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#layout-views" class="toc-link">Layout Views</a>
         </li>
@@ -1270,7 +1203,6 @@ content of view will be merged into the layout view at run time.</li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

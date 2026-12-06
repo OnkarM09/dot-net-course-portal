@@ -6,6 +6,7 @@
   <title>Section 24: Clean Architecture &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -420,9 +421,12 @@
 <h2 id="core-layers">Core Layers</h2>
 <ul>
   <li>1. Domain Layer (Core)
-â€¢  Purpose: The heart of your application, containing your business rules and domain
-models.
-â€¢  Contents:</li>
+    <ul>
+      <li><strong>Purpose:</strong> The heart of your application, containing your business rules and domain
+models.</li>
+      <li>Contents:</li>
+    </ul>
+  </li>
   <li><strong>Entities:</strong> Represent the core concepts of your domain (e.g., Person, Order,
 Product).</li>
   <li><strong>Value Objects:</strong> Immutable objects representing concepts like Money,
@@ -431,38 +435,62 @@ Address, or EmailAddress.</li>
 involve multiple entities.</li>
   <li>Interfaces (Contracts): Define the contracts for repositories and other
 dependencies.
-â€¢  Dependencies: None. The domain layer is independent of any external
+    <ul>
+      <li><strong>Dependencies:</strong> None. The domain layer is independent of any external
 infrastructure or frameworks.</li>
+    </ul>
+  </li>
   <li>2. Application Layer
-â€¢  Purpose: Orchestrates the use cases of your application.
-â€¢  Contents:</li>
+    <ul>
+      <li><strong>Purpose:</strong> Orchestrates the use cases of your application.</li>
+      <li>Contents:</li>
+    </ul>
+  </li>
   <li>Use Cases (Application Services): Implement the high-level use cases or
 operations of your system (e.g., CreatePerson, GetPersonById).</li>
   <li>DTOs (Data Transfer Objects): Represent data structures used for
 communication between layers.</li>
   <li>Interfaces (Contracts): Define the contracts for infrastructure services (e.g.,
 repositories, email services).
-â€¢  Dependencies: Depends on the Domain Layer.</li>
+    <ul>
+      <li><strong>Dependencies:</strong> Depends on the Domain Layer.</li>
+    </ul>
+  </li>
   <li>3. Infrastructure Layer
-â€¢  Purpose: Implements the technical details of how your application interacts with
-external systems (databases, file systems, email services, etc.).
-â€¢  Contents:</li>
+    <ul>
+      <li><strong>Purpose:</strong> Implements the technical details of how your application interacts with
+external systems (databases, file systems, email services, etc.).</li>
+      <li>Contents:</li>
+    </ul>
+  </li>
   <li><strong>Repositories:</strong> Implement the data access logic for your entities.</li>
   <li><strong>Services:</strong> Implement the interfaces defined in the application layer for
 interacting with external systems (e.g., EmailService, FileStorageService).
-â€¢  Dependencies: Depends on the Application Layer and any external libraries or
+    <ul>
+      <li><strong>Dependencies:</strong> Depends on the Application Layer and any external libraries or
 frameworks needed for infrastructure tasks.</li>
+    </ul>
+  </li>
   <li>4. Presentation Layer (UI)
-â€¢  Purpose: Handles user interaction and presentation logic.
-â€¢  Contents:</li>
+    <ul>
+      <li><strong>Purpose:</strong> Handles user interaction and presentation logic.</li>
+      <li>Contents:</li>
+    </ul>
+  </li>
   <li><strong>Controllers:</strong> Handle HTTP requests, interact with use cases, and return views
 or API responses.</li>
   <li><strong>Views:</strong> Render the user interface.</li>
   <li><strong>View Models:</strong> Shape data for presentation in views.
-â€¢  Dependencies: Depends on the Application Layer.</li>
+    <ul>
+      <li><strong>Dependencies:</strong> Depends on the Application Layer.</li>
+    </ul>
+  </li>
   <li>5. Tests
-â€¢  Purpose: Ensures the correctness of your application&#39;s behavior.
-â€¢  Contents:</li>
+    <ul>
+      <li><strong>Purpose:</strong> Ensures the correctness of your application&#39;s behavior.</li>
+      <li>Contents:</li>
+    </ul>
+  </li>
   <li><strong>Unit Tests:</strong> Test individual units of code (e.g., domain models, services) in
 isolation.</li>
   <li><strong>Integration Tests:</strong> Test the interaction between multiple components.</li>
@@ -573,7 +601,7 @@ public class PersonsController : Controller
 implementation that uses the repository to perform CRUD operations.</li>
   <li>The Infrastructure layer contains the PersonsRepository that implements the repository
 interface and interacts with the database.</li>
-  <li>The Presentation layer has the PersonsController that handles requests, uses the
+  <li>The Presentation layer has the <code>PersonsController</code> that handles requests, uses the
 PersonsService, and returns appropriate responses.</li>
 </ul>
 
@@ -604,26 +632,41 @@ business logic.</li>
 
 <h2 id="layers">Layers</h2>
 <ol>
-  <li>Domain (Core):
-â€¢  Contains entities, value objects, and domain services.
-â€¢  Defines interfaces for repositories and other dependencies.
-â€¢  No external dependencies.</li>
+  <li><strong>Domain (Core):</strong>
+    <ul>
+      <li>Contains entities, value objects, and domain services.</li>
+      <li>Defines interfaces for repositories and other dependencies.</li>
+      <li>No external dependencies.</li>
+    </ul>
+  </li>
   <li><strong>Application:</strong>
-â€¢  Contains use cases (application services) that orchestrate business logic.
-â€¢  Defines DTOs (Data Transfer Objects) for communication between layers.
-â€¢  Defines interfaces for infrastructure services (e.g., repositories).
-â€¢  Depends on the Domain layer.</li>
+    <ul>
+      <li>Contains use cases (application services) that orchestrate business logic.</li>
+      <li>Defines DTOs (Data Transfer Objects) for communication between layers.</li>
+      <li>Defines interfaces for infrastructure services (e.g., repositories).</li>
+      <li>Depends on the Domain layer.</li>
+    </ul>
+  </li>
   <li><strong>Infrastructure:</strong>
-â€¢  Contains implementations of repositories, services for interacting with external
-systems (e.g., email, database).
-â€¢  Depends on the Application layer and external libraries/frameworks.</li>
-  <li>Presentation (UI):
-â€¢  Contains controllers, views, and view models.
-â€¢  Handles user interaction and presentation logic.
-â€¢  Depends on the Application layer.</li>
+    <ul>
+      <li>Contains implementations of repositories, services for interacting with external
+systems (e.g., email, database).</li>
+      <li>Depends on the Application layer and external libraries/frameworks.</li>
+    </ul>
+  </li>
+  <li><strong>Presentation (UI):</strong>
+    <ul>
+      <li>Contains controllers, views, and view models.</li>
+      <li>Handles user interaction and presentation logic.</li>
+      <li>Depends on the Application layer.</li>
+    </ul>
+  </li>
   <li><strong>Tests:</strong>
-â€¢  Contains unit tests, integration tests, and end-to-end tests.
-â€¢  Ensures the correctness of each layer and the entire application.</li>
+    <ul>
+      <li>Contains unit tests, integration tests, and end-to-end tests.</li>
+      <li>Ensures the correctness of each layer and the entire application.</li>
+    </ul>
+  </li>
 </ol>
 
 <h2 id="benefits">Benefits</h2>
@@ -745,7 +788,7 @@ separation of concerns and keep your code clean.</li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#clean-architecture-in-aspnet-core" class="toc-link">Clean Architecture in ASP.NET Core</a>
         </li>
@@ -797,7 +840,6 @@ separation of concerns and keep your code clean.</li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

@@ -6,6 +6,7 @@
   <title>Section 05: Routing &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -420,30 +421,45 @@
 <h2 id="how-routing-works-in-aspnet-core">How Routing Works in ASP.NET Core</h2>
 <ol>
   <li><strong>Endpoint Registration:</strong> You define endpoints (routes) within your application, specifying:
-â€¢  The URL pattern (e.g., /products, /api/orders/{id}).
-â€¢  The HTTP method(s) the endpoint handles (GET, POST, etc.).
-â€¢  The code to execute when the endpoint is matched (<code>RequestDelegate</code>).</li>
-  <li>Request Matching (Middleware):
-â€¢  The <code>UseRouting</code> middleware component is added to the pipeline.
-â€¢  When a request arrives, <code>UseRouting</code> analyzes the incoming URL and HTTP method.
-â€¢  It compares the URL against your registered endpoints to find the best match.</li>
-  <li>Endpoint Execution (Middleware):
-â€¢  The <code>UseEndpoints</code> middleware component is added to the pipeline, following
-<code>UseRouting</code>.
-â€¢  If <code>UseRouting</code> found a matching endpoint, <code>UseEndpoints</code> executes the code (the
+    <ul>
+      <li>The URL pattern (e.g., /products, /api/orders/{id}).</li>
+      <li>The HTTP method(s) the endpoint handles (GET, POST, etc.).</li>
+      <li>The code to execute when the endpoint is matched (<code>RequestDelegate</code>).</li>
+    </ul>
+  </li>
+  <li><strong>Request Matching (Middleware):</strong>
+    <ul>
+      <li>The <code>UseRouting</code> middleware component is added to the pipeline.</li>
+      <li>When a request arrives, <code>UseRouting</code> analyzes the incoming URL and HTTP method.</li>
+      <li>It compares the URL against your registered endpoints to find the best match.</li>
+    </ul>
+  </li>
+  <li><strong>Endpoint Execution (Middleware):</strong>
+    <ul>
+      <li>The <code>UseEndpoints</code> middleware component is added to the pipeline, following
+<code>UseRouting</code>.</li>
+      <li>If <code>UseRouting</code> found a matching endpoint, <code>UseEndpoints</code> executes the code (the
 <code>RequestDelegate</code>) associated with that endpoint.</li>
+    </ul>
+  </li>
 </ol>
 
 <h2 id="userouting-vs-useendpoints">UseRouting vs. UseEndpoints</h2>
 <ul>
-  <li><code>UseRouting</code>:
-â€¢  It&#39;s responsible for route matching - finding the right endpoint for a given request.
-â€¢  It adds route data to the <code>HttpContext</code>, which subsequent middleware can use to
-make decisions.
-â€¢  It must come before <code>UseEndpoints</code>.</li>
+  <li><strong><code>UseRouting</code>:</strong>
+    <ul>
+      <li>It&#39;s responsible for route matching - finding the right endpoint for a given request.</li>
+      <li>It adds route data to the <code>HttpContext</code>, which subsequent middleware can use to
+make decisions.</li>
+      <li>It must come before <code>UseEndpoints</code>.</li>
+    </ul>
+  </li>
   <li><code>UseEndpoints</code>:</li>
 </ul>
-<p>â€¢ It&#39;s responsible for endpoint execution - invoking the code (the delegate) associated with the matched endpoint. â€¢ It also lets you configure the endpoints (e.g., define policies, filters) using lambda expressions.</p>
+<ul>
+  <li>It&#39;s responsible for endpoint execution - invoking the code (the delegate) associated with the matched endpoint.</li>
+  <li>It also lets you configure the endpoints (e.g., define policies, filters) using lambda expressions.</li>
+</ul>
 
 <h2 id="map-methods-creating-endpoints">Map* Methods: Creating Endpoints</h2>
 <p>ASP.NET Core provides a family of Map* extension methods on the IEndpointRouteBuilder interface that simplify endpoint creation:</p>
@@ -485,28 +501,31 @@ app.Run(async context =&gt; {
 });</code></pre>
     </div>
   <ol>
-  <li>app.<code>UseRouting</code>();: This line activates routing middleware. It sets up the machinery to
+  <li><code>app.UseRouting();</code>: This line activates routing middleware. It sets up the machinery to
 analyze incoming requests and match them against your defined endpoints.</li>
-  <li>app.<code>UseEndpoints</code>(endpoints =&gt; { ... });: This lambda expression configures the endpoints of
-your application:
-â€¢  endpoints.<code>MapGet</code>(&quot;map1&quot;, ...);: Registers a GET endpoint that responds to the path
-&quot;/map1&quot; with the text &quot;In Map 1&quot;.
-â€¢  endpoints.<code>MapPost</code>(&quot;map2&quot;, ...);: Registers a POST endpoint for the path &quot;/map2&quot;,
+  <li><strong><code>app.UseEndpoints(endpoints =&gt; { ... });</code>: This lambda expression configures the endpoints of
+your application:</strong>
+    <ul>
+      <li>endpoints.<code>MapGet</code>(&quot;map1&quot;, ...);: Registers a GET endpoint that responds to the path
+&quot;/map1&quot; with the text &quot;In Map 1&quot;.</li>
+      <li>endpoints.<code>MapPost</code>(&quot;map2&quot;, ...);: Registers a POST endpoint for the path &quot;/map2&quot;,
 responding with &quot;In Map 2&quot;.</li>
+    </ul>
+  </li>
   <li><code>app.Run(async context =&gt; { ... })</code>;: This is a fallback terminal middleware. If no other
 endpoint matches the request (e.g., if you visit &quot;/map3&quot;), it will execute this code, writing
 the requested path to the response.</li>
 </ol>
 
 <h2 id="getendpoint">GetEndpoint()</h2>
-<p>In ASP.NET Core, the GetEndpoint() method is a powerful tool for retrieving information about the specific endpoint that was selected to handle an incoming HTTP request. This method is an extension method available on the <code>HttpContext</code> object.</p>
+<p>In ASP.NET Core, the <code>GetEndpoint()</code> method is a powerful tool for retrieving information about the specific endpoint that was selected to handle an incoming HTTP request. This method is an extension method available on the <code>HttpContext</code> object.</p>
 <ul>
   <li><strong>Purpose:</strong> It allows you to access details about the matched endpoint, such as its display
 name, route pattern, metadata, and more.</li>
-  <li><strong>When to Use It:</strong> You typically use GetEndpoint() within middleware components to make
+  <li><strong>When to Use It:</strong> You typically use <code>GetEndpoint()</code> within middleware components to make
 decisions based on the selected endpoint or to extract information that&#39;s relevant to your
 custom logic.</li>
-  <li><strong>Middleware Placement:</strong> The GetEndpoint() method will return a valid Endpoint object only
+  <li><strong>Middleware Placement:</strong> The <code>GetEndpoint()</code> method will return a valid Endpoint object only
 after the <code>UseRouting</code> middleware has executed and successfully matched the request to an
 endpoint.</li>
 </ul>
@@ -565,25 +584,40 @@ app.Run();</code></pre>
     </div>
   <p>Let&#39;s analyze the code step-by-step:</p>
 <ul>
-  <li>1. Middleware 1 (Before Routing):
-â€¢  Here, GetEndpoint() will return null because routing hasn&#39;t happened yet. The
+  <li><strong>1. Middleware 1 (Before Routing):</strong>
+    <ul>
+      <li>Here, <code>GetEndpoint()</code> will return null because routing hasn&#39;t happened yet. The
 request hasn&#39;t been matched to any specific endpoint.</li>
-  <li>2. app.<code>UseRouting</code>();
-â€¢  This enables the routing middleware, which is responsible for matching the request
+    </ul>
+  </li>
+  <li>2. <code>app.UseRouting();</code>
+    <ul>
+      <li>This enables the routing middleware, which is responsible for matching the request
 to an endpoint.</li>
-  <li>3. Middleware 2 (After Routing):
-â€¢  Now, GetEndpoint() will return the matched endpoint object (if a match was found).
+    </ul>
+  </li>
+  <li><strong>3. Middleware 2 (After Routing):</strong>
+    <ul>
+      <li>Now, <code>GetEndpoint()</code> will return the matched endpoint object (if a match was found).
 You can access its DisplayName (or other properties) to get information about the
 selected endpoint.</li>
+    </ul>
+  </li>
   <li>For a GET request to &quot;/map1&quot;, the display name would be &quot;map1&quot;.</li>
   <li>For a POST request to &quot;/map2&quot;, the display name would be &quot;map2&quot;.</li>
   <li>For any other path, the display name would be null (since the fallback middleware handles
 those cases).</li>
-  <li>4. Endpoint Creation:
-â€¢  The app.<code>UseEndpoints</code> section defines your endpoints (routes).</li>
-  <li>5. Fallback Middleware:
-â€¢  This middleware handles requests that didn&#39;t match any defined endpoints. It simply
+  <li><strong>4. Endpoint Creation:</strong>
+    <ul>
+      <li>The app.<code>UseEndpoints</code> section defines your endpoints (routes).</li>
+    </ul>
+  </li>
+  <li><strong>5. Fallback Middleware:</strong>
+    <ul>
+      <li>This middleware handles requests that didn&#39;t match any defined endpoints. It simply
 writes the requested path to the response.</li>
+    </ul>
+  </li>
 </ul>
 
 <h2 id="route-parameters">Route Parameters</h2>
@@ -592,22 +626,31 @@ writes the requested path to the response.</li>
 <h2 id="types-of-route-parameters">Types of Route Parameters</h2>
 <ol>
   <li><strong>Required Parameters:</strong>
-â€¢  Syntax: Enclosed in curly braces {}.
-â€¢  Behavior: Must be provided in the URL for the route to match. If not present, the
-request won&#39;t match this endpoint.
-â€¢  Example: /products/{id} (The id parameter is required).</li>
+    <ul>
+      <li><strong>Syntax:</strong> Enclosed in curly braces {}.</li>
+      <li><strong>Behavior:</strong> Must be provided in the URL for the route to match. If not present, the
+request won&#39;t match this endpoint.</li>
+      <li>Example: /products/{id} (The id parameter is required).</li>
+    </ul>
+  </li>
   <li><strong>Optional Parameters:</strong>
-â€¢  Syntax: Enclosed in curly braces {} and followed by a question mark ?.
-â€¢  Behavior: Can be omitted from the URL. If not present, the parameter&#39;s value will be
-null.
-â€¢  Example: /products/details/{id?} (The id parameter is optional).</li>
+    <ul>
+      <li><strong>Syntax:</strong> Enclosed in curly braces {} and followed by a question mark ?.</li>
+      <li><strong>Behavior:</strong> Can be omitted from the URL. If not present, the parameter&#39;s value will be
+null.</li>
+      <li>Example: /products/details/{id?} (The id parameter is optional).</li>
+    </ul>
+  </li>
   <li><strong>Parameters with Default Values:</strong>
-â€¢  Syntax: Enclosed in curly braces {}, followed by an equals sign =, and then the
-default value.
-â€¢  Behavior: If not provided in the URL, the parameter will take the specified default
-value.
-â€¢  Example: /employee/profile/{EmployeeName=} (The EmployeeName
+    <ul>
+      <li><strong>Syntax:</strong> Enclosed in curly braces {}, followed by an equals sign =, and then the
+default value.</li>
+      <li><strong>Behavior:</strong> If not provided in the URL, the parameter will take the specified default
+value.</li>
+      <li>Example: /employee/profile/{EmployeeName=} (The EmployeeName
 parameter defaults to &quot;&quot;).</li>
+    </ul>
+  </li>
 </ol>
 <p>Code:</p>
 
@@ -652,19 +695,28 @@ app.UseEndpoints(endpoints =&gt;
     </div>
   <ol>
   <li><strong>Required Parameters Example:</strong>
-â€¢  The route files/{filename}.{extension} expects both filename and extension to be
-present in the URL (e.g., /files/sample.txt).
-â€¢  The endpoint handler extracts these values from <code>context.Request.RouteValues</code> and
+    <ul>
+      <li>The route files/{filename}.{extension} expects both filename and extension to be
+present in the URL (e.g., /files/sample.txt).</li>
+      <li>The endpoint handler extracts these values from <code>context.Request.RouteValues</code> and
 uses them in the response.</li>
+    </ul>
+  </li>
   <li><strong>Default Parameter Example:</strong>
-â€¢  The route employee/profile/{EmployeeName=} has a default value for
-EmployeeName.
-â€¢  If you visit /employee/profile, the response will be &quot;In Employee profile - &quot;.
-â€¢  If you visit /employee/profile/john, the response will be &quot;In Employee profile - john&quot;.</li>
+    <ul>
+      <li>The route employee/profile/{EmployeeName=} has a default value for
+EmployeeName.</li>
+      <li>If you visit /employee/profile, the response will be &quot;In Employee profile - &quot;.</li>
+      <li>If you visit /employee/profile/john, the response will be &quot;In Employee profile - john&quot;.</li>
+    </ul>
+  </li>
   <li><strong>Optional Parameter Example:</strong>
-â€¢  The route products/details/{id?} allows the id parameter to be omitted.
-â€¢  If you visit /products/details/123, it will show the product details for ID 123.
-â€¢  If you visit /products/details, it will indicate that the ID was not provided.</li>
+    <ul>
+      <li>The route products/details/{id?} allows the id parameter to be omitted.</li>
+      <li>If you visit /products/details/123, it will show the product details for ID 123.</li>
+      <li>If you visit /products/details, it will indicate that the ID was not provided.</li>
+    </ul>
+  </li>
 </ol>
 
 <h2 id="route-constraints">Route Constraints</h2>
@@ -694,9 +746,7 @@ type.</li>
   <li>min, max, range: Require the parameter value to be greater than or equal to the minimum
 (min), less than or equal to the maximum (max), or within a specific range (range).</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -738,10 +788,10 @@ context =&gt;
     </div>
   <ol>
   <li><strong>Alphabetic and Length Constraint:</strong>
-/employee/profile/{EmployeeName:length(4,7):alpha=}: Ensures EmployeeName is 4-
+/employee/profile/{EmployeeName:<code>length(4,7)</code>:alpha=}: Ensures EmployeeName is 4-
 7 characters long and consists only of alphabetic characters. If not supplied, it defaults to
 &quot;&quot;.</li>
-  <li>Integer, Range, and Optional Constraint: /products/details/{id:int:range(1,1000)?}: Requires
+  <li>Integer, Range, and Optional Constraint: /products/details/{id:int:<code>range(1,1000)</code>?}: Requires
 id to be an integer between 1 and 1000. The question mark makes it optional.</li>
   <li><strong>DateTime Constraint:</strong> /daily-digest-report/<code>{reportdate:datetime}</code>: Requires reportdate to be
 a valid date-time string.</li>
@@ -760,18 +810,19 @@ oct, jan).</li>
   <li><strong>Implement IRouteConstraint:</strong> Create a class that implements the IRouteConstraint interface.</li>
   <li><strong>Match Method:</strong> Implement the Match method, which will contain your custom validation
 logic. This method receives several parameters:
-â€¢  httpContext: The current <code>HttpContext</code>.
-â€¢  route: The IRouter object associated with the route.
-â€¢  routeKey: The name of the route parameter being validated.
-â€¢  values: A dictionary containing the route values.
-â€¢  routeDirection: Indicates whether the route is being matched for an incoming
+    <ul>
+      <li>httpContext: The current <code>HttpContext</code>.</li>
+      <li>route: The IRouter object associated with the route.</li>
+      <li>routeKey: The name of the route parameter being validated.</li>
+      <li>values: A dictionary containing the route values.</li>
+      <li>routeDirection: Indicates whether the route is being matched for an incoming
 request or for generating a URL.</li>
+    </ul>
+  </li>
   <li><strong>Return true or false:</strong> The Match method must return true if the parameter value is valid
 according to your constraint, and false otherwise.</li>
 </ol>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -805,14 +856,17 @@ public class MonthsCustomConstraint : IRouteConstraint
   <li><strong>Implementation of IRouteConstraint:</strong> The MonthsCustomConstraint class clearly
 implements this interface, signaling that it&#39;s a custom route constraint.</li>
   <li><strong>Match Method:</strong>
-â€¢  It first checks if the values dictionary contains the route parameter being validated
-(routeKey). If not, it&#39;s an immediate mismatch, and false is returned.
-â€¢  A regular expression (^(apr|jul|oct|jan)$) is used to define the valid month values.
-â€¢  The value associated with the routeKey is retrieved from the values dictionary and
-converted to a string.
-â€¢  The Regex.IsMatch method tests whether the retrieved value matches the allowed
-month pattern.
-â€¢  Returns true if the value matches, and false otherwise.</li>
+    <ul>
+      <li>It first checks if the values dictionary contains the route parameter being validated
+(routeKey). If not, it&#39;s an immediate mismatch, and false is returned.</li>
+      <li>A regular expression (^(apr|jul|oct|jan)$) is used to define the valid month values.</li>
+      <li>The value associated with the routeKey is retrieved from the values dictionary and
+converted to a string.</li>
+      <li>The Regex.IsMatch method tests whether the retrieved value matches the allowed
+month pattern.</li>
+      <li>Returns true if the value matches, and false otherwise.</li>
+    </ul>
+  </li>
 </ol>
 
 <h2 id="using-the-custom-constraint">Using the Custom Constraint</h2>
@@ -842,19 +896,31 @@ month should be validated against the MonthsCustomConstraint class.</li>
 <h2 id="endpoint-selection-algorithm">Endpoint Selection Algorithm</h2>
 <ol>
   <li><strong>Precedence:</strong>
-â€¢  Explicit Matches: Endpoints defined with more specific patterns (e.g.,
-/products/{id}) take precedence over those with broader patterns (e.g., /products).
-â€¢  Order of Registration: If multiple endpoints with equally specific patterns could
+    <ul>
+      <li><strong>Explicit Matches:</strong> Endpoints defined with more specific patterns (e.g.,
+/products/{id}) take precedence over those with broader patterns (e.g., /products).</li>
+      <li><strong>Order of Registration:</strong> If multiple endpoints with equally specific patterns could
 match, the endpoint that was registered first wins.</li>
+    </ul>
+  </li>
   <li><strong>HTTP Method:</strong>
-â€¢  Exact Match: If the request method (GET, POST, etc.) exactly matches the method
+    <ul>
+      <li><strong>Exact Match:</strong> If the request method (GET, POST, etc.) exactly matches the method
 specified for an endpoint, that endpoint is preferred.</li>
+    </ul>
+  </li>
   <li><strong>Route Constraints:</strong>
-â€¢  More Specific Constraints: Endpoints with more restrictive route constraints (e.g.,
-id:int:range(1,100) vs. id:int) are favored.</li>
-  <li>Catch-All (Fallback):
-â€¢  If no other endpoint matches, and you have a catch-all endpoint (defined using
+    <ul>
+      <li><strong>More Specific Constraints:</strong> Endpoints with more restrictive route constraints (e.g.,
+id:int:<code>range(1,100)</code> vs. id:int) are favored.</li>
+    </ul>
+  </li>
+  <li><strong>Catch-All (Fallback):</strong>
+    <ul>
+      <li>If no other endpoint matches, and you have a catch-all endpoint (defined using
 MapFallback), it will be selected.</li>
+    </ul>
+  </li>
 </ol>
 
 <h2 id="order-of-precedence-a-visual-summary">Order of Precedence: A Visual Summary</h2>
@@ -878,9 +944,7 @@ unintended matches.</li>
   <li><strong>Endpoint Metadata:</strong> Explore the Endpoint object&#39;s metadata for insights into why a
 particular endpoint was selected.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -924,17 +988,18 @@ particular endpoint was selected.</li>
 default WebRoot directory.</li>
   <li><strong>Customization:</strong> You can customize the behavior of <code>UseStaticFiles()</code> by passing a
 StaticFileOptions object:
-â€¢  FileProvider: Specify a different file provider (e.g., PhysicalFileProvider) to serve files
-from a custom location.
-â€¢  RequestPath: Configure the base URL path for your static files (e.g., /static).
-â€¢  ContentTypeProvider: Customize how content types are determined for different file
-extensions.
-â€¢  OnPrepareResponse: Perform additional actions on the response before it&#39;s sent to
+    <ul>
+      <li><strong>FileProvider:</strong> Specify a different file provider (e.g., PhysicalFileProvider) to serve files
+from a custom location.</li>
+      <li><strong>RequestPath:</strong> Configure the base URL path for your static files (e.g., /static).</li>
+      <li><strong>ContentTypeProvider:</strong> Customize how content types are determined for different file
+extensions.</li>
+      <li><strong>OnPrepareResponse:</strong> Perform additional actions on the response before it&#39;s sent to
 the client.</li>
+    </ul>
+  </li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -967,7 +1032,7 @@ app.UseStaticFiles(new StaticFileOptions()
 making &quot;myroot&quot; the default location for static files served by the first <code>app.UseStaticFiles()</code>.</li>
   <li><strong>Default Static Files:</strong> The initial <code>app.UseStaticFiles()</code>; call serves files directly from the
 &quot;myroot&quot; directory. For instance, a request to /styles.css would look for a file named
-styles.css within &quot;myroot&quot;.</li>
+<code>styles.css</code> within &quot;myroot&quot;.</li>
   <li><strong>Custom Static Files Location:</strong> The second <code>app.UseStaticFiles</code> call configures a
 PhysicalFileProvider to serve files from a custom location: &quot;mywebroot&quot;. This directory is
 located within the application&#39;s ContentRootPath (the project&#39;s root folder).</li>
@@ -992,8 +1057,11 @@ that could exploit your static files.</li>
 minimal APIs) in your application.</li>
   <li><strong>Middleware:</strong> <code>UseRouting</code> and <code>UseEndpoints</code> are essential middleware components for
 routing.
-â€¢  <code>UseRouting</code>: Analyzes the request URL and matches it to an endpoint.
-â€¢  <code>UseEndpoints</code>: Executes the matched endpoint&#39;s code.</li>
+    <ul>
+      <li><code>UseRouting</code>: Analyzes the request URL and matches it to an endpoint.</li>
+      <li><code>UseEndpoints</code>: Executes the matched endpoint&#39;s code.</li>
+    </ul>
+  </li>
   <li>Map* Methods: Used to define endpoints for different HTTP methods (e.g., <code>MapGet</code>,
 <code>MapPost</code>, MapControllerRoute).</li>
 </ul>
@@ -1082,10 +1150,9 @@ errors, ambiguous matches).</li>
   endpoints.Map(…);
   endpoints.MapGet(…);
   endpoints.MapPost(…);
-);
-Executes the appropriate endpoint based on the endpoint selected by the above UseRouting()
-method.</code></pre>
+});</code></pre>
     </div>
+  <p>Executes the appropriate endpoint based on the endpoint selected by the above <code>UseRouting()</code> method.</p>
     <h3 id="map-mapget-mappost">Map, MapGet, MapPost</h3>
 
     <div class="code-block">
@@ -1254,7 +1321,7 @@ builder.Services.AddRouting(options =&gt;
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#routing" class="toc-link">Routing</a>
         </li>
@@ -1386,7 +1453,6 @@ builder.Services.AddRouting(options =&gt;
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

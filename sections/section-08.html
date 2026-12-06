@@ -6,6 +6,7 @@
   <title>Section 08: Razor Views &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -417,23 +418,32 @@
 <h2 id="mvc-architecture">MVC Architecture</h2>
 <p>Model-View-Controller (MVC) is a design pattern that organizes your application into three distinct components, each with a specific responsibility:</p>
 <ul>
-  <li>1. Model:
-â€¢  Represents the data and business logic of your application.
-â€¢  Encapsulates data access, validation rules, and any core business operations.
-â€¢  Types of Models:</li>
+  <li><strong>1. Model:</strong>
+    <ul>
+      <li>Represents the data and business logic of your application.</li>
+      <li>Encapsulates data access, validation rules, and any core business operations.</li>
+      <li>Types of Models:</li>
+    </ul>
+  </li>
   <li>Business Model (Domain Model): Represents the real-world entities and
 relationships of your application domain (e.g., Product, Customer, Order).</li>
   <li><strong>View Model:</strong> A tailored model specifically designed to provide data to a
 view. It might aggregate data from multiple business models or contain
 properties for UI-specific concerns.</li>
-  <li>2. View:
-â€¢  Renders the user interface (UI) based on the data provided by the controller.
-â€¢  Typically, views are HTML templates with embedded server-side code (Razor syntax
+  <li><strong>2. View:</strong>
+    <ul>
+      <li>Renders the user interface (UI) based on the data provided by the controller.</li>
+      <li>Typically, views are HTML templates with embedded server-side code (Razor syntax
 in ASP.NET Core) that dynamically generate the content.</li>
-  <li>3. Controller:
-â€¢  Acts as the intermediary between the model and the view.
-â€¢  Receives user input (from requests), interacts with the model to perform actions or
+    </ul>
+  </li>
+  <li><strong>3. Controller:</strong>
+    <ul>
+      <li>Acts as the intermediary between the model and the view.</li>
+      <li>Receives user input (from requests), interacts with the model to perform actions or
 retrieve data, and then selects the appropriate view to present the results.</li>
+    </ul>
+  </li>
 </ul>
 
 <h2 id="execution-flow-of-a-request-in-mvc">Execution Flow of a Request in MVC</h2>
@@ -449,9 +459,12 @@ any custom validation logic you&#39;ve implemented. If validation fails, errors 
 <code>ModelState</code> object.</li>
   <li><strong>Controller Action Execution:</strong> If the model is valid, the controller action method executes its
 logic, which might involve:
-â€¢  Interacting with business models to retrieve or update data.
-â€¢  Performing calculations or other business operations.
-â€¢  Preparing a view model to pass data to the view.</li>
+    <ul>
+      <li>Interacting with business models to retrieve or update data.</li>
+      <li>Performing calculations or other business operations.</li>
+      <li>Preparing a view model to pass data to the view.</li>
+    </ul>
+  </li>
   <li><strong>View Selection:</strong> The controller selects the appropriate view to render and passes the view
 model to it.</li>
   <li><strong>View Rendering:</strong> The view engine (Razor) generates the HTML output based on the view
@@ -461,22 +474,36 @@ template and the data in the view model.</li>
 
 <h2 id="responsibilities-of-mvc-components">Responsibilities of MVC Components</h2>
 <ul>
-  <li>Controller:
-â€¢  Handles incoming requests and routes them to the correct action methods.
-â€¢  Interacts with the model to fetch or modify data.
-â€¢  Selects the appropriate view and passes necessary data to it.
-â€¢  Handles errors and redirects.</li>
-  <li>Model (Business Model):
-â€¢  Encapsulates the business logic and data access of the application.
-â€¢  Represents the core entities and relationships in your domain.
-â€¢  Defines validation rules for ensuring data integrity.</li>
+  <li><strong>Controller:</strong>
+    <ul>
+      <li>Handles incoming requests and routes them to the correct action methods.</li>
+      <li>Interacts with the model to fetch or modify data.</li>
+      <li>Selects the appropriate view and passes necessary data to it.</li>
+      <li>Handles errors and redirects.</li>
+    </ul>
+  </li>
+  <li><strong>Model (Business Model):</strong>
+    <ul>
+      <li>Encapsulates the business logic and data access of the application.</li>
+      <li>Represents the core entities and relationships in your domain.</li>
+      <li>Defines validation rules for ensuring data integrity.</li>
+    </ul>
+  </li>
   <li><strong>View Model:</strong>
-â€¢  Tailored for a specific view, containing only the data required by that view.
-â€¢  Simplifies data presentation in the view and avoids exposing unnecessary details.</li>
-  <li>View:
-â€¢  Renders the user interface based on the data provided by the controller.</li>
+    <ul>
+      <li>Tailored for a specific view, containing only the data required by that view.</li>
+      <li>Simplifies data presentation in the view and avoids exposing unnecessary details.</li>
+    </ul>
+  </li>
+  <li><strong>View:</strong>
+    <ul>
+      <li>Renders the user interface based on the data provided by the controller.</li>
+    </ul>
+  </li>
 </ul>
-<p>â€¢ Uses Razor syntax to combine HTML markup with C# code for dynamic content generation.</p>
+<ul>
+  <li>Uses Razor syntax to combine HTML markup with C# code for dynamic content generation.</li>
+</ul>
 
 <h2 id="benefits-and-goals-of-mvc">Benefits and Goals of MVC</h2>
 <ul>
@@ -522,15 +549,13 @@ conditional rendering, and accessing model properties.</li>
 <ul>
   <li><strong>By Convention:</strong> By default, the view engine looks for views in the
 Views/[ControllerName]/<code>[ActionName]</code>.cshtml path. For example, the Index action method
-in the HomeController would look for a view file at Views/Home/Index.cshtml.</li>
+in the <code>HomeController</code> would look for a view file at <code>Views/Home/Index.cshtml.</code></li>
   <li><strong>Overriding with ViewName:</strong> You can explicitly specify the view name using the ViewName
-property of the <code>ViewResult</code> or the View() helper method.</li>
-  <li><strong>Shared Views:</strong> Shared views are stored in the Views/Shared folder and can be used by
+property of the <code>ViewResult</code> or the <code>View()</code> helper method.</li>
+  <li><strong>Shared Views:</strong> Shared views are stored in the <code>Views/Shared</code> folder and can be used by
 multiple controllers.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -540,16 +565,14 @@ multiple controllers.</li>
       </div>
       <pre><code class="language-csharp">// Program.cs
 builder.Services.AddControllersWithViews(); // Enables MVC features
-// ...
+
 // HomeController.cs
 [Route(&quot;home&quot;)]
 public IActionResult Index()
 {
     return View(); // Renders Views/Home/Index.cshtml
-}
-// Views/Home/Index.cshtml</code></pre>
+}</code></pre>
     </div>
-  <p>&lt;!DOCTYPE html&gt;</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -559,33 +582,25 @@ public IActionResult Index()
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;html&gt;
+      <pre><code class="language-razor">// Views/Home/Index.cshtml
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
     &lt;head&gt;
         &lt;title&gt;Asp.Net Core App&lt;/title&gt;
     &lt;/head&gt;
-    &lt;body&gt;</code></pre>
-    </div>
-  <p>Welcome</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;/body&gt;
+    &lt;body&gt;
+        Welcome
+    &lt;/body&gt;
 &lt;/html&gt;</code></pre>
     </div>
   <ol>
   <li><strong>Enabling MVC:</strong> The <code>AddControllersWithViews()</code> method configures the application for MVC,
 including view support.</li>
-  <li><strong>Controller Action:</strong> The Index action method in HomeController returns a <code>ViewResult</code> without
+  <li><strong>Controller Action:</strong> The <code>Index</code> action method in <code>HomeController</code> returns a <code>ViewResult</code> without
 specifying a view name.</li>
   <li><strong>View Location:</strong> Since no view name is explicitly provided, the MVC framework follows the
-convention and looks for the view at Views/Home/Index.cshtml.</li>
-  <li><strong>View Content:</strong> The Index.cshtml view contains simple HTML that will be rendered as the
+convention and looks for the view at <code>Views/Home/Index.cshtml</code>.</li>
+  <li><strong>View Content:</strong> The <code>Index.cshtml</code> view contains simple HTML that will be rendered as the
 response.</li>
 </ol>
 
@@ -594,29 +609,41 @@ response.</li>
 
 <h2 id="key-razor-syntax-elements">Key Razor Syntax Elements</h2>
 <ul>
-  <li>1. Code Blocks (@{...}):
-â€¢  Purpose: Enclose multi-line C# code statements.
-â€¢  Use Cases:</li>
+  <li><strong>1. Code Blocks (@{...}):</strong>
+    <ul>
+      <li><strong>Purpose:</strong> Enclose multi-line C# code statements.</li>
+      <li>Use Cases:</li>
+    </ul>
+  </li>
   <li>Declaring variables</li>
   <li>Defining complex logic</li>
   <li>Executing database queries or other operations</li>
-  <li>2. Expressions (@variable or @method()):
-â€¢  Purpose: Embed C# expressions directly into the HTML output.
-â€¢  Use Cases:</li>
+  <li><strong>2. Expressions (@variable or @<code>method()</code>):</strong>
+    <ul>
+      <li><strong>Purpose:</strong> Embed C# expressions directly into the HTML output.</li>
+      <li>Use Cases:</li>
+    </ul>
+  </li>
   <li>Displaying values from variables or model properties</li>
   <li>Calling helper methods or functions</li>
-  <li>3. Literals (@: or &lt;text&gt;):
-â€¢  Purpose: Output raw text without HTML encoding.
-â€¢  Use Cases:</li>
+  <li><strong>3. Literals (@: or &lt;text&gt;):</strong>
+    <ul>
+      <li><strong>Purpose:</strong> Output raw text without HTML encoding.</li>
+      <li>Use Cases:</li>
+    </ul>
+  </li>
   <li>Displaying plain text, HTML snippets, or values that might contain HTML
 characters</li>
 </ul>
 
 <h2 id="control-flow-in-razor-views">Control Flow in Razor Views</h2>
 <ol>
-  <li>@if, @else, @elseif:
-â€¢  Purpose: Conditional rendering of HTML blocks based on C# conditions.
-â€¢  Example:</li>
+  <li><strong>@if, @else, @elseif:</strong>
+    <ul>
+      <li><strong>Purpose:</strong> Conditional rendering of HTML blocks based on C# conditions.</li>
+      <li>Example:</li>
+    </ul>
+  </li>
 </ol>
 
     <div class="code-block">
@@ -638,10 +665,13 @@ else
 }</code></pre>
     </div>
   <ol>
-  <li>@switch:
-â€¢  Purpose: Choose one of several blocks of code to execute based on the value of an
-expression.
-â€¢  Example:</li>
+  <li><strong>@switch:</strong>
+    <ul>
+      <li><strong>Purpose:</strong> Choose one of several blocks of code to execute based on the value of an
+expression.</li>
+      <li>Example:</li>
+    </ul>
+  </li>
 </ol>
 
     <div class="code-block">
@@ -664,10 +694,13 @@ expression.
     }</code></pre>
     </div>
   <ol>
-  <li>@foreach:
-â€¢  Purpose: Iterate over a collection (e.g., a list or array) and render HTML for each
-item.
-â€¢  Example:</li>
+  <li><strong>@foreach:</strong>
+    <ul>
+      <li><strong>Purpose:</strong> Iterate over a collection (e.g., a list or array) and render HTML for each
+item.</li>
+      <li>Example:</li>
+    </ul>
+  </li>
 </ol>
 
     <div class="code-block">
@@ -684,9 +717,12 @@ item.
 }</code></pre>
     </div>
   <ol>
-  <li>@for:
-â€¢  Purpose: Execute a code block a specific number of times.
-â€¢  Example:</li>
+  <li><strong>@for:</strong>
+    <ul>
+      <li><strong>Purpose:</strong> Execute a code block a specific number of times.</li>
+      <li>Example:</li>
+    </ul>
+  </li>
 </ol>
 
     <div class="code-block">
@@ -737,9 +773,7 @@ duplication.</li>
   <li><strong>Cleaner Views:</strong> Reduce the amount of inline C# code scattered throughout your HTML
 markup.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -747,7 +781,7 @@ markup.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">@using ViewsExample.Models
+      <pre><code class="language-razor">@using ViewsExample.Models
 @{
     string appTitle = &quot;Asp.Net Core Demo App&quot;;
     List&lt;Person&gt; people = new List&lt;Person&gt;()
@@ -769,19 +803,9 @@ markup.</li>
     }
     int x = 10; // Example of a local variable
     string Name { get; set; } = &quot;Hello name&quot;; // Example of a local property
-}</code></pre>
-    </div>
-  <p>&lt;!DOCTYPE html&gt;</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;html&gt;
+}
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
     &lt;head&gt;
         &lt;title&gt;@appTitle&lt;/title&gt;
         &lt;meta charset=&quot;utf-8&quot; /&gt;
@@ -860,9 +884,7 @@ validate user-generated content before rendering it with <code>Html.Raw()</code>
 CSP defines a set of rules that govern how the browser handles external scripts, styles, and
 other resources.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -875,9 +897,7 @@ other resources.</li>
     string alertMessage = $&quot;&lt;script&gt;alert(&#39;{people.Count} people found&#39;)&lt;/script&gt;&quot;;
 }</code></pre>
     </div>
-  <p>&lt;!DOCTYPE html&gt;</p>
-
-    <div class="code-block">
+  <div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">Razor / HTML</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -885,7 +905,8 @@ other resources.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;html&gt;
+      <pre><code class="language-razor">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
 &lt;head&gt;
     &lt;/head&gt;
 &lt;body&gt;
@@ -900,20 +921,7 @@ other resources.</li>
     </div>
   <p>In this code:</p>
 <ol>
-  <li><strong>Raw HTML String:</strong> The variable alertMessage contains a string of HTML that includes a</li>
-</ol>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">&lt;script&gt; tag intended to display an alert message with the number of people found.</code></pre>
-    </div>
-  <ol>
+  <li><strong>Raw HTML String:</strong> The variable <code>alertMessage</code> contains a string of HTML that includes a <code>&lt;script&gt;</code> tag intended to display an alert message with the number of people found.</li>
   <li><code>Html.Raw()</code> Usage: The <code>@Html.Raw(alertMessage)</code> line tells Razor to render the contents of
 alertMessage directly into the HTML output without encoding. This will result in the
 following HTML in the output:</li>
@@ -951,16 +959,25 @@ XSS attacks.</li>
 <h2 id="viewdata-and-viewbag">ViewData and ViewBag</h2>
 <p>Both <code>ViewData</code> and <code>ViewBag</code> are mechanisms in ASP.NET Core MVC for passing data from your controller actions to your views. While they serve the same purpose, they differ in their implementation and syntax.</p>
 <ul>
-  <li><code>ViewData</code> (Dictionary-Based):
-â€¢  It&#39;s a dictionary-like object (<code>ViewDataDictionary</code>) that stores key-value pairs.
-â€¢  Keys are strings, and values can be of any type.</li>
+  <li><strong><code>ViewData</code> (Dictionary-Based):</strong>
+    <ul>
+      <li>It&#39;s a dictionary-like object (<code>ViewDataDictionary</code>) that stores key-value pairs.</li>
+      <li>Keys are strings, and values can be of any type.</li>
+    </ul>
+  </li>
 </ul>
-<p>â€¢ Access data using string keys: <code>ViewData</code>[&quot;keyName&quot;]. â€¢ Requires casting when retrieving non-string values.</p>
 <ul>
-  <li><code>ViewBag</code> (Dynamic):
-â€¢  It&#39;s a dynamic wrapper around the <code>ViewData</code> dictionary.
-â€¢  Allows you to access data using dot notation: <code>ViewBag</code>.keyName.
-â€¢  No explicit casting is needed for non-string values.</li>
+  <li><strong>Access data using string keys:</strong> <code>ViewData</code>[&quot;keyName&quot;].</li>
+  <li>Requires casting when retrieving non-string values.</li>
+</ul>
+<ul>
+  <li><strong><code>ViewBag</code> (Dynamic):</strong>
+    <ul>
+      <li>It&#39;s a dynamic wrapper around the <code>ViewData</code> dictionary.</li>
+      <li>Allows you to access data using dot notation: <code>ViewBag</code>.keyName.</li>
+      <li>No explicit casting is needed for non-string values.</li>
+    </ul>
+  </li>
 </ul>
 
 <h2 id="availability-in-controllers-and-views">Availability in Controllers and Views</h2>
@@ -1097,7 +1114,7 @@ public IActionResult Details(string? name)
     return View(matchingPerson); // Pass a single &#39;Person&#39; object as the model
 }</code></pre>
     </div>
-  <p>Both action methods pass the model(s) to the view using return View(model).</p>
+  <p>Both action methods pass the model(s) to the view using return <code>View(model)</code>.</p>
 
 <h2 id="view-indexcshtml">View (Index.cshtml)</h2>
 
@@ -1109,20 +1126,10 @@ public IActionResult Details(string? name)
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">@using ViewsExample.Models
-@model IEnumerable&lt;Person&gt; // Indicates that the model is a collection of Person objects</code></pre>
-    </div>
-  <p>&lt;!DOCTYPE html&gt;</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;html&gt;
+      <pre><code class="language-razor">@using ViewsExample.Models
+@model IEnumerable&lt;Person&gt; // Indicates that the model is a collection of Person objects
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
 &lt;head&gt;
     &lt;title&gt;@ViewBag.appTitle&lt;/title&gt;
     &lt;/head&gt;
@@ -1164,7 +1171,7 @@ public IActionResult Details(string? name)
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">@using ViewsExample.Models</code></pre>
+      <pre><code class="language-razor">@using ViewsExample.Models</code></pre>
     </div>
   <p><code>@model</code> Person // Indicates that the model is a single Person object &lt;!DOCTYPE html&gt;</p>
 
@@ -1237,7 +1244,7 @@ Model.&lt;PropertyName&gt;.</li>
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">C#</span>
+        <span class="language-label">Razor / HTML</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
@@ -1274,19 +1281,9 @@ public IActionResult SomeAction()
         </button>
       </div>
       <pre><code class="language-csharp">@using ViewsExample.Models
-@model PersonAndProductWrapperModel</code></pre>
-    </div>
-  <p>&lt;!DOCTYPE html&gt;</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">Razor / HTML</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-razor">&lt;html&gt;
+@model PersonAndProductWrapperModel
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
 &lt;head&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -1375,7 +1372,7 @@ Views folder.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">@using YourProject.Models // Import your project&#39;s models namespace</code></pre>
+      <pre><code class="language-razor">@using YourProject.Models // Import your project&#39;s models namespace</code></pre>
     </div>
   <p><code>@addTagHelper</code> *, Microsoft.AspNetCore.Mvc.TagHelpers // Add built-in ASP.NET Core Tag Helpers</p>
 
@@ -1391,25 +1388,15 @@ specific content.</li>
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">@model YourProject.Models.Product</code></pre>
-    </div>
-  <p>&lt;!DOCTYPE html&gt;</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
         <span class="language-label">Razor / HTML</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;html&gt;
+      <pre><code class="language-csharp">@model YourProject.Models.Product
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
 &lt;head&gt;
     &lt;title&gt;Product Details&lt;/title&gt;
 &lt;/head&gt;
@@ -1440,7 +1427,7 @@ works.</li>
 </ul>
 
 <h2 id="shared-views">Shared Views</h2>
-<p>In ASP.NET Core MVC, a shared view is a view file (.cshtml) that is not tied to a specific controller or action. These views typically reside in the Views/Shared folder and are designed to be reused across different controllers or even multiple projects.</p>
+<p>In ASP.NET Core MVC, a shared view is a view file (.cshtml) that is not tied to a specific controller or action. These views typically reside in the <code>Views/Shared</code> folder and are designed to be reused across different controllers or even multiple projects.</p>
 
 <h2 id="why-use-shared-views">Why Use Shared Views?</h2>
 <ul>
@@ -1454,23 +1441,27 @@ to all views that use it.</li>
 
 <h2 id="how-shared-views-work">How Shared Views Work</h2>
 <ol>
-  <li><strong>Location:</strong> By default, ASP.NET Core MVC looks for shared views in the Views/Shared folder.
-You can also create subfolders within Views/Shared to further organize your shared views.</li>
+  <li><strong>Location:</strong> By default, ASP.NET Core MVC looks for shared views in the <code>Views/Shared</code> folder.
+You can also create subfolders within <code>Views/Shared</code> to further organize your shared views.</li>
   <li><strong>Naming:</strong> Name your shared views in a way that reflects their purpose or content. Common
 examples include:
-â€¢  <code>_Layout.cshtml</code>: The main layout for your application&#39;s pages.
-â€¢  <code>_PartialName.cshtml</code>: Smaller, reusable components (partial views) that can be
+    <ul>
+      <li><code>_Layout.cshtml</code>: The main layout for your application&#39;s pages.</li>
+      <li><code>_PartialName.cshtml</code>: Smaller, reusable components (partial views) that can be
 embedded in other views.</li>
+    </ul>
+  </li>
   <li><strong>Rendering:</strong> You can render a shared view using the following approaches:
-â€¢  PartialView(): Renders a partial view.
-â€¢  View(): Can be used to render a shared view directly, but it&#39;s more common to use
-PartialView() for partial views and reserve View() for full pages.</li>
+    <ul>
+      <li><code>PartialView()</code>: Renders a partial view.</li>
+      <li><code>View()</code>: Can be used to render a shared view directly, but it&#39;s more common to use
+<code>PartialView()</code> for partial views and reserve <code>View()</code> for full pages.</li>
+    </ul>
+  </li>
 </ol>
 
 <h2 id="code-example-shared-view-allcshtml">Code Example: Shared View All.cshtml</h2>
-<p>&lt;!DOCTYPE html&gt;</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">Razor / HTML</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -1478,7 +1469,8 @@ PartialView() for partial views and reserve View() for full pages.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-razor">&lt;html&gt;
+      <pre><code class="language-razor">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
 &lt;head&gt;
     &lt;title&gt;All Products&lt;/title&gt;
     &lt;meta charset=&quot;UTF-8&quot; /&gt;
@@ -1491,7 +1483,7 @@ PartialView() for partial views and reserve View() for full pages.</li>
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
     </div>
-  <p>This shared view (All.cshtml) can be reused by multiple controllers to display the &quot;All Products&quot; page with the same structure and styling.</p>
+  <p>This shared view (<code>All.cshtml</code>) can be reused by multiple controllers to display the &quot;All Products&quot; page with the same structure and styling.</p>
 
 <h2 id="code-example-controllers-using-the-shared-view">Code Example: Controllers Using the Shared View</h2>
 
@@ -1516,7 +1508,7 @@ public IActionResult All()
     return View(); // Will look for Views/Products/All.cshtml first, then Views/Shared/All.cshtml
 }</code></pre>
     </div>
-  <p>In both HomeController and ProductsController, the All action method returns a <code>ViewResult</code>. ASP.NET Core will first look for a view named All.cshtml within the specific controller&#39;s view folder (e.g., Views/Home or Views/Products). If it doesn&#39;t find it there, it will look for it in the Views/Shared folder.</p>
+  <p>In both <code>HomeController</code> and <code>ProductsController</code>, the All action method returns a <code>ViewResult</code>. ASP.NET Core will first look for a view named <code>All.cshtml</code> within the specific controller&#39;s view folder (e.g., <code>Views/Home</code> or <code>Views/Products</code>). If it doesn&#39;t find it there, it will look for it in the <code>Views/Shared</code> folder.</p>
 
 <h2 id="important-considerations-3">Important Considerations</h2>
 <ul>
@@ -1544,7 +1536,7 @@ rendering.</li>
 <h3 id="2-razor-syntax-essentials">2. Razor Syntax Essentials</h3>
 <ul>
   <li>Code Blocks (@{...}): For multi-line C# code.</li>
-  <li>Expressions (@variable or @method()): Embed C# expressions.</li>
+  <li>Expressions (@variable or @<code>method()</code>): Embed C# expressions.</li>
   <li>Literals (@: or &lt;text&gt;): Output raw text (no HTML encoding).</li>
   <li><strong>Control Flow:</strong> Use @if, @else, @switch, @foreach, @for for conditional and iterative logic.</li>
   <li><strong>Comments:</strong> @*...*@ for server-side comments.</li>
@@ -1589,11 +1581,14 @@ maintainability.</li>
 
 <h3 id="8-shared-views">8. Shared Views</h3>
 <ul>
-  <li><strong>Purpose:</strong> Reusable view components stored in the Views/Shared folder.</li>
+  <li><strong>Purpose:</strong> Reusable view components stored in the <code>Views/Shared</code> folder.</li>
   <li><strong>Types:</strong>
-â€¢  Layout Pages: Define the overall page structure.
-â€¢  Partial Views: Reusable chunks of UI elements.</li>
-  <li><strong>Rendering:</strong> Use PartialView() to render partial views, View() for full views.</li>
+    <ul>
+      <li><strong>Layout Pages:</strong> Define the overall page structure.</li>
+      <li><strong>Partial Views:</strong> Reusable chunks of UI elements.</li>
+    </ul>
+  </li>
+  <li><strong>Rendering:</strong> Use <code>PartialView()</code> to render partial views, <code>View()</code> for full views.</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
@@ -1751,7 +1746,7 @@ else {
   C# / html code here
 }</code></pre>
     </div>
-  <p>Razor - for</p>
+  <h3 id="razor-for">Razor - for</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1868,7 +1863,7 @@ return_type method_name(arguments) {
 }</code></pre>
     </div>
   <ul>
-  <li>It is derived from IDictionary&lt;KeyValuePair&lt;string, object&gt;&gt; type.</li>
+  <li>It is derived from IDictionary&lt;<code>KeyValuePair&lt;string, object&gt;</code>&gt; type.</li>
   <li>That means, it acts as a dictionary of key/value pairs.</li>
   <li>Key is of string type.</li>
   <li>Value is of object type.</li>
@@ -1877,9 +1872,9 @@ return_type method_name(arguments) {
 <ul>
   <li>int Count { get; set; } //gets the number of elements.</li>
   <li>[string Key] //Gets or sets an element.</li>
-  <li>Add(string key, object value) //Adds a new element.</li>
-  <li>ContainsKey(string key) //Determines whether the specified key exists or not.</li>
-  <li>Clear() //Clears (removes) all elements.</li>
+  <li><code>Add(string key, object value)</code> //Adds a new element.</li>
+  <li><code>ContainsKey(string key)</code> //Determines whether the specified key exists or not.</li>
+  <li><code>Clear()</code> //Clears (removes) all elements.</li>
 </ul>
   <h3 id="viewbag">ViewBag</h3>
 <p><code>ViewBag</code> is a property of Controller and View, that is used to access the <code>ViewData</code> easily. <code>ViewBag</code> is &#39;dynamic&#39; type.</p>
@@ -1919,17 +1914,17 @@ existing properties in strongly typed views.</li>
 </ul>
   <h3 id="helper-methods-in-controller-to-invoke-a-view">Helper methods in Controller to invoke a View</h3>
 <ul>
-  <li>return View( ); //View name is the same name as the current action method.</li>
-  <li>return View(object Model ); //View name is the same name as the current action method &amp;
+  <li>return <code>View( );</code> //View name is the same name as the current action method.</li>
+  <li>return <code>View(object Model );</code> //View name is the same name as the current action method &amp;
 the view can be a strongly-typed view to receive the supplied model object.</li>
-  <li>return View(string ViewName); //View name is explicitly specified.</li>
-  <li>return View(string ViewName, object Model ); //View name is explicitly specified &amp; the view
+  <li>return <code>View(string ViewName);</code> //View name is explicitly specified.</li>
+  <li>return <code>View(string ViewName, object Model );</code> //View name is explicitly specified &amp; the view
 can be a strongly-typed view to receive the supplied model object.</li>
 </ul>
   <h3 id="strongly-typed-views-2">Strongly Typed Views</h3>
 <p>Strongly Typed View can be bound to a single model directly. But that model class can have reference to objects of other model classes.</p>
   <h3 id="viewimportscshtml">ViewImports.cshtml</h3>
-<p>ViewImports.cshtml is a special file in the &quot;Views&quot; folder or its subfolder, which executes automatically before execution of a view. It is mainly used to import common namespaces that are to imported in a view.</p>
+<p><code>ViewImports.cshtml</code> is a special file in the &quot;Views&quot; folder or its subfolder, which executes automatically before execution of a view. It is mainly used to import common namespaces that are to imported in a view.</p>
 
     <div class="diagram-container">
       <div class="diagram-title">
@@ -1984,7 +1979,7 @@ can be a strongly-typed view to receive the supplied model object.</li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#mvc-architecture" class="toc-link">MVC Architecture</a>
         </li>
@@ -2244,7 +2239,6 @@ can be a strongly-typed view to receive the supplied model object.</li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

@@ -6,6 +6,7 @@
   <title>Section 14: Configuration &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -482,9 +483,9 @@ var configuration = builder.Configuration;
 configuration.AddJsonFile(&quot;appsettings.json&quot;, optional: false, reloadOnChange: true);
 configuration.AddJsonFile($&quot;appsettings.{env.EnvironmentName}.json&quot;, optional: true,
 reloadOnChange: true);
-configuration.AddEnvironmentVariables();</code></pre>
+configuration.AddEnvironmentVariables();
+configuration.AddUserSecrets&lt;Program&gt;(); // For development secrets</code></pre>
     </div>
-  <p>Configuration.AddUserSecrets&lt;Program&gt;(); // For development secrets</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -499,7 +500,7 @@ configuration.AddEnvironmentVariables();</code></pre>
   <ol>
   <li><strong>AddJsonFile:</strong> Loads configuration from JSON files.</li>
   <li><strong>AddEnvironmentVariables:</strong> Loads configuration from environment variables.</li>
-  <li>AddUserSecrets&lt;Program&gt;(): Loads configuration from the user secrets store (for
+  <li><code>AddUserSecrets&lt;Program&gt;()</code>: Loads configuration from the user secrets store (for
 development).</li>
 </ol>
 
@@ -525,7 +526,7 @@ appropriate files.</li>
   <li><strong>Secrets Management:</strong> Use Azure Key Vault or other secure mechanisms to store sensitive
 data.</li>
   <li><strong>Strong Typing:</strong> Create strongly typed configuration classes using the Options pattern
-(IOptions&lt;T&gt;) for improved type safety and easier access to your settings in code.</li>
+(<code>IOptions&lt;T&gt;</code>) for improved type safety and easier access to your settings in code.</li>
   <li><strong>Validation:</strong> Validate your configuration values during startup to catch errors early.</li>
   <li><strong>Logging:</strong> Log configuration-related events to help with troubleshooting and debugging.</li>
 </ul>
@@ -535,7 +536,7 @@ data.</li>
 
 <h2 id="key-methods-properties-and-indexers">Key Methods, Properties, and Indexers</h2>
 <ul>
-  <li>1. GetSection(string key):</li>
+  <li>1. <code>GetSection(string key)</code>:</li>
   <li><strong>Purpose:</strong> Retrieves a specific section of the configuration as an
 IConfigurationSection. Sections allow you to group related settings.</li>
   <li>Example:</li>
@@ -552,7 +553,7 @@ IConfigurationSection. Sections allow you to group related settings.</li>
       <pre><code class="language-csharp">var connectionStrings = configuration.GetSection(&quot;ConnectionStrings&quot;);</code></pre>
     </div>
   <ul>
-  <li>2. GetValue&lt;T&gt;(string key):</li>
+  <li>2. <code>GetValue&lt;T&gt;(string key)</code>:</li>
   <li><strong>Purpose:</strong> Retrieves a configuration value as a specified type T.</li>
   <li>Example:</li>
 </ul>
@@ -568,7 +569,7 @@ IConfigurationSection. Sections allow you to group related settings.</li>
       <pre><code class="language-csharp">var port = configuration.GetValue&lt;int&gt;(&quot;Server:Port&quot;);</code></pre>
     </div>
   <ul>
-  <li>3. GetConnectionString(string name):</li>
+  <li>3. <code>GetConnectionString(string name)</code>:</li>
   <li><strong>Purpose:</strong> Retrieves a connection string from the &quot;ConnectionStrings&quot; section of the
 configuration.</li>
   <li>Example:</li>
@@ -585,7 +586,7 @@ configuration.</li>
       <pre><code class="language-csharp">var connectionString = configuration.GetConnectionString(&quot;DefaultConnection&quot;);</code></pre>
     </div>
   <ul>
-  <li>4. GetChildren():</li>
+  <li>4. <code>GetChildren()</code>:</li>
   <li><strong>Purpose:</strong> Returns an enumerable collection of IConfigurationSection objects
 representing the immediate children of the current section.</li>
   <li>Example:</li>
@@ -675,7 +676,7 @@ representing the immediate children of the current section.</li>
 
 <h3 id="best-practices-1">Best Practices</h3>
 <ul>
-  <li><strong>Strongly Typed Configuration:</strong> Use the Options pattern (IOptions&lt;T&gt;) to map your
+  <li><strong>Strongly Typed Configuration:</strong> Use the Options pattern (<code>IOptions&lt;T&gt;</code>) to map your
 configuration values to strongly typed objects for easier access and type safety.</li>
   <li><strong>Environment-Specific Settings:</strong> Use appsettings.{Environment}.json files to store
 configuration values that vary depending on the environment (Development, Production,
@@ -721,7 +722,7 @@ public class MyService : IMyService
         }
 }</code></pre>
     </div>
-  <p>In this example, the MyOptions class represents a section of your configuration. The IOptions&lt;MyOptions&gt; interface provides a strongly typed way to access those settings within your services. By following these best practices and leveraging the power of <code>IConfiguration</code>, you can build robust and adaptable ASP.NET Core applications with well-organized and easily manageable configuration settings.</p>
+  <p>In this example, the MyOptions class represents a section of your configuration. The <code>IOptions&lt;MyOptions&gt;</code> interface provides a strongly typed way to access those settings within your services. By following these best practices and leveraging the power of <code>IConfiguration</code>, you can build robust and adaptable ASP.NET Core applications with well-organized and easily manageable configuration settings.</p>
 
 <h2 id="hierarchical-configuration">Hierarchical Configuration</h2>
 <p>In ASP.NET Core, you can organize your configuration settings into a hierarchical structure using JSON, XML, or INI files. This hierarchical structure allows you to group related settings under sections and subsections, making your configuration more readable, maintainable, and scalable.</p>
@@ -768,16 +769,16 @@ the configuration.</li>
 <h2 id="accessing-hierarchical-configuration-with-iconfiguration">Accessing Hierarchical Configuration with IConfiguration</h2>
 <p>The <code>IConfiguration</code> interface provides methods to easily navigate and retrieve values from this hierarchical structure.</p>
 <ul>
-  <li>GetSection(string key):</li>
+  <li><code>GetSection(string key)</code>:</li>
   <li>Returns an IConfigurationSection object representing the specified section.</li>
   <li>Use this to drill down into nested sections.</li>
-  <li>GetValue&lt;T&gt;(string key):</li>
+  <li><code>GetValue&lt;T&gt;(string key)</code>:</li>
   <li>Retrieves a configuration value as the specified type T.</li>
   <li>The key can include the entire path to the value, using colons (:) to separate
 sections.</li>
   <li>Indexer (this[string key]):</li>
   <li>Retrieves a configuration value as a string.</li>
-  <li>Works like the GetValue&lt;string&gt;() method.</li>
+  <li>Works like the <code>GetValue&lt;string&gt;()</code> method.</li>
 </ul>
 
 <h2 id="code-examples">Code Examples</h2>
@@ -805,7 +806,7 @@ var warehouseLocations = inventorySection.GetSection(&quot;WarehouseLocations&qu
 readability and maintainability.</li>
   <li><strong>Consistent Naming:</strong> Use meaningful and consistent naming conventions for your
 configuration keys.</li>
-  <li><strong>Strong Typing with Options Pattern:</strong> Use the Options pattern (IOptions&lt;T&gt;) to map your
+  <li><strong>Strong Typing with Options Pattern:</strong> Use the Options pattern (<code>IOptions&lt;T&gt;</code>) to map your
 configuration sections to strongly typed classes, which provides type safety and makes your
 code easier to work with.</li>
   <li><strong>Environment Variables:</strong> Consider using environment variables for settings that may vary
@@ -895,7 +896,7 @@ section. Make sure the property names match the keys in your configuration file.
     </div>
   <ol>
   <li><strong>Register the Options:</strong> In your <code>Program.cs</code> (or <code>Startup.cs</code> in older versions), register your
-options class using the Configure&lt;T&gt; extension method on <code>IServiceCollection</code>:</li>
+options class using the <code>Configure&lt;T&gt;</code> extension method on <code>IServiceCollection</code>:</li>
 </ol>
 
     <div class="code-block">
@@ -910,7 +911,7 @@ options class using the Configure&lt;T&gt; extension method on <code>IServiceCol
     </div>
   <p>This tells the DI container to bind the settings in the Email section of your configuration to an instance of EmailOptions.</p>
 <ol>
-  <li>Inject IOptions&lt;T&gt;: Inject the IOptions&lt;T&gt; interface into your controllers or services to
+  <li>Inject <code>IOptions&lt;T&gt;</code>: Inject the <code>IOptions&lt;T&gt;</code> interface into your controllers or services to
 access the bound options:</li>
 </ol>
 
@@ -935,7 +936,7 @@ access the bound options:</li>
   
 <h2 id="related-methods-for-configuration-access">Related Methods for Configuration Access</h2>
 <ul>
-  <li>ConfigurationBinder.Get&lt;T&gt;(<code>IConfiguration</code> configuration): Binds and returns the entire
+  <li><code>ConfigurationBinder.Get&lt;T&gt;</code>(<code>IConfiguration</code> configuration): Binds and returns the entire
 configuration section to a strongly typed object of type T.</li>
   <li>ConfigurationBinder.Get(<code>IConfiguration</code> configuration, Type type): Binds and returns the
 entire configuration section to an object of the specified type.</li>
@@ -984,7 +985,7 @@ environment variables to configuration keys using a convention. For example, the
 environment variable ConnectionStrings__DefaultConnection would map to the
 configuration key ConnectionStrings:DefaultConnection.</li>
   <li>User Secrets (Development Only): If you&#39;re in the Development environment, values from
-the user secrets store (secrets.json) override those from <code>appsettings.json</code> and
+the user secrets store (<code>secrets.json</code>) override those from <code>appsettings.json</code> and
 <code>appsettings.Development.json</code>. This is useful for storing sensitive information during
 development.</li>
   <li>appsettings.{Environment}.json: If present, settings from this file override values from the
@@ -1034,9 +1035,9 @@ Id=myuser;Password=mypassword;&quot;
 var logLevel = _configuration.GetValue&lt;string&gt;(&quot;Logging:LogLevel:Default&quot;);</code></pre>
     </div>
   <ul>
-  <li>GetConnectionString(&quot;DefaultConnection&quot;) is a convenience method to fetch a connection
+  <li><code>GetConnectionString(&quot;DefaultConnection&quot;)</code> is a convenience method to fetch a connection
 string specifically from the ConnectionStrings section.</li>
-  <li>GetValue&lt;string&gt;() retrieves values from specific configuration sections or keys.</li>
+  <li><code>GetValue&lt;string&gt;()</code> retrieves values from specific configuration sections or keys.</li>
 </ul>
 
 <h3 id="best-practices-3">Best Practices</h3>
@@ -1244,7 +1245,22 @@ variables and adds them to the configuration system.</li>
 $env:ASPNETCORE_ConnectionStrings__DefaultConnection =
 &quot;Server=myServer;Database=myDb;Trusted_Connection=True;&quot;</li>
 </ol>
-<p># In Command Prompt (Windows) set ASPNETCORE_ConnectionStrings__DefaultConnection=&quot;Server=myServer;Database=myDb;T rusted_Connection=True;&quot; # In Bash (macOS/Linux) export ASPNETCORE_ConnectionStrings__DefaultConnection=&quot;Server=myServer;Database= myDb;Trusted_Connection=True;&quot; Note the double underscores (__) used to represent the colon (:) in the configuration path.</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">CLI</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-bash"># In Command Prompt (Windows)
+set ASPNETCORE_ConnectionStrings__DefaultConnection=&quot;Server=myServer;Database=myDb;Trusted_Connection=True;&quot;
+
+# In Bash (macOS/Linux)
+export ASPNETCORE_ConnectionStrings__DefaultConnection=&quot;Server=myServer;Database=myDb;Trusted_Connection=True;&quot;</code></pre>
+    </div>
+  <p>Note the double underscores (<code>__</code>) used to represent the colon (<code>:</code>) in the configuration path.</p>
 <ol>
   <li><strong>Access in Your Code:</strong> You can then retrieve this connection string in your ASP.NET Core
 application using:</li>
@@ -1333,7 +1349,7 @@ application as usual:</li>
 <ul>
   <li><strong>Prefix Customization:</strong> You can change the default ASPNETCORE_ prefix using the
 AddEnvironmentVariables method. For example,
-configuration.AddEnvironmentVariables(&quot;CUSTOM_PREFIX_&quot;);</li>
+<code>configuration.AddEnvironmentVariables(&quot;CUSTOM_PREFIX_&quot;);</code></li>
   <li><strong>Case Sensitivity:</strong> On Linux and macOS, environment variable names are case-sensitive.</li>
   <li><strong>Deployment:</strong> When deploying your application, ensure that the appropriate environment
 variables are set on the target server.</li>
@@ -1356,7 +1372,7 @@ or runtime decisions.</li>
 <h2 id="adding-custom-json-files-as-configuration-sources">Adding Custom JSON Files as Configuration Sources</h2>
 <ol>
   <li><strong>Create the File:</strong> Create a JSON file with your custom configuration settings. Let&#39;s call it
-customsettings.json:</li>
+<code>customsettings.json</code>:</li>
 </ol>
 
     <div class="code-block">
@@ -1429,7 +1445,7 @@ configuration.GetSection(&quot;CustomSettings:NotificationSettings&quot;).Get&lt
   <li><strong>Organization:</strong> Structure your custom configuration files with sections and subsections to
 enhance readability and maintainability.</li>
   <li><strong>Environment-Specific Overlays:</strong> Create environment-specific versions of your custom files
-(e.g., customsettings.Development.json) to override settings in different environments.</li>
+(e.g., customsettings.<code>Development.json</code>) to override settings in different environments.</li>
   <li><strong>Secrets Management:</strong> Store sensitive information (API keys, passwords) in a secure store
 like Azure Key Vault or User Secrets.</li>
   <li><strong>Error Handling:</strong> Handle potential errors, such as missing or invalid configuration files,
@@ -1506,10 +1522,10 @@ asynchronously.</li>
 JSON data into a dictionary.</li>
   <li><strong>Error Handling:</strong> It checks for errors in the response and throws exceptions
 accordingly.</li>
-  <li>2. HomeController:</li>
-  <li><strong>Injection:</strong> It injects both the FinnhubService and IOptions&lt;TradingOptions&gt; for
+  <li>2. <code>HomeController</code>:</li>
+  <li><strong>Injection:</strong> It injects both the FinnhubService and <code>IOptions&lt;TradingOptions&gt;</code> for
 configuration.</li>
-  <li><strong>Data Fetching:</strong> The Index action calls _finnhubService.GetStockPriceQuote to get
+  <li><strong>Data Fetching:</strong> The Index action calls <code>_finnhubService</code>.GetStockPriceQuote to get
 stock data.</li>
   <li><strong>Model Creation:</strong> It maps the retrieved data to a Stock model object.</li>
   <li><strong>View Rendering:</strong> The Stock model is passed to the view for display.</li>
@@ -1524,7 +1540,7 @@ API.</li>
   <li><strong>TradingOptions:</strong> A class to hold configuration options for the default stock symbol (read
 from <code>appsettings.json</code>).</li>
   <li><strong>Stock:</strong> A model class to represent the stock data.</li>
-  <li><strong>HomeController:</strong> The controller that fetches stock data and renders the view.</li>
+  <li><strong><code>HomeController</code>:</strong> The controller that fetches stock data and renders the view.</li>
 </ul>
 
 <h3 id="best-practices-5">Best Practices</h3>
@@ -1532,7 +1548,7 @@ from <code>appsettings.json</code>).</li>
   <li><code>IHttpClientFactory</code>: Always use <code>IHttpClientFactory</code> instead of directly creating HttpClient
 instances to benefit from connection pooling and proper lifetime management.</li>
   <li><strong>Named Clients:</strong> For multiple APIs, use named clients
-(_httpClientFactory.CreateClient(&quot;name&quot;);) to configure different settings for each API.</li>
+(<code>_httpClientFactory.CreateClient(&quot;name&quot;);</code>) to configure different settings for each API.</li>
   <li><strong>Error Handling:</strong> Handle exceptions that might occur during HTTP requests, such as network
 errors or invalid responses.</li>
   <li><strong>Resilience:</strong> Consider using Polly or other libraries to implement retries and circuit breaker
@@ -1784,7 +1800,7 @@ dotnet user-secrets list</code></pre>
     <h3 id="http-client">Http Client</h3>
 <p>HttpClient is a class for sending HTTP requests to a specific HTTP resource (using its URL) and receiving HTTP responses from the same. Examples: Making a request to a third-party weather API, ChatGPT etc.</p>
   <h3 id="ihttpclientfactory">IHttpClientFactory</h3>
-<p><code>IHttpClientFactory</code> is an interface that provides a method called CreateClient() that creates a new instance of HttpClient class and also automatically disposes the same instance (closes the connection) immediately after usage.</p>
+<p><code>IHttpClientFactory</code> is an interface that provides a method called <code>CreateClient()</code> that creates a new instance of HttpClient class and also automatically disposes the same instance (closes the connection) immediately after usage.</p>
   <h3 id="httpclient-1">HttpClient</h3>
   <h3 id="properties">Properties</h3>
 <ul>
@@ -1793,10 +1809,10 @@ dotnet user-secrets list</code></pre>
 </ul>
   <h3 id="methods">Methods</h3>
 <ul>
-  <li>GetAsync()</li>
-  <li>PostAsync()</li>
-  <li>PutAsync()</li>
-  <li>DeleteAsync()</li>
+  <li><code>GetAsync()</code></li>
+  <li><code>PostAsync()</code></li>
+  <li><code>PutAsync()</code></li>
+  <li><code>DeleteAsync()</code></li>
 </ul>
 </section>
 
@@ -1841,7 +1857,7 @@ dotnet user-secrets list</code></pre>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#aspnet-core-configuration" class="toc-link">ASP.NET Core Configuration</a>
         </li>
@@ -2109,7 +2125,6 @@ dotnet user-secrets list</code></pre>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>
