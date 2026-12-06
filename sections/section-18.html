@@ -6,6 +6,7 @@
   <title>Section 18: EntityFrameworkCore &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -18,6 +19,10 @@
     <div class="header-left">
       <button class="nav-toggle-btn" aria-label="Toggle Navigation Sidebar" aria-expanded="false" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true" type="button">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link" aria-label="ASP.NET Core Masterclass Documentation Portal">
         <span class="brand-icon">
@@ -71,7 +76,7 @@
     <aside class="docs-sidebar" aria-label="Course Navigation">
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Curriculum</span>
-        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
+        <button class="sidebar-collapse-btn mobile-only-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
           <span>Collapse</span>
         </button>
@@ -381,11 +386,6 @@
 
     <!-- Main Content Container -->
     <main class="docs-main-container" id="main-content" tabindex="-1">
-      <!-- Floating Expand Button when Sidebar is Collapsed -->
-      <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar" aria-label="Expand Sidebar" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
-        <span>» Expand Sidebar</span>
-      </button>
 
       <!-- Section Banner Header -->
       <header class="section-banner">
@@ -530,7 +530,7 @@ against the database.</li>
 your application.</li>
   <li>3. Saving Changes:</li>
   <li>When you modify entities in your code, EF Core tracks those changes.</li>
-  <li>When you call SaveChanges() on your <code>DbContext</code>, EF Core generates SQL commands
+  <li>When you call <code>SaveChanges()</code> on your <code>DbContext</code>, EF Core generates SQL commands
 to update the database based on the tracked changes.</li>
   <li>This includes inserts, updates, and deletes to keep your database synchronized with
 your entity objects.</li>
@@ -560,7 +560,7 @@ EF Core.</li>
 <ul>
   <li><strong>ORM:</strong> EF Core is an Object-Relational Mapper, bridging the gap between your code and the
 database.</li>
-  <li><strong>Key Components:</strong> <code>DbContext</code>, entity classes, LINQ queries, SaveChanges().</li>
+  <li><strong>Key Components:</strong> <code>DbContext</code>, entity classes, LINQ queries, <code>SaveChanges()</code>.</li>
   <li><strong>Approaches:</strong> Choose between Code First and Database First based on your project&#39;s starting
 point and requirements.</li>
   <li><strong>Benefits:</strong> Increased productivity, type safety, simplified data access, and cross-platform
@@ -579,7 +579,7 @@ to the database.</li>
 entities through the <code>DbContext</code>. EF Core then translates these queries into SQL statements,
 executes them against the database, and materializes the results into your entity objects.</li>
   <li><strong>Change Tracking:</strong> EF Core automatically tracks changes you make to your entities in
-memory. When you call SaveChanges(), EF Core detects these changes and generates the
+memory. When you call <code>SaveChanges()</code>, EF Core detects these changes and generates the
 appropriate SQL commands (INSERT, UPDATE, DELETE) to persist them to the database.</li>
 </ol>
 
@@ -636,7 +636,7 @@ namespace Entities
     </div>
   <p>In this example:</p>
 <ul>
-  <li>PersonsDbContext derives from <code>DbContext</code>.</li>
+  <li><code>PersonsDbContext</code> derives from <code>DbContext</code>.</li>
   <li>Countries and Persons are <code>DbSet</code> properties representing the Country and Person entities
 respectively.</li>
   <li>OnModelCreating is overridden to customize the mapping between your entities and
@@ -761,9 +761,9 @@ builder.Services.AddDbContext&lt;PersonsDbContext&gt;(options =&gt; {
 });</code></pre>
     </div>
   <ul>
-  <li>AddDbContext&lt;PersonsDbContext&gt;(): Registers your <code>DbContext</code> with the DI container and
+  <li><code>AddDbContext&lt;PersonsDbContext&gt;()</code>: Registers your <code>DbContext</code> with the DI container and
 configures it.</li>
-  <li>options.UseSqlServer(...): Specifies that you&#39;re using SQL Server and provides the
+  <li><code>options.UseSqlServer(...)</code>: Specifies that you&#39;re using SQL Server and provides the
 connection string.</li>
   <li><code>builder.Configuration.GetConnectionString(&quot;DefaultConnection&quot;)</code>: Retrieves the
 connection string from the &quot;ConnectionStrings:DefaultConnection&quot; key in the configuration.</li>
@@ -987,7 +987,7 @@ prepares a SelectList for the dropdown in the form.</li>
   <li>1. Model Binding: Binds the submitted form data to a PersonAddRequest
 object.</li>
   <li>2. Validation: Checks if the model state is valid (using data annotations).</li>
-  <li>3. Creation and Redirect (if valid): Calls _personsService.AddPerson to create
+  <li>3. Creation and Redirect (if valid): Calls <code>_personsService</code>.AddPerson to create
 the new person and redirects to the Index action.</li>
   <li>4. Error Handling (if invalid): Repopulates <code>ViewBag</code> with countries and error
 messages, then returns the Create view with the errors displayed.</li>
@@ -1002,27 +1002,27 @@ parameter.</li>
   <li>Similar to the Edit action, it also handles both GET and POST requests.</li>
   <li>Retrieves the person to delete based on the personID route parameter.</li>
   <li>Displays a confirmation view (GET) to the user.</li>
-  <li>If the user confirms, performs the deletion using _personsService.DeletePerson
+  <li>If the user confirms, performs the deletion using <code>_personsService</code>.DeletePerson
 (POST) and redirects to Index.</li>
 </ul>
 
 <h2 id="views">Views</h2>
 <ul>
-  <li>Index.cshtml:</li>
+  <li><code>Index.cshtml</code>:</li>
   <li>Displays a table of persons with filtering, sorting, and links to edit/delete actions.</li>
   <li>Employs a partial view (_GridColumnHeader) to render sortable column headers.</li>
   <li>Utilizes tag helpers for form creation and link generation.</li>
-  <li>Create.cshtml and Edit.cshtml:</li>
+  <li><code>Create.cshtml</code> and <code>Edit.cshtml</code>:</li>
   <li>Render forms for creating/editing a person, using tag helpers (<code>asp-for</code>, asp-
 validation-for, etc.) for model binding and validation.</li>
   <li>Includes a dropdown for country selection, populated from the <code>ViewBag.Countries</code>.</li>
-  <li>Delete.cshtml:</li>
+  <li><code>Delete.cshtml</code>:</li>
   <li>Displays a confirmation message and a form with a hidden field for PersonID.</li>
 </ul>
 
 <h2 id="enabling-client-side-validation">Enabling Client-Side Validation</h2>
 <ul>
-  <li><strong>Script Section:</strong> The <code>@section</code> scripts block in Create.cshtml and Edit.cshtml includes scripts
+  <li><strong>Script Section:</strong> The <code>@section</code> scripts block in <code>Create.cshtml</code> and <code>Edit.cshtml</code> includes scripts
 for jQuery, jQuery Validate, and jQuery Unobtrusive Validation.</li>
   <li><strong>Data Annotations:</strong> The model classes (PersonAddRequest, PersonUpdateRequest) are
 decorated with data annotation attributes (e.g., <code>[Required]</code>, <code>[EmailAddress]</code>) which are used
@@ -1038,7 +1038,7 @@ PersonAddRequest).</li>
   <li><strong>Model Validation:</strong> The model binder runs the validation logic specified by data annotations
 and any custom validators.</li>
   <li>Action Execution (If Valid): If <code>ModelState.IsValid</code> is true, the action method&#39;s logic executes
-(e.g., calling the _personsService.AddPerson method).</li>
+(e.g., calling the <code>_personsService</code>.AddPerson method).</li>
   <li>Result (If Invalid): If <code>ModelState.IsValid</code> is false, the action returns the same view, including
 error messages in <code>ViewBag.Errors</code>.</li>
 </ol>
@@ -1101,12 +1101,12 @@ public class PersonsDbContext : DbContext
     </div>
   <p>In this code:</p>
 <ul>
-  <li>sp_GetAllPersons() Method:</li>
+  <li><code>sp_GetAllPersons()</code> Method:</li>
   <li>Executes a stored procedure named GetAllPersons.</li>
   <li>Uses FromSqlRaw to treat the stored procedure&#39;s result set as a queryable collection
 of Person entities.</li>
   <li>Returns a list of Person objects retrieved from the stored procedure&#39;s result set.</li>
-  <li>sp_InsertPerson() Method:</li>
+  <li><code>sp_InsertPerson()</code> Method:</li>
   <li>Takes a Person object as input.</li>
   <li>Creates an array of SqlParameter objects to pass values to the stored procedure.</li>
   <li>Uses Database.ExecuteSqlRaw to execute the InsertPerson stored procedure,
@@ -1147,29 +1147,29 @@ than attribute-based configuration.</li>
 <h2 id="important-fluent-api-methods">Important Fluent API Methods</h2>
 <ul>
   <li>1. Entity-Level Configuration:</li>
-  <li>modelBuilder.Entity&lt;TEntity&gt;(): This method gets an EntityTypeBuilder for a specific
+  <li><code>modelBuilder.Entity&lt;TEntity&gt;()</code>: This method gets an EntityTypeBuilder for a specific
 entity type (TEntity). It&#39;s the starting point for configuring an entity.</li>
-  <li>ToTable(string tableName): Configures the name of the database table for the
+  <li><code>ToTable(string tableName)</code>: Configures the name of the database table for the
 entity.</li>
   <li>HasKey(e =&gt; e.Property): Specifies the primary key property for the entity.</li>
   <li>HasAlternateKey(e =&gt; e.Property): Specifies an alternate key (unique constraint) for
 the entity.</li>
-  <li>Ignore(string propertyName): Excludes a property from being mapped to the
+  <li><code>Ignore(string propertyName)</code>: Excludes a property from being mapped to the
 database.</li>
-  <li>HasQueryFilter(Expression&lt;Func&lt;TEntity, bool&gt;&gt; filter): Applies a global filter to the
+  <li>HasQueryFilter(Expression&lt;<code>Func&lt;TEntity, bool&gt;</code>&gt; filter): Applies a global filter to the
 entity.</li>
   <li>2. Property-Level Configuration:</li>
   <li>Property(e =&gt; e.Property): Gets a PropertyBuilder for a specific property of the
 entity.</li>
-  <li>HasColumnName(string columnName): Specifies the column name in the database
+  <li><code>HasColumnName(string columnName)</code>: Specifies the column name in the database
 for the property.</li>
-  <li>HasColumnType(string typeName): Sets the data type of the column (e.g., nvarchar,
+  <li><code>HasColumnType(string typeName)</code>: Sets the data type of the column (e.g., nvarchar,
 int, datetime2).</li>
-  <li>HasMaxLength(int maxLength): Sets the maximum length for a string property.</li>
-  <li>IsRequired(): Makes the property required in the database (not nullable).</li>
-  <li>HasDefaultValue(object value): Sets the default value for the property.</li>
-  <li>HasDefaultValueSql(string sql): Sets the default value using a SQL expression.</li>
-  <li>ValueGeneratedOnAdd() or ValueGeneratedNever(): Controls how the value is
+  <li><code>HasMaxLength(int maxLength)</code>: Sets the maximum length for a string property.</li>
+  <li><code>IsRequired()</code>: Makes the property required in the database (not nullable).</li>
+  <li><code>HasDefaultValue(object value)</code>: Sets the default value for the property.</li>
+  <li><code>HasDefaultValueSql(string sql)</code>: Sets the default value using a SQL expression.</li>
+  <li><code>ValueGeneratedOnAdd()</code> or <code>ValueGeneratedNever()</code>: Controls how the value is
 generated (automatic, never, on update).</li>
   <li>3. Relationship Configuration:</li>
   <li>HasOne(e =&gt; e.NavigationProperty): Configures a one-to-one relationship.</li>
@@ -1178,11 +1178,11 @@ generated (automatic, never, on update).</li>
 relationship.</li>
   <li>HasPrincipalKey(e =&gt; e.Property): Specifies the principal key property for the
 relationship.</li>
-  <li>WithMany().HasForeignKey(e =&gt; e.Property): Configures a many-to-many
+  <li><code>WithMany()</code>.HasForeignKey(e =&gt; e.Property): Configures a many-to-many
 relationship.</li>
   <li>4. Index and Constraint Configuration:</li>
   <li>HasIndex(e =&gt; e.Property): Creates an index on a property or properties.</li>
-  <li>HasCheckConstraint(string name, string sql): Adds a check constraint to the table.</li>
+  <li><code>HasCheckConstraint(string name, string sql)</code>: Adds a check constraint to the table.</li>
 </ul>
 
 <h2 id="code-example-1">Code Example</h2>
@@ -1210,12 +1210,12 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
     </div>
   <p>In this code:</p>
 <ol>
-  <li>modelBuilder.Entity&lt;Person&gt;(): Gets the entity type builder for the Person entity.</li>
+  <li><code>modelBuilder.Entity&lt;Person&gt;()</code>: Gets the entity type builder for the Person entity.</li>
   <li>.Property(temp =&gt; temp.TIN): Gets the property builder for the TIN property.</li>
-  <li>.HasColumnName(&quot;TaxIdentificationNumber&quot;): Sets the column name in the database to
+  <li>.<code>HasColumnName(&quot;TaxIdentificationNumber&quot;)</code>: Sets the column name in the database to
 &quot;TaxIdentificationNumber&quot;.</li>
-  <li>.HasColumnType(&quot;varchar(8)&quot;): Sets the column&#39;s data type to varchar(8).</li>
-  <li>.HasDefaultValue(&quot;ABC12345&quot;): Sets the default value for the TIN column to &quot;ABC12345&quot;.</li>
+  <li>.HasColumnType(&quot;<code>varchar(8)</code>&quot;): Sets the column&#39;s data type to <code>varchar(8)</code>.</li>
+  <li>.<code>HasDefaultValue(&quot;ABC12345&quot;)</code>: Sets the default value for the TIN column to &quot;ABC12345&quot;.</li>
   <li>.HasCheckConstraint(&quot;CHK_TIN&quot;, &quot;len([TaxIdentificationNumber]) = 8&quot;): This will apply a
 check constraint on the table, where the length of the Tax Identification number must be
 exactly 8.</li>
@@ -1230,12 +1230,12 @@ as deleting a record that is referenced by other records in another table.</li>
 uniquely identifiable and enforces entity integrity. Primary keys are typically of integer or
 GUID types.</li>
   <li>In EF Core, you can mark a property as a primary key using the [Key] attribute or the
-Fluent API&#39;s HasKey() method.</li>
+Fluent API&#39;s <code>HasKey()</code> method.</li>
   <li><strong>Foreign Key:</strong> A column (or set of columns) in a table that refers to the primary key of
 another table. Foreign keys establish relationships between tables and enforce referential
 integrity.</li>
   <li>In EF Core, you define foreign keys using the [ForeignKey] attribute, the Fluent API&#39;s
-HasForeignKey() method, or by convention (if the property name follows a specific
+<code>HasForeignKey()</code> method, or by convention (if the property name follows a specific
 pattern).</li>
 </ul>
 
@@ -1304,7 +1304,7 @@ var peopleFromUSA = _dbContext.Persons
     </div>
   
 <h2 id="include-method-in-linq-queries">Include() Method in LINQ Queries</h2>
-<p>The Include() method allows you to eagerly load related entities in a single query. This avoids the N+1 query problem, where you would otherwise have to make separate queries to fetch related data for each entity.</p>
+<p>The <code>Include()</code> method allows you to eagerly load related entities in a single query. This avoids the N+1 query problem, where you would otherwise have to make separate queries to fetch related data for each entity.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1328,10 +1328,10 @@ correct relationship type (one-to-one, one-to-many, many-to-many).</li>
   <li><strong>Cascading Behavior:</strong> Decide how you want EF Core to handle cascading actions (e.g., when
 deleting a country, should it delete the associated persons?). You can configure this in the
 Fluent API using options like OnDelete.</li>
-  <li><strong>Performance Considerations:</strong> Avoid overusing Include() if you don&#39;t need the related data in
+  <li><strong>Performance Considerations:</strong> Avoid overusing <code>Include()</code> if you don&#39;t need the related data in
 your current operation. It can lead to fetching more data than necessary.</li>
   <li><strong>Explicit Loading:</strong> If you need to load related data only in certain cases, use explicit loading
-(Load() method) instead of Include().</li>
+(<code>Load()</code> method) instead of <code>Include()</code>.</li>
 </ul>
 
 <h2 id="things-to-avoid">Things to Avoid</h2>
@@ -1352,19 +1352,19 @@ inconsistency and unexpected behavior.</li>
 <ul>
   <li>Index (Read):</li>
   <li><strong>Purpose:</strong> Display a list of entities.</li>
-  <li><strong>Data Source:</strong> Retrieves Person entities using _personsService.GetAllPersons(),
+  <li><strong>Data Source:</strong> Retrieves Person entities using <code>_personsService.GetAllPersons()</code>,
 applying filters and sorting based on query parameters if provided.</li>
   <li><code>ViewBag</code>: Populates <code>ViewBag</code> with:</li>
   <li>Search fields and their display names.</li>
   <li>The current search and sort criteria for display in the view.</li>
-  <li>View: Returns the &quot;Index&quot; view with the retrieved and processed data.</li>
+  <li><strong>View:</strong> Returns the &quot;Index&quot; view with the retrieved and processed data.</li>
   <li><strong>Error Handling:</strong> None in this example, but ideally, you&#39;d handle exceptions from the
 service and potentially display error messages in the view.</li>
   <li>Create (Create):</li>
   <li>Purpose:</li>
   <li>(GET) Displays a form for creating a new person.</li>
   <li>(POST) Processes the submitted form data to add a new person.</li>
-  <li>Data Source (GET): Retrieves countries from _countriesService.GetAllCountries() to
+  <li>Data Source (GET): Retrieves countries from <code>_countriesService.GetAllCountries()</code> to
 populate a country dropdown.</li>
   <li>Model Binding (POST): Binds the incoming form data to a PersonAddRequest object.</li>
   <li>Validation:</li>
@@ -1372,7 +1372,7 @@ populate a country dropdown.</li>
   <li><strong>Client-Side:</strong> Uses jQuery Validation and Unobtrusive Validation to provide
 immediate feedback in the browser.</li>
   <li>Logic:</li>
-  <li>(POST-Valid): Calls _personsService.AddPerson to create the new person
+  <li>(POST-Valid): Calls <code>_personsService</code>.AddPerson to create the new person
 and redirects to the Index action.</li>
   <li>(POST-Invalid): Repopulates the <code>ViewBag</code> (countries and errors) and re-
 renders the Create view with validation errors.</li>
@@ -1382,7 +1382,7 @@ renders the Create view with validation errors.</li>
   <li>(POST) Processes the submitted form data to update the person&#39;s details.</li>
   <li>Data Source (GET):</li>
   <li>Fetches the person to edit based on personID from the PersonsService.</li>
-  <li>Retrieves countries from _countriesService.GetAllCountries() for the
+  <li>Retrieves countries from <code>_countriesService.GetAllCountries()</code> for the
 dropdown.</li>
   <li>Model Binding (POST): Binds the form data to a PersonUpdateRequest object.</li>
   <li>Validation &amp; Logic: Same as in the Create action.</li>
@@ -1392,22 +1392,22 @@ dropdown.</li>
   <li>(POST): Deletes the person.</li>
   <li>Data Source (GET): Fetches the person to delete based on personID.</li>
   <li>Model Binding (POST): Binds only the PersonID from the form.</li>
-  <li>Logic (POST): Calls _personsService.DeletePerson and redirects to the Index action.</li>
+  <li>Logic (POST): Calls <code>_personsService</code>.DeletePerson and redirects to the Index action.</li>
 </ul>
 
 <h2 id="ef-core-crud-operations-in-the-personsservice">EF Core CRUD Operations (in the PersonsService)</h2>
 <ul>
   <li>AddPerson:</li>
   <li>Adds a new Person entity to the Persons <code>DbSet</code> of the <code>DbContext</code>.</li>
-  <li>Calls _db.SaveChanges() to persist the changes to the database.</li>
+  <li>Calls <code>_db.SaveChanges()</code> to persist the changes to the database.</li>
   <li><strong>GetAllPersons:</strong> Retrieves all Person entities from the database using
-_db.Persons.Include(&quot;Country&quot;).ToListAsync(). The .Include(&quot;Country&quot;) ensures eager loading
+<code>_db.Persons.Include(&quot;Country&quot;)</code>.<code>ToListAsync()</code>. The .<code>Include(&quot;Country&quot;)</code> ensures eager loading
 of the related Country entity for each person.</li>
   <li><strong>GetPersonByPersonID:</strong> Retrieves a specific person based on their ID using
 _db.Persons.FirstOrDefaultAsync(temp =&gt; temp.PersonID == personID).</li>
-  <li><strong>UpdatePerson:</strong> Updates the properties of an existing person and calls _db.SaveChanges() to
+  <li><strong>UpdatePerson:</strong> Updates the properties of an existing person and calls <code>_db.SaveChanges()</code> to
 save the changes.</li>
-  <li><strong>DeletePerson:</strong> Removes a person from the database and calls _db.SaveChanges() to persist
+  <li><strong>DeletePerson:</strong> Removes a person from the database and calls <code>_db.SaveChanges()</code> to persist
 the deletion.</li>
 </ul>
 
@@ -1473,7 +1473,7 @@ PDF
 }</code></pre>
     </div>
   <ul>
-  <li>1. Retrieves Data: Fetches a list of PersonResponse objects from the _personsService.</li>
+  <li>1. Retrieves Data: Fetches a list of PersonResponse objects from the <code>_personsService</code>.</li>
   <li>2. ViewAsPdf Action Result: Creates a ViewAsPdf action result:</li>
   <li>&quot;PersonsPDF&quot;: Specifies the name of the view to render as a PDF.</li>
   <li>persons: Passes the list of persons as the model to the view.</li>
@@ -1495,9 +1495,9 @@ PDF
 @{
     Layout = null; // Disable the layout for this view, since it is rendered as a PDF
 }
-&lt;link href=&quot;@(&quot;http://&quot; + Context.Request.Host.ToString() + &quot;/Stylesheet.css&quot;)&quot; rel=&quot;stylesheet&quot; /&gt;</code></pre>
+&lt;link href=&quot;@(&quot;http://&quot; + Context.Request.Host.ToString() + &quot;/Stylesheet.css&quot;)&quot; rel=&quot;stylesheet&quot; /&gt;
+@* http://localhost:port/StyleSheet.css *@</code></pre>
     </div>
-  <p>@* http://localhost:port/StyleSheet.css *@</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1604,10 +1604,10 @@ public async Task&lt;IActionResult&gt; PersonsCSV()
 }</code></pre>
     </div>
   <ul>
-  <li>1. CSV Data Retrieval: The action method calls _personsService.GetPersonsCSV() to get a
+  <li>1. CSV Data Retrieval: The action method calls <code>_personsService.GetPersonsCSV()</code> to get a
 MemoryStream containing the CSV data. This method handles the logic of fetching data
 from the database, formatting it as CSV, and writing it to the memory stream.</li>
-  <li>2. File Result: The File() method is used to return a FileContentResult action result. The
+  <li>2. File Result: The <code>File()</code> method is used to return a <code>FileContentResult</code> action result. The
 arguments include:</li>
   <li>memoryStream: The stream containing the CSV data.</li>
   <li>&quot;application/octet-stream&quot;: The content type for CSV files (forces download).</li>
@@ -1645,11 +1645,11 @@ class
   <li><strong>Create Stream:</strong> A MemoryStream is created to hold the CSV data.</li>
   <li><strong>CSV Writer:</strong> A CsvWriter is initialized, using the memory stream and specifying the culture
 info (to ensure consistent number and date formatting).</li>
-  <li><strong>Headers:</strong> csvWriter.WriteHeader&lt;PersonResponse&gt;() writes the CSV header row using the
+  <li><strong>Headers:</strong> <code>csvWriter.WriteHeader&lt;PersonResponse&gt;()</code> writes the CSV header row using the
 property names of the PersonResponse class.</li>
   <li><strong>Data Retrieval:</strong> A LINQ query retrieves all Person entities along with their related Country
 information (eager loading).</li>
-  <li><strong>Data Writing:</strong> csvWriter.WriteRecordsAsync(persons) writes each PersonResponse object as
+  <li><strong>Data Writing:</strong> <code>csvWriter.WriteRecordsAsync(persons)</code> writes each PersonResponse object as
 a row in the CSV file.</li>
   <li><strong>Reset Stream Position:</strong> The memoryStream.Position is reset to the beginning so that the
 controller action can read the entire CSV content.</li>
@@ -1692,11 +1692,11 @@ security measures.</li>
 <ul>
   <li><strong>Purpose:</strong> Alternative to data annotations for configuring the model in code.</li>
   <li>Key Methods:</li>
-  <li>modelBuilder.Entity&lt;T&gt;(): Configures an entity.</li>
-  <li>ToTable(), HasKey(), HasAlternateKey(): Table and key configuration.</li>
-  <li>Property(): Configures a property&#39;s column name, type, constraints, etc.</li>
-  <li>HasOne(), WithMany(): Configures relationships.</li>
-  <li>HasIndex(), HasCheckConstraint(): Creates indexes and constraints.</li>
+  <li><code>modelBuilder.Entity&lt;T&gt;()</code>: Configures an entity.</li>
+  <li><code>ToTable()</code>, <code>HasKey()</code>, <code>HasAlternateKey()</code>: Table and key configuration.</li>
+  <li><code>Property()</code>: Configures a property&#39;s column name, type, constraints, etc.</li>
+  <li><code>HasOne()</code>, <code>WithMany()</code>: Configures relationships.</li>
+  <li><code>HasIndex()</code>, <code>HasCheckConstraint()</code>: Creates indexes and constraints.</li>
 </ul>
 
 <h2 id="relationships">Relationships</h2>
@@ -1705,7 +1705,7 @@ security measures.</li>
   <li><strong>Navigation Properties:</strong> Properties in your entities that reference related entities.</li>
   <li><strong>Foreign Keys:</strong> Define using [ForeignKey], fluent API, or convention.</li>
   <li><strong>LINQ Queries:</strong> Use navigation properties for querying related data.</li>
-  <li>Include(): Eagerly load related entities in a single query.</li>
+  <li><code>Include()</code>: Eagerly load related entities in a single query.</li>
 </ul>
 
 <h2 id="code-first-migrations-1">Code First Migrations</h2>
@@ -1720,7 +1720,7 @@ security measures.</li>
 <h2 id="seed-data">Seed Data</h2>
 <ul>
   <li><strong>Purpose:</strong> Populate the database with initial data.</li>
-  <li>HasData() Method: Used within OnModelCreating to seed data.</li>
+  <li><code>HasData()</code> Method: Used within OnModelCreating to seed data.</li>
 </ul>
 
 <h2 id="stored-procedures">Stored Procedures</h2>
@@ -1732,7 +1732,7 @@ security measures.</li>
 
 <h2 id="async-operations">Async Operations</h2>
 <ul>
-  <li>ToListAsync(), FirstOrDefaultAsync(), SaveChangesAsync(): Asynchronous versions of
+  <li><code>ToListAsync()</code>, <code>FirstOrDefaultAsync()</code>, <code>SaveChangesAsync()</code>: Asynchronous versions of
 common EF Core methods.</li>
   <li><strong>Benefits:</strong> Improved scalability and responsiveness by avoiding blocking the main thread.</li>
 </ul>
@@ -1834,14 +1834,23 @@ asynchronous operations, and handling errors.</li>
       <pre><code class="language-csharp">//Executes the migration; the database will be created or table schema gets updated as a result.</code></pre>
     </div>
     <h3 id="seed-data-1">Seed Data</h3>
-<p>In <code>DbContext</code>: modelBuilder.Entity&lt;ModelClass&gt;().HasData(entityObject); It adds initial data (initial rows) in tables, when the database is newly created.</p>
+<p>In <code>DbContext</code>: <code>modelBuilder.Entity&lt;ModelClass&gt;()</code>.<code>HasData(entityObject);</code> It adds initial data (initial rows) in tables, when the database is newly created.</p>
   <h3 id="ef-crud-operations-query">EF CRUD Operations - Query</h3>
   <h3 id="select-sql">SELECT - SQL</h3>
-  <h3 id="select-column1-column2-from-tablename">SELECT Column1, Column2 FROM TableName</h3>
-  <h3 id="where-column-value">WHERE Column = value</h3>
-  <h3 id="order-by-column">ORDER BY Column</h3>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">SQL</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-sql">SELECT Column1, Column2 FROM TableName
+WHERE Column = value
+ORDER BY Column</code></pre>
+    </div>
   <h3 id="linq-query">LINQ Query</h3>
-<p>_dbContext.DbSetName</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1851,7 +1860,8 @@ asynchronous operations, and handling errors.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">.Where(item =&gt; item.Property == value)
+      <pre><code class="language-csharp">_dbContext.DbSetName
+  .Where(item =&gt; item.Property == value)
   .OrderBy(item =&gt; item.Property)
   .Select(item =&gt; item);
 //Specifies condition for where clause
@@ -1860,9 +1870,18 @@ asynchronous operations, and handling errors.</li>
     </div>
     <h3 id="ef-crud-operations-insert">EF CRUD Operations - Insert</h3>
   <h3 id="insert-sql">INSERT - SQL</h3>
-<p>INSERT INTO TableName(Column1, Column2) VALUES (Value1, Value2)</p>
-  <h3 id="add">Add</h3>
-<p>_dbContext.DbSetName.Add(entityObject);</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">SQL</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-sql">INSERT INTO TableName(Column1, Column2) VALUES (Value1, Value2)</code></pre>
+    </div>
+  <h3 id="add">Add &amp; SaveChanges()</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1872,26 +1891,23 @@ asynchronous operations, and handling errors.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">//Adds the given model object (entity object) to the DbSet.</code></pre>
+      <pre><code class="language-csharp">_dbContext.DbSetName.Add(entityObject); // Adds the given model object (entity object) to the DbSet
+_dbContext.SaveChanges(); // Generates the SQL INSERT statement and executes it at the database server</code></pre>
     </div>
-    <h3 id="savechanges">SaveChanges()</h3>
-<p>_dbContext.SaveChanges();</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">//Generates the SQL INSERT statement based on the model object data and executes the same at database server.</code></pre>
-    </div>
-    <h3 id="ef-crud-operations-delete">EF CRUD Operations - Delete</h3>
+  <h3 id="ef-crud-operations-delete">EF CRUD Operations - Delete</h3>
   <h3 id="delete-sql">DELETE - SQL</h3>
-  <h3 id="delete-from-tablename-where-condition">DELETE FROM TableName WHERE Condition</h3>
-  <h3 id="remove">Remove</h3>
-<p>_dbContext.DbSetName.Remove(entityObject);</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">SQL</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-sql">DELETE FROM TableName WHERE Condition</code></pre>
+    </div>
+  <h3 id="remove">Remove &amp; SaveChanges()</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1901,40 +1917,23 @@ asynchronous operations, and handling errors.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">//Removes the specified model object (entity object) to the DbSet.</code></pre>
+      <pre><code class="language-csharp">_dbContext.DbSetName.Remove(entityObject); // Removes the specified model object (entity object) from the DbSet
+_dbContext.SaveChanges(); // Generates the SQL DELETE statement and executes it at the database server</code></pre>
     </div>
-    <h3 id="savechanges-1">SaveChanges()</h3>
-<p>_dbContext.SaveChanges();</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">//Generates the SQL DELETE statement based on the model object data and executes the same at database server.</code></pre>
-    </div>
-    <h3 id="ef-crud-operations-update">EF CRUD Operations - Update</h3>
+  <h3 id="ef-crud-operations-update">EF CRUD Operations - Update</h3>
   <h3 id="update-sql">UPDATE - SQL</h3>
-<p>UPDATE TableName SET Column1 = Value1, Column2 = Value2 WHERE PrimaryKey = Value</p>
-  <h3 id="update">Update</h3>
-<p>EntityObject.Property = value;</p>
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">C#</span>
+        <span class="language-label">SQL</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">//Updates the specified value in the specific property of the model object (entity object) to the</code></pre>
+      <pre><code class="language-sql">UPDATE TableName SET Column1 = Value1, Column2 = Value2 WHERE PrimaryKey = Value</code></pre>
     </div>
-  <p><code>DbSet</code>.</p>
-  <h3 id="savechanges-2">SaveChanges()</h3>
-<p>_dbContext.SaveChanges();</p>
+  <h3 id="update">Update &amp; SaveChanges()</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1944,13 +1943,13 @@ asynchronous operations, and handling errors.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">//Generates the SQL UPDATE statement based on the model object data and executes the same at database server.</code></pre>
+      <pre><code class="language-csharp">EntityObject.Property = value; // Updates the specified property of the model object tracked by the DbSet
+_dbContext.SaveChanges(); // Generates the SQL UPDATE statement and executes it at the database server</code></pre>
     </div>
     <h3 id="how-ef-query-works">How EF Query Works?</h3>
   <h3 id="workflow-of-query-processing-in-ef">Workflow of Query Processing in EF</h3>
   <h3 id="ef-calling-stored-procedures">EF - Calling Stored Procedures</h3>
   <h3 id="stored-procedure-for-cud-insert-update-delete">Stored Procedure for CUD (INSERT | UPDATE | DELETE)</h3>
-<p>Int <code>DbContext</code>.Database.ExecuteSqlRaw( string sql, params object[] parameters)</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1960,12 +1959,11 @@ asynchronous operations, and handling errors.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">//Eg: &quot;EXECUTE [dbo].[StoredProcName] @Param1 @Parm2
-//A list of objects of SqlParameter type</code></pre>
+      <pre><code class="language-csharp">int DbContext.Database.ExecuteSqlRaw(string sql, params object[] parameters)
+// Eg: &quot;EXECUTE [dbo].[StoredProcName] @Param1, @Param2&quot;
+// A list of objects of SqlParameter type</code></pre>
     </div>
-    <h3 id="stored-procedure-for-retrieving-select">Stored Procedure for Retrieving (Select)</h3>
-  <h3 id="iqueryablemodel-dbsetnamefromsqlraw">IQueryable&lt;Model&gt; DbSetName.FromSqlRaw(</h3>
-<p>String sql, paramsobject[] parameters)</p>
+  <h3 id="stored-procedure-for-retrieving-select">Stored Procedure for Retrieving (Select)</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1975,15 +1973,26 @@ asynchronous operations, and handling errors.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">//Eg: &quot;EXECUTE [dbo].[StoredProcName] @Param1 @Parm2&quot;
-//A list of objects of SqlParameter type</code></pre>
+      <pre><code class="language-csharp">IQueryable&lt;Model&gt; DbSetName.FromSqlRaw(string sql, params object[] parameters)
+// Eg: &quot;EXECUTE [dbo].[StoredProcName] @Param1, @Param2&quot;
+// A list of objects of SqlParameter type</code></pre>
     </div>
-    <h3 id="creating-stored-procedure-sql-server">Creating Stored Procedure (SQL Server)</h3>
-  <h3 id="create-procedure-schemaprocedure_name">CREATE PROCEDURE [schema].[procedure_name]</h3>
-<p>(@parameter_name data_type, @parameter_name data_type)</p>
-  <h3 id="as-begin">AS BEGIN</h3>
-<p>Statements</p>
-  <h3 id="end">END</h3>
+  <h3 id="creating-stored-procedure-sql-server">Creating Stored Procedure (SQL Server)</h3>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">SQL</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-sql">CREATE PROCEDURE [schema].[procedure_name]
+    (@parameter_name data_type, @parameter_name data_type)
+AS BEGIN
+    -- SQL Statements
+END</code></pre>
+    </div>
   <h3 id="advantages-of-stored-procedure">Advantages of Stored Procedure</h3>
   <h3 id="single-database-call">Single database call</h3>
 <p>You can execute multiple / complex SQL statements with a single database call.</p>
@@ -2010,7 +2019,7 @@ asynchronous operations, and handling errors.</li>
   [Column(&quot;ColumnName&quot;, TypeName = &quot;datatype&quot;)]
   public DataType PropertyName { get; set; }
   [Column(&quot;ColumnName&quot;, TypeName = &quot;datatype&quot;)]
-  publicDataTypePropertyName { get; set; }
+  public DataType PropertyName { get; set; }
 }</code></pre>
     </div>
   <p>Specifies column name and data type of SQL Server table.</p>
@@ -2189,7 +2198,7 @@ using Rotativa.AspNetCore.Options;</code></pre>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#entity-framework-core" class="toc-link">Entity Framework Core</a>
         </li>
@@ -2525,7 +2534,6 @@ using Rotativa.AspNetCore.Options;</code></pre>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

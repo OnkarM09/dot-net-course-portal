@@ -6,6 +6,7 @@
   <title>Section 21: Filters &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -18,6 +19,10 @@
     <div class="header-left">
       <button class="nav-toggle-btn" aria-label="Toggle Navigation Sidebar" aria-expanded="false" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true" type="button">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link" aria-label="ASP.NET Core Masterclass Documentation Portal">
         <span class="brand-icon">
@@ -71,7 +76,7 @@
     <aside class="docs-sidebar" aria-label="Course Navigation">
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Curriculum</span>
-        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
+        <button class="sidebar-collapse-btn mobile-only-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
           <span>Collapse</span>
         </button>
@@ -381,11 +386,6 @@
 
     <!-- Main Content Container -->
     <main class="docs-main-container" id="main-content" tabindex="-1">
-      <!-- Floating Expand Button when Sidebar is Collapsed -->
-      <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar" aria-label="Expand Sidebar" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
-        <span>» Expand Sidebar</span>
-      </button>
 
       <!-- Section Banner Header -->
       <header class="section-banner">
@@ -476,7 +476,7 @@ dictionary using <code>context.Controller.ViewData</code>[&quot;key&quot;] = val
 <p>Serilog, with its emphasis on structured logging, integrates seamlessly with filters, allowing you to capture valuable contextual information about the action&#39;s execution.</p>
 <ul>
   <li><strong>Inject ILogger:</strong> Use dependency injection to get an <code>ILogger</code> instance in your filter.</li>
-  <li><strong>Log Messages:</strong> Use _logger.LogInformation, _logger.LogWarning, etc., to log messages with
+  <li><strong>Log Messages:</strong> Use <code>_logger</code>.LogInformation, <code>_logger</code>.LogWarning, etc., to log messages with
 structured data (key-value pairs).</li>
 </ul>
 
@@ -511,7 +511,7 @@ public class PersonsListActionFilter : IActionFilter
   <p>In this action filter:</p>
 <ul>
   <li>1. <code>ILogger</code> Injection: The constructor receives an <code>ILogger</code> instance through dependency
-injection. The generic type parameter PersonsListActionFilter specifies the category name
+injection. The generic type parameter <code>PersonsListActionFilter</code> specifies the category name
 for the logger, allowing for targeted configuration.</li>
   <li>2. OnActionExecuting and OnActionExecuted:</li>
   <li>These methods are called before and after the action method executes, respectively.</li>
@@ -524,9 +524,9 @@ logger.</li>
 <ul>
   <li><strong>Globally:</strong> Register the filter in <code>Program.cs</code> (or <code>Startup.cs</code>) to apply it to all controllers and
 actions in your application.</li>
-  <li><strong>Controller-Level:</strong> Apply the [PersonsListActionFilter] attribute to your controller class to
+  <li><strong>Controller-Level:</strong> Apply the [<code>PersonsListActionFilter</code>] attribute to your controller class to
 apply it to all actions within that controller.</li>
-  <li><strong>Action-Level:</strong> Apply the [PersonsListActionFilter] attribute to specific action methods to filter
+  <li><strong>Action-Level:</strong> Apply the [<code>PersonsListActionFilter</code>] attribute to specific action methods to filter
 only those actions.</li>
 </ul>
 
@@ -548,7 +548,7 @@ public class PersonsController : Controller
     // ... your actions ...
     }</code></pre>
     </div>
-  <p>In this scenario, the PersonsListActionFilter will be executed before and after every action method within the PersonsController. Remember that you can enhance this action filter by adding more meaningful logic to the OnActionExecuting and OnActionExecuted methods, such as:</p>
+  <p>In this scenario, the <code>PersonsListActionFilter</code> will be executed before and after every action method within the <code>PersonsController</code>. Remember that you can enhance this action filter by adding more meaningful logic to the OnActionExecuting and OnActionExecuted methods, such as:</p>
 <ul>
   <li>OnActionExecuting:</li>
   <li>Checking authorization or authentication.</li>
@@ -580,7 +580,7 @@ specify an Arguments property, which takes an array of objects.</li>
       <pre><code class="language-csharp">[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { &quot;My-Key-From-Action&quot;,
 &quot;My-Value-From-Action&quot;, 1 })]</code></pre>
     </div>
-  <p>In this example, the ResponseHeaderActionFilter receives three arguments: a key, a value, and an order number.</p>
+  <p>In this example, the <code>ResponseHeaderActionFilter</code> receives three arguments: a key, a value, and an order number.</p>
 
 <h2 id="global-filters">Global Filters</h2>
 <p>Global filters are applied to all controllers and actions in your ASP.NET Core MVC application. They are useful for implementing cross-cutting concerns that need to be enforced consistently throughout your application.</p>
@@ -588,11 +588,6 @@ specify an Arguments property, which takes an array of objects.</li>
   <li>How to Register Global Filters:</li>
   <li>In <code>Program.cs</code> (or <code>Startup.cs</code> in older versions), add your filter to the Filters collection
 within the MvcOptions configuration:</li>
-  <li><code>builder.Services.AddControllersWithViews</code>(options =&gt; {</li>
-  <li>// ...</li>
-  <li>// Registering a global filter</li>
-  <li>options.Filters.Add(new ResponseHeaderActionFilter(logger, &quot;My-Key-From-Global&quot;, &quot;My-
-Value-From-Global&quot;, 2));</li>
 </ul>
 
     <div class="code-block">
@@ -603,7 +598,11 @@ Value-From-Global&quot;, 2));</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">});</code></pre>
+      <pre><code class="language-csharp">builder.Services.AddControllersWithViews(options =&gt; {
+    // ...
+    // Registering a global filter
+    options.Filters.Add(new ResponseHeaderActionFilter(logger, &quot;My-Key-From-Global&quot;, &quot;My-Value-From-Global&quot;, 2));
+});</code></pre>
     </div>
   <ul>
   <li>Example:</li>
@@ -690,19 +689,8 @@ public void OnActionExecuted(ActionExecutedContext context)
 {
     // ...
     public int Order { get; } // Implementing IOrderedFilter
-public ResponseHeaderActionFilter(ILogger&lt;ResponseHeaderActionFilter&gt; logger, string key, string</code></pre>
-    </div>
-  <p>Value, int order)</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+    public ResponseHeaderActionFilter(ILogger&lt;ResponseHeaderActionFilter&gt; logger, string key, string value, int order)
+    {
         // ...
         Order = order; // Set the order of the filter
     }
@@ -746,19 +734,19 @@ FromAction&quot;, &quot;MyValue-From-Action&quot;, 1 }, Order = 1)]
     }</code></pre>
     </div>
   <ul>
-  <li><strong>Controller-level filter:</strong> The ResponseHeaderActionFilter is applied at the controller level with
+  <li><strong>Controller-level filter:</strong> The <code>ResponseHeaderActionFilter</code> is applied at the controller level with
 Order = 3. It will be executed for all actions in this controller.</li>
   <li><strong>Action-level filters:</strong> The Index action has two filters applied:</li>
-  <li>PersonsListActionFilter with Order = 4.</li>
-  <li>Another instance of ResponseHeaderActionFilter with Order = 1.</li>
+  <li><code>PersonsListActionFilter</code> with Order = 4.</li>
+  <li>Another instance of <code>ResponseHeaderActionFilter</code> with Order = 1.</li>
 </ul>
 
 <h2 id="filter-execution-order">Filter Execution Order</h2>
 <p>For the Index action, the filters will be executed in the following order:</p>
 <ol>
-  <li>ResponseHeaderActionFilter (from action, Order = 1)</li>
-  <li>ResponseHeaderActionFilter (from controller, Order = 3)</li>
-  <li>PersonsListActionFilter (Order = 4)</li>
+  <li><code>ResponseHeaderActionFilter</code> (from action, Order = 1)</li>
+  <li><code>ResponseHeaderActionFilter</code> (from controller, Order = 3)</li>
+  <li><code>PersonsListActionFilter</code> (Order = 4)</li>
 </ol>
 
 <h2 id="notes">Notes</h2>
@@ -774,12 +762,12 @@ action name, parameter values).</li>
 </ul>
 
 <h2 id="asynchronous-filters">Asynchronous Filters</h2>
-<p>In the realm of modern web development, asynchronous operations (e.g., database calls, API requests) are prevalent. ASP.NET Core MVC filters support asynchronous execution through the IAsyncActionFilter and IAsyncResultFilter interfaces. These interfaces allow you to perform asynchronous tasks within your filter logic, making your code more efficient and responsive.</p>
+<p>In the realm of modern web development, asynchronous operations (e.g., database calls, API requests) are prevalent. ASP.NET Core MVC filters support asynchronous execution through the <code>IAsyncActionFilter</code> and IAsyncResultFilter interfaces. These interfaces allow you to perform asynchronous tasks within your filter logic, making your code more efficient and responsive.</p>
 <ul>
-  <li>IAsyncActionFilter:</li>
+  <li><code>IAsyncActionFilter</code>:</li>
   <li>Methods:</li>
-  <li>OnActionExecutionAsync(ActionExecutingContext context,
-ActionExecutionDelegate next)</li>
+  <li><code>OnActionExecutionAsync(ActionExecutingContext context,
+ActionExecutionDelegate next)</code></li>
   <li><strong>Purpose:</strong> Intercepts the action execution pipeline asynchronously.</li>
   <li>Notes:</li>
   <li>The next delegate now returns a Task that represents the execution of the
@@ -789,11 +777,11 @@ rest of the filter pipeline and the action method.</li>
 completion before or after calling next.</li>
   <li>IAsyncResultFilter:</li>
   <li>Methods:</li>
-  <li>OnResultExecutionAsync(ResultExecutingContext context,
-ResultExecutionDelegate next)</li>
+  <li><code>OnResultExecutionAsync(ResultExecutingContext context,
+ResultExecutionDelegate next)</code></li>
   <li><strong>Purpose:</strong> Intercepts the result execution pipeline asynchronously.</li>
   <li>Notes:</li>
-  <li>Similar to IAsyncActionFilter, but it operates on the action result rather than
+  <li>Similar to <code>IAsyncActionFilter</code>, but it operates on the action result rather than
 the action itself.</li>
   <li>You can use it for asynchronous tasks related to transforming or modifying
 the result before it&#39;s sent to the client.</li>
@@ -855,21 +843,21 @@ public class PersonCreateAndEditPostActionFilter : IAsyncActionFilter
     </div>
   <p>In this code:</p>
 <ol>
-  <li><strong>IAsyncActionFilter Implementation:</strong> The filter implements the IAsyncActionFilter interface
+  <li><strong><code>IAsyncActionFilter</code> Implementation:</strong> The filter implements the <code>IAsyncActionFilter</code> interface
 for asynchronous operation.</li>
   <li><strong>OnActionExecutionAsync:</strong> This method is called asynchronously during the action execution
 pipeline.</li>
-  <li><strong>Controller Check:</strong> It checks if the controller is of type PersonsController.</li>
+  <li><strong>Controller Check:</strong> It checks if the controller is of type <code>PersonsController</code>.</li>
   <li><strong>Model State Validation:</strong> If the <code>ModelState</code> is invalid, it prepares the necessary data for the
 view (<code>ViewBag.Countries</code>, <code>ViewBag.Errors</code>) and short-circuits the pipeline by setting
 <code>context.Result</code> to the View result with the original request data (personRequest).</li>
-  <li><strong>Continue Pipeline:</strong> If the model state is valid or the controller is not PersonsController, it
-calls await next() to proceed with the action method and subsequent filters.</li>
+  <li><strong>Continue Pipeline:</strong> If the model state is valid or the controller is not <code>PersonsController</code>, it
+calls await <code>next()</code> to proceed with the action method and subsequent filters.</li>
 </ol>
 
 <h2 id="notes-1">Notes</h2>
 <ul>
-  <li><strong>Async Filters:</strong> Use IAsyncActionFilter or IAsyncResultFilter when you need to perform
+  <li><strong>Async Filters:</strong> Use <code>IAsyncActionFilter</code> or IAsyncResultFilter when you need to perform
 asynchronous tasks within your filters.</li>
   <li><strong>Short-Circuiting:</strong> Use <code>context.Result</code> or <code>context.Cancel</code> to terminate the filter pipeline early if
 certain conditions are met.</li>
@@ -891,12 +879,12 @@ making other adjustments based on specific conditions.</li>
   <li><strong>Perform Post-Processing:</strong> After the result has been executed (sent to the client), you can
 carry out tasks like logging or cleaning up resources.</li>
   <li><code>IResultFilter</code>:</li>
-  <li><strong>Methods:</strong> OnResultExecuting(ResultExecutingContext context) (before),
-OnResultExecuted(ResultExecutedContext context) (after)</li>
+  <li><strong>Methods:</strong> <code>OnResultExecuting(ResultExecutingContext context)</code> (before),
+<code>OnResultExecuted(ResultExecutedContext context)</code> (after)</li>
   <li><strong>Synchronous execution:</strong> Best suited for synchronous operations on the result.</li>
   <li>IAsyncResultFilter:</li>
-  <li><strong>Methods:</strong> OnResultExecutionAsync(ResultExecutingContext context,
-ResultExecutionDelegate next)</li>
+  <li><strong>Methods:</strong> <code>OnResultExecutionAsync(ResultExecutingContext context,
+ResultExecutionDelegate next)</code></li>
   <li><strong>Asynchronous execution:</strong> Enables asynchronous operations on the result using
 await.</li>
 </ul>
@@ -905,10 +893,10 @@ await.</li>
 <p>Resource filters, implementing <code>IResourceFilter</code> or <code>IAsyncResourceFilter</code>, are executed before and after model binding and action execution. They are ideal for tasks related to resource access and management.</p>
 <ul>
   <li>Methods:</li>
-  <li><code>IResourceFilter</code>: OnResourceExecuting(ResourceExecutingContext context),
-OnResourceExecuted(ResourceExecutedContext context)</li>
-  <li><code>IAsyncResourceFilter</code>: OnResourceExecutionAsync(ResourceExecutingContext
-context, ResourceExecutionDelegate next)</li>
+  <li><code>IResourceFilter</code>: <code>OnResourceExecuting(ResourceExecutingContext context)</code>,
+<code>OnResourceExecuted(ResourceExecutedContext context)</code></li>
+  <li><code>IAsyncResourceFilter</code>: <code>OnResourceExecutionAsync(ResourceExecutingContext
+context, ResourceExecutionDelegate next)</code></li>
   <li>Common Use Cases:</li>
   <li><strong>Caching:</strong> Implement caching logic to avoid unnecessary action execution.</li>
   <li><strong>Performance Monitoring:</strong> Measure the execution time of actions.</li>
@@ -918,7 +906,7 @@ context, ResourceExecutionDelegate next)</li>
 <h2 id="authorization-filters-guarding-your-actions">Authorization Filters: Guarding Your Actions</h2>
 <p>Authorization filters, implementing the <code>IAuthorizationFilter</code> interface, are responsible for determining whether a user is allowed to access a particular action method. They run before model binding and action execution.</p>
 <ul>
-  <li><strong>Method:</strong> OnAuthorization(AuthorizationFilterContext context)</li>
+  <li><strong>Method:</strong> <code>OnAuthorization(AuthorizationFilterContext context)</code></li>
   <li><strong>Purpose:</strong> Check authentication and authorization policies.</li>
   <li><strong>Short-Circuiting:</strong> If authorization fails, you typically set <code>context.Result</code> to an appropriate
 result (e.g., 401 Unauthorized or a redirect to the login page).</li>
@@ -927,7 +915,7 @@ result (e.g., 401 Unauthorized or a redirect to the login page).</li>
 <h2 id="exception-filters">Exception Filters</h2>
 <p>Exception filters, implemented through the <code>IExceptionFilter</code> interface, handle exceptions thrown during the execution of action methods or other filters.</p>
 <ul>
-  <li><strong>Method:</strong> OnException(ExceptionContext context)</li>
+  <li><strong>Method:</strong> <code>OnException(ExceptionContext context)</code></li>
   <li><strong>Purpose:</strong> Log exceptions, create custom error responses, or perform other error-handling
 tasks.</li>
   <li><strong>Short-Circuiting:</strong> By setting <code>context.ExceptionHandled</code> = true and providing a new
@@ -989,9 +977,9 @@ using the Order property or IOrderedFilter.</li>
 <h2 id="notes-3">Notes</h2>
 <ul>
   <li><strong>Inheritance:</strong> <code>IAlwaysRunResultFilter</code> extends <code>IResultFilter</code>, inheriting its two methods:</li>
-  <li>OnResultExecuting(ResultExecutingContext context): Called before the action result
+  <li><code>OnResultExecuting(ResultExecutingContext context)</code>: Called before the action result
 is executed.</li>
-  <li>OnResultExecuted(ResultExecutedContext context): Called after the action result has
+  <li><code>OnResultExecuted(ResultExecutedContext context)</code>: Called after the action result has
 been executed.</li>
   <li>Guaranteed Execution:</li>
   <li>The core feature of <code>IAlwaysRunResultFilter</code> is that its methods are always invoked,
@@ -1247,7 +1235,7 @@ properties.</li>
 <ul>
   <li><strong>IsReusable Property:</strong> Indicates whether the created filter instance can be reused across
 multiple requests (if true) or should be a new instance for each request (if false).</li>
-  <li>CreateInstance(IServiceProvider serviceProvider) Method: This method is responsible for
+  <li><code>CreateInstance(IServiceProvider serviceProvider)</code> Method: This method is responsible for
 creating the actual filter instance. It receives an IServiceProvider which you can use to
 resolve dependencies from the DI container.</li>
 </ul>
@@ -1270,12 +1258,12 @@ action method executes.</li>
   <li>IsReusable is set to false, meaning a new filter instance will be created for each
 request.</li>
   <li>The CreateInstance method:</li>
-  <li>1. Resolves the ResponseHeaderActionFilter from the DI container.</li>
+  <li>1. Resolves the <code>ResponseHeaderActionFilter</code> from the DI container.</li>
   <li>2. Sets the Key, Value, and Order properties of the filter based on the
 attribute&#39;s constructor arguments.</li>
   <li>3. Returns the configured filter instance.</li>
-  <li>ResponseHeaderActionFilter:</li>
-  <li>An async action filter (IAsyncActionFilter) that adds a custom header to the response
+  <li><code>ResponseHeaderActionFilter</code>:</li>
+  <li>An async action filter (<code>IAsyncActionFilter</code>) that adds a custom header to the response
 after the action method executes.</li>
   <li>Its Key, Value, and Order properties are set by the
 ResponseHeaderFilterFactoryAttribute.</li>
@@ -1305,10 +1293,10 @@ nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions
     </div>
   <p>In the Index action:</p>
 <ul>
-  <li>[ServiceFilter(typeof(PersonsListActionFilter))]: Applies the PersonsListActionFilter, resolving
+  <li>[ServiceFilter(<code>typeof(PersonsListActionFilter)</code>)]: Applies the <code>PersonsListActionFilter</code>, resolving
 it from the DI container.</li>
-  <li>[ResponseHeaderFilterFactory(...)]: Uses the filter factory to create and apply an instance of
-ResponseHeaderActionFilter with the specified arguments.</li>
+  <li>[<code>ResponseHeaderFilterFactory(...)</code>]: Uses the filter factory to create and apply an instance of
+<code>ResponseHeaderActionFilter</code> with the specified arguments.</li>
   <li>[SkipFilter]: This custom attribute is used to skip specific filters that check for its presence (as
 demonstrated in a previous example).</li>
 </ul>
@@ -1740,7 +1728,7 @@ or action methods.</li>
   <li>Doesn&#39;t handle the unhandled exceptions that occur in authorization filters, resource filters,
 result filters or <code>IActionResult</code> execution.</li>
   <li>Recommended to be used only when you want a different error handling and generate
-different result for specific controllers; otherwise, ErrorHandlingMiddleware is
+different result for specific controllers; otherwise, <code>ErrorHandlingMiddleware</code> is
 recommended over Exception Filters.</li>
 </ul>
   <h3 id="synchronous-exception-filter">Synchronous Exception Filter</h3>
@@ -2033,7 +2021,7 @@ instances are scoped.</li>
   <li><code>IResultFilter</code></li>
   <li>IAsyncAuthorizationFilter</li>
   <li><code>IAsyncResourceFilter</code></li>
-  <li>IAsyncActionFilter</li>
+  <li><code>IAsyncActionFilter</code></li>
   <li>IAsyncExceptionFilter</li>
   <li>IAsyncResultFilter</li>
 </ul>
@@ -2309,7 +2297,7 @@ properties.</li>
   <li>Filter class CAN receive arguments only through filter class&#39;s properties, if it is instantiated
 through ServiceProvider (using DI).</li>
 </ul>
-<p>Alternatively, if you don&#39;t need to inject services using DI in the filter class; you can instantiate the filter class with &#39;new&#39; keyword, in the CreateInstance() method of <code>IFilterFactory</code>; then the filter class can receive arguments either as constructor parameters or properties.</p>
+<p>Alternatively, if you don&#39;t need to inject services using DI in the filter class; you can instantiate the filter class with &#39;new&#39; keyword, in the <code>CreateInstance()</code> method of <code>IFilterFactory</code>; then the filter class can receive arguments either as constructor parameters or properties.</p>
   <h3 id="filters-vs-middleware">Filters [vs] Middleware</h3>
   <h3 id="middleware">Middleware</h3>
 <p>Middleware pipeline is a superset of Filter pipeline, which contains the full-set of all middlewares added to the ApplicationBuilder in the application&#39;s startup code (<code>Program.cs</code>). Middleware pipeline execute for all requests. Middleware handles application-level functionality such as Logging, HTTPS redirection, Performance profiling, Exception handling, Static files, Authentication etc., by accessing low-level abstractions such as <code>HttpContext</code>.</p>
@@ -2359,7 +2347,7 @@ through ServiceProvider (using DI).</li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#filters-in-aspnet-core-mvc" class="toc-link">Filters in ASP.NET Core MVC</a>
         </li>
@@ -2595,7 +2583,6 @@ through ServiceProvider (using DI).</li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

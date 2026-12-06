@@ -6,6 +6,7 @@
   <title>Section 26: Web API &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -18,6 +19,10 @@
     <div class="header-left">
       <button class="nav-toggle-btn" aria-label="Toggle Navigation Sidebar" aria-expanded="false" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true" type="button">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link" aria-label="ASP.NET Core Masterclass Documentation Portal">
         <span class="brand-icon">
@@ -71,7 +76,7 @@
     <aside class="docs-sidebar" aria-label="Course Navigation">
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Curriculum</span>
-        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
+        <button class="sidebar-collapse-btn mobile-only-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
           <span>Collapse</span>
         </button>
@@ -381,11 +386,6 @@
 
     <!-- Main Content Container -->
     <main class="docs-main-container" id="main-content" tabindex="-1">
-      <!-- Floating Expand Button when Sidebar is Collapsed -->
-      <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar" aria-label="Expand Sidebar" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
-        <span>» Expand Sidebar</span>
-      </button>
 
       <!-- Section Banner Header -->
       <header class="section-banner">
@@ -464,7 +464,7 @@ request body, etc. The server doesn’t store any session data.</li>
 </ul>
 
 <h3 id="4-implementing-a-simple-web-api-with-rest-principles">4. Implementing a Simple Web API with REST Principles</h3>
-<p>To get started, we’ll implement a simple API following RESTful principles. In this example, we’ll build a ProductsController to handle a list of products.</p>
+<p>To get started, we’ll implement a simple API following RESTful principles. In this example, we’ll build a <code>ProductsController</code> to handle a list of products.</p>
 
 <h2 id="step-1-create-a-new-aspnet-core-web-api-project">Step 1: Create a New ASP.NET Core Web API Project</h2>
 
@@ -496,7 +496,7 @@ request body, etc. The server doesn’t store any session data.</li>
     public string Description { get; set; }
 }</code></pre>
     </div>
-  <p><strong>Step 3:</strong> Create a ProductsController Controllers in ASP.NET Core Web API are the entry points for handling HTTP requests.</p>
+  <p><strong>Step 3:</strong> Create a <code>ProductsController</code> Controllers in ASP.NET Core Web API are the entry points for handling HTTP requests.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -574,10 +574,10 @@ public IActionResult DeleteProduct(int id)
 <h2 id="explanation-of-code">Explanation of Code</h2>
 <ol>
   <li><code>[Route(&quot;api/[controller]&quot;)]</code>: This defines the base route for the controller. api/products
-would map to ProductsController.</li>
-  <li><code>[HttpGet]</code>: Handles HTTP GET requests. GetProducts() returns all products, and
-GetProduct(int id) retrieves a specific product based on its ID.</li>
-  <li><code>[HttpPost]</code>: Handles HTTP POST requests. CreateProduct() adds a new product to the
+would map to <code>ProductsController</code>.</li>
+  <li><code>[HttpGet]</code>: Handles HTTP GET requests. <code>GetProducts()</code> returns all products, and
+<code>GetProduct(int id)</code> retrieves a specific product based on its ID.</li>
+  <li><code>[HttpPost]</code>: Handles HTTP POST requests. <code>CreateProduct()</code> adds a new product to the
 collection.</li>
   <li><code>[HttpPut(&quot;{id}&quot;)]</code>: Handles HTTP PUT requests to update an existing product.</li>
   <li><code>[HttpDelete(&quot;{id}&quot;)]</code>: Handles HTTP DELETE requests to remove a product.</li>
@@ -636,7 +636,7 @@ public class ProductsController : ControllerBase
   <li><code>[ApiController]</code>: This attribute makes it easier to build a Web API by handling things like
 automatic model state validation, binding, and responses.</li>
   <li><code>[Route]</code>: Defines the URI path for the controller. Here, [controller] will automatically be
-replaced by the controller&#39;s name (e.g., ProductsController → api/products).</li>
+replaced by the controller&#39;s name (e.g., <code>ProductsController</code> → api/products).</li>
 </ul>
 
 <h3 id="2-action-methods-in-web-api-controllers">2. Action Methods in Web API Controllers</h3>
@@ -716,20 +716,20 @@ public IActionResult DeleteProduct(int id)
 <h2 id="explanation-of-the-code">Explanation of the Code</h2>
 <ul>
   <li>1. <code>[HttpGet]</code>:</li>
-  <li>The GetProducts() method responds to HTTP GET requests to api/products.</li>
-  <li>The GetProduct(int id) method responds to GET requests for a specific product
+  <li>The <code>GetProducts()</code> method responds to HTTP GET requests to api/products.</li>
+  <li>The <code>GetProduct(int id)</code> method responds to GET requests for a specific product
 (api/products/1).</li>
   <li>Returns the products or a 404 response if the product isn’t found.</li>
   <li>2. <code>[HttpPost]</code>:</li>
-  <li>The CreateProduct() method responds to HTTP POST requests to api/products.</li>
+  <li>The <code>CreateProduct()</code> method responds to HTTP POST requests to api/products.</li>
   <li>It creates a new product and returns a 201 (Created) status along with the newly
 created product.</li>
   <li>3. <code>[HttpPut]</code>:</li>
-  <li>The UpdateProduct() method responds to HTTP PUT requests to api/products/{id}.</li>
+  <li>The <code>UpdateProduct()</code> method responds to HTTP PUT requests to api/products/{id}.</li>
   <li>Updates an existing product and returns a 204 (No Content) response if the update
 was successful.</li>
   <li>4. <code>[HttpDelete]</code>:</li>
-  <li>The DeleteProduct() method responds to HTTP DELETE requests to
+  <li>The <code>DeleteProduct()</code> method responds to HTTP DELETE requests to
 api/products/{id}.</li>
   <li>Deletes a product and returns a 204 (No Content) response.</li>
 </ul>
@@ -897,7 +897,7 @@ public class ProductsController : ControllerBase
     }
 }</code></pre>
     </div>
-  <p>In <code>Program.cs</code>, register the service: eservices.<code>AddScoped</code>&lt;IProductService, ProductService&gt;(); Dependency injection helps in writing testable, maintainable code and keeps concerns separated.</p>
+  <p>In <code>Program.cs</code>, register the service: <code>builder.Services.AddScoped&lt;IProductService, ProductService&gt;();</code> Dependency injection helps in writing testable, maintainable code and keeps concerns separated.</p>
 
 <h3 id="key-points-to-remember-1">Key Points to Remember</h3>
 <ul>
@@ -967,7 +967,7 @@ public class ProductsController : ControllerBase
 }</code></pre>
     </div>
   <ul>
-  <li><code>[Controller]</code> base class is used, and action methods typically return View() to render HTML
+  <li><code>[Controller]</code> base class is used, and action methods typically return <code>View()</code> to render HTML
 views.</li>
   <li>MVC controllers are used in server-rendered applications (like Razor Pages or ASP.NET
 MVC).</li>
@@ -975,7 +975,7 @@ MVC).</li>
 
 <h3 id="3-differences-between-api-and-mvc-controllers">3. Differences Between API and MVC Controllers</h3>
 <p><strong>Base Class:</strong> API controllers inherit from <code>ControllerBase</code>, which is specifically designed for APIs. It provides core features for handling HTTP requests without view support. On the other hand, MVC controllers inherit from Controller, which includes all the features of <code>ControllerBase</code> plus additional methods for handling views, making it suitable for traditional web applications.</p>
-<p><strong>Return Types:</strong> API controllers typically return data in formats like JSON or XML. They often use <code>ActionResult</code> or <code>ActionResult&lt;T&gt;</code> to provide flexible HTTP responses. In contrast, MVC controllers generally return HTML views using the View() method, or other specific formats like PartialView().</p>
+<p><strong>Return Types:</strong> API controllers typically return data in formats like JSON or XML. They often use <code>ActionResult</code> or <code>ActionResult&lt;T&gt;</code> to provide flexible HTTP responses. In contrast, MVC controllers generally return HTML views using the <code>View()</code> method, or other specific formats like <code>PartialView()</code>.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -996,7 +996,7 @@ MVC).</li>
 <h2 id="controllerbase-for-api-controllers">ControllerBase (for API Controllers)</h2>
 <ul>
   <li>Focused on returning data (JSON, XML).</li>
-  <li>Doesn’t include methods for rendering views (View(), PartialView()).</li>
+  <li>Doesn’t include methods for rendering views (<code>View()</code>, <code>PartialView()</code>).</li>
   <li>Recommended for building RESTful services or Web APIs.</li>
 </ul>
 
@@ -1020,8 +1020,8 @@ MVC).</li>
   
 <h2 id="controller-for-mvc-controllers">Controller (for MVC Controllers)</h2>
 <ul>
-  <li>Inherits all the features of <code>ControllerBase</code> but adds methods for working with views (View(),
-PartialView()).</li>
+  <li>Inherits all the features of <code>ControllerBase</code> but adds methods for working with views (<code>View()</code>,
+<code>PartialView()</code>).</li>
   <li>Used for server-side rendering of HTML pages.</li>
 </ul>
 
@@ -1071,7 +1071,7 @@ public ActionResult&lt;IEnumerable&lt;Product&gt;&gt; GetProducts()
   
 <h2 id="in-mvc-controllers">In MVC Controllers</h2>
 <ul>
-  <li>View: MVC controllers often return View() for HTML page rendering.</li>
+  <li><strong>View:</strong> MVC controllers often return <code>View()</code> for HTML page rendering.</li>
 </ul>
 
 <h3 id="example-2">Example</h3>
@@ -1223,7 +1223,7 @@ dotnet add package Microsoft.EntityFrameworkCore.SqlServer</code></pre>
 }</code></pre>
     </div>
   <ul>
-  <li>The AppDbContext class inherits from <code>DbContext</code>.</li>
+  <li>The <code>AppDbContext</code> class inherits from <code>DbContext</code>.</li>
   <li>The Products <code>DbSet</code> represents the Products table in the database.</li>
 </ul>
 
@@ -1324,7 +1324,7 @@ public class ProductsController : ControllerBase
     }
 }</code></pre>
     </div>
-  <p>Here, the AppDbContext is injected into the ProductsController through the constructor, allowing it to be used for database operations.</p>
+  <p>Here, the <code>AppDbContext</code> is injected into the <code>ProductsController</code> through the constructor, allowing it to be used for database operations.</p>
 
 <h2 id="step-2-create-a-product-post">Step 2: Create a Product (POST)</h2>
 
@@ -1569,7 +1569,7 @@ public int GetUserId(int id)
 </ul>
 
 <h3 id="3-ienumerablet-or-listt">3. IEnumerable&lt;T&gt; or List&lt;T&gt;</h3>
-<p>When retrieving a collection of items, it’s common to return an <code>IEnumerable&lt;T&gt;</code> or List&lt;T&gt;. This is used for operations like GET /products where multiple items are fetched.</p>
+<p>When retrieving a collection of items, it’s common to return an <code>IEnumerable&lt;T&gt;</code> or <code>List&lt;T&gt;</code>. This is used for operations like GET /products where multiple items are fetched.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1613,7 +1613,7 @@ public Product GetProduct(int id)
 </ul>
 
 <h3 id="5-task-taskt-asynchronous-methods">5. Task / Task&lt;T&gt; (Asynchronous Methods)</h3>
-<p>In modern web applications, it is common to use asynchronous methods that return a Task or Task&lt;T&gt;. Asynchronous programming helps prevent blocking of threads and allows more efficient use of resources.</p>
+<p>In modern web applications, it is common to use asynchronous methods that return a Task or <code>Task&lt;T&gt;</code>. Asynchronous programming helps prevent blocking of threads and allows more efficient use of resources.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1690,8 +1690,8 @@ public async Task&lt;IActionResult&gt; DeleteProduct(int id)
   <ul>
   <li><strong>Use case:</strong> Gives you the flexibility to return HTTP status codes or formatted results (e.g.,
 JSON).</li>
-  <li><strong>Default response:</strong> You can specify the response format by using methods like Ok(),
-BadRequest(), NotFound(), or NoContent().</li>
+  <li><strong>Default response:</strong> You can specify the response format by using methods like <code>Ok()</code>,
+<code>BadRequest()</code>, <code>NotFound()</code>, or <code>NoContent()</code>.</li>
 </ul>
 
 <h3 id="8-custom-response-wrappers">8. Custom Response Wrappers</h3>
@@ -1764,7 +1764,7 @@ public IActionResult DownloadFile(string fileName)
 <ol>
   <li><strong>Primitive Types:</strong> Suitable for returning simple data like strings or numbers. The data will be
 automatically serialized to JSON.</li>
-  <li><code>IEnumerable&lt;T&gt;</code> or List&lt;T&gt;: Ideal for returning collections of data, such as lists of products
+  <li><code>IEnumerable&lt;T&gt;</code> or <code>List&lt;T&gt;</code>: Ideal for returning collections of data, such as lists of products
 or users.</li>
   <li><strong>Object:</strong> When you need to return a single entity (e.g., a product or user), use an object
 return type.</li>
@@ -1772,7 +1772,7 @@ return type.</li>
 error status code (like 404 NotFound).</li>
   <li><code>IActionResult</code>: The most flexible return type, giving you full control over the HTTP response
 (e.g., Ok, BadRequest, NotFound).</li>
-  <li>Task / Task&lt;T&gt;: Use for asynchronous operations to prevent blocking threads in I/O-bound
+  <li>Task / <code>Task&lt;T&gt;</code>: Use for asynchronous operations to prevent blocking threads in I/O-bound
 operations (common in database and network calls).</li>
   <li><strong>FileResult:</strong> Use when you need to return files from your Web API (e.g., for file downloads).</li>
   <li><strong>Custom Wrappers:</strong> Can be used to return consistent response formats, which include data
@@ -1858,25 +1858,25 @@ namespace MyApi.Controllers
   <li><code>[Route(&quot;api/[controller]&quot;)]</code>: Defines the base route for the controller’s endpoints.
 [controller] is replaced with the controller’s name (e.g., Products).</li>
   <li>2. Dependency Injection:</li>
-  <li>The constructor accepts an ApplicationDbContext instance, demonstrating how
+  <li>The constructor accepts an <code>ApplicationDbContext</code> instance, demonstrating how
 services are injected into controllers.</li>
   <li>3. Action Methods:</li>
-  <li>GetProducts(): Returns a list of products with a 200 OK response.</li>
-  <li>GetProduct(int id): Retrieves a specific product by ID. If not found, it returns a 404
+  <li><code>GetProducts()</code>: Returns a list of products with a 200 OK response.</li>
+  <li><code>GetProduct(int id)</code>: Retrieves a specific product by ID. If not found, it returns a 404
 Not Found response.</li>
-  <li>CreateProduct(Product product): Adds a new product to the database and returns a
+  <li><code>CreateProduct(Product product)</code>: Adds a new product to the database and returns a
 201 Created response with the newly created product.</li>
 </ul>
 
 <h2 id="key-methods-of-controllerbase">Key Methods of ControllerBase</h2>
 <ul>
-  <li>Ok(): Returns a 200 OK response with optional content.</li>
-  <li>CreatedAtAction(): Returns a 201 Created response, typically used after a resource has been
+  <li><code>Ok()</code>: Returns a 200 OK response with optional content.</li>
+  <li><code>CreatedAtAction()</code>: Returns a 201 Created response, typically used after a resource has been
 created.</li>
-  <li>NotFound(): Returns a 404 Not Found response when a resource is not found.</li>
-  <li>BadRequest(): Returns a 400 Bad Request response, often used when the client sends
+  <li><code>NotFound()</code>: Returns a 404 Not Found response when a resource is not found.</li>
+  <li><code>BadRequest()</code>: Returns a 400 Bad Request response, often used when the client sends
 invalid data.</li>
-  <li>NoContent(): Returns a 204 No Content response, used for successful requests that don’t
+  <li><code>NoContent()</code>: Returns a 204 No Content response, used for successful requests that don’t
 return data.</li>
 </ul>
 
@@ -1896,7 +1896,7 @@ system for service management.</li>
 methods for handling HTTP requests and responses without view support.</li>
   <li><strong>Action Methods:</strong> Used to handle various HTTP operations (GET, POST, PUT, DELETE) and
 return appropriate responses.</li>
-  <li><strong>Response Methods:</strong> Includes methods like Ok(), NotFound(), BadRequest(), NoContent() for
+  <li><strong>Response Methods:</strong> Includes methods like <code>Ok()</code>, <code>NotFound()</code>, <code>BadRequest()</code>, <code>NoContent()</code> for
 standard HTTP responses.</li>
   <li><strong>Dependency Injection:</strong> Supports injection of services (e.g., repositories) directly into
 controllers.</li>
@@ -1961,11 +1961,11 @@ operations.</li>
 <ul>
   <li><code>IActionResult</code>:</li>
   <li>Provides flexibility to return various types of responses and HTTP status codes.</li>
-  <li><strong>Example:</strong> Ok(), NotFound(), BadRequest(), Redirect(), File().</li>
+  <li><strong>Example:</strong> <code>Ok()</code>, <code>NotFound()</code>, <code>BadRequest()</code>, <code>Redirect()</code>, <code>File()</code>.</li>
   <li><code>ActionResult&lt;T&gt;</code>:</li>
   <li>Combines <code>IActionResult</code> with a specific return type, allowing you to return both data
 and status codes from the same action method.</li>
-  <li><strong>Example:</strong> Returning a Product object with Ok(product).</li>
+  <li><strong>Example:</strong> Returning a Product object with <code>Ok(product)</code>.</li>
 </ul>
 
 <h3 id="6-iactionresult-vs-actionresultt">6. IActionResult vs ActionResult&lt;T&gt;</h3>
@@ -1982,8 +1982,8 @@ and status codes from the same action method.</li>
 <ul>
   <li><strong>Purpose:</strong> Serves as the base class for Web API controllers, focusing on handling HTTP
 requests and responses without view support.</li>
-  <li><strong>Key Methods:</strong> Includes methods like Ok(), NotFound(), BadRequest(), NoContent(), and
-CreatedAtAction().</li>
+  <li><strong>Key Methods:</strong> Includes methods like <code>Ok()</code>, <code>NotFound()</code>, <code>BadRequest()</code>, <code>NoContent()</code>, and
+<code>CreatedAtAction()</code>.</li>
   <li><strong>Dependency Injection:</strong> Supports injecting services into controllers for data operations and
 business logic.</li>
 </ul>
@@ -2022,7 +2022,7 @@ response generation.</li>
   <h3 id="web-api-controllers-1">Web API Controllers</h3>
   <h3 id="should-be-either-or-both">Should be either or both</h3>
 <ul>
-  <li>The class name should be suffixed with &quot;Controller&quot;. Eg: ProductsController</li>
+  <li>The class name should be suffixed with &quot;Controller&quot;. Eg: <code>ProductsController</code></li>
   <li>The <code>[ApiController]</code> attribute is applied to the same class or to its base class.</li>
 </ul>
   <h3 id="controller">Controller</h3>
@@ -2170,7 +2170,7 @@ class ClassNameController
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#aspnet-core-web-api-and-restful-principles" class="toc-link">ASP.NET Core Web API and RESTful Principles</a>
         </li>
@@ -2550,7 +2550,6 @@ class ClassNameController
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

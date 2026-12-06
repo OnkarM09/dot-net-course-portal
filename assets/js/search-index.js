@@ -10703,20 +10703,6 @@ window.SEARCH_INDEX = [
     "snippet": "Section 19 topic: How Mocking Works Internally (with Moq)"
   },
   {
-    "id": "19-code",
-    "title": "Code",
-    "sectionNum": "19",
-    "sectionTitle": "Section 19: Unit Testing - Advanced",
-    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-19.html#code",
-    "keywords": [
-      "Code",
-      "Unit Testing - Advanced",
-      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
-    ],
-    "snippet": "Section 19 topic: Code"
-  },
-  {
     "id": "19-best-practices",
     "title": "Best Practices",
     "sectionNum": "19",
@@ -10799,20 +10785,6 @@ window.SEARCH_INDEX = [
       "Module 5: Testing (xUnit), CRUD Operations & EF Core"
     ],
     "snippet": "Section 19 topic: Best Practices"
-  },
-  {
-    "id": "19-code-1",
-    "title": "Code",
-    "sectionNum": "19",
-    "sectionTitle": "Section 19: Unit Testing - Advanced",
-    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-19.html#code-1",
-    "keywords": [
-      "Code",
-      "Unit Testing - Advanced",
-      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
-    ],
-    "snippet": "Section 19 topic: Code"
   },
   {
     "id": "19-customwebapplicationfactory",

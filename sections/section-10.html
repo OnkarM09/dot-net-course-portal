@@ -6,6 +6,7 @@
   <title>Section 10: Partial Views &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -18,6 +19,10 @@
     <div class="header-left">
       <button class="nav-toggle-btn" aria-label="Toggle Navigation Sidebar" aria-expanded="false" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true" type="button">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link" aria-label="ASP.NET Core Masterclass Documentation Portal">
         <span class="brand-icon">
@@ -71,7 +76,7 @@
     <aside class="docs-sidebar" aria-label="Course Navigation">
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Curriculum</span>
-        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
+        <button class="sidebar-collapse-btn mobile-only-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
           <span>Collapse</span>
         </button>
@@ -381,11 +386,6 @@
 
     <!-- Main Content Container -->
     <main class="docs-main-container" id="main-content" tabindex="-1">
-      <!-- Floating Expand Button when Sidebar is Collapsed -->
-      <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar" aria-label="Expand Sidebar" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
-        <span>» Expand Sidebar</span>
-      </button>
 
       <!-- Section Banner Header -->
       <header class="section-banner">
@@ -432,24 +432,11 @@ to different contexts.</li>
 <ul>
   <li><strong>Naming Convention:</strong> Partial views are typically named with a leading underscore (e.g.,
 <code>_ListPartialView.cshtml</code>). This convention helps distinguish them from full views.</li>
-  <li><strong>Location:</strong> By default, partial views are located in the Views/Shared folder or in the same
+  <li><strong>Location:</strong> By default, partial views are located in the <code>Views/Shared</code> folder or in the same
 folder as the view that uses them. You can override the default location by specifying the full
 path.</li>
   <li><strong>Rendering:</strong> You can render partial views in your main views using:</li>
-  <li><strong>Tag Helpers:</strong> &lt;partial name=&quot;_ListPartialView&quot; /&gt; or &lt;partial</li>
-</ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">name=&quot;_ListPartialView&quot; model=&quot;yourModel&quot; /&gt;</code></pre>
-    </div>
-  <ul>
+  <li><strong>Tag Helpers:</strong> <code>&lt;partial name=&quot;_ListPartialView&quot; /&gt;</code> or <code>&lt;partial name=&quot;_ListPartialView&quot; model=&quot;yourModel&quot; /&gt;</code></li>
   <li><strong>HTML Helper:</strong> <code>@await Html.PartialAsync(&quot;_ListPartialView&quot;)</code> or <code>@await
 Html.PartialAsync(&quot;_ListPartialView&quot;, yourModel)</code></li>
 </ul>
@@ -536,7 +523,7 @@ myViewData dictionary is a separate instance of <code>ViewDataDictionary</code>.
     await Html.RenderPartialAsync(&quot;_ListPartialView&quot;);
 }</code></pre>
     </div>
-  <p>This view also renders _ListPartialView using the <code>Html.RenderPartialAsync</code> method. The result is the same as the first render in Index.cshtml.</p>
+  <p>This view also renders _ListPartialView using the <code>Html.RenderPartialAsync</code> method. The result is the same as the first render in <code>Index.cshtml</code>.</p>
 
 <h2 id="notes-1">Notes</h2>
 <ul>
@@ -670,7 +657,7 @@ listModel to the _ListPartialView partial view.</li>
     await Html.RenderPartialAsync(&quot;_ListPartialView&quot;, listModel);
 }</code></pre>
     </div>
-  <p>Same as the Index.cshtml, but using the <code>Html.RenderPartialAsync</code> HTML helper.</p>
+  <p>Same as the <code>Index.cshtml</code>, but using the <code>Html.RenderPartialAsync</code> HTML helper.</p>
 
 <h2 id="notes-2">Notes</h2>
 <ul>
@@ -716,7 +703,7 @@ return new <code>PartialViewResult</code></li>
 };</code></pre>
     </div>
   <ol>
-  <li>Using the PartialView() Helper Method:</li>
+  <li>Using the <code>PartialView()</code> Helper Method:</li>
 </ol>
 
     <div class="code-block">
@@ -729,7 +716,7 @@ return new <code>PartialViewResult</code></li>
       </div>
       <pre><code class="language-csharp">return PartialView(&quot;_ListPartialView&quot;, model); // Much simpler way</code></pre>
     </div>
-  <p>The PartialView() method is a shorthand provided by the Controller base class for conveniently creating a <code>PartialViewResult</code>.</p>
+  <p>The <code>PartialView()</code> method is a shorthand provided by the Controller base class for conveniently creating a <code>PartialViewResult</code>.</p>
 
 <h2 id="code-example-2">Code Example</h2>
 
@@ -791,9 +778,9 @@ public IActionResult ProgrammingLanguages()
 <ul>
   <li>1. Data Preparation: A ListModel object is created and populated with data for the list (title
 and items).</li>
-  <li>2. Partial View Returned: The PartialView() method is used to return a <code>PartialViewResult</code>. The
+  <li>2. Partial View Returned: The <code>PartialView()</code> method is used to return a <code>PartialViewResult</code>. The
 method takes two arguments:</li>
-  <li>&quot;_ListPartialView&quot;: The name of the partial view file (located in Views/Shared by
+  <li>&quot;_ListPartialView&quot;: The name of the partial view file (located in <code>Views/Shared</code> by
 default).</li>
   <li>listModel: The model data to pass to the partial view.</li>
   <li>When this action method is called via the URL /programming-languages by the
@@ -823,22 +810,9 @@ repetition.</li>
   <li>Improved code organization and maintainability</li>
   <li>Dynamic content generation</li>
   <li><strong>Naming Convention:</strong> Prefixed with an underscore (e.g., <code>_PartialName.cshtml</code>).</li>
-  <li><strong>Location:</strong> Typically in Views/Shared or alongside the main view.</li>
+  <li><strong>Location:</strong> Typically in <code>Views/Shared</code> or alongside the main view.</li>
   <li>Rendering Options:</li>
-  <li><strong>Tag Helpers:</strong> &lt;partial name=&quot;_PartialName&quot; /&gt; or &lt;partial name=&quot;_PartialName&quot;</li>
-</ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">model=&quot;yourModel&quot; /&gt;</code></pre>
-    </div>
-  <ul>
+  <li><strong>Tag Helpers:</strong> <code>&lt;partial name=&quot;_PartialName&quot; /&gt;</code> or <code>&lt;partial name=&quot;_PartialName&quot; model=&quot;yourModel&quot; /&gt;</code></li>
   <li><strong>HTML Helper:</strong> <code>@await Html.PartialAsync(&quot;_PartialName&quot;, model)</code></li>
 </ul>
 
@@ -869,7 +843,7 @@ Html.PartialAsync(&quot;_PartialName&quot;, yourModelInstance)</code></li>
 <ul>
   <li><strong>Purpose:</strong> Return a partial view from a controller action (often for AJAX requests).</li>
   <li>Creation:</li>
-  <li>return PartialView(&quot;_PartialName&quot;, model); (preferred)</li>
+  <li>return <code>PartialView(&quot;_PartialName&quot;, model);</code> (preferred)</li>
   <li>return new <code>PartialViewResult</code> { ViewName = &quot;_PartialName&quot;, <code>ViewData</code> = ... };</li>
 </ul>
 
@@ -969,7 +943,7 @@ Html.PartialAsync(&quot;_PartialName&quot;, yourModelInstance)</code></li>
       </div>
       <pre><code class="language-csharp">return new PartialViewResult() { ViewName = &quot;partial view name&quot;, Model = model };</code></pre>
     </div>
-    <h3 id="or">[or]</h3>
+    <p class="code-or-divider"><strong>— or —</strong></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1024,7 +998,7 @@ Html.PartialAsync(&quot;_PartialName&quot;, yourModelInstance)</code></li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#partial-views" class="toc-link">Partial Views</a>
         </li>
@@ -1136,7 +1110,6 @@ Html.PartialAsync(&quot;_PartialName&quot;, yourModelInstance)</code></li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

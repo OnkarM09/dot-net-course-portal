@@ -6,6 +6,7 @@
   <title>Section 06: Controllers &amp; IActionResult &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -18,6 +19,10 @@
     <div class="header-left">
       <button class="nav-toggle-btn" aria-label="Toggle Navigation Sidebar" aria-expanded="false" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true" type="button">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link" aria-label="ASP.NET Core Masterclass Documentation Portal">
         <span class="brand-icon">
@@ -71,7 +76,7 @@
     <aside class="docs-sidebar" aria-label="Course Navigation">
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Curriculum</span>
-        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
+        <button class="sidebar-collapse-btn mobile-only-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
           <span>Collapse</span>
         </button>
@@ -381,11 +386,6 @@
 
     <!-- Main Content Container -->
     <main class="docs-main-container" id="main-content" tabindex="-1">
-      <!-- Floating Expand Button when Sidebar is Collapsed -->
-      <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar" aria-label="Expand Sidebar" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
-        <span>» Expand Sidebar</span>
-      </button>
 
       <!-- Section Banner Header -->
       <header class="section-banner">
@@ -439,8 +439,8 @@ model) to the view for presentation.</li>
 
 <h2 id="syntax-and-conventions">Syntax and Conventions</h2>
 <ul>
-  <li><strong>Class Naming:</strong> Controller class names should end with &quot;Controller&quot; (e.g., HomeController,
-ProductsController).</li>
+  <li><strong>Class Naming:</strong> Controller class names should end with &quot;Controller&quot; (e.g., <code>HomeController</code>,
+<code>ProductsController</code>).</li>
   <li><strong>Inheritance:</strong> Controllers inherit from the Controller base class (or <code>ControllerBase</code> for API
 controllers).</li>
   <li><strong>Action Method Naming:</strong> Action methods can have any valid C# method name.</li>
@@ -467,9 +467,7 @@ based on the request.</li>
 data to the view.</li>
   <li><strong>Error Handling:</strong> Handle errors gracefully and return appropriate responses.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -509,7 +507,7 @@ app.MapControllers(); // Connects controllers to the routing system
 app.Run();</code></pre>
     </div>
   <ul>
-  <li><strong>HomeController:</strong> This is your controller class.</li>
+  <li><strong><code>HomeController</code>:</strong> This is your controller class.</li>
   <li>Index, About, Contact: These are action methods within the controller, each with a
 corresponding route.</li>
   <li><code>[Route]</code> Attributes: Define the routes for each action method.</li>
@@ -569,7 +567,7 @@ return new <code>ContentResult</code>()</li>
 };</code></pre>
     </div>
   <ol>
-  <li>Using the Content() Helper Method:</li>
+  <li>Using the <code>Content()</code> Helper Method:</li>
 </ol>
 
     <div class="code-block">
@@ -582,7 +580,7 @@ return new <code>ContentResult</code>()</li>
       </div>
       <pre><code class="language-csharp">return Content(&quot;Hello from Index&quot;, &quot;text/plain&quot;);</code></pre>
     </div>
-  <p>The Content() method is a shortcut provided by the Controller base class to conveniently create a <code>ContentResult</code>. Code</p>
+  <p>The <code>Content()</code> method is a shortcut provided by the Controller base class to conveniently create a <code>ContentResult</code>. </p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -646,7 +644,7 @@ consume.</li>
     </div>
   <p>Here, you pass the object (e.g., person) that you want to serialize into JSON directly to the <code>JsonResult</code> constructor.</p>
 <ol>
-  <li>Using the Json() Helper Method:</li>
+  <li>Using the <code>Json()</code> Helper Method:</li>
 </ol>
 
     <div class="code-block">
@@ -659,7 +657,7 @@ consume.</li>
       </div>
       <pre><code class="language-csharp">return Json(person);</code></pre>
     </div>
-  <p>The Json() method is a shorthand provided by the Controller base class, making it even easier to create a <code>JsonResult</code>. Code</p>
+  <p>The <code>Json()</code> method is a shorthand provided by the Controller base class, making it even easier to create a <code>JsonResult</code>. </p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -672,19 +670,9 @@ consume.</li>
       <pre><code class="language-csharp">// HomeController.cs
 [Route(&quot;person&quot;)]
 public JsonResult Person()
-{</code></pre>
-    </div>
-  <p>Person person = new Person()</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
+{
+    Person person = new Person()
+    {
         Id = Guid.NewGuid(),
         FirstName = &quot;James&quot;,
         LastName = &quot;Smith&quot;,
@@ -696,7 +684,7 @@ public JsonResult Person()
   <p>In this modified Person action:</p>
 <ol>
   <li><strong>Person Object:</strong> A Person object is created with some sample data (including a unique ID).</li>
-  <li><strong>JSON Serialization:</strong> The Json(person) call serializes the person object into a JSON string.</li>
+  <li><strong>JSON Serialization:</strong> The <code>Json(person)</code> call serializes the person object into a JSON string.</li>
   <li><strong>Response:</strong> The resulting JSON string is returned as a <code>JsonResult</code>, with the Content-Type
 header automatically set to application/json.</li>
 </ol>
@@ -748,21 +736,19 @@ virtual paths.</li>
 (Shorthand version)</li>
   <li><strong>Benefits:</strong> Allows serving files from locations outside the web root, but requires
 careful handling due to potential security risks.</li>
-  <li>3. FileContentResult:</li>
+  <li>3. <code>FileContentResult</code>:</li>
   <li><strong>Purpose:</strong> Serves a file from an in-memory byte array.</li>
   <li>Parameters:</li>
   <li>fileContents: The file contents as a byte array.</li>
   <li>contentType: The MIME type of the file.</li>
   <li>Usage:</li>
   <li>byte[] bytes = System.IO.<code>File.ReadAllBytes(@&quot;c:\aspnetcore\sample.pdf&quot;)</code>;</li>
-  <li>return new FileContentResult(bytes, &quot;application/pdf&quot;);</li>
+  <li>return new <code>FileContentResult</code>(bytes, &quot;application/pdf&quot;);</li>
   <li>return File(bytes, &quot;application/pdf&quot;); (Shorthand version)</li>
   <li><strong>Benefits:</strong> Useful for dynamically generated files or when you don&#39;t want to expose
 the file&#39;s actual path.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -806,7 +792,7 @@ filename for the browser when the user downloads the file.</li>
 its absolute path.</li>
   <li><strong>PhysicalFileResult:</strong> When you need to serve a file from an arbitrary location on the server&#39;s
 file system (use with caution).</li>
-  <li><strong>FileContentResult:</strong> When you have the file content in memory (e.g., dynamically generated)
+  <li><strong><code>FileContentResult</code>:</strong> When you have the file content in memory (e.g., dynamically generated)
 or when you don&#39;t want to reveal the file&#39;s actual path.</li>
 </ul>
 
@@ -819,31 +805,29 @@ or when you don&#39;t want to reveal the file&#39;s actual path.</li>
   <li><strong>ContentResult:</strong> Returns a string as raw content (text, HTML, XML, etc.).</li>
   <li><strong>Example:</strong> return Content(&quot;Hello from Index&quot;, &quot;text/plain&quot;);</li>
   <li><strong>EmptyResult:</strong> Represents an empty response (204 No Content).</li>
-  <li><strong>Example:</strong> return new EmptyResult();</li>
+  <li><strong>Example:</strong> return new <code>EmptyResult();</code></li>
   <li><strong>FileResult:</strong> Used to send files to the client (PDF, images, etc.). This is a base class for several
 more specific file result types.</li>
   <li><strong>VirtualFileResult:</strong> Serves a file from the web root or a virtual path.</li>
   <li><strong>PhysicalFileResult:</strong> Serves a file from a physical path on the server.</li>
-  <li><strong>FileContentResult:</strong> Serves a file from an in-memory byte array.</li>
+  <li><strong><code>FileContentResult</code>:</strong> Serves a file from an in-memory byte array.</li>
   <li><strong>JsonResult:</strong> Serializes an object into JSON format and sends it as the response.</li>
   <li><strong>Example:</strong> return Json(new { message = &quot;Success&quot; });</li>
   <li><strong>RedirectResult:</strong> Redirects the user to a different URL.</li>
   <li><strong>Example:</strong> return Redirect(&quot;/home&quot;);</li>
   <li><strong>RedirectToActionResult:</strong> Redirects to a specific action method in a controller.</li>
-  <li><strong>Example:</strong> return RedirectToAction(&quot;Index&quot;, &quot;Home&quot;);</li>
+  <li><strong>Example:</strong> return <code>RedirectToAction(&quot;Index&quot;, &quot;Home&quot;);</code></li>
   <li><strong>ViewResult:</strong> Renders a view, typically an HTML page, with optional model data.</li>
-  <li><strong>Example:</strong> return View(&quot;Index&quot;, model);</li>
-  <li><strong>PartialViewResult:</strong> Renders a partial view (a reusable portion of a view).</li>
-  <li><strong>Example:</strong> return PartialView(&quot;_ProductCard&quot;, product);</li>
+  <li><strong>Example:</strong> return <code>View(&quot;Index&quot;, model);</code></li>
+  <li><strong><code>PartialViewResult</code>:</strong> Renders a partial view (a reusable portion of a view).</li>
+  <li><strong>Example:</strong> return <code>PartialView(&quot;_ProductCard&quot;, product);</code></li>
   <li><strong>StatusCodeResult:</strong> Returns a specific HTTP status code with an optional message.</li>
-  <li><strong>Example:</strong> return StatusCode(404, &quot;Resource not found&quot;);</li>
+  <li><strong>Example:</strong> return <code>StatusCode(404, &quot;Resource not found&quot;);</code></li>
   <li><strong>BadRequestResult:</strong> Shorthand for returning a 400 Bad Request response.</li>
   <li><strong>NotFoundResult:</strong> Shorthand for returning a 404 Not Found response.</li>
   <li><strong>OkResult:</strong> Shorthand for returning a 200 OK response.</li>
 </ul>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -948,9 +932,7 @@ return StatusCode(403); // Returns HTTP 403</code></pre>
 return NotFound(&quot;Resource not found&quot;);</code></pre>
     </div>
   <p>These helper methods are more concise and expressive than directly instantiating the result objects.</p>
-<p>Code</p>
-
-    <div class="code-block">
+<div class="code-block">
       <div class="code-toolbar">
         <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
@@ -982,13 +964,13 @@ public IActionResult Index()
   <p>In this refined example, the validation logic remains the same. However, we&#39;ve made the following changes:</p>
 <ul>
   <li>1. Specific Status Codes:</li>
-  <li>We use BadRequest() for invalid input (e.g., bookId less than or equal to zero).</li>
-  <li>We use NotFound() when the bookId is out of the valid range (greater than 1000), as
+  <li>We use <code>BadRequest()</code> for invalid input (e.g., bookId less than or equal to zero).</li>
+  <li>We use <code>NotFound()</code> when the bookId is out of the valid range (greater than 1000), as
 it could imply the requested book doesn&#39;t exist.</li>
   <li>2. Customizable Status Code:</li>
-  <li>For the authentication failure case (isloggedin is false), we use StatusCode(401) to
+  <li>For the authentication failure case (isloggedin is false), we use <code>StatusCode(401)</code> to
 return the standard 401 Unauthorized status code. You could also use return
-Unauthorized(); as a shortcut.</li>
+<code>Unauthorized();</code> as a shortcut.</li>
 </ul>
 
 <h2 id="notes-1">Notes</h2>
@@ -1031,10 +1013,10 @@ current controller).</li>
   <li>permanent: A boolean indicating whether the redirect is permanent (301) or
 temporary (302).</li>
   <li>Usage:</li>
-  <li>return RedirectToAction(&quot;Index&quot;); (Temporary, same controller)</li>
+  <li>return <code>RedirectToAction(&quot;Index&quot;);</code> (Temporary, same controller)</li>
   <li>return RedirectToAction(&quot;Details&quot;, &quot;Products&quot;, new { id = 123 }); (Temporary,
 with route values)</li>
-  <li>return RedirectToActionPermanent(&quot;About&quot;); (Permanent)</li>
+  <li>return <code>RedirectToActionPermanent(&quot;About&quot;);</code> (Permanent)</li>
   <li>3. <code>LocalRedirectResult</code>:</li>
   <li><strong>Purpose:</strong> Redirects to a local URL within the same application.</li>
   <li>Parameters:</li>
@@ -1108,7 +1090,7 @@ against open redirect attacks.</li>
   <li>Handle HTTP requests.</li>
   <li>Interact with the model (data layer).</li>
   <li>Select appropriate views for rendering responses.</li>
-  <li><strong>Naming:</strong> End with &quot;Controller&quot; (e.g., HomeController).</li>
+  <li><strong>Naming:</strong> End with &quot;Controller&quot; (e.g., <code>HomeController</code>).</li>
   <li><strong>Inheritance:</strong> Inherit from Controller (or <code>ControllerBase</code> for APIs).</li>
   <li><strong>Action Methods:</strong> Public methods within controllers that handle specific requests.</li>
   <li><strong>Attribute Routing:</strong> Use <code>[Route]</code>, <code>[HttpGet]</code>, <code>[HttpPost]</code>, etc., to define routes.</li>
@@ -1125,14 +1107,14 @@ against open redirect attacks.</li>
   <li>Redirection:</li>
   <li><strong>RedirectResult:</strong> Redirect to any URL.</li>
   <li><strong>RedirectToActionResult:</strong> Redirect to a specific action within your app.</li>
-  <li><strong>LocalRedirectResult:</strong> Redirect to a local URL within the same app.</li>
+  <li><strong><code>LocalRedirectResult</code>:</strong> Redirect to a local URL within the same app.</li>
   <li>Status Codes:</li>
   <li><strong>StatusCodeResult:</strong> Any arbitrary HTTP status code.</li>
   <li>BadRequestResult, <code>NotFoundResult</code>, UnauthorizedResult, etc.: Specific
 status codes.</li>
   <li>Views:</li>
   <li><strong>ViewResult:</strong> Render a full view.</li>
-  <li><strong>PartialViewResult:</strong> Render a partial view.</li>
+  <li><strong><code>PartialViewResult</code>:</strong> Render a partial view.</li>
 </ul>
 
 <h2 id="key-interview-tips">Key Interview Tips</h2>
@@ -1154,7 +1136,7 @@ Found, etc.).</li>
   <h3 id="creating-controllers">Creating Controllers</h3>
 <p>Controllers should be either or both:</p>
 <ul>
-  <li>The class name should be suffixed with &quot;Controller&quot;. Eg: HomeController</li>
+  <li>The class name should be suffixed with &quot;Controller&quot;. Eg: <code>HomeController</code></li>
   <li>The <code>[Controller]</code> attribute is applied to the same class or to its base class.</li>
 </ul>
   <h3 id="controller">Controller</h3>
@@ -1204,7 +1186,7 @@ class ClassNameController
       </div>
       <pre><code class="language-csharp">app.MapControllers();</code></pre>
     </div>
-  <p>Adds all action methods as endpoints. So that, no need of using UseEndPoints() method for adding action methods as end points.</p>
+  <p>Adds all action methods as endpoints. So that, no need of using <code>UseEndPoints()</code> method for adding action methods as end points.</p>
   <h3 id="responsibilities-of-controllers">Responsibilities of Controllers</h3>
   <h3 id="reading-requests">Reading requests</h3>
 <p>Extracting data values from request such as query string parameters, request body, request cookies, request headers etc.</p>
@@ -1227,7 +1209,7 @@ class ClassNameController
       </div>
       <pre><code class="language-csharp">return new ContentResult() { Content = &quot;content&quot;, ContentType = &quot;content type&quot; };</code></pre>
     </div>
-    <h3 id="or">[or]</h3>
+    <p class="code-or-divider"><strong>— or —</strong></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1252,7 +1234,7 @@ class ClassNameController
       </div>
       <pre><code class="language-csharp">return new JsonResult(your_object);</code></pre>
     </div>
-    <h3 id="or-1">[or]</h3>
+    <p class="code-or-divider"><strong>— or —</strong></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1607,7 +1589,7 @@ return RedirectPermanent(&quot;url&quot;);</code></pre>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#routing" class="toc-link">Routing</a>
         </li>
@@ -1739,7 +1721,6 @@ return RedirectPermanent(&quot;url&quot;);</code></pre>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

@@ -6,6 +6,7 @@
   <title>Section 02: Getting Started &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -18,6 +19,10 @@
     <div class="header-left">
       <button class="nav-toggle-btn" aria-label="Toggle Navigation Sidebar" aria-expanded="false" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true" type="button">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link" aria-label="ASP.NET Core Masterclass Documentation Portal">
         <span class="brand-icon">
@@ -71,7 +76,7 @@
     <aside class="docs-sidebar" aria-label="Course Navigation">
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Curriculum</span>
-        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
+        <button class="sidebar-collapse-btn mobile-only-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
           <span>Collapse</span>
         </button>
@@ -381,11 +386,6 @@
 
     <!-- Main Content Container -->
     <main class="docs-main-container" id="main-content" tabindex="-1">
-      <!-- Floating Expand Button when Sidebar is Collapsed -->
-      <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar" aria-label="Expand Sidebar" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
-        <span>» Expand Sidebar</span>
-      </button>
 
       <!-- Section Banner Header -->
       <header class="section-banner">
@@ -417,60 +417,100 @@
         <p>Installing Visual Studio Community and Logging In</p>
 <ol>
   <li><strong>Download Visual Studio Community:</strong>
-â€¢  Go to Visual Studio Downloads.
-â€¢  Click on the &quot;Free Download&quot; button for Visual Studio Community.</li>
+    <ul>
+      <li>Go to Visual Studio Downloads.</li>
+      <li>Click on the &quot;Free Download&quot; button for Visual Studio Community.</li>
+    </ul>
+  </li>
   <li><strong>Install Visual Studio Community:</strong>
-â€¢  Run the downloaded installer.
-â€¢  Choose the required workloads (for ASP.NET Core development, select &quot;.NET
-desktop development&quot; and &quot;ASP.NET and web development&quot;).
-â€¢  Click &quot;Install&quot; and wait for the installation to complete.</li>
-  <li>Create a New Outlook.com Email:
-â€¢  Go to Outlook Sign Up.
-â€¢  Click on &quot;Create free account.&quot;
-â€¢  Follow the prompts to set up a new email address.</li>
+    <ul>
+      <li>Run the downloaded installer.</li>
+      <li>Choose the required workloads (for ASP.NET Core development, select &quot;.NET
+desktop development&quot; and &quot;ASP.NET and web development&quot;).</li>
+      <li>Click &quot;Install&quot; and wait for the installation to complete.</li>
+    </ul>
+  </li>
+  <li><strong>Create a New Outlook.com Email:</strong>
+    <ul>
+      <li>Go to Outlook Sign Up.</li>
+      <li>Click on &quot;Create free account.&quot;</li>
+      <li>Follow the prompts to set up a new email address.</li>
+    </ul>
+  </li>
   <li><strong>Log In to Visual Studio:</strong>
-â€¢  Open Visual Studio Community.
-â€¢  If prompted, click &quot;Sign In.&quot;
-â€¢  Enter your new Outlook.com email and password.
-â€¢  Complete any additional sign-in steps if required.</li>
+    <ul>
+      <li>Open Visual Studio Community.</li>
+      <li>If prompted, click &quot;Sign In.&quot;</li>
+      <li>Enter your new Outlook.com email and password.</li>
+      <li>Complete any additional sign-in steps if required.</li>
+    </ul>
+  </li>
 </ol>
 
 <h2 id="common-settings-in-visual-studio">Common Settings in Visual Studio</h2>
 <ol>
   <li><strong>Editor Font:</strong>
-â€¢  Go to Tools &gt; Options.
-â€¢  Navigate to Environment &gt; Fonts and Colors.
-â€¢  Select Text Editor from the &quot;Show settings for&quot; dropdown.
-â€¢  Choose your desired font and size from the list.</li>
+    <ul>
+      <li>Go to Tools &gt; Options.</li>
+      <li>Navigate to Environment &gt; Fonts and Colors.</li>
+      <li>Select Text Editor from the &quot;Show settings for&quot; dropdown.</li>
+      <li>Choose your desired font and size from the list.</li>
+    </ul>
+  </li>
   <li><strong>Theme:</strong>
-â€¢  Go to Tools &gt; Options.
-â€¢  Navigate to Environment &gt; General.
-â€¢  Select your preferred theme from the &quot;Color theme&quot; dropdown (e.g., Dark, Light,
+    <ul>
+      <li>Go to Tools &gt; Options.</li>
+      <li>Navigate to Environment &gt; General.</li>
+      <li>Select your preferred theme from the &quot;Color theme&quot; dropdown (e.g., Dark, Light,
 Blue).</li>
+    </ul>
+  </li>
   <li><strong>Word Wrap:</strong>
-â€¢  Go to Tools &gt; Options.
-â€¢  Navigate to Text Editor &gt; All Languages.
-â€¢  Check the box for Word wrap.</li>
+    <ul>
+      <li>Go to Tools &gt; Options.</li>
+      <li>Navigate to Text Editor &gt; All Languages.</li>
+      <li>Check the box for Word wrap.</li>
+    </ul>
+  </li>
 </ol>
 <p>These steps should get you started with Visual Studio Community and help you configure the environment to suit your preferences.</p>
 
 <h2 id="creating-a-new-aspnet-core-empty-project">Creating a New ASP.NET Core Empty Project</h2>
 <ol>
   <li><strong>Open Visual Studio Community:</strong>
-â€¢  Launch Visual Studio.</li>
+    <ul>
+      <li>Launch Visual Studio.</li>
+    </ul>
+  </li>
   <li><strong>Create a New Project:</strong>
-â€¢  Click on Create a new project.</li>
+    <ul>
+      <li>Click on Create a new project.</li>
+    </ul>
+  </li>
   <li><strong>Select Project Template:</strong>
-â€¢  In the search box, type &quot;ASP.NET Core Empty&quot;.
-â€¢  Select ASP.NET Core Empty and click Next.</li>
+    <ul>
+      <li>In the search box, type &quot;ASP.NET Core Empty&quot;.</li>
+      <li>Select ASP.NET Core Empty and click Next.</li>
+    </ul>
+  </li>
   <li><strong>Configure Your New Project:</strong>
-â€¢  Enter the project name (e.g., &quot;MyFirstApp&quot;).
-â€¢  Choose a location to save your project.
-â€¢  Click Next.</li>
+    <ul>
+      <li>Enter the project name (e.g., &quot;MyFirstApp&quot;).</li>
+      <li>Choose a location to save your project.</li>
+      <li>Click Next.</li>
+    </ul>
+  </li>
   <li><strong>Additional Information:</strong>
-â€¢  Ensure .NET 7.0 (or the latest version) is selected.</li>
+    <ul>
+      <li>Ensure .NET 7.0 (or the latest version) is selected.</li>
+    </ul>
+  </li>
 </ol>
-<p>â€¢ Uncheck Configure for HTTPS. â€¢ Uncheck Enable Docker. â€¢ Click Create.</p>
+<ul>
+  <li>Uncheck Configure for HTTPS.</li>
+  <li>Uncheck Enable Docker.</li>
+  <li>Click Create.</li>
+</ul>
 
 <h2 id="explanation-of-the-code-in-detail">Explanation of the Code in Detail</h2>
 
@@ -488,10 +528,13 @@ app.MapGet(&quot;/&quot;, () =&gt; &quot;Hello World!&quot;);
 app.Run();</code></pre>
     </div>
   <ul>
-  <li>1. var builder = <code>WebApplication</code>.CreateBuilder(args);
-â€¢  Purpose: Initializes a new instance of the <code>WebApplicationBuilder</code> class.
-â€¢  Details:</li>
-  <li><code>WebApplication</code>.CreateBuilder(args):</li>
+  <li>1. <code>var builder = WebApplication.CreateBuilder(args);</code>
+    <ul>
+      <li><strong>Purpose:</strong> Initializes a new instance of the <code>WebApplicationBuilder</code> class.</li>
+      <li>Details:</li>
+    </ul>
+  </li>
+  <li><code>WebApplication</code>.<code>CreateBuilder(args)</code>:</li>
   <li>CreateBuilder is a static method that initializes a
 <code>WebApplicationBuilder</code> instance.</li>
   <li>args represents command-line arguments passed to the application.</li>
@@ -504,20 +547,25 @@ dependency injection (DI) services.</li>
   <li>Configures default logging services.</li>
   <li>Dependency Injection:</li>
   <li>Registers services to be used by the application via DI.</li>
-  <li>2. var app = <code>builder.Build()</code>;
-â€¢  Purpose: Builds the <code>WebApplication</code> instance.</li>
-</ul>
-<p>â€¢ Details:</p>
-<ul>
+  <li>2. <code>var app = builder.Build();</code>
+    <ul>
+      <li><strong>Purpose:</strong> Builds the <code>WebApplication</code> instance.</li>
+    </ul>
+  </li>
+
+  <li><strong>Details:</strong></li>
   <li><code>builder.Build()</code>:</li>
   <li>Finalizes the app&#39;s configuration and prepares it for running.</li>
   <li>Compiles all middleware components added during the build
 process.</li>
   <li>Creates the <code>WebApplication</code> object that will handle HTTP requests.</li>
-  <li>3. app.<code>MapGet</code>(&quot;/&quot;, () =&gt; &quot;Hello World!&quot;);
-â€¢  Purpose: Sets up a route that maps HTTP GET requests to a specific path (in this
-case, the root URL).
-â€¢  Details:</li>
+  <li>3. <code>app.MapGet(&quot;/&quot;, () =&gt; &quot;Hello World!&quot;);</code>
+    <ul>
+      <li><strong>Purpose:</strong> Sets up a route that maps HTTP GET requests to a specific path (in this
+case, the root URL).</li>
+      <li>Details:</li>
+    </ul>
+  </li>
   <li>app.<code>MapGet</code>:</li>
   <li>A convenience method to define a route that matches GET requests.</li>
   <li>&quot;/&quot; specifies the root URL path.</li>
@@ -526,8 +574,11 @@ response to be returned when the route is accessed.</li>
   <li>The lambda returns a plain string &quot;Hello World!&quot; which is sent as the
 HTTP response body.</li>
   <li>4. <code>app.Run()</code>;
-â€¢  Purpose: Runs the application.
-â€¢  Details:</li>
+    <ul>
+      <li><strong>Purpose:</strong> Runs the application.</li>
+      <li>Details:</li>
+    </ul>
+  </li>
   <li><code>app.Run()</code>:</li>
   <li>Starts the Kestrel web server (or the configured server) and begins
 listening for incoming HTTP requests.</li>
@@ -540,9 +591,9 @@ the configured routes and middleware.</li>
 <h2 id="summary">Summary</h2>
 <ul>
   <li>The code creates and configures a minimal ASP.NET Core web application.</li>
-  <li><code>WebApplication</code>.CreateBuilder(args) sets up the application with default settings.</li>
+  <li><code>WebApplication</code>.<code>CreateBuilder(args)</code> sets up the application with default settings.</li>
   <li><code>builder.Build()</code> finalizes the configuration and prepares the application.</li>
-  <li>app.<code>MapGet</code>(&quot;/&quot;, () =&gt; &quot;Hello World!&quot;) maps a GET request to the root URL and returns
+  <li><code>app.MapGet(&quot;/&quot;, ()</code> =&gt; &quot;Hello World!&quot;) maps a GET request to the root URL and returns
 &quot;Hello World!&quot; as a response.</li>
   <li><code>app.Run()</code> starts the web server and runs the application, ready to handle incoming requests.</li>
 </ul>
@@ -619,9 +670,12 @@ requirements.</li>
   <li><strong>Event ID:</strong> 14</li>
   <li><strong>Message:</strong> Now listening on: http://localhost:5117</li>
   <li><strong>Explanation:</strong>
-â€¢  Indicates that the Kestrel server is now running and ready to accept HTTP requests
-on the specified URL and port (http://localhost:5117).
-â€¢  This log is crucial for knowing where your application is accessible.</li>
+    <ul>
+      <li>Indicates that the Kestrel server is now running and ready to accept HTTP requests
+on the specified URL and port (http://localhost:5117).</li>
+      <li>This log is crucial for knowing where your application is accessible.</li>
+    </ul>
+  </li>
 </ul>
 
 <h3 id="2-application-started-log">2. Application Started Log</h3>
@@ -631,9 +685,12 @@ on the specified URL and port (http://localhost:5117).
   <li><strong>Event ID:</strong> 0</li>
   <li><strong>Message:</strong> Application started. Press Ctrl+C to shut down.</li>
   <li><strong>Explanation:</strong>
-â€¢  Confirms that the ASP.NET Core application has successfully started.
-â€¢  Provides instructions for gracefully shutting down the application by pressing Ctrl+C
+    <ul>
+      <li>Confirms that the ASP.NET Core application has successfully started.</li>
+      <li>Provides instructions for gracefully shutting down the application by pressing Ctrl+C
 in the terminal or command prompt where the application is running.</li>
+    </ul>
+  </li>
 </ul>
 
 <h3 id="3-hosting-environment-log">3. Hosting Environment Log</h3>
@@ -643,11 +700,14 @@ in the terminal or command prompt where the application is running.</li>
   <li><strong>Event ID:</strong> 0</li>
   <li><strong>Message:</strong> Hosting environment: Development</li>
   <li><strong>Explanation:</strong>
-â€¢  Specifies the current hosting environment of the application (in this case,
-Development).
-â€¢  The hosting environment can be Development, Staging, or Production, which affects
+    <ul>
+      <li>Specifies the current hosting environment of the application (in this case,
+Development).</li>
+      <li>The hosting environment can be Development, Staging, or Production, which affects
 how the application behaves, particularly in terms of logging, error handling, and
 configuration settings.</li>
+    </ul>
+  </li>
 </ul>
 
 <h3 id="4-content-root-path-log">4. Content Root Path Log</h3>
@@ -657,10 +717,13 @@ configuration settings.</li>
   <li><strong>Event ID:</strong> 0</li>
   <li><strong>Message:</strong> Content root path: c:\code\temp\MyFirstApp\MyFirstApp</li>
   <li><strong>Explanation:</strong>
-â€¢  Indicates the content root path of the application, which is the base path where the
-application’s content files are located.
-â€¢  This path is used to locate static files, views, and other content.
-â€¢  It helps in understanding where the application’s files are located in the file system.</li>
+    <ul>
+      <li>Indicates the content root path of the application, which is the base path where the
+application’s content files are located.</li>
+      <li>This path is used to locate static files, views, and other content.</li>
+      <li>It helps in understanding where the application’s files are located in the file system.</li>
+    </ul>
+  </li>
 </ul>
 
 <h2 id="summary-1">Summary</h2>
@@ -675,17 +738,23 @@ application is running in.</li>
 <p>These logs provide critical information about the state and configuration of your ASP.NET Core application, aiding in monitoring and troubleshooting.</p>
 
 <h2 id="detailed-notes-for-launchsettingsjson">Detailed Notes for launchSettings.json</h2>
-<p>LaunchSettings.json is a configuration file in ASP.NET Core projects used to define settings for how the application is launched during development. This includes settings for different environments, URLs, and other debugging options.</p>
+<p><code>LaunchSettings.json</code> is a configuration file in ASP.NET Core projects used to define settings for how the application is launched during development. This includes settings for different environments, URLs, and other debugging options.</p>
 
 <h2 id="structure-of-launchsettingsjson">Structure of launchSettings.json</h2>
 <ol>
   <li>$schema
-â€¢  Specifies the schema URL for <code>launchSettings.json</code>, which helps with validation and
+    <ul>
+      <li>Specifies the schema URL for <code>launchSettings.json</code>, which helps with validation and
 IntelliSense support in IDEs like Visual Studio.
 &quot;$schema&quot;: &quot;http://json.schemastore.org/launchsettings.json&quot;</li>
+    </ul>
+  </li>
   <li>iisSettings
-â€¢  Configures settings specifically for IIS Express, a lightweight, self-contained version
+    <ul>
+      <li>Configures settings specifically for IIS Express, a lightweight, self-contained version
 of IIS optimized for developers.</li>
+    </ul>
+  </li>
 </ol>
 
     <div class="code-block">
@@ -705,13 +774,20 @@ of IIS optimized for developers.</li>
   }
 }</code></pre>
     </div>
-  <p>â€¢ windowsAuthentication: Enables or disables Windows Authentication. â€¢ anonymousAuthentication: Enables or disables Anonymous Authentication. â€¢ iisExpress:</p>
+  <ul>
+  <li>windowsAuthentication: Enables or disables Windows Authentication.</li>
+  <li>anonymousAuthentication: Enables or disables Anonymous Authentication.</li>
+  <li>iisExpress:</li>
+</ul>
 <ul>
   <li>applicationUrl: The URL for the application when using IIS Express.</li>
   <li>sslPort: The port number for HTTPS. If 0, HTTPS is disabled.</li>
   <li>3. profiles
-â€¢  Defines different profiles for launching the application. Each profile can have unique
+    <ul>
+      <li>Defines different profiles for launching the application. Each profile can have unique
 settings.</li>
+    </ul>
+  </li>
 </ul>
 
     <div class="code-block">
@@ -741,7 +817,9 @@ settings.</li>
   }
 }</code></pre>
     </div>
-  <p>â€¢ http profile:</p>
+  <ul>
+  <li>http profile:</li>
+</ul>
 <ul>
   <li>commandName: Specifies how the application should be launched. Project
 means it will use <code>dotnet run</code>.</li>
@@ -752,7 +830,10 @@ application starts.</li>
 http://localhost:5117).</li>
   <li>environmentVariables: Sets environment variables for the application. Here,
 ASPNETCORE_ENVIRONMENT is set to Development.
-â€¢  IIS Express profile:</li>
+    <ul>
+      <li>IIS Express profile:</li>
+    </ul>
+  </li>
   <li>commandName: IISExpress means it will launch using IIS Express.</li>
   <li>launchBrowser: If true, launches the default web browser when the
 application starts.</li>
@@ -761,17 +842,18 @@ ASPNETCORE_ENVIRONMENT set to Development.</li>
 </ul>
 
 <h3 id="example-launchsettingsjson-code">Example launchSettings.json Code</h3>
-<p>JsonCopy code{ &quot;$schema&quot;: &quot;http://json.schemastore.org/launchsettings.json&quot;,</p>
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">C#</span>
+        <span class="language-label">JSON</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">&quot;iisSettings&quot;: {
+      <pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;http://json.schemastore.org/launchsettings.json&quot;,
+  &quot;iisSettings&quot;: {
   &quot;windowsAuthentication&quot;: false,
   &quot;anonymousAuthentication&quot;: true,
   &quot;iisExpress&quot;: {
@@ -803,21 +885,33 @@ ASPNETCORE_ENVIRONMENT set to Development.</li>
 <h2 id="explanation-of-the-example">Explanation of the Example</h2>
 <ul>
   <li>1. $schema
-â€¢  Provides IntelliSense and validation for the file.</li>
+    <ul>
+      <li>Provides IntelliSense and validation for the file.</li>
+    </ul>
+  </li>
   <li>2. iisSettings
-â€¢  windowsAuthentication: Disabled.
-â€¢  anonymousAuthentication: Enabled.
-â€¢  iisExpress:</li>
+    <ul>
+      <li>windowsAuthentication: Disabled.</li>
+      <li>anonymousAuthentication: Enabled.</li>
+      <li>iisExpress:</li>
+    </ul>
+  </li>
   <li>applicationUrl: The application is accessible at http://localhost:19872.</li>
   <li>sslPort: HTTPS is disabled (sslPort is 0).</li>
   <li>3. profiles
-â€¢  http profile:</li>
+    <ul>
+      <li>http profile:</li>
+    </ul>
+  </li>
   <li>Launches using the <code>dotnet run</code> command.</li>
   <li>Shows detailed <code>dotnet run</code> messages.</li>
   <li>Launches the default web browser automatically.</li>
   <li>Application URL is http://localhost:5117.</li>
   <li>Sets ASPNETCORE_ENVIRONMENT to Development.
-â€¢  IIS Express profile:</li>
+    <ul>
+      <li>IIS Express profile:</li>
+    </ul>
+  </li>
   <li>Launches using IIS Express.</li>
   <li>Launches the default web browser automatically.</li>
   <li>Sets ASPNETCORE_ENVIRONMENT to Development.</li>
@@ -911,7 +1005,7 @@ different launch profiles for the application.</li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#common-settings-in-visual-studio" class="toc-link">Common Settings in Visual Studio</a>
         </li>
@@ -1023,7 +1117,6 @@ different launch profiles for the application.</li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

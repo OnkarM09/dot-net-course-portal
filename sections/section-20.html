@@ -6,6 +6,7 @@
   <title>Section 20: Logging &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -18,6 +19,10 @@
     <div class="header-left">
       <button class="nav-toggle-btn" aria-label="Toggle Navigation Sidebar" aria-expanded="false" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true" type="button">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link" aria-label="ASP.NET Core Masterclass Documentation Portal">
         <span class="brand-icon">
@@ -71,7 +76,7 @@
     <aside class="docs-sidebar" aria-label="Course Navigation">
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Curriculum</span>
-        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
+        <button class="sidebar-collapse-btn mobile-only-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
           <span>Collapse</span>
         </button>
@@ -381,11 +386,6 @@
 
     <!-- Main Content Container -->
     <main class="docs-main-container" id="main-content" tabindex="-1">
-      <!-- Floating Expand Button when Sidebar is Collapsed -->
-      <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar" aria-label="Expand Sidebar" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
-        <span>» Expand Sidebar</span>
-      </button>
 
       <!-- Section Banner Header -->
       <header class="section-banner">
@@ -541,7 +541,7 @@ capabilities and extensive collection of sinks (output targets).</li>
   <li><strong>Troubleshooting:</strong> Tracking the flow of requests and responses.</li>
   <li><strong>Performance Analysis:</strong> Identifying slow requests or bottlenecks.</li>
   <li><strong>Security Audits:</strong> Logging request details for security analysis.</li>
-  <li>UseHttpLogging() Middleware:</li>
+  <li><code>UseHttpLogging()</code> Middleware:</li>
   <li><strong>Purpose:</strong> Adds middleware to the pipeline to log HTTP request and response
 information.</li>
   <li><strong>Placement:</strong> Add this middleware early in your <code>Program.cs</code> to capture all subsequent
@@ -572,16 +572,16 @@ app.UseHttpLogging(); // Enable HTTP logging
 // ... other middleware and routing ...</code></pre>
     </div>
   <ul>
-  <li>UseDeveloperExceptionPage(): This middleware is used in development environments to
+  <li><code>UseDeveloperExceptionPage()</code>: This middleware is used in development environments to
 display a detailed error page when exceptions occur.</li>
-  <li>UseHttpLogging(): This middleware enables basic HTTP logging.</li>
+  <li><code>UseHttpLogging()</code>: This middleware enables basic HTTP logging.</li>
 </ul>
 
 <h2 id="controller">Controller</h2>
-<p>In your PersonsController:</p>
+<p>In your <code>PersonsController</code>:</p>
 <ul>
-  <li><code>ILogger&lt;PersonsController&gt;</code> _logger: The controller receives an <code>ILogger</code> instance through
-constructor injection. The generic type PersonsController sets the category name for the
+  <li><code>ILogger&lt;PersonsController&gt;</code> <code>_logger</code>: The controller receives an <code>ILogger</code> instance through
+constructor injection. The generic type <code>PersonsController</code> sets the category name for the
 logger, allowing you to configure logging behavior specifically for this controller.
 <code>appsettings.json</code></li>
   <li>LogLevel Configuration:</li>
@@ -599,7 +599,7 @@ category).</li>
   <li><strong>Structured Logging:</strong> Include key-value pairs for better analysis.</li>
   <li><strong>Configuration:</strong> Control log levels and filtering in <code>appsettings.json</code>.</li>
   <li><strong>Providers:</strong> Choose the right provider for your needs (e.g., Serilog for structured logging).</li>
-  <li><strong>HTTP Logging:</strong> Use UseHttpLogging() to track requests and responses.</li>
+  <li><strong>HTTP Logging:</strong> Use <code>UseHttpLogging()</code> to track requests and responses.</li>
   <li><strong>Dependency Injection:</strong> Obtain <code>ILogger</code> instances through DI.</li>
 </ul>
 
@@ -611,7 +611,7 @@ and bottlenecks.</li>
   <li><strong>Performance Analysis:</strong> Pinpointing sluggish requests or performance hurdles.</li>
   <li><strong>Security Scrutiny:</strong> Preserving request details for meticulous security audits and threat
 detection.</li>
-  <li>UseHttpLogging() Middleware:</li>
+  <li><code>UseHttpLogging()</code> Middleware:</li>
   <li><strong>Function:</strong> Injects middleware into the pipeline to capture and log HTTP request and
 response specifics.</li>
   <li><strong>Strategic Placement:</strong> Incorporate this middleware early in your <code>Program.cs</code> to
@@ -656,20 +656,20 @@ app.UseHttpLogging(); // Enable basic HTTP logging
 // ...</code></pre>
     </div>
   <ul>
-  <li>UseSerilog() (Host Level): Configures Serilog as the logging provider for the application,
+  <li><code>UseSerilog()</code> (Host Level): Configures Serilog as the logging provider for the application,
 reading settings from <code>appsettings.json</code> and injecting services.</li>
-  <li>UseSerilogRequestLogging(): Enables Serilog&#39;s request logging middleware to capture
+  <li><code>UseSerilogRequestLogging()</code>: Enables Serilog&#39;s request logging middleware to capture
 detailed information about HTTP requests.</li>
-  <li>UseDeveloperExceptionPage(): This middleware is tailored for development environments,
+  <li><code>UseDeveloperExceptionPage()</code>: This middleware is tailored for development environments,
 presenting a detailed error page when exceptions arise, facilitating efficient debugging.</li>
-  <li>UseHttpLogging(): Activates basic HTTP logging functionality.</li>
+  <li><code>UseHttpLogging()</code>: Activates basic HTTP logging functionality.</li>
 </ul>
 
 <h2 id="controller-leveraging-the-injected-logger">Controller: Leveraging the Injected Logger</h2>
-<p>In your PersonsController:</p>
+<p>In your <code>PersonsController</code>:</p>
 <ul>
-  <li><code>ILogger&lt;PersonsController&gt;</code> _logger;: An instance of <code>ILogger</code> is gracefully injected into the
-controller via its constructor. The type parameter PersonsController designates the category
+  <li><code>ILogger&lt;PersonsController&gt;</code> <code>_logger</code>;: An instance of <code>ILogger</code> is gracefully injected into the
+controller via its constructor. The type parameter <code>PersonsController</code> designates the category
 for log messages emitted from this controller, enabling tailored configuration.
 <code>appsettings.json</code></li>
   <li>LogLevel Configuration:</li>
@@ -736,7 +736,7 @@ IDs).</li>
   <ul>
   <li>Logging in a Controller:</li>
 </ul>
-<p>_logger.LogInformation(&quot;User {UserName} logged in&quot;, user.UserName);</p>
+<p><code>_logger</code>.LogInformation(&quot;User {UserName} logged in&quot;, user.UserName);</p>
 
 <h3 id="best-practices">Best Practices</h3>
 <ul>
@@ -765,17 +765,17 @@ performance optimization in logging.</li>
 <p>Logging is the process of recording run-time actions as they happen in real-time. Helps us to understand the failures and performance bottlenecks of the application.</p>
   <h3 id="ilogger-1">ILogger</h3>
   <h3 id="debug">Debug</h3>
-<p><code>ILogger</code>.LogDebug(&quot;log_message&quot;); Logs that provide details &amp; values of variables for debugging purpose.</p>
+<p><code>ILogger</code>.<code>LogDebug(&quot;log_message&quot;);</code> Logs that provide details &amp; values of variables for debugging purpose.</p>
   <h3 id="information">Information</h3>
-<p><code>ILogger</code>.LogInformation(&quot;log_message&quot;); Logs that track the general flow of the application execution.</p>
+<p><code>ILogger</code>.<code>LogInformation(&quot;log_message&quot;);</code> Logs that track the general flow of the application execution.</p>
   <h3 id="warning">Warning</h3>
-<p><code>ILogger</code>.LogWarning(&quot;log_message&quot;); Logs that highlight an abnormal or unexpected event.</p>
+<p><code>ILogger</code>.<code>LogWarning(&quot;log_message&quot;);</code> Logs that highlight an abnormal or unexpected event.</p>
   <h3 id="error">Error</h3>
-<p><code>ILogger</code>.LogError(&quot;log_message&quot;); Logs to indicate that flow of execution is stopped due to a failure.</p>
+<p><code>ILogger</code>.<code>LogError(&quot;log_message&quot;);</code> Logs to indicate that flow of execution is stopped due to a failure.</p>
   <h3 id="critical">Critical</h3>
-<p><code>ILogger</code>.LogCritical(&quot;log_message&quot;); Logs to indicate an unrecoverable application crash.</p>
+<p><code>ILogger</code>.<code>LogCritical(&quot;log_message&quot;);</code> Logs to indicate an unrecoverable application crash.</p>
   <h3 id="logging-configuration-1">Logging Configuration</h3>
-<p>Appsettings.json</p>
+<p><code>Appsettings.json</code></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -888,7 +888,7 @@ public class ControllerName : Controller
     <h3 id="serilog">Serilog</h3>
 <p>Serilog is a structured logging library for Asp.Net Core. Supports variety of logging destinations, referred as &quot;Sinks&quot; - starts with Console, Azure, DataDog, ElasticSearch, Amazon CloudWatch, Email and Seq.</p>
   <h3 id="serilog-configuration">Serilog - Configuration</h3>
-<p>Appsettings.json</p>
+<p><code>Appsettings.json</code></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -936,7 +936,7 @@ IConfiguration
     <h3 id="serilog-file-sink">Serilog - File Sink</h3>
 <p>The &quot;Serilog.Sinks.File&quot; logs into a specified file. You can configure the filename, rolling interval, file size limit etc., using configuration settings.</p>
   <h3 id="serilog-file-sink-configuration">Serilog - &quot;File Sink&quot; Configuration</h3>
-<p>Appsettings.json</p>
+<p><code>Appsettings.json</code></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -965,7 +965,7 @@ IConfiguration
     <h3 id="serilog-database-sink">Serilog - Database Sink</h3>
 <p>The &quot;Serilog.Sinks.MSSqlServer&quot; logs into a specified SQL Server database. You can configure the connection string using configuration settings.</p>
   <h3 id="serilog-mssqlserver-sink-configuration">Serilog - &#39;MSSqlServer&#39; Sink Configuration</h3>
-<p>Appsettings.json</p>
+<p><code>Appsettings.json</code></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -994,7 +994,7 @@ IConfiguration
     <h3 id="serilog-seq-sink">Serilog - Seq Sink</h3>
 <p>The &quot;Serilog.Sinks.Seq&quot; is a real-time search and analysis server for structured application log data. Seq server can run on Windows, Linux or Docker.</p>
   <h3 id="serilog-seq-sink-configuration">Serilog - &#39;Seq&#39; Sink - Configuration</h3>
-<p>Appsettings.json</p>
+<p><code>Appsettings.json</code></p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1070,7 +1070,7 @@ IConfiguration
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#logging-in-aspnet-core" class="toc-link">Logging in ASP.NET Core</a>
         </li>
@@ -1162,7 +1162,6 @@ IConfiguration
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>

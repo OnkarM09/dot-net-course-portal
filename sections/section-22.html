@@ -6,6 +6,7 @@
   <title>Section 22: Error Handling &mdash; ASP.NET Core Masterclass</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="alternate icon" href="../favicon.ico">
+  <script>(function(){try{var t=localStorage.getItem('dotnet_docs_theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="../assets/css/docs.css">
 </head>
 <body id="top">
@@ -18,6 +19,10 @@
     <div class="header-left">
       <button class="nav-toggle-btn" aria-label="Toggle Navigation Sidebar" aria-expanded="false" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle Sidebar (Collapse/Expand)" aria-label="Toggle Sidebar" aria-expanded="true" type="button">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+        <span class="sidebar-toggle-text">&laquo; Collapse</span>
       </button>
       <a href="../index.html" class="brand-link" aria-label="ASP.NET Core Masterclass Documentation Portal">
         <span class="brand-icon">
@@ -71,7 +76,7 @@
     <aside class="docs-sidebar" aria-label="Course Navigation">
       <div class="sidebar-top-bar">
         <span class="sidebar-top-title">Curriculum</span>
-        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
+        <button class="sidebar-collapse-btn mobile-only-btn" id="sidebarCollapseBtn" title="Collapse Sidebar" aria-label="Collapse Navigation Sidebar" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
           <span>Collapse</span>
         </button>
@@ -381,11 +386,6 @@
 
     <!-- Main Content Container -->
     <main class="docs-main-container" id="main-content" tabindex="-1">
-      <!-- Floating Expand Button when Sidebar is Collapsed -->
-      <button class="expand-sidebar-pill" id="expandSidebarPill" title="Expand Sidebar" aria-label="Expand Sidebar" type="button">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
-        <span>» Expand Sidebar</span>
-      </button>
 
       <!-- Section Banner Header -->
       <header class="section-banner">
@@ -516,11 +516,11 @@ builder)
     </div>
   <ul>
   <li><strong>Purpose:</strong> This custom middleware catches exceptions and logs them using Serilog.</li>
-  <li><strong>Constructor Injection:</strong> It receives the <code>RequestDelegate</code> (_next), an <code>ILogger</code>, and an
+  <li><strong>Constructor Injection:</strong> It receives the <code>RequestDelegate</code> (<code>_next</code>), an <code>ILogger</code>, and an
 <code>IDiagnosticContext</code> (used for adding contextual information to Serilog logs) through
 constructor injection.</li>
   <li>Invoke Method:</li>
-  <li>1. await _next(httpContext);: Invokes the next middleware in the pipeline.</li>
+  <li>1. await <code>_next(httpContext);</code>: Invokes the next middleware in the pipeline.</li>
   <li>2. try-catch Block: Catches any exceptions thrown during the execution of subsequent
 middleware or the action method.</li>
   <li>3. Logging: Logs the exception details using Serilog, including the exception type and
@@ -554,12 +554,12 @@ else
 // ... (other middleware and routing) ...</code></pre>
     </div>
   <ul>
-  <li>UseDeveloperExceptionPage(): This middleware is enabled only in the Development
+  <li><code>UseDeveloperExceptionPage()</code>: This middleware is enabled only in the Development
 environment to provide detailed error information for debugging.</li>
   <li>UseExceptionHandler(&quot;/Error&quot;): In non-development environments, this middleware
 redirects to the &quot;/Error&quot; endpoint (which you&#39;ll need to define in your controllers) when an
 unhandled exception occurs.</li>
-  <li>UseExceptionHandlingMiddleware(): This registers your custom exception handling
+  <li><code>UseExceptionHandlingMiddleware()</code>: This registers your custom exception handling
 middleware, which will catch and log exceptions before they reach UseExceptionHandler.</li>
 </ul>
 
@@ -638,7 +638,7 @@ middleware.</li>
   <h2 id="cheat-sheet-quick-reference">Cheat Sheet &amp; Quick Reference</h2>
   <p>Essential syntax reference matrices, core definitions, and key takeaways extracted from the companion Cheat Sheet.</p>
   <h3 id="exception-handling-middleware-1">Exception Handling Middleware</h3>
-<p>Handles all errors occurred in filter pipeline (including model binding, controllers and filters). Should be added to the application pipeline, before RoutingMiddleware.</p>
+<p>Handles all errors occurred in filter pipeline (including model binding, controllers and filters). Should be added to the application pipeline, before <code>RoutingMiddleware</code>.</p>
   <h3 id="custom-exception-handling-middleware">Custom Exception Handling Middleware</h3>
 
     <div class="code-block">
@@ -740,7 +740,7 @@ middleware.</li>
     <aside class="docs-toc" aria-label="Page Table of Contents">
       <div class="toc-title">On This Page</div>
       <ul class="toc-list">
-        
+      
         <li class="toc-item">
           <a href="#error-handling-in-aspnet-core-mvc" class="toc-link">Error Handling in ASP.NET Core MVC</a>
         </li>
@@ -792,7 +792,6 @@ middleware.</li>
         <li class="toc-item">
           <a href="#cheat-sheet-quick-reference" class="toc-link">Cheat Sheet &amp; Quick Reference</a>
         </li>
-      
       </ul>
     </aside>
   </div>
