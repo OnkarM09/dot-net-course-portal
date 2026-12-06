@@ -310,9 +310,9 @@
             "// Add CORS services and configure policies",
             "builder.Services.AddCors(options =>",
             "{",
-            "options.AddPolicy(\"AllowAngularLocalhost\","
+            "    options.AddPolicy(\"AllowAngularLocalhost\","
           ],
-          "text": "var builder = WebApplication.CreateBuilder(args);\n// Add services to the container.\nbuilder.Services.AddControllers();\n// Add CORS services and configure policies\nbuilder.Services.AddCors(options =>\n{\noptions.AddPolicy(\"AllowAngularLocalhost\","
+          "text": "var builder = WebApplication.CreateBuilder(args);\n// Add services to the container.\nbuilder.Services.AddControllers();\n// Add CORS services and configure policies\nbuilder.Services.AddCors(options =>\n{\n    options.AddPolicy(\"AllowAngularLocalhost\","
         }
       ],
       "char_count_raw": 1296,
@@ -508,33 +508,26 @@
       ],
       "blocks": [
         {
-          "type": "prose",
-          "page": 2,
-          "lines": [
-            "builder =>"
-          ],
-          "text": "builder =>"
-        },
-        {
           "type": "code",
           "page": 2,
           "lines": [
-            "{",
-            "builder.WithOrigins(\"http://localhost:4200\") // Allow Angular's localhost",
-            ".AllowAnyMethod() // Allow any HTTP method (GET, POST, etc.)",
-            ".AllowAnyHeader(); // Allow any headers",
-            "});",
+            "        builder =>",
+            "        {",
+            "            builder.WithOrigins(\"http://localhost:4200\") // Allow Angular's localhost",
+            "                  .AllowAnyMethod() // Allow any HTTP method (GET, POST, etc.)",
+            "                  .AllowAnyHeader(); // Allow any headers",
+            "        });",
             "});",
             "var app = builder.Build();",
             "// Configure the HTTP request pipeline.",
             "if (app.Environment.IsDevelopment())",
             "{",
-            "app.UseDeveloperExceptionPage();",
+            "    app.UseDeveloperExceptionPage();",
             "}",
             "else",
             "{",
-            "app.UseExceptionHandler(\"/Home/Error\");",
-            "app.UseHsts();",
+            "    app.UseExceptionHandler(\"/Home/Error\");",
+            "    app.UseHsts();",
             "}",
             "app.UseHttpsRedirection();",
             "app.UseStaticFiles();",
@@ -545,7 +538,7 @@
             "app.UseEndpoints(endpoints =>",
             "{"
           ],
-          "text": "{\nbuilder.WithOrigins(\"http://localhost:4200\") // Allow Angular's localhost\n.AllowAnyMethod() // Allow any HTTP method (GET, POST, etc.)\n.AllowAnyHeader(); // Allow any headers\n});\n});\nvar app = builder.Build();\n// Configure the HTTP request pipeline.\nif (app.Environment.IsDevelopment())\n{\napp.UseDeveloperExceptionPage();\n}\nelse\n{\napp.UseExceptionHandler(\"/Home/Error\");\napp.UseHsts();\n}\napp.UseHttpsRedirection();\napp.UseStaticFiles();\napp.UseRouting();\napp.UseAuthorization();\n// Use CORS policy\napp.UseCors(\"AllowAngularLocalhost\");\napp.UseEndpoints(endpoints =>\n{"
+          "text": "        builder =>\n        {\n            builder.WithOrigins(\"http://localhost:4200\") // Allow Angular's localhost\n                  .AllowAnyMethod() // Allow any HTTP method (GET, POST, etc.)\n                  .AllowAnyHeader(); // Allow any headers\n        });\n});\nvar app = builder.Build();\n// Configure the HTTP request pipeline.\nif (app.Environment.IsDevelopment())\n{\n    app.UseDeveloperExceptionPage();\n}\nelse\n{\n    app.UseExceptionHandler(\"/Home/Error\");\n    app.UseHsts();\n}\napp.UseHttpsRedirection();\napp.UseStaticFiles();\napp.UseRouting();\napp.UseAuthorization();\n// Use CORS policy\napp.UseCors(\"AllowAngularLocalhost\");\napp.UseEndpoints(endpoints =>\n{"
         }
       ],
       "char_count_raw": 581,
@@ -723,14 +716,14 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "endpoints.MapControllers();",
+            "    endpoints.MapControllers();",
             "});",
             "app.Run();"
           ],
-          "text": "endpoints.MapControllers();\n});\napp.Run();"
+          "text": "    endpoints.MapControllers();\n});\napp.Run();"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 3,
           "lines": [
             "3. Understanding the Configuration"
@@ -787,16 +780,16 @@
           "lines": [
             "builder.Services.AddCors(options =>",
             "{",
-            "options.AddPolicy(\"RestrictedPolicy\",",
-            "builder =>",
-            "{",
-            "builder.WithOrigins(\"https://specificdomain.com\") // Allow only specific domain",
-            ".WithMethods(\"GET\", \"POST\") // Allow only GET and POST methods",
-            ".WithHeaders(\"Authorization\", \"Content-Type\"); // Allow specific headers",
-            "});",
+            "    options.AddPolicy(\"RestrictedPolicy\",",
+            "    builder =>",
+            "    {",
+            "            builder.WithOrigins(\"https://specificdomain.com\") // Allow only specific domain",
+            "                  .WithMethods(\"GET\", \"POST\") // Allow only GET and POST methods",
+            "                  .WithHeaders(\"Authorization\", \"Content-Type\"); // Allow specific headers",
+            "        });",
             "});"
           ],
-          "text": "builder.Services.AddCors(options =>\n{\noptions.AddPolicy(\"RestrictedPolicy\",\nbuilder =>\n{\nbuilder.WithOrigins(\"https://specificdomain.com\") // Allow only specific domain\n.WithMethods(\"GET\", \"POST\") // Allow only GET and POST methods\n.WithHeaders(\"Authorization\", \"Content-Type\"); // Allow specific headers\n});\n});"
+          "text": "builder.Services.AddCors(options =>\n{\n    options.AddPolicy(\"RestrictedPolicy\",\n    builder =>\n    {\n            builder.WithOrigins(\"https://specificdomain.com\") // Allow only specific domain\n                  .WithMethods(\"GET\", \"POST\") // Allow only GET and POST methods\n                  .WithHeaders(\"Authorization\", \"Content-Type\"); // Allow specific headers\n        });\n});"
         }
       ],
       "char_count_raw": 886,
@@ -1013,8 +1006,22 @@
             "To verify CORS configuration, ensure that your Angular application is running on",
             "http://localhost:4200 and make requests to your ASP.NET Core Web API. Check the network",
             "requests in your browser’s developer tools to ensure that the CORS headers are correctly set.",
-            "Example Request:",
-            "Using Angular’s HttpClient to make a request:",
+            "Example Request:"
+          ],
+          "text": "To verify CORS configuration, ensure that your Angular application is running on http://localhost:4200 and make requests to your ASP.NET Core Web API. Check the network requests in your browser’s developer tools to ensure that the CORS headers are correctly set. Example Request:"
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "Using Angular’s HttpClient to make a request"
+          ],
+          "text": "Using Angular’s HttpClient to make a request"
+        },
+        {
+          "type": "prose",
+          "page": 4,
+          "lines": [
             "import { HttpClient } from '@angular/common/http';",
             "import { Injectable } from '@angular/core';",
             "@Injectable({",
@@ -1022,18 +1029,25 @@
             "})",
             "export class ApiService {"
           ],
-          "text": "To verify CORS configuration, ensure that your Angular application is running on http://localhost:4200 and make requests to your ASP.NET Core Web API. Check the network requests in your browser’s developer tools to ensure that the CORS headers are correctly set. Example Request: Using Angular’s HttpClient to make a request: import { HttpClient } from '@angular/common/http'; import { Injectable } from '@angular/core'; @Injectable({ providedIn: 'root' }) export class ApiService {"
+          "text": "import { HttpClient } from '@angular/common/http'; import { Injectable } from '@angular/core'; @Injectable({ providedIn: 'root' }) export class ApiService {"
         },
         {
           "type": "code",
           "page": 4,
           "lines": [
-            "private apiUrl = 'https://localhost:5001/api/products';",
-            "constructor(private http: HttpClient) { }",
-            "getProducts() {",
-            "return this.http.get(this.apiUrl);",
-            "}",
-            "}",
+            "  private apiUrl = 'https://localhost:5001/api/products';",
+            "  constructor(private http: HttpClient) { }",
+            "  getProducts() {",
+            "    return this.http.get(this.apiUrl);",
+            "  }",
+            "}"
+          ],
+          "text": "  private apiUrl = 'https://localhost:5001/api/products';\n  constructor(private http: HttpClient) { }\n  getProducts() {\n    return this.http.get(this.apiUrl);\n  }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 4,
+          "lines": [
             "Example Angular Component:",
             "import { Component, OnInit } from '@angular/core';",
             "import { ApiService } from './api.service';",
@@ -1044,7 +1058,7 @@
             "export class ProductListComponent implements OnInit {",
             "products: any[] = [];"
           ],
-          "text": "private apiUrl = 'https://localhost:5001/api/products';\nconstructor(private http: HttpClient) { }\ngetProducts() {\nreturn this.http.get(this.apiUrl);\n}\n}\nExample Angular Component:\nimport { Component, OnInit } from '@angular/core';\nimport { ApiService } from './api.service';\n@Component({\nselector: 'app-product-list',\ntemplateUrl: './product-list.component.html'\n})\nexport class ProductListComponent implements OnInit {\nproducts: any[] = [];"
+          "text": "Example Angular Component: import { Component, OnInit } from '@angular/core'; import { ApiService } from './api.service'; @Component({ selector: 'app-product-list', templateUrl: './product-list.component.html' }) export class ProductListComponent implements OnInit { products: any[] = [];"
         }
       ],
       "char_count_raw": 952,
@@ -1194,18 +1208,18 @@
           "type": "code",
           "page": 5,
           "lines": [
-            "constructor(private apiService: ApiService) { }",
-            "ngOnInit() {",
-            "this.apiService.getProducts().subscribe(data => {",
-            "this.products = data;",
-            "});",
-            "}",
+            "  constructor(private apiService: ApiService) { }",
+            "  ngOnInit() {",
+            "    this.apiService.getProducts().subscribe(data => {",
+            "      this.products = data;",
+            "    });",
+            "  }",
             "}"
           ],
-          "text": "constructor(private apiService: ApiService) { }\nngOnInit() {\nthis.apiService.getProducts().subscribe(data => {\nthis.products = data;\n});\n}\n}"
+          "text": "  constructor(private apiService: ApiService) { }\n  ngOnInit() {\n    this.apiService.getProducts().subscribe(data => {\n      this.products = data;\n    });\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
             "Explanation of Code"

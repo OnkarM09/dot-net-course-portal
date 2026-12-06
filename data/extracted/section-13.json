@@ -546,14 +546,14 @@
           "lines": [
             "if (app.Environment.IsDevelopment())",
             "{",
-            "app.UseDeveloperExceptionPage(); // Use a detailed error page in development",
+            "    app.UseDeveloperExceptionPage(); // Use a detailed error page in development",
             "}",
             "else",
             "{",
-            "app.UseExceptionHandler(\"/Error\"); // Use a generic error page in production",
+            "    app.UseExceptionHandler(\"/Error\"); // Use a generic error page in production",
             "}"
           ],
-          "text": "if (app.Environment.IsDevelopment())\n{\napp.UseDeveloperExceptionPage(); // Use a detailed error page in development\n}\nelse\n{\napp.UseExceptionHandler(\"/Error\"); // Use a generic error page in production\n}"
+          "text": "if (app.Environment.IsDevelopment())\n{\n    app.UseDeveloperExceptionPage(); // Use a detailed error page in development\n}\nelse\n{\n    app.UseExceptionHandler(\"/Error\"); // Use a generic error page in production\n}"
         },
         {
           "type": "list_item",
@@ -838,7 +838,7 @@
           "text": "• Feature Flags: Use environment variables or configuration values to toggle features on or off\ndepending on the environment."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
             "Example (Program.cs)"
@@ -853,19 +853,19 @@
             "var app = builder.Build();",
             "if (app.Environment.IsDevelopment())",
             "{",
-            "// Development-specific configuration",
+            "    // Development-specific configuration",
             "}",
             "else if (app.Environment.IsStaging())",
             "{",
-            "// Staging-specific configuration",
+            "    // Staging-specific configuration",
             "}",
             "else // Production",
             "{",
-            "// Production-specific configuration",
+            "    // Production-specific configuration",
             "}",
             "// ... Rest of your application setup ..."
           ],
-          "text": "var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\nif (app.Environment.IsDevelopment())\n{\n// Development-specific configuration\n}\nelse if (app.Environment.IsStaging())\n{\n// Staging-specific configuration\n}\nelse // Production\n{\n// Production-specific configuration\n}\n// ... Rest of your application setup ..."
+          "text": "var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\nif (app.Environment.IsDevelopment())\n{\n    // Development-specific configuration\n}\nelse if (app.Environment.IsStaging())\n{\n    // Staging-specific configuration\n}\nelse // Production\n{\n    // Production-specific configuration\n}\n// ... Rest of your application setup ..."
         }
       ],
       "char_count_raw": 1005,
@@ -1157,19 +1157,19 @@
           "page": 4,
           "lines": [
             "{",
-            "\"iisSettings\": { ... }, // Settings for IIS Express (if used)",
-            "\"profiles\": {",
-            "\"IIS Express\": { ... }, // Configuration for IIS Express profile",
-            "\"YourProjectName\": { // Configuration for running the project directly",
-            "\"commandName\": \"Project\",",
-            "\"dotnetRunMessages\": \"true\",",
-            "\"launchBrowser\": true,",
-            "\"applicationUrl\": \"https://localhost:7272;http://localhost:5248\", // URLs to launch",
-            "\"environmentVariables\": {",
-            "\"ASPNETCORE_ENVIRONMENT\": \"Development\" // Setting the environment",
-            "}"
+            "  \"iisSettings\": { ... }, // Settings for IIS Express (if used)",
+            "  \"profiles\": {",
+            "    \"IIS Express\": { ... }, // Configuration for IIS Express profile",
+            "    \"YourProjectName\": { // Configuration for running the project directly",
+            "      \"commandName\": \"Project\",",
+            "      \"dotnetRunMessages\": \"true\",",
+            "      \"launchBrowser\": true,",
+            "      \"applicationUrl\": \"https://localhost:7272;http://localhost:5248\", // URLs to launch",
+            "      \"environmentVariables\": {",
+            "        \"ASPNETCORE_ENVIRONMENT\": \"Development\" // Setting the environment",
+            "      }"
           ],
-          "text": "{\n\"iisSettings\": { ... }, // Settings for IIS Express (if used)\n\"profiles\": {\n\"IIS Express\": { ... }, // Configuration for IIS Express profile\n\"YourProjectName\": { // Configuration for running the project directly\n\"commandName\": \"Project\",\n\"dotnetRunMessages\": \"true\",\n\"launchBrowser\": true,\n\"applicationUrl\": \"https://localhost:7272;http://localhost:5248\", // URLs to launch\n\"environmentVariables\": {\n\"ASPNETCORE_ENVIRONMENT\": \"Development\" // Setting the environment\n}"
+          "text": "{\n  \"iisSettings\": { ... }, // Settings for IIS Express (if used)\n  \"profiles\": {\n    \"IIS Express\": { ... }, // Configuration for IIS Express profile\n    \"YourProjectName\": { // Configuration for running the project directly\n      \"commandName\": \"Project\",\n      \"dotnetRunMessages\": \"true\",\n      \"launchBrowser\": true,\n      \"applicationUrl\": \"https://localhost:7272;http://localhost:5248\", // URLs to launch\n      \"environmentVariables\": {\n        \"ASPNETCORE_ENVIRONMENT\": \"Development\" // Setting the environment\n      }"
         }
       ],
       "char_count_raw": 1363,
@@ -1410,21 +1410,28 @@
           "type": "code",
           "page": 5,
           "lines": [
-            "}",
-            "}",
+            "    }",
+            "  }",
             "}"
           ],
-          "text": "}\n}\n}"
+          "text": "    }\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "Setting the ASPNETCORE_ENVIRONMENT Variable"
+          ],
+          "text": "Setting the ASPNETCORE_ENVIRONMENT Variable"
         },
         {
           "type": "prose",
           "page": 5,
           "lines": [
-            "Setting the ASPNETCORE_ENVIRONMENT Variable",
             "Within the environmentVariables section of the desired profile (e.g., \"YourProjectName\"), you can",
             "set the ASPNETCORE_ENVIRONMENT variable to one of the standard values:"
           ],
-          "text": "Setting the ASPNETCORE_ENVIRONMENT Variable Within the environmentVariables section of the desired profile (e.g., \"YourProjectName\"), you can set the ASPNETCORE_ENVIRONMENT variable to one of the standard values:"
+          "text": "Within the environmentVariables section of the desired profile (e.g., \"YourProjectName\"), you can set the ASPNETCORE_ENVIRONMENT variable to one of the standard values:"
         },
         {
           "type": "list_item",
@@ -1471,23 +1478,30 @@
           "page": 5,
           "lines": [
             "\"environmentVariables\": {",
-            "\"ASPNETCORE_ENVIRONMENT\": \"Development\"",
+            "  \"ASPNETCORE_ENVIRONMENT\": \"Development\"",
             "}"
           ],
-          "text": "\"environmentVariables\": {\n\"ASPNETCORE_ENVIRONMENT\": \"Development\"\n}"
+          "text": "\"environmentVariables\": {\n  \"ASPNETCORE_ENVIRONMENT\": \"Development\"\n}"
+        },
+        {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "How It Works"
+          ],
+          "text": "How It Works"
         },
         {
           "type": "prose",
           "page": 5,
           "lines": [
-            "How It Works",
             "When you launch your application from Visual Studio using a specific profile, the",
             "environmentVariables settings are applied to the running process. This ensures that your application",
             "reads the correct value for ASPNETCORE_ENVIRONMENT, which in turn influences which",
             "configuration settings are loaded (from appsettings.json, appsettings.Development.json, etc.) and",
             "which middleware pipelines are used."
           ],
-          "text": "How It Works When you launch your application from Visual Studio using a specific profile, the environmentVariables settings are applied to the running process. This ensures that your application reads the correct value for ASPNETCORE_ENVIRONMENT, which in turn influences which configuration settings are loaded (from appsettings.json, appsettings.Development.json, etc.) and which middleware pipelines are used."
+          "text": "When you launch your application from Visual Studio using a specific profile, the environmentVariables settings are applied to the running process. This ensures that your application reads the correct value for ASPNETCORE_ENVIRONMENT, which in turn influences which configuration settings are loaded (from appsettings.json, appsettings.Development.json, etc.) and which middleware pipelines are used."
         },
         {
           "type": "heading",
@@ -2072,20 +2086,20 @@
           "page": 7,
           "lines": [
             "{",
-            "private readonly IWebHostEnvironment _webHostEnvironment; // Injected",
-            "public HomeController(IWebHostEnvironment webHostEnvironment)",
-            "{",
-            "_webHostEnvironment = webHostEnvironment;",
-            "}",
-            "[Route(\"/\")]",
-            "public IActionResult Index()",
-            "{",
-            "ViewBag.CurrentEnviornment = _webHostEnvironment.EnvironmentName;",
-            "return View();",
-            "}",
+            "    private readonly IWebHostEnvironment _webHostEnvironment; // Injected",
+            "    public HomeController(IWebHostEnvironment webHostEnvironment)",
+            "    {",
+            "        _webHostEnvironment = webHostEnvironment;",
+            "    }",
+            "    [Route(\"/\")]",
+            "    public IActionResult Index()",
+            "    {",
+            "        ViewBag.CurrentEnviornment = _webHostEnvironment.EnvironmentName;",
+            "        return View();",
+            "    }",
             "}"
           ],
-          "text": "{\nprivate readonly IWebHostEnvironment _webHostEnvironment; // Injected\npublic HomeController(IWebHostEnvironment webHostEnvironment)\n{\n_webHostEnvironment = webHostEnvironment;\n}\n[Route(\"/\")]\npublic IActionResult Index()\n{\nViewBag.CurrentEnviornment = _webHostEnvironment.EnvironmentName;\nreturn View();\n}\n}"
+          "text": "{\n    private readonly IWebHostEnvironment _webHostEnvironment; // Injected\n    public HomeController(IWebHostEnvironment webHostEnvironment)\n    {\n        _webHostEnvironment = webHostEnvironment;\n    }\n    [Route(\"/\")]\n    public IActionResult Index()\n    {\n        ViewBag.CurrentEnviornment = _webHostEnvironment.EnvironmentName;\n        return View();\n    }\n}"
         },
         {
           "type": "prose",
@@ -2113,36 +2127,22 @@
             "if (app.Environment.IsDevelopment() || app.Environment.IsStaging() ||",
             "app.Environment.IsEnvironment(\"Beta\"))",
             "{",
-            "app.UseDeveloperExceptionPage();",
+            "    app.UseDeveloperExceptionPage();",
             "}"
           ],
-          "text": "// Program.cs\nif (app.Environment.IsDevelopment() || app.Environment.IsStaging() ||\napp.Environment.IsEnvironment(\"Beta\"))\n{\napp.UseDeveloperExceptionPage();\n}"
+          "text": "// Program.cs\nif (app.Environment.IsDevelopment() || app.Environment.IsStaging() ||\napp.Environment.IsEnvironment(\"Beta\"))\n{\n    app.UseDeveloperExceptionPage();\n}"
         },
         {
           "type": "prose",
           "page": 7,
           "lines": [
             "In this code snippet, the Developer Exception Page is only enabled if the environment is",
-            "Development, Staging, or a custom environment named \"Beta\". You can use"
-          ],
-          "text": "In this code snippet, the Developer Exception Page is only enabled if the environment is Development, Staging, or a custom environment named \"Beta\". You can use"
-        },
-        {
-          "type": "code",
-          "page": 7,
-          "lines": [
+            "Development, Staging, or a custom environment named \"Beta\". You can use",
             "app.Environment.IsDevelopment() etc. because they are just shorthands for",
-            "app.Environment.EnvironmentName == \"Development\". This can be helpful in scenarios where you"
-          ],
-          "text": "app.Environment.IsDevelopment() etc. because they are just shorthands for\napp.Environment.EnvironmentName == \"Development\". This can be helpful in scenarios where you"
-        },
-        {
-          "type": "prose",
-          "page": 7,
-          "lines": [
+            "app.Environment.EnvironmentName == \"Development\". This can be helpful in scenarios where you",
             "want to include staging in your development processes."
           ],
-          "text": "want to include staging in your development processes."
+          "text": "In this code snippet, the Developer Exception Page is only enabled if the environment is Development, Staging, or a custom environment named \"Beta\". You can use app.Environment.IsDevelopment() etc. because they are just shorthands for app.Environment.EnvironmentName == \"Development\". This can be helpful in scenarios where you want to include staging in your development processes."
         }
       ],
       "char_count_raw": 1137,
@@ -2405,16 +2405,23 @@
           "text": "• Custom Error Pages: For production, use app.UseExceptionHandler to create custom error\npages that provide a user-friendly message without revealing internal information."
         },
         {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "<environment> Tag Helper"
+          ],
+          "text": "<environment> Tag Helper"
+        },
+        {
           "type": "prose",
           "page": 8,
           "lines": [
-            "<environment> Tag Helper",
             "The <environment> tag helper is a versatile tool that allows you to include or exclude specific",
             "content in your views depending on the current environment your ASP.NET Core application is",
             "running in.",
             "This is particularly useful for scenarios where you want to:"
           ],
-          "text": "<environment> Tag Helper The <environment> tag helper is a versatile tool that allows you to include or exclude specific content in your views depending on the current environment your ASP.NET Core application is running in. This is particularly useful for scenarios where you want to:"
+          "text": "The <environment> tag helper is a versatile tool that allows you to include or exclude specific content in your views depending on the current environment your ASP.NET Core application is running in. This is particularly useful for scenarios where you want to:"
         },
         {
           "type": "list_item",
@@ -2452,16 +2459,37 @@
           "text": "Syntax"
         },
         {
+          "type": "code",
+          "page": 8,
+          "lines": [
+            "<environment include=\"Environment1,Environment2,...\">"
+          ],
+          "text": "<environment include=\"Environment1,Environment2,...\">"
+        },
+        {
           "type": "prose",
           "page": 8,
           "lines": [
-            "<environment include=\"Environment1,Environment2,...\">",
-            "Content to render if the environment matches any of the included environments",
+            "Content to render if the environment matches any of the included environments"
+          ],
+          "text": "Content to render if the environment matches any of the included environments"
+        },
+        {
+          "type": "code",
+          "page": 8,
+          "lines": [
             "</environment>",
-            "<environment exclude=\"Environment1,Environment2,...\">",
+            "<environment exclude=\"Environment1,Environment2,...\">"
+          ],
+          "text": "</environment>\n<environment exclude=\"Environment1,Environment2,...\">"
+        },
+        {
+          "type": "prose",
+          "page": 8,
+          "lines": [
             "Content to render if the environment does NOT match any of the excluded environments"
           ],
-          "text": "<environment include=\"Environment1,Environment2,...\"> Content to render if the environment matches any of the included environments </environment> <environment exclude=\"Environment1,Environment2,...\"> Content to render if the environment does NOT match any of the excluded environments"
+          "text": "Content to render if the environment does NOT match any of the excluded environments"
         }
       ],
       "char_count_raw": 1535,
@@ -2671,7 +2699,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "code",
           "page": 9,
           "lines": [
             "</environment>"
@@ -2755,18 +2783,25 @@
           "text": "Code Examples"
         },
         {
-          "type": "prose",
+          "type": "code",
           "page": 9,
           "lines": [
             "<environment include=\"Development\">",
-            "<link rel=\"stylesheet\" href=\"~/css/site.css\" />",
+            "    <link rel=\"stylesheet\" href=\"~/css/site.css\" />",
             "</environment>",
             "<environment exclude=\"Development\">",
-            "<link rel=\"stylesheet\" href=\"~/css/site.min.css\" />",
-            "</environment>",
+            "    <link rel=\"stylesheet\" href=\"~/css/site.min.css\" />",
+            "</environment>"
+          ],
+          "text": "<environment include=\"Development\">\n    <link rel=\"stylesheet\" href=\"~/css/site.css\" />\n</environment>\n<environment exclude=\"Development\">\n    <link rel=\"stylesheet\" href=\"~/css/site.min.css\" />\n</environment>"
+        },
+        {
+          "type": "prose",
+          "page": 9,
+          "lines": [
             "In this example:"
           ],
-          "text": "<environment include=\"Development\"> <link rel=\"stylesheet\" href=\"~/css/site.css\" /> </environment> <environment exclude=\"Development\"> <link rel=\"stylesheet\" href=\"~/css/site.min.css\" /> </environment> In this example:"
+          "text": "In this example:"
         },
         {
           "type": "list_item",
@@ -3709,7 +3744,7 @@
           "text": "dotnet run"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 12,
           "lines": [
             "Key Points to Remember"
@@ -4015,10 +4050,10 @@
             "private readonly IWebHostEnvironment _env;",
             "public MyController(IWebHostEnvironment env)",
             "{",
-            "_env = env;",
+            "    _env = env;",
             "}"
           ],
-          "text": "private readonly IWebHostEnvironment _env;\npublic MyController(IWebHostEnvironment env)\n{\n_env = env;\n}"
+          "text": "private readonly IWebHostEnvironment _env;\npublic MyController(IWebHostEnvironment env)\n{\n    _env = env;\n}"
         },
         {
           "type": "list_item",
@@ -4075,10 +4110,10 @@
           "lines": [
             "if (app.Environment.IsDevelopment())",
             "{",
-            "app.UseDeveloperExceptionPage();",
+            "    app.UseDeveloperExceptionPage();",
             "}"
           ],
-          "text": "if (app.Environment.IsDevelopment())\n{\napp.UseDeveloperExceptionPage();\n}"
+          "text": "if (app.Environment.IsDevelopment())\n{\n    app.UseDeveloperExceptionPage();\n}"
         },
         {
           "type": "list_item",

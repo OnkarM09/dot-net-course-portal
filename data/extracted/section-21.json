@@ -953,23 +953,30 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "private readonly ILogger<PersonsListActionFilter> _logger; // Injected logger",
-            "public PersonsListActionFilter(ILogger<PersonsListActionFilter> logger)",
-            "{",
-            "_logger = logger;",
-            "}",
-            "public void OnActionExecuted(ActionExecutedContext context)",
-            "{",
-            "_logger.LogInformation(\"PersonsListActionFilter.OnActionExecuted method\");",
-            "}",
-            "public void OnActionExecuting(ActionExecutingContext context)",
-            "{",
-            "_logger.LogInformation(\"PersonsListActionFilter.OnActionExecuting method\");",
-            "}",
-            "}",
+            "    private readonly ILogger<PersonsListActionFilter> _logger; // Injected logger",
+            "    public PersonsListActionFilter(ILogger<PersonsListActionFilter> logger)",
+            "    {",
+            "        _logger = logger;",
+            "    }",
+            "    public void OnActionExecuted(ActionExecutedContext context)",
+            "    {",
+            "        _logger.LogInformation(\"PersonsListActionFilter.OnActionExecuted method\");",
+            "    }",
+            "    public void OnActionExecuting(ActionExecutingContext context)",
+            "    {",
+            "        _logger.LogInformation(\"PersonsListActionFilter.OnActionExecuting method\");",
+            "    }",
+            "}"
+          ],
+          "text": "    private readonly ILogger<PersonsListActionFilter> _logger; // Injected logger\n    public PersonsListActionFilter(ILogger<PersonsListActionFilter> logger)\n    {\n        _logger = logger;\n    }\n    public void OnActionExecuted(ActionExecutedContext context)\n    {\n        _logger.LogInformation(\"PersonsListActionFilter.OnActionExecuted method\");\n    }\n    public void OnActionExecuting(ActionExecutingContext context)\n    {\n        _logger.LogInformation(\"PersonsListActionFilter.OnActionExecuting method\");\n    }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 3,
+          "lines": [
             "In this action filter:"
           ],
-          "text": "private readonly ILogger<PersonsListActionFilter> _logger; // Injected logger\npublic PersonsListActionFilter(ILogger<PersonsListActionFilter> logger)\n{\n_logger = logger;\n}\npublic void OnActionExecuted(ActionExecutedContext context)\n{\n_logger.LogInformation(\"PersonsListActionFilter.OnActionExecuted method\");\n}\npublic void OnActionExecuting(ActionExecutingContext context)\n{\n_logger.LogInformation(\"PersonsListActionFilter.OnActionExecuting method\");\n}\n}\nIn this action filter:"
+          "text": "In this action filter:"
         },
         {
           "type": "list_item",
@@ -1248,28 +1255,14 @@
           "page": 4,
           "lines": [
             "// PersonsController.cs",
-            "[Route(\"[controller]\")]"
-          ],
-          "text": "// PersonsController.cs\n[Route(\"[controller]\")]"
-        },
-        {
-          "type": "prose",
-          "page": 4,
-          "lines": [
-            "[PersonsListActionFilter] // Apply the filter to the entire controller"
-          ],
-          "text": "[PersonsListActionFilter] // Apply the filter to the entire controller"
-        },
-        {
-          "type": "code",
-          "page": 4,
-          "lines": [
+            "[Route(\"[controller]\")]",
+            "[PersonsListActionFilter] // Apply the filter to the entire controller",
             "public class PersonsController : Controller",
             "{",
-            "// ... your actions ...",
-            "}"
+            "    // ... your actions ...",
+            "    }"
           ],
-          "text": "public class PersonsController : Controller\n{\n// ... your actions ...\n}"
+          "text": "// PersonsController.cs\n[Route(\"[controller]\")]\n[PersonsListActionFilter] // Apply the filter to the entire controller\npublic class PersonsController : Controller\n{\n    // ... your actions ...\n    }"
         },
         {
           "type": "prose",
@@ -1603,15 +1596,22 @@
           "text": "• Example:"
         },
         {
-          "type": "prose",
+          "type": "code",
           "page": 5,
           "lines": [
             "[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"My-Key-From-Action\",",
-            "\"My-Value-From-Action\", 1 })]",
+            "\"My-Value-From-Action\", 1 })]"
+          ],
+          "text": "[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"My-Key-From-Action\",\n\"My-Value-From-Action\", 1 })]"
+        },
+        {
+          "type": "prose",
+          "page": 5,
+          "lines": [
             "In this example, the ResponseHeaderActionFilter receives three arguments: a key, a value, and an",
             "order number."
           ],
-          "text": "[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"My-Key-From-Action\", \"My-Value-From-Action\", 1 })] In this example, the ResponseHeaderActionFilter receives three arguments: a key, a value, and an order number."
+          "text": "In this example, the ResponseHeaderActionFilter receives three arguments: a key, a value, and an order number."
         },
         {
           "type": "heading",
@@ -1969,17 +1969,10 @@
           "type": "list_item",
           "page": 6,
           "lines": [
-            "o For more fine-grained control over filter ordering, implement the IOrderedFilter"
-          ],
-          "text": "o For more fine-grained control over filter ordering, implement the IOrderedFilter"
-        },
-        {
-          "type": "code",
-          "page": 6,
-          "lines": [
+            "o For more fine-grained control over filter ordering, implement the IOrderedFilter",
             "interface in your filter class."
           ],
-          "text": "interface in your filter class."
+          "text": "o For more fine-grained control over filter ordering, implement the IOrderedFilter\ninterface in your filter class."
         },
         {
           "type": "list_item",
@@ -2021,18 +2014,18 @@
             "// ...",
             "public void OnActionExecuting(ActionExecutingContext context)",
             "{",
-            "// ...",
-            "if (context.ActionArguments.ContainsKey(\"searchBy\"))",
-            "{",
-            "string? searchBy = Convert.ToString(context.ActionArguments[\"searchBy\"]);",
-            "if (!string.IsNullOrEmpty(searchBy))",
-            "{",
-            "// ... (validation logic to ensure 'searchBy' is valid) ...",
-            "}",
-            "}",
+            "    // ...",
+            "    if (context.ActionArguments.ContainsKey(\"searchBy\"))",
+            "    {",
+            "        string? searchBy = Convert.ToString(context.ActionArguments[\"searchBy\"]);",
+            "        if (!string.IsNullOrEmpty(searchBy))",
+            "        {",
+            "            // ... (validation logic to ensure 'searchBy' is valid) ...",
+            "            }",
+            "    }",
             "}"
           ],
-          "text": "// ...\npublic void OnActionExecuting(ActionExecutingContext context)\n{\n// ...\nif (context.ActionArguments.ContainsKey(\"searchBy\"))\n{\nstring? searchBy = Convert.ToString(context.ActionArguments[\"searchBy\"]);\nif (!string.IsNullOrEmpty(searchBy))\n{\n// ... (validation logic to ensure 'searchBy' is valid) ...\n}\n}\n}"
+          "text": "// ...\npublic void OnActionExecuting(ActionExecutingContext context)\n{\n    // ...\n    if (context.ActionArguments.ContainsKey(\"searchBy\"))\n    {\n        string? searchBy = Convert.ToString(context.ActionArguments[\"searchBy\"]);\n        if (!string.IsNullOrEmpty(searchBy))\n        {\n            // ... (validation logic to ensure 'searchBy' is valid) ...\n            }\n    }\n}"
         }
       ],
       "char_count_raw": 1024,
@@ -2226,18 +2219,18 @@
           "lines": [
             "public void OnActionExecuted(ActionExecutedContext context)",
             "{",
-            "// ...",
-            "// Accessing arguments passed to the action method using HttpContext.Items",
-            "IDictionary<string, object?>? parameters = (IDictionary<string,",
-            "object?>?)context.HttpContext.Items[\"arguments\"];",
-            "if (parameters != null)",
-            "{",
-            "// ... (logic to populate ViewData with the action arguments)",
-            "}",
-            "// ... (populating ViewBag.SearchFields) ...",
-            "}"
+            "    // ...",
+            "    // Accessing arguments passed to the action method using HttpContext.Items",
+            "    IDictionary<string, object?>? parameters = (IDictionary<string,",
+            "    object?>?)context.HttpContext.Items[\"arguments\"];",
+            "    if (parameters != null)",
+            "    {",
+            "        // ... (logic to populate ViewData with the action arguments)",
+            "    }",
+            "    // ... (populating ViewBag.SearchFields) ...",
+            "    }"
           ],
-          "text": "public void OnActionExecuted(ActionExecutedContext context)\n{\n// ...\n// Accessing arguments passed to the action method using HttpContext.Items\nIDictionary<string, object?>? parameters = (IDictionary<string,\nobject?>?)context.HttpContext.Items[\"arguments\"];\nif (parameters != null)\n{\n// ... (logic to populate ViewData with the action arguments)\n}\n// ... (populating ViewBag.SearchFields) ...\n}"
+          "text": "public void OnActionExecuted(ActionExecutedContext context)\n{\n    // ...\n    // Accessing arguments passed to the action method using HttpContext.Items\n    IDictionary<string, object?>? parameters = (IDictionary<string,\n    object?>?)context.HttpContext.Items[\"arguments\"];\n    if (parameters != null)\n    {\n        // ... (logic to populate ViewData with the action arguments)\n    }\n    // ... (populating ViewBag.SearchFields) ...\n    }"
         },
         {
           "type": "list_item",
@@ -2297,7 +2290,7 @@
           "text": "o Sets up ViewBag.SearchFields with a dictionary of search options."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 7,
           "lines": [
             "ResponseHeaderActionFilter"
@@ -2310,10 +2303,10 @@
           "lines": [
             "public class ResponseHeaderActionFilter : IActionFilter, IOrderedFilter",
             "{",
-            "// ...",
-            "public int Order { get; } // Implementing IOrderedFilter"
+            "    // ...",
+            "    public int Order { get; } // Implementing IOrderedFilter"
           ],
-          "text": "public class ResponseHeaderActionFilter : IActionFilter, IOrderedFilter\n{\n// ...\npublic int Order { get; } // Implementing IOrderedFilter"
+          "text": "public class ResponseHeaderActionFilter : IActionFilter, IOrderedFilter\n{\n    // ...\n    public int Order { get; } // Implementing IOrderedFilter"
         }
       ],
       "char_count_raw": 1024,
@@ -2542,14 +2535,14 @@
           "type": "code",
           "page": 8,
           "lines": [
-            "{",
-            "// ...",
-            "Order = order; // Set the order of the filter",
-            "}",
-            "// ... (OnActionExecuting and OnActionExecuted methods)",
+            "    {",
+            "        // ...",
+            "        Order = order; // Set the order of the filter",
+            "    }",
+            "    // ... (OnActionExecuting and OnActionExecuted methods)",
             "}"
           ],
-          "text": "{\n// ...\nOrder = order; // Set the order of the filter\n}\n// ... (OnActionExecuting and OnActionExecuted methods)\n}"
+          "text": "    {\n        // ...\n        Order = order; // Set the order of the filter\n    }\n    // ... (OnActionExecuting and OnActionExecuted methods)\n}"
         },
         {
           "type": "list_item",
@@ -2581,37 +2574,23 @@
           "type": "code",
           "page": 8,
           "lines": [
-            "[Route(\"[controller]\")]"
-          ],
-          "text": "[Route(\"[controller]\")]"
-        },
-        {
-          "type": "prose",
-          "page": 8,
-          "lines": [
+            "[Route(\"[controller]\")]",
             "[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"My-Key-From-",
-            "Controller\", \"My-Value-From-Controller\", 3 }, Order = 3)]"
-          ],
-          "text": "[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"My-Key-From- Controller\", \"My-Value-From-Controller\", 3 }, Order = 3)]"
-        },
-        {
-          "type": "code",
-          "page": 8,
-          "lines": [
+            "Controller\", \"My-Value-From-Controller\", 3 }, Order = 3)]",
             "public class PersonsController : Controller",
             "{",
-            "// ...",
-            "[Route(\"[action]\")]",
-            "[Route(\"/\")]",
-            "[TypeFilter(typeof(PersonsListActionFilter), Order = 4)] // Applied to Index action with Order = 4",
-            "[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"MyKey-",
+            "    // ...",
+            "    [Route(\"[action]\")]",
+            "    [Route(\"/\")]",
+            "    [TypeFilter(typeof(PersonsListActionFilter), Order = 4)] // Applied to Index action with Order = 4",
+            "    [TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"MyKey-",
             "FromAction\", \"MyValue-From-Action\", 1 }, Order = 1)]",
-            "public async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy =",
-            "nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)",
-            "{",
-            "// ..."
+            "    public async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy =",
+            "    nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)",
+            "    {",
+            "        // ..."
           ],
-          "text": "public class PersonsController : Controller\n{\n// ...\n[Route(\"[action]\")]\n[Route(\"/\")]\n[TypeFilter(typeof(PersonsListActionFilter), Order = 4)] // Applied to Index action with Order = 4\n[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"MyKey-\nFromAction\", \"MyValue-From-Action\", 1 }, Order = 1)]\npublic async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy =\nnameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)\n{\n// ..."
+          "text": "[Route(\"[controller]\")]\n[TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"My-Key-From-\nController\", \"My-Value-From-Controller\", 3 }, Order = 3)]\npublic class PersonsController : Controller\n{\n    // ...\n    [Route(\"[action]\")]\n    [Route(\"/\")]\n    [TypeFilter(typeof(PersonsListActionFilter), Order = 4)] // Applied to Index action with Order = 4\n    [TypeFilter(typeof(ResponseHeaderActionFilter), Arguments = new object[] { \"MyKey-\nFromAction\", \"MyValue-From-Action\", 1 }, Order = 1)]\n    public async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy =\n    nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)\n    {\n        // ..."
         }
       ],
       "char_count_raw": 1184,
@@ -2789,27 +2768,20 @@
           "type": "code",
           "page": 9,
           "lines": [
-            "}",
-            "// ... (other actions) ...",
-            "}"
+            "    }",
+            "    // ... (other actions) ...",
+            "    }"
           ],
-          "text": "}\n// ... (other actions) ...\n}"
+          "text": "    }\n    // ... (other actions) ...\n    }"
         },
         {
           "type": "list_item",
           "page": 9,
           "lines": [
-            "• Controller-level filter: The ResponseHeaderActionFilter is applied at the controller level with"
-          ],
-          "text": "• Controller-level filter: The ResponseHeaderActionFilter is applied at the controller level with"
-        },
-        {
-          "type": "code",
-          "page": 9,
-          "lines": [
+            "• Controller-level filter: The ResponseHeaderActionFilter is applied at the controller level with",
             "Order = 3. It will be executed for all actions in this controller."
           ],
-          "text": "Order = 3. It will be executed for all actions in this controller."
+          "text": "• Controller-level filter: The ResponseHeaderActionFilter is applied at the controller level with\nOrder = 3. It will be executed for all actions in this controller."
         },
         {
           "type": "list_item",
@@ -3563,36 +3535,43 @@
           "type": "list_item",
           "page": 11,
           "lines": [
-            "o In an IAsyncResultFilter, set the context.Cancel property to true and provide a new"
+            "o In an IAsyncResultFilter, set the context.Cancel property to true and provide a new",
+            "context.Result."
           ],
-          "text": "o In an IAsyncResultFilter, set the context.Cancel property to true and provide a new"
+          "text": "o In an IAsyncResultFilter, set the context.Cancel property to true and provide a new\ncontext.Result."
+        },
+        {
+          "type": "heading",
+          "page": 11,
+          "lines": [
+            "Code Explanation: PersonCreateAndEditPostActionFilter"
+          ],
+          "text": "Code Explanation: PersonCreateAndEditPostActionFilter"
         },
         {
           "type": "code",
           "page": 11,
           "lines": [
-            "context.Result.",
-            "Code Explanation: PersonCreateAndEditPostActionFilter",
             "// PersonCreateAndEditPostActionFilter.cs (Async Action Filter)",
             "public class PersonCreateAndEditPostActionFilter : IAsyncActionFilter",
             "{",
-            "// ... (_countriesService injection)",
-            "public async Task OnActionExecutionAsync(ActionExecutingContext context,",
-            "ActionExecutionDelegate next)",
-            "{",
-            "// ... (potential before logic, not shown in this example)",
-            "if (context.Controller is PersonsController personsController)",
-            "{",
-            "if (!personsController.ModelState.IsValid)",
-            "{",
-            "// ... (Prepare countries for ViewBag) ...",
-            "// ... (Populate ViewBag.Errors with validation errors) ...",
-            "var personRequest = context.ActionArguments[\"personRequest\"];",
-            "context.Result = personsController.View(personRequest); // Short-circuit",
-            "}",
-            "else"
+            "    // ... (_countriesService injection)",
+            "    public async Task OnActionExecutionAsync(ActionExecutingContext context,",
+            "    ActionExecutionDelegate next)",
+            "    {",
+            "        // ... (potential before logic, not shown in this example)",
+            "        if (context.Controller is PersonsController personsController)",
+            "        {",
+            "            if (!personsController.ModelState.IsValid)",
+            "            {",
+            "                // ... (Prepare countries for ViewBag) ...",
+            "                // ... (Populate ViewBag.Errors with validation errors) ...",
+            "                var personRequest = context.ActionArguments[\"personRequest\"];",
+            "                context.Result = personsController.View(personRequest); // Short-circuit",
+            "            }",
+            "            else"
           ],
-          "text": "context.Result.\nCode Explanation: PersonCreateAndEditPostActionFilter\n// PersonCreateAndEditPostActionFilter.cs (Async Action Filter)\npublic class PersonCreateAndEditPostActionFilter : IAsyncActionFilter\n{\n// ... (_countriesService injection)\npublic async Task OnActionExecutionAsync(ActionExecutingContext context,\nActionExecutionDelegate next)\n{\n// ... (potential before logic, not shown in this example)\nif (context.Controller is PersonsController personsController)\n{\nif (!personsController.ModelState.IsValid)\n{\n// ... (Prepare countries for ViewBag) ...\n// ... (Populate ViewBag.Errors with validation errors) ...\nvar personRequest = context.ActionArguments[\"personRequest\"];\ncontext.Result = personsController.View(personRequest); // Short-circuit\n}\nelse"
+          "text": "// PersonCreateAndEditPostActionFilter.cs (Async Action Filter)\npublic class PersonCreateAndEditPostActionFilter : IAsyncActionFilter\n{\n    // ... (_countriesService injection)\n    public async Task OnActionExecutionAsync(ActionExecutingContext context,\n    ActionExecutionDelegate next)\n    {\n        // ... (potential before logic, not shown in this example)\n        if (context.Controller is PersonsController personsController)\n        {\n            if (!personsController.ModelState.IsValid)\n            {\n                // ... (Prepare countries for ViewBag) ...\n                // ... (Populate ViewBag.Errors with validation errors) ...\n                var personRequest = context.ActionArguments[\"personRequest\"];\n                context.Result = personsController.View(personRequest); // Short-circuit\n            }\n            else"
         }
       ],
       "char_count_raw": 1291,
@@ -3833,19 +3812,19 @@
           "type": "code",
           "page": 12,
           "lines": [
-            "{",
-            "await next(); // Continue the pipeline if model is valid",
-            "}",
-            "}",
-            "else",
-            "{",
-            "await next();",
-            "}",
-            "// ... (potential after logic, not shown in this example)",
-            "}",
+            "            {",
+            "                await next(); // Continue the pipeline if model is valid",
+            "            }",
+            "        }",
+            "        else",
+            "        {",
+            "            await next();",
+            "        }",
+            "        // ... (potential after logic, not shown in this example)",
+            "    }",
             "}"
           ],
-          "text": "{\nawait next(); // Continue the pipeline if model is valid\n}\n}\nelse\n{\nawait next();\n}\n// ... (potential after logic, not shown in this example)\n}\n}"
+          "text": "            {\n                await next(); // Continue the pipeline if model is valid\n            }\n        }\n        else\n        {\n            await next();\n        }\n        // ... (potential after logic, not shown in this example)\n    }\n}"
         },
         {
           "type": "prose",
@@ -3886,17 +3865,10 @@
           "page": 12,
           "lines": [
             "4. Model State Validation: If the ModelState is invalid, it prepares the necessary data for the",
-            "view (ViewBag.Countries, ViewBag.Errors) and short-circuits the pipeline by setting"
-          ],
-          "text": "4. Model State Validation: If the ModelState is invalid, it prepares the necessary data for the\nview (ViewBag.Countries, ViewBag.Errors) and short-circuits the pipeline by setting"
-        },
-        {
-          "type": "code",
-          "page": 12,
-          "lines": [
+            "view (ViewBag.Countries, ViewBag.Errors) and short-circuits the pipeline by setting",
             "context.Result to the View result with the original request data (personRequest)."
           ],
-          "text": "context.Result to the View result with the original request data (personRequest)."
+          "text": "4. Model State Validation: If the ModelState is invalid, it prepares the necessary data for the\nview (ViewBag.Countries, ViewBag.Errors) and short-circuits the pipeline by setting\ncontext.Result to the View result with the original request data (personRequest)."
         },
         {
           "type": "list_item",
@@ -4634,25 +4606,11 @@
           "type": "list_item",
           "page": 14,
           "lines": [
-            "• Short-Circuiting: By setting context.ExceptionHandled = true and providing a new"
-          ],
-          "text": "• Short-Circuiting: By setting context.ExceptionHandled = true and providing a new"
-        },
-        {
-          "type": "code",
-          "page": 14,
-          "lines": [
-            "context.Result, you can prevent the exception from propagating further and control the"
-          ],
-          "text": "context.Result, you can prevent the exception from propagating further and control the"
-        },
-        {
-          "type": "prose",
-          "page": 14,
-          "lines": [
+            "• Short-Circuiting: By setting context.ExceptionHandled = true and providing a new",
+            "context.Result, you can prevent the exception from propagating further and control the",
             "error response sent to the client."
           ],
-          "text": "error response sent to the client."
+          "text": "• Short-Circuiting: By setting context.ExceptionHandled = true and providing a new\ncontext.Result, you can prevent the exception from propagating further and control the\nerror response sent to the client."
         },
         {
           "type": "heading",
@@ -5333,10 +5291,17 @@
             "introduces a crucial distinction: its methods (OnResultExecuting and OnResultExecuted) are",
             "guaranteed to execute even if another filter in the pipeline short-circuits the result. This makes it an",
             "indispensable tool for scenarios where you need to perform actions or modifications on the",
-            "response regardless of whether the action method or other filters completed successfully.",
-            "Notes:"
+            "response regardless of whether the action method or other filters completed successfully."
           ],
-          "text": "The IAlwaysRunResultFilter interface inherits from the standard IResultFilter interface and introduces a crucial distinction: its methods (OnResultExecuting and OnResultExecuted) are guaranteed to execute even if another filter in the pipeline short-circuits the result. This makes it an indispensable tool for scenarios where you need to perform actions or modifications on the response regardless of whether the action method or other filters completed successfully. Notes:"
+          "text": "The IAlwaysRunResultFilter interface inherits from the standard IResultFilter interface and introduces a crucial distinction: its methods (OnResultExecuting and OnResultExecuted) are guaranteed to execute even if another filter in the pipeline short-circuits the result. This makes it an indispensable tool for scenarios where you need to perform actions or modifications on the response regardless of whether the action method or other filters completed successfully."
+        },
+        {
+          "type": "heading",
+          "page": 16,
+          "lines": [
+            "Notes"
+          ],
+          "text": "Notes"
         },
         {
           "type": "list_item",
@@ -5664,18 +5629,18 @@
             "// PersonAlwaysRunResultFilter.cs",
             "public class PersonAlwaysRunResultFilter : IAlwaysRunResultFilter",
             "{",
-            "// (You might inject dependencies here if needed)",
-            "public void OnResultExecuted(ResultExecutedContext context)",
-            "{",
-            "// Logic to execute after the result has been executed (sent to the client)",
-            "}",
-            "public void OnResultExecuting(ResultExecutingContext context)",
-            "{",
-            "// Logic to execute before the result is executed",
-            "}",
+            "    // (You might inject dependencies here if needed)",
+            "    public void OnResultExecuted(ResultExecutedContext context)",
+            "    {",
+            "        // Logic to execute after the result has been executed (sent to the client)",
+            "    }",
+            "    public void OnResultExecuting(ResultExecutingContext context)",
+            "    {",
+            "        // Logic to execute before the result is executed",
+            "    }",
             "}"
           ],
-          "text": "// PersonAlwaysRunResultFilter.cs\npublic class PersonAlwaysRunResultFilter : IAlwaysRunResultFilter\n{\n// (You might inject dependencies here if needed)\npublic void OnResultExecuted(ResultExecutedContext context)\n{\n// Logic to execute after the result has been executed (sent to the client)\n}\npublic void OnResultExecuting(ResultExecutingContext context)\n{\n// Logic to execute before the result is executed\n}\n}"
+          "text": "// PersonAlwaysRunResultFilter.cs\npublic class PersonAlwaysRunResultFilter : IAlwaysRunResultFilter\n{\n    // (You might inject dependencies here if needed)\n    public void OnResultExecuted(ResultExecutedContext context)\n    {\n        // Logic to execute after the result has been executed (sent to the client)\n    }\n    public void OnResultExecuting(ResultExecutingContext context)\n    {\n        // Logic to execute before the result is executed\n    }\n}"
         },
         {
           "type": "list_item",
@@ -5700,31 +5665,17 @@
           "lines": [
             "// PersonsController.cs (HttpPost Edit action)",
             "[HttpPost]",
-            "[Route(\"[action]/{personID}\")]"
-          ],
-          "text": "// PersonsController.cs (HttpPost Edit action)\n[HttpPost]\n[Route(\"[action]/{personID}\")]"
-        },
-        {
-          "type": "prose",
-          "page": 17,
-          "lines": [
+            "[Route(\"[action]/{personID}\")]",
             "[TypeFilter(typeof(PersonCreateAndEditPostActionFilter))]",
             "[TypeFilter(typeof(TokenAuthorizationFilter))]",
-            "[TypeFilter(typeof(PersonAlwaysRunResultFilter))]"
-          ],
-          "text": "[TypeFilter(typeof(PersonCreateAndEditPostActionFilter))] [TypeFilter(typeof(TokenAuthorizationFilter))] [TypeFilter(typeof(PersonAlwaysRunResultFilter))]"
-        },
-        {
-          "type": "code",
-          "page": 17,
-          "lines": [
+            "[TypeFilter(typeof(PersonAlwaysRunResultFilter))]",
             "// Apply the filter",
             "public async Task<IActionResult> Edit(PersonUpdateRequest personRequest)",
             "{",
-            "// ...",
-            "}"
+            "    // ...",
+            "    }"
           ],
-          "text": "// Apply the filter\npublic async Task<IActionResult> Edit(PersonUpdateRequest personRequest)\n{\n// ...\n}"
+          "text": "// PersonsController.cs (HttpPost Edit action)\n[HttpPost]\n[Route(\"[action]/{personID}\")]\n[TypeFilter(typeof(PersonCreateAndEditPostActionFilter))]\n[TypeFilter(typeof(TokenAuthorizationFilter))]\n[TypeFilter(typeof(PersonAlwaysRunResultFilter))]\n// Apply the filter\npublic async Task<IActionResult> Edit(PersonUpdateRequest personRequest)\n{\n    // ...\n    }"
         }
       ],
       "char_count_raw": 949,
@@ -6420,15 +6371,22 @@
             "// PersonAlwaysRunResultFilter.cs",
             "public void OnResultExecuting(ResultExecutingContext context)",
             "{",
-            "if (context.Filters.OfType<SkipFilter>().Any())",
-            "{",
-            "return; // Skip this filter if the SkipFilter attribute is present",
-            "}",
-            "// ... Your filter logic here ...",
-            "}",
+            "    if (context.Filters.OfType<SkipFilter>().Any())",
+            "    {",
+            "        return; // Skip this filter if the SkipFilter attribute is present",
+            "    }",
+            "    // ... Your filter logic here ...",
+            "    }"
+          ],
+          "text": "// PersonAlwaysRunResultFilter.cs\npublic void OnResultExecuting(ResultExecutingContext context)\n{\n    if (context.Filters.OfType<SkipFilter>().Any())\n    {\n        return; // Skip this filter if the SkipFilter attribute is present\n    }\n    // ... Your filter logic here ...\n    }"
+        },
+        {
+          "type": "prose",
+          "page": 19,
+          "lines": [
             "In this modified filter:"
           ],
-          "text": "// PersonAlwaysRunResultFilter.cs\npublic void OnResultExecuting(ResultExecutingContext context)\n{\nif (context.Filters.OfType<SkipFilter>().Any())\n{\nreturn; // Skip this filter if the SkipFilter attribute is present\n}\n// ... Your filter logic here ...\n}\nIn this modified filter:"
+          "text": "In this modified filter:"
         },
         {
           "type": "list_item",
@@ -6633,28 +6591,14 @@
           "type": "code",
           "page": 20,
           "lines": [
-            "// In your controller"
-          ],
-          "text": "// In your controller"
-        },
-        {
-          "type": "prose",
-          "page": 20,
-          "lines": [
-            "[SkipFilter] // Skip specific filters for this action"
-          ],
-          "text": "[SkipFilter] // Skip specific filters for this action"
-        },
-        {
-          "type": "code",
-          "page": 20,
-          "lines": [
+            "// In your controller",
+            "[SkipFilter] // Skip specific filters for this action",
             "public IActionResult SomeAction()",
             "{",
-            "// ...",
-            "}"
+            "    // ...",
+            "    }"
           ],
-          "text": "public IActionResult SomeAction()\n{\n// ...\n}"
+          "text": "// In your controller\n[SkipFilter] // Skip specific filters for this action\npublic IActionResult SomeAction()\n{\n    // ...\n    }"
         },
         {
           "type": "prose",
@@ -7159,22 +7103,29 @@
           "lines": [
             "public class MyActionFilterAttribute : Attribute, IActionFilter",
             "{",
-            "// Filter properties (e.g., configuration settings)",
-            "public string SomeSetting { get; set; }",
-            "// ... implementation of IActionFilter methods ...",
-            "}"
+            "    // Filter properties (e.g., configuration settings)",
+            "    public string SomeSetting { get; set; }",
+            "    // ... implementation of IActionFilter methods ...",
+            "    }"
           ],
-          "text": "public class MyActionFilterAttribute : Attribute, IActionFilter\n{\n// Filter properties (e.g., configuration settings)\npublic string SomeSetting { get; set; }\n// ... implementation of IActionFilter methods ...\n}"
+          "text": "public class MyActionFilterAttribute : Attribute, IActionFilter\n{\n    // Filter properties (e.g., configuration settings)\n    public string SomeSetting { get; set; }\n    // ... implementation of IActionFilter methods ...\n    }"
+        },
+        {
+          "type": "heading",
+          "page": 22,
+          "lines": [
+            "IFilterFactory Interface"
+          ],
+          "text": "IFilterFactory Interface"
         },
         {
           "type": "prose",
           "page": 22,
           "lines": [
-            "IFilterFactory Interface",
             "The IFilterFactory interface allows you to create filter instances dynamically at runtime, offering",
             "flexibility and customization beyond what's possible with simple attribute classes."
           ],
-          "text": "IFilterFactory Interface The IFilterFactory interface allows you to create filter instances dynamically at runtime, offering flexibility and customization beyond what's possible with simple attribute classes."
+          "text": "The IFilterFactory interface allows you to create filter instances dynamically at runtime, offering flexibility and customization beyond what's possible with simple attribute classes."
         },
         {
           "type": "list_item",
@@ -7584,34 +7535,26 @@
           "page": 23,
           "lines": [
             "[Route(\"[action]\")]",
-            "[Route(\"/\")]"
+            "[Route(\"/\")]",
+            "[ServiceFilter(typeof(PersonsListActionFilter), Order = 4)]",
+            "[ResponseHeaderFilterFactory(\"MyKey-FromAction\", \"MyValue-FromAction\", 1)] // Using the filter factory",
+            "[TypeFilter(typeof(PersonsListResultFilter))]",
+            "[SkipFilter]",
+            "public async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy =",
+            "nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)",
+            "{",
+            "    // ...",
+            "    }"
           ],
-          "text": "[Route(\"[action]\")]\n[Route(\"/\")]"
+          "text": "[Route(\"[action]\")]\n[Route(\"/\")]\n[ServiceFilter(typeof(PersonsListActionFilter), Order = 4)]\n[ResponseHeaderFilterFactory(\"MyKey-FromAction\", \"MyValue-FromAction\", 1)] // Using the filter factory\n[TypeFilter(typeof(PersonsListResultFilter))]\n[SkipFilter]\npublic async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy =\nnameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)\n{\n    // ...\n    }"
         },
         {
           "type": "prose",
           "page": 23,
           "lines": [
-            "[ServiceFilter(typeof(PersonsListActionFilter), Order = 4)]",
-            "[ResponseHeaderFilterFactory(\"MyKey-FromAction\", \"MyValue-FromAction\", 1)] // Using the filter",
-            "factory",
-            "[TypeFilter(typeof(PersonsListResultFilter))]",
-            "[SkipFilter]"
-          ],
-          "text": "[ServiceFilter(typeof(PersonsListActionFilter), Order = 4)] [ResponseHeaderFilterFactory(\"MyKey-FromAction\", \"MyValue-FromAction\", 1)] // Using the filter factory [TypeFilter(typeof(PersonsListResultFilter))] [SkipFilter]"
-        },
-        {
-          "type": "code",
-          "page": 23,
-          "lines": [
-            "public async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy =",
-            "nameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)",
-            "{",
-            "// ...",
-            "}",
             "In the Index action:"
           ],
-          "text": "public async Task<IActionResult> Index(string searchBy, string? searchString, string sortBy =\nnameof(PersonResponse.PersonName), SortOrderOptions sortOrder = SortOrderOptions.ASC)\n{\n// ...\n}\nIn the Index action:"
+          "text": "In the Index action:"
         },
         {
           "type": "list_item",

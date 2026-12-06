@@ -444,36 +444,24 @@ builder.Services.AddControllers();
 // Add CORS services and configure policies
 builder.Services.AddCors(options =&gt;
 {
-options.AddPolicy(&quot;AllowAngularLocalhost&quot;,
-}</code></pre>
-    </div>
-  <p>Builder =&gt;</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">{
-{
-builder.WithOrigins(&quot;http://localhost:4200&quot;) // Allow Angular&#39;s localhost
-.AllowAnyMethod() ) // Allow any HTTP method (GET, POST, etc.
-.AllowAnyHeader(); // Allow any headers
-});
+    options.AddPolicy(&quot;AllowAngularLocalhost&quot;,
+        builder =&gt;
+        {
+            builder.WithOrigins(&quot;http://localhost:4200&quot;) // Allow Angular&#39;s localhost
+                  .AllowAnyMethod() // Allow any HTTP method (GET, POST, etc.)
+                  .AllowAnyHeader(); // Allow any headers
+        });
 });
 var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-app.UseDeveloperExceptionPage();
+    app.UseDeveloperExceptionPage();
 }
 else
 {
-app.UseExceptionHandler(&quot;/Home/Error&quot;);
-app.UseHsts();
+    app.UseExceptionHandler(&quot;/Home/Error&quot;);
+    app.UseHsts();
 }
 app.UseHttpsRedirection();
 app.UseStaticFiles();
@@ -483,17 +471,18 @@ app.UseAuthorization();
 app.UseCors(&quot;AllowAngularLocalhost&quot;);
 app.UseEndpoints(endpoints =&gt;
 {
-endpoints.MapControllers();
+    endpoints.MapControllers();
 });
 app.Run();</code></pre>
     </div>
-  <ul>
-  <li>3. Understanding the Configuration</li>
-  <li>AddCors Method: Registers CORS services and defines policies.</li>
-  <li>AddPolicy Method: Creates a CORS policy named &quot;AllowAngularLocalhost&quot;. This policy
+  
+<h3 id="3-understanding-the-configuration">3. Understanding the Configuration</h3>
+<ul>
+  <li><strong>AddCors Method:</strong> Registers CORS services and defines policies.</li>
+  <li><strong>AddPolicy Method:</strong> Creates a CORS policy named &quot;AllowAngularLocalhost&quot;. This policy
 allows requests from http://localhost:4200, permits any HTTP methods, and accepts any
 headers.</li>
-  <li>UseCors Method: Applies the defined CORS policy. It must be called before <code>UseRouting</code> or
+  <li><strong>UseCors Method:</strong> Applies the defined CORS policy. It must be called before <code>UseRouting</code> or
 <code>UseEndpoints</code>.</li>
 </ul>
 
@@ -510,65 +499,72 @@ headers.</li>
       </div>
       <pre><code class="language-csharp">builder.Services.AddCors(options =&gt;
 {
-options.AddPolicy(&quot;RestrictedPolicy&quot;,
-builder =&gt;
-{
-builder.WithOrigins(&quot;https://specificdomain.com&quot;) // Allow only specific domain
-.WithMethods(&quot;GET&quot;, &quot;POST&quot;) // Allow only GET and POST methods
-.WithHeaders(&quot;Authorization&quot;, &quot;Content-Type&quot;); // Allow specific headers
-});
+    options.AddPolicy(&quot;RestrictedPolicy&quot;,
+    builder =&gt;
+    {
+            builder.WithOrigins(&quot;https://specificdomain.com&quot;) // Allow only specific domain
+                  .WithMethods(&quot;GET&quot;, &quot;POST&quot;) // Allow only GET and POST methods
+                  .WithHeaders(&quot;Authorization&quot;, &quot;Content-Type&quot;); // Allow specific headers
+        });
 });</code></pre>
     </div>
   
 <h2 id="testing-cors-configuration">Testing CORS Configuration</h2>
-<p>To verify CORS configuration, ensure that your Angular application is running on http://localhost:4200 and make requests to your ASP.NET Core Web API. Check the network requests in your browser’s developer tools to ensure that the CORS headers are correctly set. Example Request: Using Angular’s HttpClient to make a request: import { HttpClient } from &#39;@angular/common/http&#39;; import { Injectable } from &#39;@angular/core&#39;; @Injectable({ providedIn: &#39;root&#39; }) export class ApiService {</p>
+<p>To verify CORS configuration, ensure that your Angular application is running on http://localhost:4200 and make requests to your ASP.NET Core Web API. Check the network requests in your browser’s developer tools to ensure that the CORS headers are correctly set. Example Request:</p>
+
+<h2 id="using-angulars-httpclient-to-make-a-request">Using Angular’s HttpClient to make a request</h2>
+<p>Import { HttpClient } from &#39;@angular/common/http&#39;; import { Injectable } from &#39;@angular/core&#39;; @Injectable({ providedIn: &#39;root&#39; }) export class ApiService {</p>
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">TypeScript</span>
+        <span class="language-label">C#</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-typescript">private apiUrl = &#39;https: ; //localhost:5001/api/products&#39;
-constructor(private http: HttpClient) { }
-getProducts() {
-return this.http.get(this.apiUrl);
-}
-}
-Example Angular Component:
-import { Component, OnInit } from &#39;@angular/core&#39;;
-import { ApiService } from &#39;./api.service&#39;;
-@Component({
-selector: &#39;app-product-list&#39;,
-templateUrl: &#39;./product-list.component.html&#39;
-})
-export class ProductListComponent implements OnInit {
-products: any[] = [];
-constructor(private apiService: ApiService) { }
-ngOnInit() {
-this.apiService.getProducts().subscribe(data =&gt; {
-this.products = data;
-});
+      <pre><code class="language-csharp">private apiUrl = &#39;https://localhost:5001/api/products&#39;;
+  constructor(private http: HttpClient) { }
+  getProducts() {
+    return this.http.get(this.apiUrl);
+  }
 }</code></pre>
     </div>
-  <p>Explanation of Code</p>
+  <p><strong>Example Angular Component:</strong> import { Component, OnInit } from &#39;@angular/core&#39;; import { ApiService } from &#39;./api.service&#39;; @Component({ selector: &#39;app-product-list&#39;, templateUrl: &#39;./product-list.component.html&#39; }) export class ProductListComponent implements OnInit { products: any[] = [];</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">constructor(private apiService: ApiService) { }
+  ngOnInit() {
+    this.apiService.getProducts().subscribe(data =&gt; {
+      this.products = data;
+    });
+  }
+}</code></pre>
+    </div>
+  
+<h2 id="explanation-of-code">Explanation of Code</h2>
 <ul>
-  <li>CORS Policy: Defines rules for cross-origin requests.</li>
-  <li>Origins: Specifies allowed domains (e.g., localhost:4200).</li>
-  <li>Methods: Allows or restricts HTTP methods.</li>
-  <li>Headers: Specifies which headers are permitted.</li>
+  <li><strong>CORS Policy:</strong> Defines rules for cross-origin requests.</li>
+  <li><strong>Origins:</strong> Specifies allowed domains (e.g., localhost:4200).</li>
+  <li><strong>Methods:</strong> Allows or restricts HTTP methods.</li>
+  <li><strong>Headers:</strong> Specifies which headers are permitted.</li>
 </ul>
 
 <h3 id="key-points-to-remember">Key Points to Remember</h3>
 <ol>
-  <li>CORS: Controls cross-origin requests to your API from different domains.</li>
-  <li>Configuration: Set up CORS in <code>Program.cs</code> using AddCors and UseCors methods.</li>
-  <li>Origins: Allow specific domains like localhost:4200 to access your API.</li>
-  <li>Testing: Use browser developer tools to verify the presence and correctness of CORS
+  <li><strong>CORS:</strong> Controls cross-origin requests to your API from different domains.</li>
+  <li><strong>Configuration:</strong> Set up CORS in <code>Program.cs</code> using AddCors and UseCors methods.</li>
+  <li><strong>Origins:</strong> Allow specific domains like localhost:4200 to access your API.</li>
+  <li><strong>Testing:</strong> Use browser developer tools to verify the presence and correctness of CORS
 headers.</li>
-  <li>Policies: Customize CORS policies based on your application&#39;s needs.</li>
+  <li><strong>Policies:</strong> Customize CORS policies based on your application&#39;s needs.</li>
 </ol>
 
 <hr style="margin: 3rem 0 2rem 0; border: none; border-top: 1px solid var(--border-subtle);" />
@@ -579,10 +575,10 @@ headers.</li>
 <p>Angular is a TypeScript-based, free and open-source web application framework that is used to create dynamic, single-page web applications that run on the browser.</p>
   <h3 id="cors">CORS</h3>
 <p>CORS (Cross-Origin Resource Sharing) is a security feature implemented by web browsers to allow or deny a web page from making requests to a different domain than the one that served the web page.</p>
-<p>How CORS works?</p>
+  <h3 id="how-cors-works">How CORS works?</h3>
   <h3 id="preflight-request">Preflight Request</h3>
 <p>It is an HTTP OPTIONS request that is sent by the browser to the Web API server before the actual request is made. The preflight request is used to determine whether the Web API server is willing to accept the actual request.</p>
-<p>Clean Architecture</p>
+  <h3 id="clean-architecture">Clean Architecture</h3>
 </section>
 
       </article>
@@ -648,11 +644,23 @@ headers.</li>
         </li>
       
         <li class="toc-item">
+          <a href="#3-understanding-the-configuration" class="toc-link toc-sub">3. Understanding the Configuration</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#4-more-detailed-cors-policies" class="toc-link toc-sub">4. More Detailed CORS Policies</a>
         </li>
       
         <li class="toc-item">
           <a href="#testing-cors-configuration" class="toc-link">Testing CORS Configuration</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#using-angulars-httpclient-to-make-a-request" class="toc-link">Using Angular’s HttpClient to make a request</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#explanation-of-code" class="toc-link">Explanation of Code</a>
         </li>
       
         <li class="toc-item">

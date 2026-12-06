@@ -425,7 +425,7 @@ processes it if needed, and passes it to a view for display.</li>
   <li>Fetching a list of items from the database.</li>
   <li>Applying filtering or sorting based on query parameters or user input.</li>
   <li>Preparing a view model to package the data for the view.</li>
-  <li>Return type: Typically an <code>IActionResult</code>, often returning a ViewResult that renders
+  <li><strong>Return type:</strong> Typically an <code>IActionResult</code>, often returning a <code>ViewResult</code> that renders
 the &quot;Index&quot; view.</li>
   <li>Create (Create Actions):</li>
   <li>The Create action typically has two versions:</li>
@@ -444,11 +444,11 @@ redirects to the &quot;Index&quot; action to display the updated list of items.<
   <li>May include filtering and sorting options to allow users to customize the view.</li>
   <li>Could use partial views to break down complex UI elements (e.g., a partial view for
 each item in the list).</li>
-  <li>Should be strongly typed to a view model (e.g., IEnumerable&lt;PersonResponse&gt; in
+  <li>Should be strongly typed to a view model (e.g., <code>IEnumerable&lt;PersonResponse&gt;</code> in
 your code) for type safety and maintainability.</li>
   <li>Create (Create View):</li>
   <li>Renders a form for collecting data to create a new item.</li>
-  <li>Uses tag helpers (<code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, &lt;select&gt;, etc.) or HTML helpers to generate the
+  <li>Uses tag helpers (<code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, etc.) or HTML helpers to generate the
 form elements.</li>
   <li>Includes validation attributes on form fields to provide immediate feedback to the
 user.</li>
@@ -460,14 +460,14 @@ your code) to take advantage of model binding and validation.</li>
 <p>Your code example already demonstrates sorting and searching functionality in the Persons/Index.cshtml view:</p>
 <ul>
   <li>1. Sorting:</li>
-  <li>It uses ViewBag to pass sorting information (current sort column and order) to the
+  <li>It uses <code>ViewBag</code> to pass sorting information (current sort column and order) to the
 view.</li>
   <li>A partial view (_GridColumnHeader) is used to render each table column header as a
 link, which, when clicked, triggers a sort action.</li>
   <li>The query string parameters (sortBy and sortOrder) are used to control the sorting
 logic on both the client and server sides.</li>
   <li>2. Searching:</li>
-  <li>ViewBag is also used to pass search fields and the current search criteria to the view.</li>
+  <li><code>ViewBag</code> is also used to pass search fields and the current search criteria to the view.</li>
   <li>A form with a dropdown (searchBy) and a text input (searchString) allows users to
 filter the results.</li>
   <li>The search parameters are submitted to the Index action, which then calls the
@@ -476,33 +476,33 @@ service&#39;s GetFilteredPersons method to retrieve the filtered results.</li>
 
 <h3 id="best-practices">Best Practices</h3>
 <ul>
-  <li>Strongly Typed Views: Always use strongly typed views and view models for type safety and
+  <li><strong>Strongly Typed Views:</strong> Always use strongly typed views and view models for type safety and
 maintainability.</li>
-  <li>Separation of Concerns: Keep your views focused on presentation logic and delegate data
+  <li><strong>Separation of Concerns:</strong> Keep your views focused on presentation logic and delegate data
 access and manipulation to your controllers and services.</li>
-  <li>Partial Views: Use partial views to create reusable UI components, especially for complex
+  <li><strong>Partial Views:</strong> Use partial views to create reusable UI components, especially for complex
 lists or grids.</li>
-  <li>Tag Helpers: Utilize tag helpers to simplify form generation and interaction with models in
+  <li><strong>Tag Helpers:</strong> Utilize tag helpers to simplify form generation and interaction with models in
 your views.</li>
-  <li>Validation: Implement validation in your models using data annotations and custom
+  <li><strong>Validation:</strong> Implement validation in your models using data annotations and custom
 validation attributes.</li>
-  <li>Error Handling: Handle potential errors gracefully and provide informative error messages to
+  <li><strong>Error Handling:</strong> Handle potential errors gracefully and provide informative error messages to
 the user.</li>
-  <li>Client-Side Enhancement: Use JavaScript to enhance the user experience with features like
+  <li><strong>Client-Side Enhancement:</strong> Use JavaScript to enhance the user experience with features like
 client-side validation, AJAX-based filtering/sorting, and dynamic updates.</li>
 </ul>
 
 <h2 id="things-to-avoid">Things to Avoid</h2>
 <ul>
-  <li>Complex Logic in Views: Avoid complex business logic in your views. Keep them simple and
+  <li><strong>Complex Logic in Views:</strong> Avoid complex business logic in your views. Keep them simple and
 focused on presentation.</li>
-  <li>Tight Coupling: Don&#39;t tightly couple your views to specific controllers or models. Strive for
+  <li><strong>Tight Coupling:</strong> Don&#39;t tightly couple your views to specific controllers or models. Strive for
 reusability.</li>
-  <li>Overuse of ViewBag or ViewData: Prefer strongly typed models for passing data to your
+  <li><strong>Overuse of ViewBag or ViewData:</strong> Prefer strongly typed models for passing data to your
 views.</li>
-  <li>Hardcoding Strings: Avoid hardcoding strings like column names or sorting options. Use
+  <li><strong>Hardcoding Strings:</strong> Avoid hardcoding strings like column names or sorting options. Use
 constants or enums for better maintainability.</li>
-  <li>Neglecting Security: Always validate and sanitize user input, especially in search
+  <li><strong>Neglecting Security:</strong> Always validate and sanitize user input, especially in search
 functionality, to prevent vulnerabilities.</li>
 </ul>
 
@@ -515,37 +515,37 @@ functionality, to prevent vulnerabilities.</li>
   <li>Interact with services to perform CRUD operations on data.</li>
   <li>Select and return views with data.</li>
   <li>Typical Actions:</li>
-  <li>Index: Display a list of items (Read).</li>
+  <li><strong>Index:</strong> Display a list of items (Read).</li>
   <li>Details/{id}: Show details of a single item (Read).</li>
-  <li>Create: Display a form for creating a new item (Get) and process the form
+  <li><strong>Create:</strong> Display a form for creating a new item (Get) and process the form
 submission (Post).</li>
   <li>Edit/{id}: Display a form for editing an existing item (Get) and process the form
 submission (Post).</li>
   <li>Delete/{id}: Delete an item.</li>
-  <li>Model Binding: Use parameters and attributes ([FromQuery], [FromRoute], [FromBody]) to
+  <li><strong>Model Binding:</strong> Use parameters and attributes (<code>[FromQuery]</code>, <code>[FromRoute]</code>, <code>[FromBody]</code>) to
 bind data from the request.</li>
   <li>Validation:</li>
-  <li>Use data annotations in your models (e.g., [Required], [StringLength]).</li>
-  <li>Check ModelState.IsValid in actions and handle invalid input.</li>
+  <li>Use data annotations in your models (e.g., <code>[Required]</code>, <code>[StringLength]</code>).</li>
+  <li>Check <code>ModelState.IsValid</code> in actions and handle invalid input.</li>
   <li>Redirects:</li>
   <li>Use RedirectToAction, RedirectToRoute, or Redirect after successful POST requests
 (Create/Edit/Delete) to prevent duplicate submissions.</li>
   <li>Use LocalRedirect for redirects within your application.</li>
-  <li>Error Handling: Return appropriate status codes (e.g., 400 Bad Request, 404 Not Found) for
+  <li><strong>Error Handling:</strong> Return appropriate status codes (e.g., 400 Bad Request, 404 Not Found) for
 errors.</li>
 </ul>
 
 <h2 id="views">Views</h2>
 <ul>
-  <li>Purpose: Render the user interface (UI) for each action.</li>
-  <li>Razor View Engine: Use Razor syntax (@Model, @Html, etc.) to embed C# code in your
+  <li><strong>Purpose:</strong> Render the user interface (UI) for each action.</li>
+  <li><strong>Razor View Engine:</strong> Use Razor syntax (@Model, @Html, etc.) to embed C# code in your
 views.</li>
-  <li>Strongly Typed Views: Use the @model directive to bind a view to a specific model class
+  <li><strong>Strongly Typed Views:</strong> Use the <code>@model</code> directive to bind a view to a specific model class
 (view model).</li>
-  <li>Displaying Data: Use Razor syntax to access and display model properties (e.g.,
-@Model.Name).</li>
-  <li>Forms: Use tag helpers or HTML helpers to create forms for Create and Edit actions.</li>
-  <li>Validation: Display validation error messages using @Html.ValidationSummary() and</li>
+  <li><strong>Displaying Data:</strong> Use Razor syntax to access and display model properties (e.g.,
+<code>@Model.Name</code>).</li>
+  <li><strong>Forms:</strong> Use tag helpers or HTML helpers to create forms for Create and Edit actions.</li>
+  <li><strong>Validation:</strong> Display validation error messages using <code>@Html.ValidationSummary()</code> and</li>
 </ul>
 
     <div class="code-block">
@@ -559,10 +559,10 @@ views.</li>
       <pre><code class="language-csharp">@Html.ValidationMessageFor().</code></pre>
     </div>
   <ul>
-  <li>Partial Views: Use partial views (_PartialName.cshtml) for reusable UI components (e.g., a
+  <li><strong>Partial Views:</strong> Use partial views (<code>_PartialName.cshtml</code>) for reusable UI components (e.g., a
 list item template).</li>
-  <li>Layouts: Use _Layout.cshtml to define the common structure for your pages.</li>
-  <li>_ViewImports.cshtml: Centralize common @using and @addTagHelper directives.</li>
+  <li><strong>Layouts:</strong> Use <code>_Layout.cshtml</code> to define the common structure for your pages.</li>
+  <li><code>_ViewImports.cshtml</code>: Centralize common <code>@using</code> and <code>@addTagHelper</code> directives.</li>
   <li>Sorting and Filtering:</li>
   <li>Use query string parameters (e.g., ?sort=name_desc) to control sorting and filtering
 on the server-side.</li>
@@ -571,24 +571,24 @@ on the server-side.</li>
 
 <h2 id="additional-tips">Additional Tips</h2>
 <ul>
-  <li>Separate Concerns: Keep your controllers focused on handling requests and your views
+  <li><strong>Separate Concerns:</strong> Keep your controllers focused on handling requests and your views
 focused on presentation.</li>
-  <li>Use Services: Delegate data access and business logic to separate service classes.</li>
+  <li><strong>Use Services:</strong> Delegate data access and business logic to separate service classes.</li>
   <li>DTO (Data Transfer Objects): Use DTOs to transfer data between your controllers and
 services.</li>
-  <li>Asynchronous Actions: Use async and await for actions that involve I/O operations.</li>
-  <li>Security: Always validate and sanitize user input.</li>
+  <li><strong>Asynchronous Actions:</strong> Use async and await for actions that involve I/O operations.</li>
+  <li><strong>Security:</strong> Always validate and sanitize user input.</li>
 </ul>
 
 <h2 id="interview-focus-areas">Interview Focus Areas</h2>
 <ul>
-  <li>Understanding of MVC: Explain the roles of controllers and views and how they interact.</li>
+  <li><strong>Understanding of MVC:</strong> Explain the roles of controllers and views and how they interact.</li>
   <li>Model Binding &amp; Validation: Show proficiency in using model binding and validation
 attributes.</li>
-  <li>View Logic: Demonstrate how to write clear and concise Razor code in your views.</li>
+  <li><strong>View Logic:</strong> Demonstrate how to write clear and concise Razor code in your views.</li>
   <li>Error Handling &amp; Redirects: Explain how to handle errors gracefully and prevent duplicate
 form submissions.</li>
-  <li>Best Practices: Discuss how to follow the best practices mentioned above to write clean and
+  <li><strong>Best Practices:</strong> Discuss how to follow the best practices mentioned above to write clean and
 maintainable code.</li>
 </ul>
 
@@ -599,6 +599,7 @@ maintainable code.</li>
   <h3 id="route-tokens">Route Tokens</h3>
 <p>The route tokens [controller], [action] can be used to apply common-patterned routes for all action methods. The route of controller acts as a prefix for the route of actions</p>
   <h3 id="attribute-routing">Attribute Routing</h3>
+<p><code>[Route]</code> attribute specifies route for an action method or controller. The route of controller acts as a prefix for the route of actions.</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -608,9 +609,7 @@ maintainable code.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">[Route] attribute specifies route for an action method or controller.
-The route of controller acts as a prefix for the route of actions.
-[Route] - Attribute Routing</code></pre>
+      <pre><code class="language-csharp">[Route] - Attribute Routing</code></pre>
     </div>
   </section>
 

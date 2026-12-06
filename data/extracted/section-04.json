@@ -311,7 +311,7 @@
           "text": "Imagine the request pipeline as a series of connected pipes. Each piece of middleware is like a valve in this pipeline, allowing you to control the flow of information and apply specific operations at different stages. The order you register your middleware matters, as they are executed sequentially."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 1,
           "lines": [
             "app.Use vs. app.Run"
@@ -577,7 +577,7 @@
           "text": "o Can't Modify Request: Since it's the end of the line, it cannot modify the request\nbefore passing it on."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "Code 1: The Consequence of Multiple app.Run Calls"
@@ -589,14 +589,14 @@
           "page": 2,
           "lines": [
             "app.Run(async (HttpContext context) => {",
-            "await context.Response.WriteAsync(\"Hello\");",
+            "    await context.Response.WriteAsync(\"Hello\");",
             "});",
             "app.Run(async (HttpContext context) => {",
-            "await context.Response.WriteAsync(\"Hello again\");",
+            "    await context.Response.WriteAsync(\"Hello again\");",
             "});",
             "app.Run();"
           ],
-          "text": "app.Run(async (HttpContext context) => {\nawait context.Response.WriteAsync(\"Hello\");\n});\napp.Run(async (HttpContext context) => {\nawait context.Response.WriteAsync(\"Hello again\");\n});\napp.Run();"
+          "text": "app.Run(async (HttpContext context) => {\n    await context.Response.WriteAsync(\"Hello\");\n});\napp.Run(async (HttpContext context) => {\n    await context.Response.WriteAsync(\"Hello again\");\n});\napp.Run();"
         },
         {
           "type": "prose",
@@ -622,16 +622,16 @@
           "lines": [
             "//middlware 1",
             "app.Use(async (context, next) => {",
-            "await context.Response.WriteAsync(\"Hello \");",
-            "await next(context);",
+            "    await context.Response.WriteAsync(\"Hello \");",
+            "    await next(context);",
             "});",
             "//middleware 2",
             "app.Use(async (context, next) => {",
-            "await context.Response.WriteAsync(\"Hello again \");",
-            "await next(context);",
+            "    await context.Response.WriteAsync(\"Hello again \");",
+            "    await next(context);",
             "});"
           ],
-          "text": "//middlware 1\napp.Use(async (context, next) => {\nawait context.Response.WriteAsync(\"Hello \");\nawait next(context);\n});\n//middleware 2\napp.Use(async (context, next) => {\nawait context.Response.WriteAsync(\"Hello again \");\nawait next(context);\n});"
+          "text": "//middlware 1\napp.Use(async (context, next) => {\n    await context.Response.WriteAsync(\"Hello \");\n    await next(context);\n});\n//middleware 2\napp.Use(async (context, next) => {\n    await context.Response.WriteAsync(\"Hello again \");\n    await next(context);\n});"
         }
       ],
       "char_count_raw": 868,
@@ -846,10 +846,10 @@
           "lines": [
             "//middleware 3",
             "app.Run(async (HttpContext context) => {",
-            "await context.Response.WriteAsync(\"Hello again\");",
+            "    await context.Response.WriteAsync(\"Hello again\");",
             "});"
           ],
-          "text": "//middleware 3\napp.Run(async (HttpContext context) => {\nawait context.Response.WriteAsync(\"Hello again\");\n});"
+          "text": "//middleware 3\napp.Run(async (HttpContext context) => {\n    await context.Response.WriteAsync(\"Hello again\");\n});"
         },
         {
           "type": "prose",
@@ -924,18 +924,18 @@
           "type": "list_item",
           "page": 3,
           "lines": [
-            "• Short-Circuiting: Middleware can choose to short-circuit the pipeline (not call next) and"
+            "• Short-Circuiting: Middleware can choose to short-circuit the pipeline (not call next) and",
+            "return a response early if needed."
           ],
-          "text": "• Short-Circuiting: Middleware can choose to short-circuit the pipeline (not call next) and"
+          "text": "• Short-Circuiting: Middleware can choose to short-circuit the pipeline (not call next) and\nreturn a response early if needed."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 3,
           "lines": [
-            "return a response early if needed.",
             "Custom Middleware in ASP.NET Cor"
           ],
-          "text": "return a response early if needed.\nCustom Middleware in ASP.NET Cor"
+          "text": "Custom Middleware in ASP.NET Cor"
         },
         {
           "type": "prose",
@@ -1241,28 +1241,27 @@
           "type": "code",
           "page": 4,
           "lines": [
-            "// MyCustomMiddleware.cs",
-            "namespace MiddlewareExample.CustomMiddleware",
+            "// MyCustomMiddleware.cs namespace MiddlewareExample.CustomMiddleware",
             "{",
-            "public class MyCustomMiddleware : IMiddleware",
-            "{",
-            "public async Task InvokeAsync(HttpContext context, RequestDelegate next)",
-            "{",
-            "await context.Response.WriteAsync(\"My Custom Middleware - Starts\\n\");",
-            "await next(context);",
-            "await context.Response.WriteAsync(\"My Custom Middleware - Ends\\n\");",
-            "}",
-            "}",
-            "// Extension method for easy registration",
-            "public static class CustomMiddlewareExtension",
-            "{",
-            "public static IApplicationBuilder UseMyCustomMiddleware(this IApplicationBuilder app)",
-            "{",
-            "return app.UseMiddleware<MyCustomMiddleware>();",
-            "}",
-            "}"
+            "    public class MyCustomMiddleware : IMiddleware",
+            "    {",
+            "        public async Task InvokeAsync(HttpContext context, RequestDelegate next)",
+            "        {",
+            "            await context.Response.WriteAsync(\"My Custom Middleware - Starts\\n\");",
+            "            await next(context);",
+            "            await context.Response.WriteAsync(\"My Custom Middleware - Ends\\n\");",
+            "        }",
+            "    }",
+            "    // Extension method for easy registration",
+            "    public static class CustomMiddlewareExtension",
+            "    {",
+            "        public static IApplicationBuilder UseMyCustomMiddleware(this IApplicationBuilder app)",
+            "        {",
+            "            return app.UseMiddleware<MyCustomMiddleware>();",
+            "        }",
+            "    }"
           ],
-          "text": "// MyCustomMiddleware.cs\nnamespace MiddlewareExample.CustomMiddleware\n{\npublic class MyCustomMiddleware : IMiddleware\n{\npublic async Task InvokeAsync(HttpContext context, RequestDelegate next)\n{\nawait context.Response.WriteAsync(\"My Custom Middleware - Starts\\n\");\nawait next(context);\nawait context.Response.WriteAsync(\"My Custom Middleware - Ends\\n\");\n}\n}\n// Extension method for easy registration\npublic static class CustomMiddlewareExtension\n{\npublic static IApplicationBuilder UseMyCustomMiddleware(this IApplicationBuilder app)\n{\nreturn app.UseMiddleware<MyCustomMiddleware>();\n}\n}"
+          "text": "// MyCustomMiddleware.cs namespace MiddlewareExample.CustomMiddleware\n{\n    public class MyCustomMiddleware : IMiddleware\n    {\n        public async Task InvokeAsync(HttpContext context, RequestDelegate next)\n        {\n            await context.Response.WriteAsync(\"My Custom Middleware - Starts\\n\");\n            await next(context);\n            await context.Response.WriteAsync(\"My Custom Middleware - Ends\\n\");\n        }\n    }\n    // Extension method for easy registration\n    public static class CustomMiddlewareExtension\n    {\n        public static IApplicationBuilder UseMyCustomMiddleware(this IApplicationBuilder app)\n        {\n            return app.UseMiddleware<MyCustomMiddleware>();\n        }\n    }"
         }
       ],
       "char_count_raw": 1045,
@@ -1495,18 +1494,18 @@
             "// ...",
             "builder.Services.AddTransient<MyCustomMiddleware>(); // Register as transient",
             "app.Use(async (HttpContext context, RequestDelegate next) => {",
-            "await context.Response.WriteAsync(\"From Midleware 1\\n\");",
-            "await next(context);",
+            "    await context.Response.WriteAsync(\"From Midleware 1\\n\");",
+            "    await next(context);",
             "});",
             "app.UseMyCustomMiddleware(); // Use the extension method",
             "app.Run(async (HttpContext context) => {",
-            "await context.Response.WriteAsync(\"From Middleware 3\\n\");",
+            "    await context.Response.WriteAsync(\"From Middleware 3\\n\");",
             "});"
           ],
-          "text": "// Program.cs (or Startup.cs)\nusing MiddlewareExample.CustomMiddleware;\n// ...\nbuilder.Services.AddTransient<MyCustomMiddleware>(); // Register as transient\napp.Use(async (HttpContext context, RequestDelegate next) => {\nawait context.Response.WriteAsync(\"From Midleware 1\\n\");\nawait next(context);\n});\napp.UseMyCustomMiddleware(); // Use the extension method\napp.Run(async (HttpContext context) => {\nawait context.Response.WriteAsync(\"From Middleware 3\\n\");\n});"
+          "text": "// Program.cs (or Startup.cs)\nusing MiddlewareExample.CustomMiddleware;\n// ...\nbuilder.Services.AddTransient<MyCustomMiddleware>(); // Register as transient\napp.Use(async (HttpContext context, RequestDelegate next) => {\n    await context.Response.WriteAsync(\"From Midleware 1\\n\");\n    await next(context);\n});\napp.UseMyCustomMiddleware(); // Use the extension method\napp.Run(async (HttpContext context) => {\n    await context.Response.WriteAsync(\"From Middleware 3\\n\");\n});"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
             "How It Works"
@@ -2074,34 +2073,41 @@
           "type": "code",
           "page": 7,
           "lines": [
-            "private readonly RequestDelegate _next;",
-            "public HelloCustomMiddleware(RequestDelegate next)",
-            "{",
-            "_next = next;",
-            "}",
-            "public async Task Invoke(HttpContext httpContext)",
-            "{",
-            "if (httpContext.Request.Query.ContainsKey(\"firstname\") &&",
-            "httpContext.Request.Query.ContainsKey(\"lastname\"))",
-            "{",
-            "string fullName = httpContext.Request.Query[\"firstname\"] + \" \" +",
-            "httpContext.Request.Query[\"lastname\"];",
-            "await httpContext.Response.WriteAsync(fullName);",
-            "}",
-            "await _next(httpContext);",
-            "}",
+            "    private readonly RequestDelegate _next;",
+            "    public HelloCustomMiddleware(RequestDelegate next)",
+            "    {",
+            "        _next = next;",
+            "    }",
+            "    public async Task Invoke(HttpContext httpContext)",
+            "    {",
+            "        if (httpContext.Request.Query.ContainsKey(\"firstname\") &&",
+            "        httpContext.Request.Query.ContainsKey(\"lastname\"))",
+            "        {",
+            "            string fullName = httpContext.Request.Query[\"firstname\"] + \" \" +",
+            "            httpContext.Request.Query[\"lastname\"];",
+            "            await httpContext.Response.WriteAsync(fullName);",
+            "        }",
+            "        await _next(httpContext);",
+            "    }",
             "}",
             "// Extension method for easy registration",
             "public static class HelloCustomModdleExtensions",
             "{",
-            "public static IApplicationBuilder UseHelloCustomMiddleware(this IApplicationBuilder builder)",
-            "{",
-            "return builder.UseMiddleware<HelloCustomMiddleware>();",
-            "}",
-            "}",
+            "    public static IApplicationBuilder UseHelloCustomMiddleware(this IApplicationBuilder builder)",
+            "    {",
+            "        return builder.UseMiddleware<HelloCustomMiddleware>();",
+            "    }",
+            "}"
+          ],
+          "text": "    private readonly RequestDelegate _next;\n    public HelloCustomMiddleware(RequestDelegate next)\n    {\n        _next = next;\n    }\n    public async Task Invoke(HttpContext httpContext)\n    {\n        if (httpContext.Request.Query.ContainsKey(\"firstname\") &&\n        httpContext.Request.Query.ContainsKey(\"lastname\"))\n        {\n            string fullName = httpContext.Request.Query[\"firstname\"] + \" \" +\n            httpContext.Request.Query[\"lastname\"];\n            await httpContext.Response.WriteAsync(fullName);\n        }\n        await _next(httpContext);\n    }\n}\n// Extension method for easy registration\npublic static class HelloCustomModdleExtensions\n{\n    public static IApplicationBuilder UseHelloCustomMiddleware(this IApplicationBuilder builder)\n    {\n        return builder.UseMiddleware<HelloCustomMiddleware>();\n    }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 7,
+          "lines": [
             "Let's analyze each part:"
           ],
-          "text": "private readonly RequestDelegate _next;\npublic HelloCustomMiddleware(RequestDelegate next)\n{\n_next = next;\n}\npublic async Task Invoke(HttpContext httpContext)\n{\nif (httpContext.Request.Query.ContainsKey(\"firstname\") &&\nhttpContext.Request.Query.ContainsKey(\"lastname\"))\n{\nstring fullName = httpContext.Request.Query[\"firstname\"] + \" \" +\nhttpContext.Request.Query[\"lastname\"];\nawait httpContext.Response.WriteAsync(fullName);\n}\nawait _next(httpContext);\n}\n}\n// Extension method for easy registration\npublic static class HelloCustomModdleExtensions\n{\npublic static IApplicationBuilder UseHelloCustomMiddleware(this IApplicationBuilder builder)\n{\nreturn builder.UseMiddleware<HelloCustomMiddleware>();\n}\n}\nLet's analyze each part:"
+          "text": "Let's analyze each part:"
         },
         {
           "type": "list_item",
@@ -2395,10 +2401,17 @@
             "// ... other middleware ...",
             "app.UseMyCustomMiddleware();",
             "app.UseHelloCustomMiddleware();",
-            "// ...",
+            "// ..."
+          ],
+          "text": "// ... other middleware ...\napp.UseMyCustomMiddleware();\napp.UseHelloCustomMiddleware();\n// ..."
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
             "How It Works"
           ],
-          "text": "// ... other middleware ...\napp.UseMyCustomMiddleware();\napp.UseHelloCustomMiddleware();\n// ...\nHow It Works"
+          "text": "How It Works"
         },
         {
           "type": "list_item",
@@ -3203,12 +3216,12 @@
           "text": "• Specialized Middleware: Some middleware components may have specific ordering\nrequirements documented by their providers."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 10,
           "lines": [
-            "Example (Program.cs or Startup.cs):"
+            "Example (Program.cs or Startup.cs)"
           ],
-          "text": "Example (Program.cs or Startup.cs):"
+          "text": "Example (Program.cs or Startup.cs)"
         },
         {
           "type": "code",
@@ -3218,7 +3231,7 @@
             "var app = builder.Build();",
             "if (app.Environment.IsDevelopment())",
             "{",
-            "app.UseDeveloperExceptionPage();",
+            "    app.UseDeveloperExceptionPage();",
             "}",
             "app.UseHttpsRedirection();",
             "app.UseStaticFiles();",
@@ -3226,7 +3239,7 @@
             "app.UseAuthentication();",
             "app.UseAuthorization();"
           ],
-          "text": "var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\nif (app.Environment.IsDevelopment())\n{\napp.UseDeveloperExceptionPage();\n}\napp.UseHttpsRedirection();\napp.UseStaticFiles();\napp.UseRouting();\napp.UseAuthentication();\napp.UseAuthorization();"
+          "text": "var builder = WebApplication.CreateBuilder(args);\nvar app = builder.Build();\nif (app.Environment.IsDevelopment())\n{\n    app.UseDeveloperExceptionPage();\n}\napp.UseHttpsRedirection();\napp.UseStaticFiles();\napp.UseRouting();\napp.UseAuthentication();\napp.UseAuthorization();"
         }
       ],
       "char_count_raw": 1357,
@@ -3414,10 +3427,10 @@
             "// ... your custom middleware ...",
             "app.UseEndpoints(endpoints =>",
             "{",
-            "endpoints.MapControllers(); // Or MapRazorPages(), MapGet(), etc.",
-            "});"
+            "    endpoints.MapControllers(); // Or MapRazorPages(), MapGet(), etc.",
+            "    });"
           ],
-          "text": "// ... your custom middleware ...\napp.UseEndpoints(endpoints =>\n{\nendpoints.MapControllers(); // Or MapRazorPages(), MapGet(), etc.\n});"
+          "text": "// ... your custom middleware ...\napp.UseEndpoints(endpoints =>\n{\n    endpoints.MapControllers(); // Or MapRazorPages(), MapGet(), etc.\n    });"
         },
         {
           "type": "prose",
@@ -3443,10 +3456,17 @@
             "UseWhen() is a powerful extension method in ASP.NET Core's IApplicationBuilder interface. It allows",
             "you to conditionally add middleware to your request pipeline based on a predicate (a condition).",
             "This means you can create dynamic pipelines where specific middleware components are executed",
-            "only when certain conditions are met.",
+            "only when certain conditions are met."
+          ],
+          "text": "UseWhen() is a powerful extension method in ASP.NET Core's IApplicationBuilder interface. It allows you to conditionally add middleware to your request pipeline based on a predicate (a condition). This means you can create dynamic pipelines where specific middleware components are executed only when certain conditions are met."
+        },
+        {
+          "type": "heading",
+          "page": 11,
+          "lines": [
             "Syntax"
           ],
-          "text": "UseWhen() is a powerful extension method in ASP.NET Core's IApplicationBuilder interface. It allows you to conditionally add middleware to your request pipeline based on a predicate (a condition). This means you can create dynamic pipelines where specific middleware components are executed only when certain conditions are met. Syntax"
+          "text": "Syntax"
         },
         {
           "type": "code",
@@ -3480,25 +3500,11 @@
           "type": "list_item",
           "page": 11,
           "lines": [
-            "• Middleware Configuration: An action that configures the middleware components that"
-          ],
-          "text": "• Middleware Configuration: An action that configures the middleware components that"
-        },
-        {
-          "type": "code",
-          "page": 11,
-          "lines": [
-            "should be executed if the condition is true. This is where you use app.Use(), app.Run(), or"
-          ],
-          "text": "should be executed if the condition is true. This is where you use app.Use(), app.Run(), or"
-        },
-        {
-          "type": "prose",
-          "page": 11,
-          "lines": [
+            "• Middleware Configuration: An action that configures the middleware components that",
+            "should be executed if the condition is true. This is where you use app.Use(), app.Run(), or",
             "other middleware registration methods."
           ],
-          "text": "other middleware registration methods."
+          "text": "• Middleware Configuration: An action that configures the middleware components that\nshould be executed if the condition is true. This is where you use app.Use(), app.Run(), or\nother middleware registration methods."
         },
         {
           "type": "heading",
@@ -3759,7 +3765,7 @@
           "text": "3. Rejoining the Main Pipeline: After the branch is executed (or skipped if the predicate was\nfalse), the request flow rejoins the main pipeline, continuing with the next middleware\ncomponents registered after the UseWhen() call."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 12,
           "lines": [
             "Code Example: Explained"
@@ -3773,18 +3779,18 @@
             "app.UseWhen(",
             "context => context.Request.Query.ContainsKey(\"username\"),",
             "app => {",
-            "app.Use(async (context, next) =>",
-            "{",
-            "await context.Response.WriteAsync(\"Hello from Middleware branch\");",
-            "await next();",
-            "});",
-            "});",
+            "        app.Use(async (context, next) =>",
+            "        {",
+            "            await context.Response.WriteAsync(\"Hello from Middleware branch\");",
+            "            await next();",
+            "        });",
+            "    });",
             "app.Run(async context =>",
             "{",
-            "await context.Response.WriteAsync(\"Hello from middleware at main chain\");",
+            "    await context.Response.WriteAsync(\"Hello from middleware at main chain\");",
             "});"
           ],
-          "text": "app.UseWhen(\ncontext => context.Request.Query.ContainsKey(\"username\"),\napp => {\napp.Use(async (context, next) =>\n{\nawait context.Response.WriteAsync(\"Hello from Middleware branch\");\nawait next();\n});\n});\napp.Run(async context =>\n{\nawait context.Response.WriteAsync(\"Hello from middleware at main chain\");\n});"
+          "text": "app.UseWhen(\ncontext => context.Request.Query.ContainsKey(\"username\"),\napp => {\n        app.Use(async (context, next) =>\n        {\n            await context.Response.WriteAsync(\"Hello from Middleware branch\");\n            await next();\n        });\n    });\napp.Run(async context =>\n{\n    await context.Response.WriteAsync(\"Hello from middleware at main chain\");\n});"
         },
         {
           "type": "list_item",
@@ -4109,12 +4115,12 @@
           "text": "Key Points to Remember"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 13,
           "lines": [
-            "Conceptual Understanding:"
+            "Conceptual Understanding"
           ],
-          "text": "Conceptual Understanding:"
+          "text": "Conceptual Understanding"
         },
         {
           "type": "list_item",
@@ -4159,12 +4165,12 @@
           "text": "o Custom: You can create your own to add specific logic to your app."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 13,
           "lines": [
-            "app.Use vs. app.Run:"
+            "app.Use vs. app.Run"
           ],
-          "text": "app.Use vs. app.Run:"
+          "text": "app.Use vs. app.Run"
         },
         {
           "type": "list_item",
@@ -4341,12 +4347,12 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 14,
           "lines": [
-            "Custom Middleware:"
+            "Custom Middleware"
           ],
-          "text": "Custom Middleware:"
+          "text": "Custom Middleware"
         },
         {
           "type": "list_item",
@@ -4457,10 +4463,17 @@
           "type": "list_item",
           "page": 14,
           "lines": [
-            "9. MVC/Razor Pages/Minimal APIs",
-            "Bonus Points:"
+            "9. MVC/Razor Pages/Minimal APIs"
           ],
-          "text": "9. MVC/Razor Pages/Minimal APIs\nBonus Points:"
+          "text": "9. MVC/Razor Pages/Minimal APIs"
+        },
+        {
+          "type": "heading",
+          "page": 14,
+          "lines": [
+            "Bonus Points"
+          ],
+          "text": "Bonus Points"
         },
         {
           "type": "list_item",

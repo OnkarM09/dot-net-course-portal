@@ -248,10 +248,17 @@
           "lines": [
             "In ASP.NET Core MVC, a partial view is a reusable chunk of Razor markup (.cshtml) that can be",
             "embedded within other views. They are designed to encapsulate specific UI elements, such as lists,",
-            "forms, or widgets, allowing you to avoid repeating code and maintain a more organized structure.",
+            "forms, or widgets, allowing you to avoid repeating code and maintain a more organized structure."
+          ],
+          "text": "In ASP.NET Core MVC, a partial view is a reusable chunk of Razor markup (.cshtml) that can be embedded within other views. They are designed to encapsulate specific UI elements, such as lists, forms, or widgets, allowing you to avoid repeating code and maintain a more organized structure."
+        },
+        {
+          "type": "heading",
+          "page": 1,
+          "lines": [
             "Why Use Partial Views?"
           ],
-          "text": "In ASP.NET Core MVC, a partial view is a reusable chunk of Razor markup (.cshtml) that can be embedded within other views. They are designed to encapsulate specific UI elements, such as lists, forms, or widgets, allowing you to avoid repeating code and maintain a more organized structure. Why Use Partial Views?"
+          "text": "Why Use Partial Views?"
         },
         {
           "type": "list_item",
@@ -349,7 +356,7 @@
           "text": "Code Example"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 1,
           "lines": [
             "_ListPartialView.cshtml (Partial View)"
@@ -361,10 +368,10 @@
           "page": 1,
           "lines": [
             "<div class=\"list-container\">",
-            "@{",
-            "//ViewBag.ListTitle = \"Updated\"; // Not recommended"
+            "    @{",
+            "        //ViewBag.ListTitle = \"Updated\"; // Not recommended"
           ],
-          "text": "<div class=\"list-container\">\n@{\n//ViewBag.ListTitle = \"Updated\"; // Not recommended"
+          "text": "<div class=\"list-container\">\n    @{\n        //ViewBag.ListTitle = \"Updated\"; // Not recommended"
         }
       ],
       "char_count_raw": 1595,
@@ -556,17 +563,17 @@
           "type": "code",
           "page": 2,
           "lines": [
-            "}",
-            "<h3>@ViewBag.ListTitle</h3>",
-            "<ul class=\"list\">",
-            "@foreach (string item in ViewBag.ListItems)",
-            "{",
-            "<li>@item</li>",
-            "}",
-            "</ul>",
+            "    }",
+            "    <h3>@ViewBag.ListTitle</h3>",
+            "    <ul class=\"list\">",
+            "    @foreach (string item in ViewBag.ListItems)",
+            "    {",
+            "        <li>@item</li>",
+            "    }",
+            "    </ul>",
             "</div>"
           ],
-          "text": "}\n<h3>@ViewBag.ListTitle</h3>\n<ul class=\"list\">\n@foreach (string item in ViewBag.ListItems)\n{\n<li>@item</li>\n}\n</ul>\n</div>"
+          "text": "    }\n    <h3>@ViewBag.ListTitle</h3>\n    <ul class=\"list\">\n    @foreach (string item in ViewBag.ListItems)\n    {\n        <li>@item</li>\n    }\n    </ul>\n</div>"
         },
         {
           "type": "prose",
@@ -590,48 +597,27 @@
           "type": "code",
           "page": 2,
           "lines": [
-            "<h1>Home</h1>"
-          ],
-          "text": "<h1>Home</h1>"
-        },
-        {
-          "type": "prose",
-          "page": 2,
-          "lines": [
-            "<partial name=\"_ListPartialView\" />"
-          ],
-          "text": "<partial name=\"_ListPartialView\" />"
-        },
-        {
-          "type": "code",
-          "page": 2,
-          "lines": [
+            "<h1>Home</h1>",
+            "<partial name=\"_ListPartialView\" />",
             "@{",
-            "var myViewData = new ViewDataDictionary(ViewData); // Create a new ViewDataDictionary",
-            "myViewData[\"ListTitle\"] = \"Countries\";",
-            "myViewData[\"ListItems\"] = new List<string>() { \"USA\", \"Canada\", \"Japan\", \"Germany\", \"India\" };",
+            "    var myViewData = new ViewDataDictionary(ViewData); // Create a new ViewDataDictionary",
+            "    myViewData[\"ListTitle\"] = \"Countries\";",
+            "    myViewData[\"ListItems\"] = new List<string>() { \"USA\", \"Canada\", \"Japan\", \"Germany\", \"India\" };",
             "}",
-            "<div class=\"box\">"
+            "<div class=\"box\">",
+            "    <partial name=\"_ListPartialView\" view-data=\"myViewData\" />",
+            "</div>",
+            "<h3>ListTitle in View: @ViewData[\"ListTitle\"]</h3>"
           ],
-          "text": "@{\nvar myViewData = new ViewDataDictionary(ViewData); // Create a new ViewDataDictionary\nmyViewData[\"ListTitle\"] = \"Countries\";\nmyViewData[\"ListItems\"] = new List<string>() { \"USA\", \"Canada\", \"Japan\", \"Germany\", \"India\" };\n}\n<div class=\"box\">"
+          "text": "<h1>Home</h1>\n<partial name=\"_ListPartialView\" />\n@{\n    var myViewData = new ViewDataDictionary(ViewData); // Create a new ViewDataDictionary\n    myViewData[\"ListTitle\"] = \"Countries\";\n    myViewData[\"ListItems\"] = new List<string>() { \"USA\", \"Canada\", \"Japan\", \"Germany\", \"India\" };\n}\n<div class=\"box\">\n    <partial name=\"_ListPartialView\" view-data=\"myViewData\" />\n</div>\n<h3>ListTitle in View: @ViewData[\"ListTitle\"]</h3>"
         },
         {
           "type": "prose",
           "page": 2,
           "lines": [
-            "<partial name=\"_ListPartialView\" view-data=\"myViewData\" />"
-          ],
-          "text": "<partial name=\"_ListPartialView\" view-data=\"myViewData\" />"
-        },
-        {
-          "type": "code",
-          "page": 2,
-          "lines": [
-            "</div>",
-            "<h3>ListTitle in View: @ViewData[\"ListTitle\"]</h3>",
             "This main view renders the _ListPartialView twice:"
           ],
-          "text": "</div>\n<h3>ListTitle in View: @ViewData[\"ListTitle\"]</h3>\nThis main view renders the _ListPartialView twice:"
+          "text": "This main view renders the _ListPartialView twice:"
         }
       ],
       "char_count_raw": 859,
@@ -932,10 +918,10 @@
             "<h2>About company here</h2>",
             "<p>Lorem Ipsum is simply dummy text...</p>",
             "@{",
-            "await Html.RenderPartialAsync(\"_ListPartialView\");",
+            "    await Html.RenderPartialAsync(\"_ListPartialView\");",
             "}"
           ],
-          "text": "<h1>About</h1>\n<h2>About company here</h2>\n<p>Lorem Ipsum is simply dummy text...</p>\n@{\nawait Html.RenderPartialAsync(\"_ListPartialView\");\n}"
+          "text": "<h1>About</h1>\n<h2>About company here</h2>\n<p>Lorem Ipsum is simply dummy text...</p>\n@{\n    await Html.RenderPartialAsync(\"_ListPartialView\");\n}"
         },
         {
           "type": "prose",
@@ -1303,7 +1289,7 @@
           "text": "Code Example"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "ListModel.cs (Model)"
@@ -1316,9 +1302,9 @@
           "lines": [
             "namespace PartialViewsExample.Models",
             "{",
-            "public class ListModel"
+            "    public class ListModel"
           ],
-          "text": "namespace PartialViewsExample.Models\n{\npublic class ListModel"
+          "text": "namespace PartialViewsExample.Models\n{\n    public class ListModel"
         }
       ],
       "char_count_raw": 1528,
@@ -1517,29 +1503,22 @@
           "type": "code",
           "page": 5,
           "lines": [
-            "{",
-            "public string ListTitle { get; set; } = \"\";",
-            "public List<string> ListItems { get; set; } = new List<string>();",
-            "}",
+            "    {",
+            "        public string ListTitle { get; set; } = \"\";",
+            "        public List<string> ListItems { get; set; } = new List<string>();",
+            "    }",
             "}"
           ],
-          "text": "{\npublic string ListTitle { get; set; } = \"\";\npublic List<string> ListItems { get; set; } = new List<string>();\n}\n}"
+          "text": "    {\n        public string ListTitle { get; set; } = \"\";\n        public List<string> ListItems { get; set; } = new List<string>();\n    }\n}"
         },
         {
           "type": "prose",
           "page": 5,
           "lines": [
-            "This model will be used to represent the data for the list that's rendered in the partial view."
-          ],
-          "text": "This model will be used to represent the data for the list that's rendered in the partial view."
-        },
-        {
-          "type": "heading",
-          "page": 5,
-          "lines": [
+            "This model will be used to represent the data for the list that's rendered in the partial view.",
             "_ListPartialView.cshtml (Strongly Typed Partial View)"
           ],
-          "text": "_ListPartialView.cshtml (Strongly Typed Partial View)"
+          "text": "This model will be used to represent the data for the list that's rendered in the partial view. _ListPartialView.cshtml (Strongly Typed Partial View)"
         },
         {
           "type": "code",
@@ -1547,16 +1526,16 @@
           "lines": [
             "@model ListModel // Specify the model type",
             "<div class=\"list-container\">",
-            "<h3>@Model.ListTitle</h3>",
-            "<ul class=\"list\">",
-            "@foreach (string item in Model.ListItems)",
-            "{",
-            "<li>@item</li>",
-            "}",
-            "</ul>",
+            "    <h3>@Model.ListTitle</h3>",
+            "    <ul class=\"list\">",
+            "    @foreach (string item in Model.ListItems)",
+            "    {",
+            "        <li>@item</li>",
+            "    }",
+            "    </ul>",
             "</div>"
           ],
-          "text": "@model ListModel // Specify the model type\n<div class=\"list-container\">\n<h3>@Model.ListTitle</h3>\n<ul class=\"list\">\n@foreach (string item in Model.ListItems)\n{\n<li>@item</li>\n}\n</ul>\n</div>"
+          "text": "@model ListModel // Specify the model type\n<div class=\"list-container\">\n    <h3>@Model.ListTitle</h3>\n    <ul class=\"list\">\n    @foreach (string item in Model.ListItems)\n    {\n        <li>@item</li>\n    }\n    </ul>\n</div>"
         },
         {
           "type": "list_item",
@@ -1591,9 +1570,9 @@
             "@using PartialViewsExample.Models",
             "<h1>Home</h1>",
             "@{",
-            "ListModel listModel = new ListModel();"
+            "    ListModel listModel = new ListModel();"
           ],
-          "text": "@using PartialViewsExample.Models\n<h1>Home</h1>\n@{\nListModel listModel = new ListModel();"
+          "text": "@using PartialViewsExample.Models\n<h1>Home</h1>\n@{\n    ListModel listModel = new ListModel();"
         }
       ],
       "char_count_raw": 783,
@@ -1799,19 +1778,12 @@
           "type": "code",
           "page": 6,
           "lines": [
-            "listModel.ListTitle = \"Countries\";",
-            "listModel.ListItems = new List<string>() { \"USA\", \"Canada\", \"Japan\", \"Germany\", \"India\" };",
-            "}"
-          ],
-          "text": "listModel.ListTitle = \"Countries\";\nlistModel.ListItems = new List<string>() { \"USA\", \"Canada\", \"Japan\", \"Germany\", \"India\" };\n}"
-        },
-        {
-          "type": "prose",
-          "page": 6,
-          "lines": [
+            "    listModel.ListTitle = \"Countries\";",
+            "    listModel.ListItems = new List<string>() { \"USA\", \"Canada\", \"Japan\", \"Germany\", \"India\" };",
+            "}",
             "<partial name=\"_ListPartialView\" model=\"listModel\" />"
           ],
-          "text": "<partial name=\"_ListPartialView\" model=\"listModel\" />"
+          "text": "    listModel.ListTitle = \"Countries\";\n    listModel.ListItems = new List<string>() { \"USA\", \"Canada\", \"Japan\", \"Germany\", \"India\" };\n}\n<partial name=\"_ListPartialView\" model=\"listModel\" />"
         },
         {
           "type": "list_item",
@@ -1843,18 +1815,18 @@
           "page": 6,
           "lines": [
             "@{",
-            "ListModel listModel = new ListModel();",
-            "listModel.ListTitle = \"Programming Languages\";",
-            "listModel.ListItems = new List<string>()",
-            "{",
-            "\"Java\",",
-            "\"C#\",",
-            "\"Python\"",
-            "};",
-            "await Html.RenderPartialAsync(\"_ListPartialView\", listModel);",
+            "    ListModel listModel = new ListModel();",
+            "    listModel.ListTitle = \"Programming Languages\";",
+            "    listModel.ListItems = new List<string>()",
+            "    {",
+            "    \"Java\",",
+            "    \"C#\",",
+            "    \"Python\"",
+            "    };",
+            "    await Html.RenderPartialAsync(\"_ListPartialView\", listModel);",
             "}"
           ],
-          "text": "@{\nListModel listModel = new ListModel();\nlistModel.ListTitle = \"Programming Languages\";\nlistModel.ListItems = new List<string>()\n{\n\"Java\",\n\"C#\",\n\"Python\"\n};\nawait Html.RenderPartialAsync(\"_ListPartialView\", listModel);\n}"
+          "text": "@{\n    ListModel listModel = new ListModel();\n    listModel.ListTitle = \"Programming Languages\";\n    listModel.ListItems = new List<string>()\n    {\n    \"Java\",\n    \"C#\",\n    \"Python\"\n    };\n    await Html.RenderPartialAsync(\"_ListPartialView\", listModel);\n}"
         },
         {
           "type": "prose",
@@ -2100,10 +2072,17 @@
             "In ASP.NET Core MVC, a PartialViewResult is a specific type of ActionResult designed for returning",
             "partial views from your controller actions. Partial views, as you know, are reusable chunks of Razor",
             "markup (.cshtml) that can be embedded within other views. However, instead of being rendered as a",
-            "full page, they're intended to be a fragment of HTML that can be inserted into a larger view.",
+            "full page, they're intended to be a fragment of HTML that can be inserted into a larger view."
+          ],
+          "text": "In ASP.NET Core MVC, a PartialViewResult is a specific type of ActionResult designed for returning partial views from your controller actions. Partial views, as you know, are reusable chunks of Razor markup (.cshtml) that can be embedded within other views. However, instead of being rendered as a full page, they're intended to be a fragment of HTML that can be inserted into a larger view."
+        },
+        {
+          "type": "heading",
+          "page": 7,
+          "lines": [
             "Why Use PartialViewResult?"
           ],
-          "text": "In ASP.NET Core MVC, a PartialViewResult is a specific type of ActionResult designed for returning partial views from your controller actions. Partial views, as you know, are reusable chunks of Razor markup (.cshtml) that can be embedded within other views. However, instead of being rendered as a full page, they're intended to be a fragment of HTML that can be inserted into a larger view. Why Use PartialViewResult?"
+          "text": "Why Use PartialViewResult?"
         },
         {
           "type": "list_item",
@@ -2152,21 +2131,21 @@
           "type": "list_item",
           "page": 7,
           "lines": [
-            "1. Direct Instantiation:"
+            "1. Direct Instantiation:",
+            "return new PartialViewResult"
           ],
-          "text": "1. Direct Instantiation:"
+          "text": "1. Direct Instantiation:\nreturn new PartialViewResult"
         },
         {
           "type": "code",
           "page": 7,
           "lines": [
-            "return new PartialViewResult",
             "{",
-            "ViewName = \"_ListPartialView\", // Name of the partial view",
-            "ViewData = new ViewDataDictionary(ViewData, model) // Pass the model data",
+            "    ViewName = \"_ListPartialView\", // Name of the partial view",
+            "    ViewData = new ViewDataDictionary(ViewData, model) // Pass the model data",
             "};"
           ],
-          "text": "return new PartialViewResult\n{\nViewName = \"_ListPartialView\", // Name of the partial view\nViewData = new ViewDataDictionary(ViewData, model) // Pass the model data\n};"
+          "text": "{\n    ViewName = \"_ListPartialView\", // Name of the partial view\n    ViewData = new ViewDataDictionary(ViewData, model) // Pass the model data\n};"
         },
         {
           "type": "list_item",
@@ -2416,39 +2395,25 @@
           "page": 8,
           "lines": [
             "<div class=\"programming-languages-content\">",
-            "</div>"
-          ],
-          "text": "<div class=\"programming-languages-content\">\n</div>"
-        },
-        {
-          "type": "prose",
-          "page": 8,
-          "lines": [
+            "</div>",
             "<script>",
-            "document.querySelector(\"#button-load\").addEventListener(\"click\", async function() {"
+            "    document.querySelector(\"#button-load\").addEventListener(\"click\", async function() {",
+            "        var response = await fetch(\"programming-languages\");",
+            "        var languages = await response.text();",
+            "        document.querySelector(\".programming-languages-content\").innerHTML = languages;",
+            "    });",
+            "</script>"
           ],
-          "text": "<script> document.querySelector(\"#button-load\").addEventListener(\"click\", async function() {"
-        },
-        {
-          "type": "code",
-          "page": 8,
-          "lines": [
-            "var response = await fetch(\"programming-languages\");",
-            "var languages = await response.text();",
-            "document.querySelector(\".programming-languages-content\").innerHTML = languages;",
-            "});"
-          ],
-          "text": "var response = await fetch(\"programming-languages\");\nvar languages = await response.text();\ndocument.querySelector(\".programming-languages-content\").innerHTML = languages;\n});"
+          "text": "<div class=\"programming-languages-content\">\n</div>\n<script>\n    document.querySelector(\"#button-load\").addEventListener(\"click\", async function() {\n        var response = await fetch(\"programming-languages\");\n        var languages = await response.text();\n        document.querySelector(\".programming-languages-content\").innerHTML = languages;\n    });\n</script>"
         },
         {
           "type": "prose",
           "page": 8,
           "lines": [
-            "</script>",
             "This view contains a button, a div, and some JavaScript to load the partial view's content when the",
             "user clicks a button using fetch function."
           ],
-          "text": "</script> This view contains a button, a div, and some JavaScript to load the partial view's content when the user clicks a button using fetch function."
+          "text": "This view contains a button, a div, and some JavaScript to load the partial view's content when the user clicks a button using fetch function."
         },
         {
           "type": "heading",
@@ -2465,14 +2430,14 @@
             "[Route(\"programming-languages\")]",
             "public IActionResult ProgrammingLanguages()",
             "{",
-            "ListModel listModel = new ListModel() {",
-            "ListTitle = \"Programming Languages List\",",
-            "ListItems = new List<string>() { \"Python\", \"C#\", \"Go\" }",
-            "};",
-            "return PartialView(\"_ListPartialView\", listModel);",
+            "    ListModel listModel = new ListModel() {",
+            "        ListTitle = \"Programming Languages List\",",
+            "        ListItems = new List<string>() { \"Python\", \"C#\", \"Go\" }",
+            "    };",
+            "    return PartialView(\"_ListPartialView\", listModel);",
             "}"
           ],
-          "text": "[Route(\"programming-languages\")]\npublic IActionResult ProgrammingLanguages()\n{\nListModel listModel = new ListModel() {\nListTitle = \"Programming Languages List\",\nListItems = new List<string>() { \"Python\", \"C#\", \"Go\" }\n};\nreturn PartialView(\"_ListPartialView\", listModel);\n}"
+          "text": "[Route(\"programming-languages\")]\npublic IActionResult ProgrammingLanguages()\n{\n    ListModel listModel = new ListModel() {\n        ListTitle = \"Programming Languages List\",\n        ListItems = new List<string>() { \"Python\", \"C#\", \"Go\" }\n    };\n    return PartialView(\"_ListPartialView\", listModel);\n}"
         }
       ],
       "char_count_raw": 933,
@@ -2750,12 +2715,12 @@
           "text": "o When this action method is called via the URL /programming-languages by the\njavascript code on the page, it returns the partial view along with the data that is\nthen injected into the div with class programming-languages-content by the\njavascript."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
-            "Important Points:"
+            "Important Points"
           ],
-          "text": "Important Points:"
+          "text": "Important Points"
         },
         {
           "type": "list_item",

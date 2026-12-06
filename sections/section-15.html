@@ -418,20 +418,22 @@
 <h2 id="introduction-to-unit-testing">Introduction to Unit Testing</h2>
 <p>Unit testing is a software development practice where you write code to test individual units (usually classes or methods) in isolation from the rest of the application. This helps you:</p>
 <ul>
-  <li>Catch Bugs Early: Identify and fix issues early in the development cycle.</li>
-  <li>Refactor with Confidence: Make changes to your code knowing that your tests will alert you
+  <li><strong>Catch Bugs Early:</strong> Identify and fix issues early in the development cycle.</li>
+  <li><strong>Refactor with Confidence:</strong> Make changes to your code knowing that your tests will alert you
 if you break something.</li>
-  <li>Improve Design: Guide you towards writing modular and loosely coupled code.</li>
-  <li>Document Behavior: Tests serve as living documentation, illustrating how your code is
-intended to be used.
-xUnit
-xUnit is a popular open-source unit testing framework for .NET. It provides attributes and assertions
-to write and organize your tests easily. Some reasons to choose xUnit:</li>
-  <li>Extensibility: It&#39;s highly extensible, allowing you to create custom attributes and assertions.</li>
-  <li>Community: It has a large and active community, offering support and resources.</li>
-  <li>Integration: It seamlessly integrates with popular tools like Visual Studio, ReSharper, and
+  <li><strong>Improve Design:</strong> Guide you towards writing modular and loosely coupled code.</li>
+  <li><strong>Document Behavior:</strong> Tests serve as living documentation, illustrating how your code is
+intended to be used.</li>
+</ul>
+
+<h2 id="xunit">xUnit</h2>
+<p>XUnit is a popular open-source unit testing framework for .NET. It provides attributes and assertions to write and organize your tests easily. Some reasons to choose xUnit:</p>
+<ul>
+  <li><strong>Extensibility:</strong> It&#39;s highly extensible, allowing you to create custom attributes and assertions.</li>
+  <li><strong>Community:</strong> It has a large and active community, offering support and resources.</li>
+  <li><strong>Integration:</strong> It seamlessly integrates with popular tools like Visual Studio, ReSharper, and
 build servers.</li>
-  <li>Performance: xUnit is known for its speed and efficiency.</li>
+  <li><strong>Performance:</strong> xUnit is known for its speed and efficiency.</li>
 </ul>
 
 <h3 id="best-practices-for-unit-testing">Best Practices for Unit Testing</h3>
@@ -439,9 +441,9 @@ build servers.</li>
   <li>1. Isolate Units: Test each unit in isolation from its dependencies. Use mocking frameworks
 (Moq, NSubstitute) to create mock objects for dependencies.</li>
   <li>2. Arrange-Act-Assert (AAA): Structure your tests using the AAA pattern:</li>
-  <li>Arrange: Set up the necessary preconditions and inputs for your test.</li>
-  <li>Act: Execute the code under test.</li>
-  <li>Assert: Verify that the results match your expectations.</li>
+  <li><strong>Arrange:</strong> Set up the necessary preconditions and inputs for your test.</li>
+  <li><strong>Act:</strong> Execute the code under test.</li>
+  <li><strong>Assert:</strong> Verify that the results match your expectations.</li>
   <li>3. One Assert Per Test: Each test should ideally focus on verifying a single behavior or
 outcome.</li>
   <li>4. Clear Naming: Use descriptive names for your test classes and methods.</li>
@@ -456,18 +458,19 @@ become a bottleneck in your development process.</li>
 
 <h2 id="things-to-avoid-in-unit-testing">Things to Avoid in Unit Testing</h2>
 <ul>
-  <li>Testing Implementation Details: Focus on testing the behavior of your code, not how it&#39;s
+  <li><strong>Testing Implementation Details:</strong> Focus on testing the behavior of your code, not how it&#39;s
 implemented internally.</li>
-  <li>Slow Tests: Unit tests should be fast. Avoid unnecessary setup or teardown that slows down
+  <li><strong>Slow Tests:</strong> Unit tests should be fast. Avoid unnecessary setup or teardown that slows down
 your test suite.</li>
-  <li>Interdependent Tests: Tests should be independent of each other. The order in which they
+  <li><strong>Interdependent Tests:</strong> Tests should be independent of each other. The order in which they
 run should not matter.</li>
-  <li>Logic in Tests: Keep the logic within your tests as simple as possible. Complex tests are hard
+  <li><strong>Logic in Tests:</strong> Keep the logic within your tests as simple as possible. Complex tests are hard
 to understand and maintain.</li>
-  <li>Testing Trivial Things: Don&#39;t waste time writing tests for trivial code that&#39;s unlikely to break
+  <li><strong>Testing Trivial Things:</strong> Don&#39;t waste time writing tests for trivial code that&#39;s unlikely to break
 (e.g., simple property getters/setters).</li>
 </ul>
-<p>Example Test Class (Conceptual)</p>
+
+<h3 id="example-test-class-conceptual">Example Test Class (Conceptual)</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -479,16 +482,14 @@ to understand and maintain.</li>
       </div>
       <pre><code class="language-csharp">public class CalculatorTests
 {
-[Fact] // Test attribute
-public void Add_ShouldReturnCorrectSum()
-{
-// Arrange
-var calculator = new Calculator();
-// Act
-var result = calculator.Add(2, 3);
-// Assert
-}
-}</code></pre>
+    [Fact] // Test attribute
+    public void Add_ShouldReturnCorrectSum()
+    {
+        // Arrange
+        var calculator = new Calculator();
+        // Act
+        var result = calculator.Add(2, 3);
+        // Assert</code></pre>
     </div>
   <p>Assert.Equal(5, result); // xUnit assertion</p>
 
@@ -500,15 +501,27 @@ var result = calculator.Add(2, 3);
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp"></code></pre>
+      <pre><code class="language-csharp">}
+}</code></pre>
     </div>
-  <p>XUnit Attributes</p>
+  
+<h2 id="xunit-attributes">xUnit Attributes</h2>
 <ul>
-  <li>[Fact]: Marks a method as a test that should always pass.</li>
-  <li>[Theory]: Marks a method as a test that should be run with multiple data sets (using
-[InlineData], etc.).</li>
+  <li><code>[Fact]</code>: Marks a method as a test that should always pass.</li>
+  <li><code>[Theory]</code>: Marks a method as a test that should be run with multiple data sets (using</li>
 </ul>
 
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">[InlineData], etc.).</code></pre>
+    </div>
+  
 <h2 id="xunit-assertions">xUnit Assertions</h2>
 <ul>
   <li>Assert.Equal, Assert.NotEqual, Assert.True, Assert.False, Assert.Throws, etc.</li>
@@ -531,7 +544,8 @@ specific input values.</li>
   <li>xUnit provides a rich set of assertions (e.g., Assert.Equal, Assert.True, Assert.Throws)
 to check various conditions.</li>
 </ul>
-<p>Code Example</p>
+
+<h2 id="code-example">Code Example</h2>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -544,21 +558,21 @@ to check various conditions.</li>
       <pre><code class="language-csharp">using Xunit;
 namespace CRUDTests
 {
-public class UnitTest1
-{
-[Fact] // Test attribute
-public void Test1()
-{
-// Arrange
-MyMath mm = new MyMath(); // Create an instance of MyMath
-int input1 = 10, input2 = 5;
-int expected = 15; // Define the expected result
-// Act
-int actual = mm.Add(input1, input2); // Call the method under test
-// Assert
-Assert.Equal(expected, actual); // Verify the result
-}
-}
+    public class UnitTest1
+    {
+        [Fact] // Test attribute
+        public void Test1()
+        {
+            // Arrange
+            MyMath mm = new MyMath(); // Create an instance of MyMath
+            int input1 = 10, input2 = 5;
+            int expected = 15; // Define the expected result
+            // Act
+            int actual = mm.Add(input1, input2); // Call the method under test
+            // Assert
+            Assert.Equal(expected, actual); // Verify the result
+        }
+    }
 }</code></pre>
     </div>
   
@@ -566,7 +580,7 @@ Assert.Equal(expected, actual); // Verify the result
 <ul>
   <li>1. Namespace and Class: The UnitTest1 class resides in the CRUDTests namespace, which is a
 typical convention for organizing unit tests.</li>
-  <li>2. [Fact] Attribute: The [Fact] attribute marks the Test1 method as a test case. xUnit will
+  <li>2. <code>[Fact]</code> Attribute: The <code>[Fact]</code> attribute marks the Test1 method as a test case. xUnit will
 automatically discover and execute this method.</li>
   <li>3. Arrange:</li>
   <li>MyMath mm = new MyMath();: Creates an instance of the MyMath class (assuming
@@ -584,13 +598,13 @@ the test will fail.</li>
 
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>Clarity: The AAA pattern makes your test code easy to read and understand.</li>
-  <li>Focus: Each test should concentrate on a single aspect of your code&#39;s behavior.</li>
-  <li>Testability: Write your code in a way that makes it testable. This often means designing with
+  <li><strong>Clarity:</strong> The AAA pattern makes your test code easy to read and understand.</li>
+  <li><strong>Focus:</strong> Each test should concentrate on a single aspect of your code&#39;s behavior.</li>
+  <li><strong>Testability:</strong> Write your code in a way that makes it testable. This often means designing with
 dependency injection in mind so that you can easily mock dependencies.</li>
-  <li>Fast Feedback: Unit tests should be fast. If they are slow, it discourages you from running
+  <li><strong>Fast Feedback:</strong> Unit tests should be fast. If they are slow, it discourages you from running
 them frequently.</li>
-  <li>Complete Coverage: Aim for high test coverage, ensuring that you test all important
+  <li><strong>Complete Coverage:</strong> Aim for high test coverage, ensuring that you test all important
 branches and conditions in your code.</li>
 </ul>
 
@@ -606,12 +620,12 @@ branches and conditions in your code.</li>
 <h2 id="business-logic-implementation-services-and-controllers">Business Logic Implementation: Services and Controllers</h2>
 <p>In ASP.NET Core MVC, CRUD operations are typically handled through a combination of services and controllers:</p>
 <ul>
-  <li>Services: Services encapsulate the core business logic related to your data entities. They
+  <li><strong>Services:</strong> Services encapsulate the core business logic related to your data entities. They
 interact with the data access layer (e.g., Entity Framework Core) to perform database
 operations (create, read, update, delete). Services should be designed with the Dependency
 Inversion Principle (DIP) in mind, depending on abstractions (interfaces) rather than
 concrete implementations.</li>
-  <li>Controllers: Controllers handle incoming HTTP requests from clients, invoke the appropriate
+  <li><strong>Controllers:</strong> Controllers handle incoming HTTP requests from clients, invoke the appropriate
 service methods to perform CRUD operations, and return the results to the client, often as
 JSON data, views, or files.</li>
 </ul>
@@ -624,7 +638,7 @@ contracts for your services, specifying the methods for CRUD operations (AddPers
 GetAllPersons, GetPersonByPersonID, etc.).</li>
   <li>Service Implementations (PersonsService, CountriesService): These classes implement the
 interfaces and provide the actual logic for interacting with data.</li>
-  <li>DTO Classes: Data Transfer Objects (DTOs) like PersonAddRequest, PersonResponse,
+  <li><strong>DTO Classes:</strong> Data Transfer Objects (DTOs) like PersonAddRequest, PersonResponse,
 CountryAddRequest, and CountryResponse are used to transfer data between layers of your
 application (controller and service).</li>
 </ol>
@@ -638,28 +652,28 @@ presentation logic (in controllers and views).</li>
   <li>Dependency Injection (DI): Utilize DI to inject service dependencies into your controllers.</li>
   <li>Data Transfer Objects (DTOs): Use DTOs to control the shape of data exchanged between
 layers and prevent overposting vulnerabilities.</li>
-  <li>Validation: Thoroughly validate all input data (using model validation and potentially custom
+  <li><strong>Validation:</strong> Thoroughly validate all input data (using model validation and potentially custom
 validation) to prevent invalid or malicious data from entering your system.</li>
-  <li>Error Handling: Implement robust error handling in both your services and controllers to
+  <li><strong>Error Handling:</strong> Implement robust error handling in both your services and controllers to
 gracefully manage unexpected situations and provide informative error messages to clients.</li>
 </ul>
 
 <h2 id="additional-tips">Additional Tips</h2>
 <ul>
-  <li>Repository Pattern: Consider using the Repository pattern to further abstract your data
+  <li><strong>Repository Pattern:</strong> Consider using the Repository pattern to further abstract your data
 access logic from your services.</li>
-  <li>Unit Testing: Write unit tests for your services to verify that your CRUD operations work
+  <li><strong>Unit Testing:</strong> Write unit tests for your services to verify that your CRUD operations work
 correctly.</li>
-  <li>Asynchronous Operations: Use async and await keywords for database operations to
+  <li><strong>Asynchronous Operations:</strong> Use async and await keywords for database operations to
 improve responsiveness and scalability.</li>
-  <li>API Design: If you are building a RESTful API, adhere to RESTful principles for resource
+  <li><strong>API Design:</strong> If you are building a RESTful API, adhere to RESTful principles for resource
 naming, HTTP methods, and status codes.</li>
 </ul>
 
 <h3 id="example-adding-a-person-using-postman">Example: Adding a Person Using Postman</h3>
 <ol>
   <li>Select the HTTP method POST.</li>
-  <li>Enter the URL: /persons/addperson.</li>
+  <li><strong>Enter the URL:</strong> /persons/addperson.</li>
   <li>In the &quot;Body&quot; tab of Postman, select &quot;raw&quot; and then choose &quot;JSON&quot; from the dropdown.
 Paste the following JSON data:</li>
 </ol>
@@ -673,13 +687,13 @@ Paste the following JSON data:</li>
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;PersonName&quot;: &quot;John Doe&quot;,
-&quot;Email&quot;: &quot;john.doe@example.com&quot;,
-&quot;DateOfBirth&quot;: &quot;1990-01-01&quot;,
-&quot;Gender&quot;: &quot;Male&quot;,
-&quot;CountryID&quot;: &quot;c366d10d-622e-402c-a35e-2e02662f0049&quot;,
-&quot;Address&quot;: &quot;123 Main Street&quot;,
-&quot;ReceiveNewsLetters&quot;: true
+  &quot;PersonName&quot;: &quot;John Doe&quot;,
+  &quot;Email&quot;: &quot;john.doe@example.com&quot;,
+  &quot;DateOfBirth&quot;: &quot;1990-01-01&quot;,
+  &quot;Gender&quot;: &quot;Male&quot;,
+  &quot;CountryID&quot;: &quot;c366d10d-622e-402c-a35e-2e02662f0049&quot;,
+  &quot;Address&quot;: &quot;123 Main Street&quot;,
+  &quot;ReceiveNewsLetters&quot;: true
 }</code></pre>
     </div>
   <ol>
@@ -688,30 +702,32 @@ Paste the following JSON data:</li>
 <p>By following these guidelines, you&#39;ll be well-equipped to build robust and maintainable applications that can efficiently handle CRUD operations and manage complex business logic. Please let me know if you have any other questions.</p>
 
 <h2 id="unit-testing-1">Unit Testing</h2>
-<p>Unit testing is a software development practice where you write tests to verify the behavior of individual units or components of your application in isolation. In ASP.NET Core MVC, these units are often your service classes, which encapsulate the core business logic related to data manipulation and other operations. Why Unit Test CRUD Operations and Business Logic?</p>
+<p>Unit testing is a software development practice where you write tests to verify the behavior of individual units or components of your application in isolation. In ASP.NET Core MVC, these units are often your service classes, which encapsulate the core business logic related to data manipulation and other operations.</p>
+
+<h2 id="why-unit-test-crud-operations-and-business-logic">Why Unit Test CRUD Operations and Business Logic?</h2>
 <ul>
-  <li>Find Errors Early: Unit tests help you catch bugs and logical errors early in the development
+  <li><strong>Find Errors Early:</strong> Unit tests help you catch bugs and logical errors early in the development
 cycle before they cause problems in your application.</li>
-  <li>Refactoring Confidence: When you modify or refactor your code, unit tests provide a safety
+  <li><strong>Refactoring Confidence:</strong> When you modify or refactor your code, unit tests provide a safety
 net, ensuring that your changes haven&#39;t broken existing functionality.</li>
-  <li>Documentation: Unit tests act as living documentation, illustrating how your code should
+  <li><strong>Documentation:</strong> Unit tests act as living documentation, illustrating how your code should
 behave under different scenarios.</li>
 </ul>
 
 <h2 id="key-principles">Key Principles</h2>
 <ul>
-  <li>Isolation: Test each unit (e.g., a service method) in isolation from its dependencies
+  <li><strong>Isolation:</strong> Test each unit (e.g., a service method) in isolation from its dependencies
 (database, other services). Use mocks or stubs to simulate the behavior of dependencies.</li>
   <li>Arrange-Act-Assert (AAA): Structure your tests using this pattern:</li>
-  <li>Arrange: Set up the necessary preconditions (create test data, mock objects).</li>
-  <li>Act: Call the method under test.</li>
-  <li>Assert: Verify that the actual outcome matches the expected outcome.</li>
-  <li>Focus: Each test should focus on a specific behavior or functionality of the unit being tested.</li>
-  <li>Fast Feedback: Unit tests should be fast and run frequently as part of your development
+  <li><strong>Arrange:</strong> Set up the necessary preconditions (create test data, mock objects).</li>
+  <li><strong>Act:</strong> Call the method under test.</li>
+  <li><strong>Assert:</strong> Verify that the actual outcome matches the expected outcome.</li>
+  <li><strong>Focus:</strong> Each test should focus on a specific behavior or functionality of the unit being tested.</li>
+  <li><strong>Fast Feedback:</strong> Unit tests should be fast and run frequently as part of your development
 process.</li>
 </ul>
 
-<h2 id="code-example">Code Example</h2>
+<h2 id="code-example-1">Code Example</h2>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -724,58 +740,47 @@ process.</li>
       <pre><code class="language-csharp">// CountriesServiceTest.cs
 public class CountriesServiceTest
 {
-// ... (Constructor and setup) ...
-#region AddCountry
-// ... (Other test cases) ...
-[Fact]
-public void AddCountry_ProperCountryDetails()
-{
-// Arrange
-CountryAddRequest? request = new CountryAddRequest() { CountryName = &quot;Japan&quot; };
-// Act
-CountryResponse response = _countriesService.AddCountry(request);
-List&lt;CountryResponse&gt; countries_from_GetAllCountries = _countriesService.GetAllCountries();
-// Assert
-Assert.True(response.CountryID != Guid.Empty);
-Assert.Contains(response, countries_from_GetAllCountries);
-}
-#endregion
-// ... (Tests for GetAllCountries and GetCountryByCountryID) ...
-}</code></pre>
+    // ... (Constructor and setup) ...
+    #region AddCountry
+    // ... (Other test cases) ...
+    [Fact]
+    public void AddCountry_ProperCountryDetails()
+    {
+        // Arrange
+        CountryAddRequest? request = new CountryAddRequest() { CountryName = &quot;Japan&quot; };
+        // Act
+        CountryResponse response = _countriesService.AddCountry(request);
+        List&lt;CountryResponse&gt; countries_from_GetAllCountries = _countriesService.GetAllCountries();
+        // Assert
+        Assert.True(response.CountryID != Guid.Empty);
+        Assert.Contains(response, countries_from_GetAllCountries);
+    }
+    #endregion
+    // ... (Tests for GetAllCountries and GetCountryByCountryID) ...
+    }</code></pre>
     </div>
-  <p>Explanation of the Test Case AddCountry_ProperCountryDetails</p>
+  
+<h2 id="explanation-of-the-test-case-addcountry_propercountrydetails">Explanation of the Test Case AddCountry_ProperCountryDetails</h2>
 <ul>
   <li>1. Arrange: A valid CountryAddRequest object with the country name &quot;Japan&quot; is created.</li>
   <li>2. Act: The AddCountry method of the CountriesService is called with the request object. The
 GetAllCountries method is also called to get the updated list of countries.</li>
   <li>3. Assert:</li>
-  <li>It checks if the CountryID in the response is not an empty GUID, indicating that a</li>
-</ul>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">new country was added successfully.</code></pre>
-    </div>
-  <ul>
+  <li>It checks if the CountryID in the response is not an empty GUID, indicating that a
+new country was added successfully.</li>
   <li>It verifies that the newly added country (response) is included in the list returned by
 GetAllCountries.</li>
 </ul>
 
 <h2 id="additional-considerations">Additional Considerations</h2>
 <ul>
-  <li>Test Coverage: Strive for high test coverage to ensure you are testing all critical paths and
+  <li><strong>Test Coverage:</strong> Strive for high test coverage to ensure you are testing all critical paths and
 edge cases in your business logic.</li>
-  <li>Test Data: Use meaningful and diverse test data to thoroughly exercise your code.</li>
-  <li>Mocking Dependencies: When testing components that interact with external systems
+  <li><strong>Test Data:</strong> Use meaningful and diverse test data to thoroughly exercise your code.</li>
+  <li><strong>Mocking Dependencies:</strong> When testing components that interact with external systems
 (databases, APIs), use mocking frameworks like Moq or NSubstitute to isolate the unit under
 test.</li>
-  <li>Integration Tests: In addition to unit tests, write integration tests to verify how your
+  <li><strong>Integration Tests:</strong> In addition to unit tests, write integration tests to verify how your
 components interact with each other and with external systems.</li>
 </ul>
 
@@ -783,25 +788,25 @@ components interact with each other and with external systems.</li>
 
 <h2 id="core-concepts">Core Concepts</h2>
 <ul>
-  <li>Unit Testing: Testing individual units (classes, methods) in isolation.</li>
-  <li>Benefits: Early bug detection, confident refactoring, improved design, living documentation.</li>
+  <li><strong>Unit Testing:</strong> Testing individual units (classes, methods) in isolation.</li>
+  <li><strong>Benefits:</strong> Early bug detection, confident refactoring, improved design, living documentation.</li>
   <li>xUnit Framework: Popular .NET testing framework known for extensibility, community,
 integration, and performance.</li>
 </ul>
 
 <h2 id="aaa-arrange-act-assert-pattern">AAA (Arrange-Act-Assert) Pattern</h2>
 <ol>
-  <li>Arrange: Set up the test&#39;s preconditions (create objects, initialize variables, mock
+  <li><strong>Arrange:</strong> Set up the test&#39;s preconditions (create objects, initialize variables, mock
 dependencies).</li>
-  <li>Act: Execute the code under test (call the method you&#39;re testing).</li>
-  <li>Assert: Verify the outcome against expected results using assertions.</li>
+  <li><strong>Act:</strong> Execute the code under test (call the method you&#39;re testing).</li>
+  <li><strong>Assert:</strong> Verify the outcome against expected results using assertions.</li>
 </ol>
 
-<h2 id="xunit-attributes">xUnit Attributes</h2>
+<h2 id="xunit-attributes-1">xUnit Attributes</h2>
 <ul>
-  <li>[Fact]: Marks a method as a simple test case.</li>
-  <li>[Theory]: Marks a method for data-driven testing (multiple inputs).</li>
-  <li>[InlineData]: Provides data sets for [Theory] tests.</li>
+  <li><code>[Fact]</code>: Marks a method as a simple test case.</li>
+  <li><code>[Theory]</code>: Marks a method for data-driven testing (multiple inputs).</li>
+  <li><code>[InlineData]</code>: Provides data sets for <code>[Theory]</code> tests.</li>
   <li>[ClassFixture]: Shares a fixture instance across all tests in a class.</li>
 </ul>
 
@@ -818,8 +823,8 @@ dependencies).</li>
 
 <h2 id="mocking">Mocking</h2>
 <ul>
-  <li>Purpose: Isolate the unit under test by replacing dependencies with mock objects.</li>
-  <li>Frameworks: Moq, NSubstitute, FakeItEasy are popular mocking frameworks.</li>
+  <li><strong>Purpose:</strong> Isolate the unit under test by replacing dependencies with mock objects.</li>
+  <li><strong>Frameworks:</strong> Moq, NSubstitute, FakeItEasy are popular mocking frameworks.</li>
   <li>Benefits:</li>
   <li>Control dependency behavior.</li>
   <li>Avoid hitting external systems (databases, network).</li>
@@ -828,35 +833,35 @@ dependencies).</li>
 
 <h3 id="best-practices-1">Best Practices</h3>
 <ul>
-  <li>One Assert Per Test: Each test should ideally focus on verifying one thing.</li>
-  <li>Clear Naming: Use descriptive names that explain the purpose of the test.</li>
-  <li>Test Edge Cases: Don&#39;t just test the happy path; cover boundary conditions and error
+  <li><strong>One Assert Per Test:</strong> Each test should ideally focus on verifying one thing.</li>
+  <li><strong>Clear Naming:</strong> Use descriptive names that explain the purpose of the test.</li>
+  <li><strong>Test Edge Cases:</strong> Don&#39;t just test the happy path; cover boundary conditions and error
 scenarios.</li>
   <li>Don&#39;t Test External Systems: Use mocks for databases, file systems, and network calls.</li>
-  <li>Keep Tests Fast: Unit tests should run quickly (milliseconds) to encourage frequent
+  <li><strong>Keep Tests Fast:</strong> Unit tests should run quickly (milliseconds) to encourage frequent
 execution.</li>
-  <li>Test Doubles: Understand the different types of test doubles (mocks, stubs, fakes) and when
+  <li><strong>Test Doubles:</strong> Understand the different types of test doubles (mocks, stubs, fakes) and when
 to use them.</li>
-  <li>Refactor Tests: Keep your tests clean and maintainable, just like your production code.</li>
+  <li><strong>Refactor Tests:</strong> Keep your tests clean and maintainable, just like your production code.</li>
 </ul>
 
 <h2 id="things-to-avoid">Things to Avoid</h2>
 <ul>
-  <li>Testing Implementation Details: Focus on testing behavior, not how the code is written
+  <li><strong>Testing Implementation Details:</strong> Focus on testing behavior, not how the code is written
 internally.</li>
-  <li>Slow Tests: Unit tests should not take long to execute.</li>
-  <li>Test Dependencies: Isolate the unit under test by mocking dependencies.</li>
-  <li>Logic in Tests: Keep test code simple and avoid complex branching logic.</li>
-  <li>Testing Trivial Things: Don&#39;t waste time testing trivial code (e.g., simple getters/setters).</li>
+  <li><strong>Slow Tests:</strong> Unit tests should not take long to execute.</li>
+  <li><strong>Test Dependencies:</strong> Isolate the unit under test by mocking dependencies.</li>
+  <li><strong>Logic in Tests:</strong> Keep test code simple and avoid complex branching logic.</li>
+  <li><strong>Testing Trivial Things:</strong> Don&#39;t waste time testing trivial code (e.g., simple getters/setters).</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
 <ul>
-  <li>AAA Pattern: Be able to explain and demonstrate the Arrange-Act-Assert pattern.</li>
-  <li>Mocking: Understand the concept of mocking and why it&#39;s important for unit testing.</li>
-  <li>Best Practices: Be familiar with the best practices and pitfalls to avoid.</li>
-  <li>Code Example: Be prepared to write a simple unit test showcasing these concepts.</li>
-  <li>Explain Benefits: Articulate the value of unit testing in terms of code quality, maintainability,
+  <li><strong>AAA Pattern:</strong> Be able to explain and demonstrate the Arrange-Act-Assert pattern.</li>
+  <li><strong>Mocking:</strong> Understand the concept of mocking and why it&#39;s important for unit testing.</li>
+  <li><strong>Best Practices:</strong> Be familiar with the best practices and pitfalls to avoid.</li>
+  <li><strong>Code Example:</strong> Be prepared to write a simple unit test showcasing these concepts.</li>
+  <li><strong>Explain Benefits:</strong> Articulate the value of unit testing in terms of code quality, maintainability,
 and preventing regressions.</li>
 </ul>
 
@@ -864,11 +869,13 @@ and preventing regressions.</li>
 <section class="cheatsheet-section" aria-labelledby="cheat-sheet-quick-reference">
   <h2 id="cheat-sheet-quick-reference">Cheat Sheet &amp; Quick Reference</h2>
   <p>Essential syntax reference matrices, core definitions, and key takeaways extracted from the companion Cheat Sheet.</p>
+  <h3 id="introduction-to-xunit">Introduction to xUnit</h3>
+<p>XUnit is the free, open source unit testing tool for .NET Framework.</p>
 <ul>
   <li>Easy and extensible.</li>
   <li>Best to use with a mocking framework called &quot;Moq&quot;.</li>
 </ul>
-<p>Add Country - xUnit Test</p>
+  <h3 id="add-country-xunit-test">Add Country - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -880,15 +887,15 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public CountryResponse AddCountry(CountryAddRequest? countryAddRequest)
 {
-//Check if &quot;countryAddRequest&quot; is not null.
-//Validate all properties of &quot;countryAddRequest&quot;
-//Convert &quot;countryAddRequest&quot; from &quot;CountryAddRequest&quot; type to &quot;Country&quot;.
-//Generate a new CountryID
-//Then add it into List&lt;Country&gt;
-//Return CountryResponse object with generated CountryID
+  //Check if &quot;countryAddRequest&quot; is not null.
+  //Validate all properties of &quot;countryAddRequest&quot;
+  //Convert &quot;countryAddRequest&quot; from &quot;CountryAddRequest&quot; type to &quot;Country&quot;.
+  //Generate a new CountryID
+  //Then add it into List&lt;Country&gt;
+  //Return CountryResponse object with generated CountryID
 }</code></pre>
     </div>
-  <p>Get All Countries - xUnit Test</p>
+    <h3 id="get-all-countries-xunit-test">Get All Countries - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -900,11 +907,11 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public List&lt;CountryResponse&gt; GetAllCountries()
 {
-//Convert all countries from &quot;Country&quot; type to &quot;CountryResponse&quot; type.
-//Return all CountryResponse objects
+  //Convert all countries from &quot;Country&quot; type to &quot;CountryResponse&quot; type.
+  //Return all CountryResponse objects
 }</code></pre>
     </div>
-  <p>Get Country by Country ID - xUnit Test</p>
+    <h3 id="get-country-by-country-id-xunit-test">Get Country by Country ID - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -916,13 +923,13 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public CountryResponse? GetCountryByCountryID(Guid? countryID)
 {
-//Check if &quot;countryID&quot; is not null.
-//Get matching country from List&lt;Country&gt; based countryID.
-//Convert matching country object from &quot;Country&quot; to &quot;CountryResponse&quot; type.
-//Return CountryResponse object
+  //Check if &quot;countryID&quot; is not null.
+  //Get matching country from List&lt;Country&gt; based countryID.
+  //Convert matching country object from &quot;Country&quot; to &quot;CountryResponse&quot; type.
+  //Return CountryResponse object
 }</code></pre>
     </div>
-  <p>Add Person - xUnit Test</p>
+    <h3 id="add-person-xunit-test">Add Person - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -934,15 +941,15 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public PersonResponse AddPerson(PersonAddRequest? personAddRequest)
 {
-//Check if &quot;personAddRequest&quot; is not null.
-//Validate all properties of &quot;personAddRequest&quot;.
-//Convert &quot;personAddRequest&quot; from &quot;PersonAddRequest&quot; type to &quot;Person&quot;.
-//Generate a new PersonID.
-//Then add it into List&lt;Person&gt;.
-//Return PersonResponse object with generated PersonID.
-}</code></pre>
+  //Check if &quot;personAddRequest&quot; is not null.
+  //Validate all properties of &quot;personAddRequest&quot;.
+  //Convert &quot;personAddRequest&quot; from &quot;PersonAddRequest&quot; type to &quot;Person&quot;.
+  //Generate a new PersonID.
+  //Then add it into List&lt;Person&gt;.
+  //Return PersonResponse object with generated PersonID.
+  }</code></pre>
     </div>
-  <p>Get Person by Person ID - xUnit Test</p>
+    <h3 id="get-person-by-person-id-xunit-test">Get Person by Person ID - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -954,13 +961,13 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public PersonResponse GetPersonByPersonID(Guid? personID)
 {
-//Check if &quot;personID&quot; is not null.
-//Get matching person from List&lt;Person&gt; based personID.
-//Convert matching person object from &quot;Person&quot; to &quot;PersonResponse&quot; type.
-//Return PersonResponse object
+  //Check if &quot;personID&quot; is not null.
+  //Get matching person from List&lt;Person&gt; based personID.
+  //Convert matching person object from &quot;Person&quot; to &quot;PersonResponse&quot; type.
+  //Return PersonResponse object
 }</code></pre>
     </div>
-  <p>Get All Persons - xUnit Test</p>
+    <h3 id="get-all-persons-xunit-test">Get All Persons - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -972,11 +979,11 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public List&lt;PersonResponse&gt; GetAllPersons()
 {
-//Convert all persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
-//Return all PersonResponse objects
+  //Convert all persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
+  //Return all PersonResponse objects
 }</code></pre>
     </div>
-  <p>Get Filtered Persons - xUnit Test</p>
+    <h3 id="get-filtered-persons-xunit-test">Get Filtered Persons - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -988,13 +995,13 @@ and preventing regressions.</li>
       </div>
       <pre><code class="language-csharp">public List&lt;PersonResponse&gt; GetFilteredPersons(string searchBy, string? searchString)
 {
-//Check if &quot;searchBy&quot; is not null.
-//Get matching persons from List&lt;Person&gt; based on given searchBy and searchString.
-//Convert the matching persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
-//Return all matching PersonResponse objects
+  //Check if &quot;searchBy&quot; is not null.
+  //Get matching persons from List&lt;Person&gt; based on given searchBy and searchString.
+  //Convert the matching persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
+  //Return all matching PersonResponse objects
 }</code></pre>
     </div>
-  <p>Get Sorted Persons - xUnit Test</p>
+    <h3 id="get-sorted-persons-xunit-test">Get Sorted Persons - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1007,13 +1014,13 @@ and preventing regressions.</li>
       <pre><code class="language-csharp">public List&lt;PersonResponse&gt; GetSortedPersons(List&lt;PersonResponse&gt; allPersons,
 string sortBy, SortOrderEnum sortOrder)
 {
-//Check if &quot;sortBy&quot; is not null.
-//Get sorted persons from &quot;allPersons&quot; based on given &quot;sortBy&quot; and &quot;sortOrder&quot;.
-//Convert the sorted persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
-//Return all sorted PersonResponse objects
+  //Check if &quot;sortBy&quot; is not null.
+  //Get sorted persons from &quot;allPersons&quot; based on given &quot;sortBy&quot; and &quot;sortOrder&quot;.
+  //Convert the sorted persons from &quot;Person&quot; type to &quot;PersonResponse&quot; type.
+  //Return all sorted PersonResponse objects
 }</code></pre>
     </div>
-  <p>Update Person - xUnit Test</p>
+    <h3 id="update-person-xunit-test">Update Person - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1025,16 +1032,16 @@ string sortBy, SortOrderEnum sortOrder)
       </div>
       <pre><code class="language-csharp">public PersonResponse UpdatePerson(PersonUpdateRequest? personUpdateRequest)
 {
-//Check if &quot;personUpdateRequest&quot; is not null.
-//Validate all properties of &quot;personUpdateRequest&quot;
-//Get the matching &quot;Person&quot; object from List&lt;Person&gt; based on PersonID.
-//Check if matching &quot;Person&quot; object is not null
-//Update all details from &quot;PersonUpdateRequest&quot; object to &quot;Person&quot; object
-//Convert the person object from &quot;Person&quot; to &quot;PersonResponse&quot; type
-//Return PersonResponse object with updated details
+  //Check if &quot;personUpdateRequest&quot; is not null.
+  //Validate all properties of &quot;personUpdateRequest&quot;
+  //Get the matching &quot;Person&quot; object from List&lt;Person&gt; based on PersonID.
+  //Check if matching &quot;Person&quot; object is not null
+  //Update all details from &quot;PersonUpdateRequest&quot; object to &quot;Person&quot; object
+  //Convert the person object from &quot;Person&quot; to &quot;PersonResponse&quot; type
+  //Return PersonResponse object with updated details
 }</code></pre>
     </div>
-  <p>Delete Person - xUnit Test</p>
+    <h3 id="delete-person-xunit-test">Delete Person - xUnit Test</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1046,11 +1053,11 @@ string sortBy, SortOrderEnum sortOrder)
       </div>
       <pre><code class="language-csharp">public bool DeletePerson(Guid? personID)
 {
-//Check if &quot;personID&quot; is not null.
-//Get the matching &quot;Person&quot; object from List&lt;Person&gt; based on PersonID.
-//Check if matching &quot;Person&quot; object is not null
-//Delete the matching &quot;Person&quot; object from List&lt;Person&gt;
-//Return Boolean value indicating whether person object was deleted or not
+  //Check if &quot;personID&quot; is not null.
+  //Get the matching &quot;Person&quot; object from List&lt;Person&gt; based on PersonID.
+  //Check if matching &quot;Person&quot; object is not null
+  //Delete the matching &quot;Person&quot; object from List&lt;Person&gt;
+  //Return Boolean value indicating whether person object was deleted or not
 }</code></pre>
     </div>
   </section>
@@ -1102,6 +1109,10 @@ string sortBy, SortOrderEnum sortOrder)
         </li>
       
         <li class="toc-item">
+          <a href="#xunit" class="toc-link">xUnit</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#best-practices-for-unit-testing" class="toc-link toc-sub">Best Practices for Unit Testing</a>
         </li>
       
@@ -1110,11 +1121,23 @@ string sortBy, SortOrderEnum sortOrder)
         </li>
       
         <li class="toc-item">
+          <a href="#example-test-class-conceptual" class="toc-link toc-sub">Example Test Class (Conceptual)</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#xunit-attributes" class="toc-link">xUnit Attributes</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#xunit-assertions" class="toc-link">xUnit Assertions</a>
         </li>
       
         <li class="toc-item">
           <a href="#unit-testing" class="toc-link">Unit Testing</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#code-example" class="toc-link">Code Example</a>
         </li>
       
         <li class="toc-item">
@@ -1154,11 +1177,19 @@ string sortBy, SortOrderEnum sortOrder)
         </li>
       
         <li class="toc-item">
+          <a href="#why-unit-test-crud-operations-and-business-logic" class="toc-link">Why Unit Test CRUD Operations and Business Logic?</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#key-principles" class="toc-link">Key Principles</a>
         </li>
       
         <li class="toc-item">
-          <a href="#code-example" class="toc-link">Code Example</a>
+          <a href="#code-example-1" class="toc-link">Code Example</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#explanation-of-the-test-case-addcountry_propercountrydetails" class="toc-link">Explanation of the Test Case AddCountry_ProperCountryDetails</a>
         </li>
       
         <li class="toc-item">
@@ -1178,7 +1209,7 @@ string sortBy, SortOrderEnum sortOrder)
         </li>
       
         <li class="toc-item">
-          <a href="#xunit-attributes" class="toc-link">xUnit Attributes</a>
+          <a href="#xunit-attributes-1" class="toc-link">xUnit Attributes</a>
         </li>
       
         <li class="toc-item">

@@ -136,7 +136,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 19 – xUnit Advanced – Cheat Sheet"
@@ -410,13 +410,20 @@
           "text": "Mocking the DbContext"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
-            "Install-Package Moq",
+            "Install-Package Moq"
+          ],
+          "text": "Install-Package Moq"
+        },
+        {
+          "type": "heading",
+          "page": 2,
+          "lines": [
             "Install-Package EntityFrameworkCoreMock.Moq"
           ],
-          "text": "Install-Package Moq Install-Package EntityFrameworkCoreMock.Moq"
+          "text": "Install-Package EntityFrameworkCoreMock.Moq"
         }
       ],
       "char_count_raw": 526,
@@ -577,12 +584,12 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
-            "Mocking the DbContext:"
+            "Mocking the DbContext"
           ],
-          "text": "Mocking the DbContext:"
+          "text": "Mocking the DbContext"
         },
         {
           "type": "code",
@@ -594,13 +601,20 @@
           "text": "var dbContextOptions = new DbContextOptionsBuilder<DbContextClassName>().Options;\n//mock the DbContext"
         },
         {
+          "type": "heading",
+          "page": 3,
+          "lines": [
+            "DbContextMock<DbContextClass> dbContextMock = new"
+          ],
+          "text": "DbContextMock<DbContextClass> dbContextMock = new"
+        },
+        {
           "type": "prose",
           "page": 3,
           "lines": [
-            "DbContextMock<DbContextClass> dbContextMock = new",
             "DbContextMock<DbContextClass>(dbContextOptions);"
           ],
-          "text": "DbContextMock<DbContextClass> dbContextMock = new DbContextMock<DbContextClass>(dbContextOptions);"
+          "text": "DbContextMock<DbContextClass>(dbContextOptions);"
         },
         {
           "type": "code",
@@ -615,36 +629,57 @@
           "text": "var initialData = new List<ModelClass>() { … };\n//mock the DbSet\nvar dbSetMock = dbContextMock.CreateDbSetMock(temp => temp.DbSetName, initialData);\n//create service instance with mocked DbContext\nvar service = newServiceClass(dbContextMock.Object);"
         },
         {
+          "type": "heading",
+          "page": 3,
+          "lines": [
+            "AutoFixture"
+          ],
+          "text": "AutoFixture"
+        },
+        {
           "type": "prose",
           "page": 3,
           "lines": [
-            "AutoFixture",
             "AutoFixture generates objects of the specified classes and their properties with some fake values",
-            "based their data types.",
+            "based their data types."
+          ],
+          "text": "AutoFixture generates objects of the specified classes and their properties with some fake values based their data types."
+        },
+        {
+          "type": "heading",
+          "page": 3,
+          "lines": [
             "Normal object creation"
           ],
-          "text": "AutoFixture AutoFixture generates objects of the specified classes and their properties with some fake values based their data types. Normal object creation"
+          "text": "Normal object creation"
         },
         {
           "type": "code",
           "page": 3,
           "lines": [
             "new ModelClass() {",
-            "Property1 = value,",
-            "Property2 = value",
+            "  Property1 = value,",
+            "  Property2 = value",
             "}"
           ],
-          "text": "new ModelClass() {\nProperty1 = value,\nProperty2 = value\n}"
+          "text": "new ModelClass() {\n  Property1 = value,\n  Property2 = value\n}"
+        },
+        {
+          "type": "heading",
+          "page": 3,
+          "lines": [
+            "With AutoFixture"
+          ],
+          "text": "With AutoFixture"
         },
         {
           "type": "prose",
           "page": 3,
           "lines": [
-            "With AutoFixture",
             "Fixture.Create<ModelClass>(); //initializes all properties of the specified model class with dummy",
             "values"
           ],
-          "text": "With AutoFixture Fixture.Create<ModelClass>(); //initializes all properties of the specified model class with dummy values"
+          "text": "Fixture.Create<ModelClass>(); //initializes all properties of the specified model class with dummy values"
         }
       ],
       "char_count_raw": 813,
@@ -806,13 +841,20 @@
           "text": "AutoFixture"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
-            "Install-Package AutoFixture",
-            "Working with AutoFixture:"
+            "Install-Package AutoFixture"
           ],
-          "text": "Install-Package AutoFixture Working with AutoFixture:"
+          "text": "Install-Package AutoFixture"
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "Working with AutoFixture"
+          ],
+          "text": "Working with AutoFixture"
         },
         {
           "type": "code",
@@ -823,22 +865,36 @@
             "var obj1 = fixture.Create<ModelClass>();",
             "//Customization with AutoFixture",
             "var obj2 = fixture.Build<ModelClass>()",
-            ".With(temp => temp.Property1, value)",
-            ".With(temp => temp.Property2, value)",
-            ".Create();"
+            "  .With(temp => temp.Property1, value)",
+            "  .With(temp => temp.Property2, value)",
+            "  .Create();"
           ],
-          "text": "var fixture = new Fixture();\n//Simple AutoFixture\nvar obj1 = fixture.Create<ModelClass>();\n//Customization with AutoFixture\nvar obj2 = fixture.Build<ModelClass>()\n.With(temp => temp.Property1, value)\n.With(temp => temp.Property2, value)\n.Create();"
+          "text": "var fixture = new Fixture();\n//Simple AutoFixture\nvar obj1 = fixture.Create<ModelClass>();\n//Customization with AutoFixture\nvar obj2 = fixture.Build<ModelClass>()\n  .With(temp => temp.Property1, value)\n  .With(temp => temp.Property2, value)\n  .Create();"
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "Fluent Assertions"
+          ],
+          "text": "Fluent Assertions"
         },
         {
           "type": "prose",
           "page": 4,
           "lines": [
-            "Fluent Assertions",
             "Fluent Assertions are a set of extension methods to make the assertions in unit testing more",
-            "readable and human-friendly.",
+            "readable and human-friendly."
+          ],
+          "text": "Fluent Assertions are a set of extension methods to make the assertions in unit testing more readable and human-friendly."
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
             "Install-Package FluentAssertions"
           ],
-          "text": "Fluent Assertions Fluent Assertions are a set of extension methods to make the assertions in unit testing more readable and human-friendly. Install-Package FluentAssertions"
+          "text": "Install-Package FluentAssertions"
         },
         {
           "type": "heading",
@@ -1045,13 +1101,20 @@
           "text": "//Null\nAssert.Null(actual);\n//Not Null\nAssert.NotNull(actual);\n//True\nAssert.True(actual);\n//False\nAssert.False(actual);\n//Empty\nAssert.Empty(actual);\n//Not Empty\nAssert.NotEmpty(actual);\n//Null or empty"
         },
         {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "Assert.True(string.IsNullOrEmpty(actual)); //string"
+          ],
+          "text": "Assert.True(string.IsNullOrEmpty(actual)); //string"
+        },
+        {
           "type": "prose",
           "page": 5,
           "lines": [
-            "Assert.True(string.IsNullOrEmpty(actual)); //string",
             "Assert.True(actual == null || actual.Length == 0); //collection"
           ],
-          "text": "Assert.True(string.IsNullOrEmpty(actual)); //string Assert.True(actual == null || actual.Length == 0); //collection"
+          "text": "Assert.True(actual == null || actual.Length == 0); //collection"
         },
         {
           "type": "code",
@@ -1062,13 +1125,20 @@
           "text": "//Should not be null or empty"
         },
         {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "Assert.False (string.IsNullOrEmpty(actual)); //string"
+          ],
+          "text": "Assert.False (string.IsNullOrEmpty(actual)); //string"
+        },
+        {
           "type": "prose",
           "page": 5,
           "lines": [
-            "Assert.False (string.IsNullOrEmpty(actual)); //string",
             "Assert.False(actual == null || actual.Length == 0); //collection"
           ],
-          "text": "Assert.False (string.IsNullOrEmpty(actual)); //string Assert.False(actual == null || actual.Length == 0); //collection"
+          "text": "Assert.False(actual == null || actual.Length == 0); //collection"
         },
         {
           "type": "code",
@@ -1247,7 +1317,7 @@
           "text": "//number should be >= expected\nAssert.True(actual >= expected);\n//number should be <= expected\nAssert.True(actual <= expected);\n//number should be in given range\nAssert.True(actual >= minimum && actual <= maximum);\n//number should not be in given range\nAssert.True(actual < minimum || actual > maximum);\n//check data type\nAssert.IsType<ExpectedType>(actual);\n//Compare properties of two objects (Equals method SHOULD BE overridden)\nAssert.Equal(expected, actual);\n//Compare properties (should not be equal) of two objects (Equals method SHOULD BE overridden)\nAssert.NotEqual(expected, actual);"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 6,
           "lines": [
             "Fluent Assertion"
@@ -1780,12 +1850,12 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
-            "Fluent Assertions - Collections:"
+            "Fluent Assertions - Collections"
           ],
-          "text": "Fluent Assertions - Collections:"
+          "text": "Fluent Assertions - Collections"
         },
         {
           "type": "code",
@@ -1898,14 +1968,21 @@
           "text": "await delegateObj.Should().ThrowAsync<ExceptionType>();\nawait delegateObj.Should().NotThrowAsync<ExceptionType>();"
         },
         {
+          "type": "heading",
+          "page": 10,
+          "lines": [
+            "Repository"
+          ],
+          "text": "Repository"
+        },
+        {
           "type": "prose",
           "page": 10,
           "lines": [
-            "Repository",
             "Repository (or Repository Pattern) is an abstraction between Data Access Layer (EF DbContext) and",
             "business logic layer (Service) of the application."
           ],
-          "text": "Repository Repository (or Repository Pattern) is an abstraction between Data Access Layer (EF DbContext) and business logic layer (Service) of the application."
+          "text": "Repository (or Repository Pattern) is an abstraction between Data Access Layer (EF DbContext) and business logic layer (Service) of the application."
         },
         {
           "type": "heading",
@@ -2068,13 +2145,20 @@
           "text": "Mocking the Repository"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 11,
           "lines": [
-            "Install-Package Moq",
-            "Mocking the Repository:"
+            "Install-Package Moq"
           ],
-          "text": "Install-Package Moq Mocking the Repository:"
+          "text": "Install-Package Moq"
+        },
+        {
+          "type": "heading",
+          "page": 11,
+          "lines": [
+            "Mocking the Repository"
+          ],
+          "text": "Mocking the Repository"
         },
         {
           "type": "code",
@@ -2084,9 +2168,9 @@
             "Mock<IRepository> repositoryMock = new Mock<IRepository>();",
             "//mock a method repository method",
             "repositoryMock.Setup(temp => temp.MethodName(It.Any<ParameterType>()))",
-            ".Returns(return_value);"
+            "  .Returns(return_value);"
           ],
-          "text": "//mock the repository\nMock<IRepository> repositoryMock = new Mock<IRepository>();\n//mock a method repository method\nrepositoryMock.Setup(temp => temp.MethodName(It.Any<ParameterType>()))\n.Returns(return_value);"
+          "text": "//mock the repository\nMock<IRepository> repositoryMock = new Mock<IRepository>();\n//mock a method repository method\nrepositoryMock.Setup(temp => temp.MethodName(It.Any<ParameterType>()))\n  .Returns(return_value);"
         }
       ],
       "char_count_raw": 483,
@@ -2151,13 +2235,20 @@
           "text": "//create service instance with mocked repository\nvar service = newServiceClass(repositoryMock.Object);"
         },
         {
+          "type": "heading",
+          "page": 12,
+          "lines": [
+            "Mock<IPersonsRepository>"
+          ],
+          "text": "Mock<IPersonsRepository>"
+        },
+        {
           "type": "prose",
           "page": 12,
           "lines": [
-            "Mock<IPersonsRepository>",
             "Used to mock the methods of IPersonsRepository."
           ],
-          "text": "Mock<IPersonsRepository> Used to mock the methods of IPersonsRepository."
+          "text": "Used to mock the methods of IPersonsRepository."
         },
         {
           "type": "heading",
@@ -2265,12 +2356,12 @@
           "text": "Unit Testing the Controller"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 13,
           "lines": [
-            "Unit Testing the Controller:"
+            "Unit Testing the Controller"
           ],
-          "text": "Unit Testing the Controller:"
+          "text": "Unit Testing the Controller"
         },
         {
           "type": "code",
@@ -2363,25 +2454,32 @@
           "text": "EFCore In-Memory Provider"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 14,
           "lines": [
-            "Install-Package Microsoft.EntityFrameworkCore.InMemory",
-            "Using In-memory provider:"
+            "Install-Package Microsoft.EntityFrameworkCore.InMemory"
           ],
-          "text": "Install-Package Microsoft.EntityFrameworkCore.InMemory Using In-memory provider:"
+          "text": "Install-Package Microsoft.EntityFrameworkCore.InMemory"
+        },
+        {
+          "type": "heading",
+          "page": 14,
+          "lines": [
+            "Using In-memory provider"
+          ],
+          "text": "Using In-memory provider"
         },
         {
           "type": "code",
           "page": 14,
           "lines": [
             "var dbContextOptions =",
-            "new DbContextOptionsBuilder<DbContextClassName>()",
-            ".UseInMemoryDatabase(\"database_name\");",
-            ".Options;",
+            "  new DbContextOptionsBuilder<DbContextClassName>()",
+            "  .UseInMemoryDatabase(\"database_name\");",
+            "  .Options;",
             "var dbContext = newDbContextClassName(dbContextOptions);"
           ],
-          "text": "var dbContextOptions =\nnew DbContextOptionsBuilder<DbContextClassName>()\n.UseInMemoryDatabase(\"database_name\");\n.Options;\nvar dbContext = newDbContextClassName(dbContextOptions);"
+          "text": "var dbContextOptions =\n  new DbContextOptionsBuilder<DbContextClassName>()\n  .UseInMemoryDatabase(\"database_name\");\n  .Options;\nvar dbContext = newDbContextClassName(dbContextOptions);"
         }
       ],
       "char_count_raw": 286,

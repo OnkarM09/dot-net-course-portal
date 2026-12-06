@@ -367,12 +367,11 @@
           "type": "code",
           "page": 1,
           "lines": [
-            "// CitiesService.cs (Service)",
-            "namespace Services",
+            "// CitiesService.cs (Service) namespace Services",
             "{",
-            "public class CitiesService"
+            "    public class CitiesService"
           ],
-          "text": "// CitiesService.cs (Service)\nnamespace Services\n{\npublic class CitiesService"
+          "text": "// CitiesService.cs (Service) namespace Services\n{\n    public class CitiesService"
         }
       ],
       "char_count_raw": 1799,
@@ -571,34 +570,34 @@
           "type": "code",
           "page": 2,
           "lines": [
-            "{",
-            "private List<string> _cities;",
-            "// Constructor",
-            "public CitiesService()",
-            "{",
-            "_cities = new List<string>() { \"London\", \"Paris\", \"New York\", \"Tokyo\", \"Rome\" };",
-            "}",
-            "public List<string> GetCities()",
-            "{",
-            "return _cities;",
-            "}",
-            "}",
+            "    {",
+            "        private List<string> _cities;",
+            "        // Constructor",
+            "        public CitiesService()",
+            "        {",
+            "            _cities = new List<string>() { \"London\", \"Paris\", \"New York\", \"Tokyo\", \"Rome\" };",
+            "        }",
+            "        public List<string> GetCities()",
+            "        {",
+            "            return _cities;",
+            "        }",
+            "    }",
             "}",
             "// HomeController.cs (Controller)",
             "public class HomeController : Controller",
             "{",
-            "private readonly CitiesService _citiesService;",
-            "// Constructor (injecting the service)",
-            "public HomeController()",
-            "{",
-            "_citiesService = new CitiesService();",
-            "}",
-            "[Route(\"/\")]",
-            "public IActionResult Index()",
-            "{",
-            "List<string> cities = _citiesService.GetCities();"
+            "    private readonly CitiesService _citiesService;",
+            "    // Constructor (injecting the service)",
+            "    public HomeController()",
+            "    {",
+            "        _citiesService = new CitiesService();",
+            "    }",
+            "    [Route(\"/\")]",
+            "    public IActionResult Index()",
+            "    {",
+            "        List<string> cities = _citiesService.GetCities();"
           ],
-          "text": "{\nprivate List<string> _cities;\n// Constructor\npublic CitiesService()\n{\n_cities = new List<string>() { \"London\", \"Paris\", \"New York\", \"Tokyo\", \"Rome\" };\n}\npublic List<string> GetCities()\n{\nreturn _cities;\n}\n}\n}\n// HomeController.cs (Controller)\npublic class HomeController : Controller\n{\nprivate readonly CitiesService _citiesService;\n// Constructor (injecting the service)\npublic HomeController()\n{\n_citiesService = new CitiesService();\n}\n[Route(\"/\")]\npublic IActionResult Index()\n{\nList<string> cities = _citiesService.GetCities();"
+          "text": "    {\n        private List<string> _cities;\n        // Constructor\n        public CitiesService()\n        {\n            _cities = new List<string>() { \"London\", \"Paris\", \"New York\", \"Tokyo\", \"Rome\" };\n        }\n        public List<string> GetCities()\n        {\n            return _cities;\n        }\n    }\n}\n// HomeController.cs (Controller)\npublic class HomeController : Controller\n{\n    private readonly CitiesService _citiesService;\n    // Constructor (injecting the service)\n    public HomeController()\n    {\n        _citiesService = new CitiesService();\n    }\n    [Route(\"/\")]\n    public IActionResult Index()\n    {\n        List<string> cities = _citiesService.GetCities();"
         }
       ],
       "char_count_raw": 534,
@@ -832,22 +831,22 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "return View(cities); // Pass the data to the view",
-            "}",
-            "}",
-            "Note that in this code example, there is no dependency injection being used. In real-world projects,",
-            "it's good practice to register your services with ASP.NET Core's built-in dependency injection"
+            "        return View(cities); // Pass the data to the view",
+            "    }",
+            "}"
           ],
-          "text": "return View(cities); // Pass the data to the view\n}\n}\nNote that in this code example, there is no dependency injection being used. In real-world projects,\nit's good practice to register your services with ASP.NET Core's built-in dependency injection"
+          "text": "        return View(cities); // Pass the data to the view\n    }\n}"
         },
         {
           "type": "prose",
           "page": 3,
           "lines": [
+            "Note that in this code example, there is no dependency injection being used. In real-world projects,",
+            "it's good practice to register your services with ASP.NET Core's built-in dependency injection",
             "container and then have them injected into your controllers (or other components) through the",
             "constructor."
           ],
-          "text": "container and then have them injected into your controllers (or other components) through the constructor."
+          "text": "Note that in this code example, there is no dependency injection being used. In real-world projects, it's good practice to register your services with ASP.NET Core's built-in dependency injection container and then have them injected into your controllers (or other components) through the constructor."
         },
         {
           "type": "heading",
@@ -1554,49 +1553,33 @@
           "type": "code",
           "page": 5,
           "lines": [
-            "// ServiceContracts (Interface)",
-            "namespace ServiceContracts",
+            "// ServiceContracts (Interface) namespace ServiceContracts",
             "{",
-            "public interface ICitiesService // Abstraction of CitiesService",
-            "{",
-            "List<string> GetCities();",
+            "    public interface ICitiesService // Abstraction of CitiesService",
+            "    {",
+            "        List<string> GetCities();",
+            "    }",
             "}",
-            "}",
-            "// Services (Implementation)",
-            "namespace Services",
+            "// Services (Implementation) namespace Services",
             "{",
-            "public class CitiesService : ICitiesService // CitiesService depends on the ICitiesService abstraction",
-            "{",
-            "// ... (Implementation of GetCities) ...",
-            "}",
+            "    public class CitiesService : ICitiesService // CitiesService depends on the ICitiesService abstraction",
+            "    {",
+            "        // ... (Implementation of GetCities) ...",
+            "        }",
             "}"
           ],
-          "text": "// ServiceContracts (Interface)\nnamespace ServiceContracts\n{\npublic interface ICitiesService // Abstraction of CitiesService\n{\nList<string> GetCities();\n}\n}\n// Services (Implementation)\nnamespace Services\n{\npublic class CitiesService : ICitiesService // CitiesService depends on the ICitiesService abstraction\n{\n// ... (Implementation of GetCities) ...\n}\n}"
+          "text": "// ServiceContracts (Interface) namespace ServiceContracts\n{\n    public interface ICitiesService // Abstraction of CitiesService\n    {\n        List<string> GetCities();\n    }\n}\n// Services (Implementation) namespace Services\n{\n    public class CitiesService : ICitiesService // CitiesService depends on the ICitiesService abstraction\n    {\n        // ... (Implementation of GetCities) ...\n        }\n}"
         },
         {
           "type": "prose",
           "page": 5,
           "lines": [
-            "The interface ICitiesService defines the abstraction for a service that can retrieve a list of cities. The"
-          ],
-          "text": "The interface ICitiesService defines the abstraction for a service that can retrieve a list of cities. The"
-        },
-        {
-          "type": "code",
-          "page": 5,
-          "lines": [
-            "class CitiesService provides the concrete implementation, but it depends on the ICitiesService"
-          ],
-          "text": "class CitiesService provides the concrete implementation, but it depends on the ICitiesService"
-        },
-        {
-          "type": "prose",
-          "page": 5,
-          "lines": [
+            "The interface ICitiesService defines the abstraction for a service that can retrieve a list of cities. The",
+            "class CitiesService provides the concrete implementation, but it depends on the ICitiesService",
             "interface, not on a concrete class.",
             "Code"
           ],
-          "text": "interface, not on a concrete class. Code"
+          "text": "The interface ICitiesService defines the abstraction for a service that can retrieve a list of cities. The class CitiesService provides the concrete implementation, but it depends on the ICitiesService interface, not on a concrete class. Code"
         },
         {
           "type": "code",
@@ -1839,16 +1822,16 @@
             "// HomeController.cs (Controller)",
             "public class HomeController : Controller",
             "{",
-            "private readonly ICitiesService _citiesService; // Dependency on the interface",
-            "// Constructor injection",
-            "public HomeController(ICitiesService citiesService)",
-            "{",
-            "_citiesService = citiesService;",
-            "}",
-            "// ... (Action methods) ...",
-            "}"
+            "    private readonly ICitiesService _citiesService; // Dependency on the interface",
+            "    // Constructor injection",
+            "    public HomeController(ICitiesService citiesService)",
+            "    {",
+            "        _citiesService = citiesService;",
+            "    }",
+            "    // ... (Action methods) ...",
+            "    }"
           ],
-          "text": "// HomeController.cs (Controller)\npublic class HomeController : Controller\n{\nprivate readonly ICitiesService _citiesService; // Dependency on the interface\n// Constructor injection\npublic HomeController(ICitiesService citiesService)\n{\n_citiesService = citiesService;\n}\n// ... (Action methods) ...\n}"
+          "text": "// HomeController.cs (Controller)\npublic class HomeController : Controller\n{\n    private readonly ICitiesService _citiesService; // Dependency on the interface\n    // Constructor injection\n    public HomeController(ICitiesService citiesService)\n    {\n        _citiesService = citiesService;\n    }\n    // ... (Action methods) ...\n    }"
         },
         {
           "type": "prose",
@@ -2192,19 +2175,19 @@
           "type": "code",
           "page": 7,
           "lines": [
-            "interface (an abstraction), while the plug represents a class that implements this",
-            "interface. You can plug any compatible device (light bulb, fan, etc.) into the outlet,",
-            "and it will work. This is the essence of DIP - depending on abstractions, not concrete"
+            "interface (an abstraction), while the plug represents a class that implements this"
           ],
-          "text": "interface (an abstraction), while the plug represents a class that implements this\ninterface. You can plug any compatible device (light bulb, fan, etc.) into the outlet,\nand it will work. This is the essence of DIP - depending on abstractions, not concrete"
+          "text": "interface (an abstraction), while the plug represents a class that implements this"
         },
         {
           "type": "prose",
           "page": 7,
           "lines": [
+            "interface. You can plug any compatible device (light bulb, fan, etc.) into the outlet,",
+            "and it will work. This is the essence of DIP - depending on abstractions, not concrete",
             "implementations."
           ],
-          "text": "implementations."
+          "text": "interface. You can plug any compatible device (light bulb, fan, etc.) into the outlet, and it will work. This is the essence of DIP - depending on abstractions, not concrete implementations."
         },
         {
           "type": "list_item",
@@ -2448,26 +2431,26 @@
             "// Without DIP",
             "class LightSwitch",
             "{",
-            "private SpecificLightBulb _bulb = new SpecificLightBulb();",
-            "public void TurnOn()",
-            "{",
-            "_bulb.Illuminate();",
-            "}",
+            "    private SpecificLightBulb _bulb = new SpecificLightBulb();",
+            "    public void TurnOn()",
+            "    {",
+            "        _bulb.Illuminate();",
+            "    }",
             "}",
             "// With DIP",
             "interface ILight",
             "{",
-            "void Illuminate();",
+            "    void Illuminate();",
             "}",
             "class LightBulb : ILight { /* ... */ }",
             "class LightSwitch",
             "{",
-            "private ILight _light;",
-            "public LightSwitch(ILight light) // Dependency injection",
-            "{",
-            "_light = light;"
+            "    private ILight _light;",
+            "    public LightSwitch(ILight light) // Dependency injection",
+            "    {",
+            "        _light = light;"
           ],
-          "text": "// Without DIP\nclass LightSwitch\n{\nprivate SpecificLightBulb _bulb = new SpecificLightBulb();\npublic void TurnOn()\n{\n_bulb.Illuminate();\n}\n}\n// With DIP\ninterface ILight\n{\nvoid Illuminate();\n}\nclass LightBulb : ILight { /* ... */ }\nclass LightSwitch\n{\nprivate ILight _light;\npublic LightSwitch(ILight light) // Dependency injection\n{\n_light = light;"
+          "text": "// Without DIP\nclass LightSwitch\n{\n    private SpecificLightBulb _bulb = new SpecificLightBulb();\n    public void TurnOn()\n    {\n        _bulb.Illuminate();\n    }\n}\n// With DIP\ninterface ILight\n{\n    void Illuminate();\n}\nclass LightBulb : ILight { /* ... */ }\nclass LightSwitch\n{\n    private ILight _light;\n    public LightSwitch(ILight light) // Dependency injection\n    {\n        _light = light;"
         }
       ],
       "char_count_raw": 387,
@@ -2610,15 +2593,22 @@
           "type": "code",
           "page": 9,
           "lines": [
-            "}",
-            "public void TurnOn()",
-            "{",
-            "_light.Illuminate();",
-            "}",
-            "}",
+            "    }",
+            "    public void TurnOn()",
+            "    {",
+            "        _light.Illuminate();",
+            "    }",
+            "}"
+          ],
+          "text": "    }\n    public void TurnOn()\n    {\n        _light.Illuminate();\n    }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 9,
+          "lines": [
             "In the DIP version:"
           ],
-          "text": "}\npublic void TurnOn()\n{\n_light.Illuminate();\n}\n}\nIn the DIP version:"
+          "text": "In the DIP version:"
         },
         {
           "type": "list_item",
@@ -3246,7 +3236,7 @@
           "text": "// Startup.cs (or Program.cs)\nbuilder.Services.AddTransient<ITransientService, TransientService>();\nbuilder.Services.AddScoped<IScopedService, ScopedService>();\nbuilder.Services.AddSingleton<ISingletonService, SingletonService>();"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 11,
           "lines": [
             "Lifetime Best Practices"
@@ -3574,14 +3564,14 @@
           "lines": [
             "public class ProductsController : Controller",
             "{",
-            "private readonly IProductService _productService;",
-            "public ProductsController(IProductService productService)",
-            "{",
-            "_productService = productService;",
-            "}",
+            "    private readonly IProductService _productService;",
+            "    public ProductsController(IProductService productService)",
+            "    {",
+            "        _productService = productService;",
+            "    }",
             "}"
           ],
-          "text": "public class ProductsController : Controller\n{\nprivate readonly IProductService _productService;\npublic ProductsController(IProductService productService)\n{\n_productService = productService;\n}\n}"
+          "text": "public class ProductsController : Controller\n{\n    private readonly IProductService _productService;\n    public ProductsController(IProductService productService)\n    {\n        _productService = productService;\n    }\n}"
         },
         {
           "type": "list_item",
@@ -3839,11 +3829,11 @@
           "type": "code",
           "page": 13,
           "lines": [
-            "[FromServices]",
-            "public ILogger<MyMiddleware> Logger { get; set; }",
+            "            [FromServices]",
+            "            public ILogger<MyMiddleware> Logger { get; set; }",
             "}"
           ],
-          "text": "[FromServices]\npublic ILogger<MyMiddleware> Logger { get; set; }\n}"
+          "text": "            [FromServices]\n            public ILogger<MyMiddleware> Logger { get; set; }\n}"
         },
         {
           "type": "list_item",
@@ -3900,10 +3890,10 @@
           "lines": [
             "public IActionResult Index([FromServices] IUserService userService)",
             "{",
-            "// ... use the userService within this method",
+            "    // ... use the userService within this method",
             "}"
           ],
-          "text": "public IActionResult Index([FromServices] IUserService userService)\n{\n// ... use the userService within this method\n}"
+          "text": "public IActionResult Index([FromServices] IUserService userService)\n{\n    // ... use the userService within this method\n}"
         },
         {
           "type": "list_item",
@@ -3968,10 +3958,10 @@
           "lines": [
             "public IActionResult MyAction([FromServices] IMyService service)",
             "{",
-            "// ... use the service within this action",
+            "    // ... use the service within this action",
             "}"
           ],
-          "text": "public IActionResult MyAction([FromServices] IMyService service)\n{\n// ... use the service within this action\n}"
+          "text": "public IActionResult MyAction([FromServices] IMyService service)\n{\n    // ... use the service within this action\n}"
         }
       ],
       "char_count_raw": 934,
@@ -4308,10 +4298,10 @@
           "lines": [
             "public class ProductService : IProductService",
             "{",
-            "private readonly IProductRepository _productRepository;",
-            "private readonly ILogger<ProductService> _logger;"
+            "    private readonly IProductRepository _productRepository;",
+            "    private readonly ILogger<ProductService> _logger;"
           ],
-          "text": "public class ProductService : IProductService\n{\nprivate readonly IProductRepository _productRepository;\nprivate readonly ILogger<ProductService> _logger;"
+          "text": "public class ProductService : IProductService\n{\n    private readonly IProductRepository _productRepository;\n    private readonly ILogger<ProductService> _logger;"
         }
       ],
       "char_count_raw": 1544,
@@ -4531,17 +4521,17 @@
           "type": "code",
           "page": 15,
           "lines": [
-            "public ProductService(IProductRepository productRepository, ILogger<ProductService> logger)",
-            "{",
-            "_productRepository = productRepository;",
-            "_logger = logger;",
-            "}",
+            "    public ProductService(IProductRepository productRepository, ILogger<ProductService> logger)",
+            "    {",
+            "        _productRepository = productRepository;",
+            "        _logger = logger;",
+            "    }",
             "}"
           ],
-          "text": "public ProductService(IProductRepository productRepository, ILogger<ProductService> logger)\n{\n_productRepository = productRepository;\n_logger = logger;\n}\n}"
+          "text": "    public ProductService(IProductRepository productRepository, ILogger<ProductService> logger)\n    {\n        _productRepository = productRepository;\n        _logger = logger;\n    }\n}"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 15,
           "lines": [
             "2. Use Interfaces for Dependencies"
@@ -4584,7 +4574,7 @@
           "text": "public interface IProductRepository { /* ... */ }\npublic class ProductRepository : IProductRepository { /* ... */ }"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 15,
           "lines": [
             "3. Avoid Service Locator Anti-Pattern"
@@ -4958,20 +4948,13 @@
           "type": "list_item",
           "page": 16,
           "lines": [
-            "• How: Create classes that represent your configuration sections and use the IOptions"
-          ],
-          "text": "• How: Create classes that represent your configuration sections and use the IOptions"
-        },
-        {
-          "type": "code",
-          "page": 16,
-          "lines": [
+            "• How: Create classes that represent your configuration sections and use the IOptions",
             "interface to inject them."
           ],
-          "text": "interface to inject them."
+          "text": "• How: Create classes that represent your configuration sections and use the IOptions\ninterface to inject them."
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 16,
           "lines": [
             "9. Consider Pure DI for Testability"
@@ -5577,13 +5560,13 @@
             "builder.Services.AddControllersWithViews(); // Add MVC services",
             "builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>",
             "{",
-            "containerBuilder.RegisterType<CitiesService>().As<ICitiesService>().InstancePerLifetimeScope(); //",
+            "    containerBuilder.RegisterType<CitiesService>().As<ICitiesService>().InstancePerLifetimeScope(); //",
             "Register CitiesService as Scoped",
             "});",
             "var app = builder.Build();",
             "// ... the rest of the code ..."
           ],
-          "text": "// Program.cs\n// ... other imports ...\nbuilder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory()); // Use Autofac\nbuilder.Services.AddControllersWithViews(); // Add MVC services\nbuilder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>\n{\ncontainerBuilder.RegisterType<CitiesService>().As<ICitiesService>().InstancePerLifetimeScope(); //\nRegister CitiesService as Scoped\n});\nvar app = builder.Build();\n// ... the rest of the code ..."
+          "text": "// Program.cs\n// ... other imports ...\nbuilder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory()); // Use Autofac\nbuilder.Services.AddControllersWithViews(); // Add MVC services\nbuilder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>\n{\n    containerBuilder.RegisterType<CitiesService>().As<ICitiesService>().InstancePerLifetimeScope(); //\nRegister CitiesService as Scoped\n});\nvar app = builder.Build();\n// ... the rest of the code ..."
         },
         {
           "type": "prose",
@@ -6021,11 +6004,11 @@
           "lines": [
             "using (var scope = provider.CreateScope())",
             "{",
-            "var scopedService = scope.ServiceProvider.GetRequiredService<IScopedService>();",
-            "// Use the scopedService within this scope",
+            "    var scopedService = scope.ServiceProvider.GetRequiredService<IScopedService>();",
+            "    // Use the scopedService within this scope",
             "}"
           ],
-          "text": "using (var scope = provider.CreateScope())\n{\nvar scopedService = scope.ServiceProvider.GetRequiredService<IScopedService>();\n// Use the scopedService within this scope\n}"
+          "text": "using (var scope = provider.CreateScope())\n{\n    var scopedService = scope.ServiceProvider.GetRequiredService<IScopedService>();\n    // Use the scopedService within this scope\n}"
         }
       ],
       "char_count_raw": 1774,

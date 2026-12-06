@@ -675,22 +675,21 @@
           "type": "code",
           "page": 2,
           "lines": [
-            "// HomeController.cs",
-            "namespace ControllersExample.Controllers",
+            "// HomeController.cs namespace ControllersExample.Controllers",
             "{",
-            "[Controller] // Marks the class as a controller",
-            "public class HomeController",
-            "{",
-            "[Route(\"home\")] // Routes for this action",
-            "[Route(\"/\")]",
-            "public string Index()",
-            "{",
-            "return \"Hello from Index\";",
-            "}",
-            "[Route(\"about\")]",
-            "public string About()"
+            "    [Controller] // Marks the class as a controller",
+            "    public class HomeController",
+            "    {",
+            "        [Route(\"home\")] // Routes for this action",
+            "        [Route(\"/\")]",
+            "        public string Index()",
+            "        {",
+            "            return \"Hello from Index\";",
+            "        }",
+            "        [Route(\"about\")]",
+            "        public string About()"
           ],
-          "text": "// HomeController.cs\nnamespace ControllersExample.Controllers\n{\n[Controller] // Marks the class as a controller\npublic class HomeController\n{\n[Route(\"home\")] // Routes for this action\n[Route(\"/\")]\npublic string Index()\n{\nreturn \"Hello from Index\";\n}\n[Route(\"about\")]\npublic string About()"
+          "text": "// HomeController.cs namespace ControllersExample.Controllers\n{\n    [Controller] // Marks the class as a controller\n    public class HomeController\n    {\n        [Route(\"home\")] // Routes for this action\n        [Route(\"/\")]\n        public string Index()\n        {\n            return \"Hello from Index\";\n        }\n        [Route(\"about\")]\n        public string About()"
         }
       ],
       "char_count_raw": 1061,
@@ -896,15 +895,15 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "{",
-            "return \"Hello from About\";",
-            "}",
-            "[Route(\"contact-us/{mobile:regex(^\\\\d{10}$)}\")] // Route with constraint",
-            "public string Contact()",
-            "{",
-            "return \"Hello from Contact\";",
-            "}",
-            "}",
+            "        {",
+            "            return \"Hello from About\";",
+            "        }",
+            "        [Route(\"contact-us/{mobile:regex(^\\\\d{10}$)}\")] // Route with constraint",
+            "        public string Contact()",
+            "        {",
+            "            return \"Hello from Contact\";",
+            "        }",
+            "    }",
             "}",
             "// Program.cs (or Startup.cs)",
             "var builder = WebApplication.CreateBuilder(args);",
@@ -914,7 +913,7 @@
             "app.MapControllers(); // Connects controllers to the routing system",
             "app.Run();"
           ],
-          "text": "{\nreturn \"Hello from About\";\n}\n[Route(\"contact-us/{mobile:regex(^\\\\d{10}$)}\")] // Route with constraint\npublic string Contact()\n{\nreturn \"Hello from Contact\";\n}\n}\n}\n// Program.cs (or Startup.cs)\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddControllers(); // Enables MVC controllers\nvar app = builder.Build();\napp.UseRouting();\napp.MapControllers(); // Connects controllers to the routing system\napp.Run();"
+          "text": "        {\n            return \"Hello from About\";\n        }\n        [Route(\"contact-us/{mobile:regex(^\\\\d{10}$)}\")] // Route with constraint\n        public string Contact()\n        {\n            return \"Hello from Contact\";\n        }\n    }\n}\n// Program.cs (or Startup.cs)\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddControllers(); // Enables MVC controllers\nvar app = builder.Build();\napp.UseRouting();\napp.MapControllers(); // Connects controllers to the routing system\napp.Run();"
         },
         {
           "type": "list_item",
@@ -1197,10 +1196,17 @@
             "In the realm of ASP.NET Core MVC, action methods often return different types of results: views",
             "(HTML), JSON data, or file streams. The ContentResult class caters to a specific need: returning raw",
             "content directly to the client, without the overhead of rendering a full view. This content could be",
-            "plain text, XML, JSON, CSV, or any other format you specify.",
+            "plain text, XML, JSON, CSV, or any other format you specify."
+          ],
+          "text": "In the realm of ASP.NET Core MVC, action methods often return different types of results: views (HTML), JSON data, or file streams. The ContentResult class caters to a specific need: returning raw content directly to the client, without the overhead of rendering a full view. This content could be plain text, XML, JSON, CSV, or any other format you specify."
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
             "Why Use ContentResult?"
           ],
-          "text": "In the realm of ASP.NET Core MVC, action methods often return different types of results: views (HTML), JSON data, or file streams. The ContentResult class caters to a specific need: returning raw content directly to the client, without the overhead of rendering a full view. This content could be plain text, XML, JSON, CSV, or any other format you specify. Why Use ContentResult?"
+          "text": "Why Use ContentResult?"
         },
         {
           "type": "list_item",
@@ -1324,18 +1330,18 @@
           "type": "list_item",
           "page": 4,
           "lines": [
-            "1. Instantiating ContentResult:"
+            "1. Instantiating ContentResult:",
+            "return new ContentResult()"
           ],
-          "text": "1. Instantiating ContentResult:"
+          "text": "1. Instantiating ContentResult:\nreturn new ContentResult()"
         },
         {
           "type": "code",
           "page": 4,
           "lines": [
-            "return new ContentResult()",
             "{"
           ],
-          "text": "return new ContentResult()\n{"
+          "text": "{"
         }
       ],
       "char_count_raw": 1728,
@@ -1520,11 +1526,11 @@
           "type": "code",
           "page": 5,
           "lines": [
-            "Content = \"Hello from Index\",",
-            "ContentType = \"text/plain\"",
+            "            Content = \"Hello from Index\",",
+            "            ContentType = \"text/plain\"",
             "};"
           ],
-          "text": "Content = \"Hello from Index\",\nContentType = \"text/plain\"\n};"
+          "text": "            Content = \"Hello from Index\",\n            ContentType = \"text/plain\"\n};"
         },
         {
           "type": "list_item",
@@ -1561,11 +1567,18 @@
             "[Route(\"/\")]",
             "public ContentResult Index()",
             "{",
-            "return Content(\"<h1>Welcome</h1> <h2>Hello from Index</h2>\", \"text/html\");",
-            "}",
+            "    return Content(\"<h1>Welcome</h1> <h2>Hello from Index</h2>\", \"text/html\");",
+            "}"
+          ],
+          "text": "// HomeController.cs (modified)\n[Route(\"home\")]\n[Route(\"/\")]\npublic ContentResult Index()\n{\n    return Content(\"<h1>Welcome</h1> <h2>Hello from Index</h2>\", \"text/html\");\n}"
+        },
+        {
+          "type": "prose",
+          "page": 5,
+          "lines": [
             "In this modified Index action:"
           ],
-          "text": "// HomeController.cs (modified)\n[Route(\"home\")]\n[Route(\"/\")]\npublic ContentResult Index()\n{\nreturn Content(\"<h1>Welcome</h1> <h2>Hello from Index</h2>\", \"text/html\");\n}\nIn this modified Index action:"
+          "text": "In this modified Index action:"
         },
         {
           "type": "list_item",
@@ -1839,10 +1852,17 @@
             "The JsonResult class in ASP.NET Core MVC is your go-to tool when you need to return structured",
             "data in JSON (JavaScript Object Notation) format from your controller actions. JSON has become the",
             "de facto standard for data exchange in web APIs and modern web applications due to its simplicity,",
-            "readability, and wide support across platforms and languages.",
+            "readability, and wide support across platforms and languages."
+          ],
+          "text": "The JsonResult class in ASP.NET Core MVC is your go-to tool when you need to return structured data in JSON (JavaScript Object Notation) format from your controller actions. JSON has become the de facto standard for data exchange in web APIs and modern web applications due to its simplicity, readability, and wide support across platforms and languages."
+        },
+        {
+          "type": "heading",
+          "page": 6,
+          "lines": [
             "Why Use JsonResult?"
           ],
-          "text": "The JsonResult class in ASP.NET Core MVC is your go-to tool when you need to return structured data in JSON (JavaScript Object Notation) format from your controller actions. JSON has become the de facto standard for data exchange in web APIs and modern web applications due to its simplicity, readability, and wide support across platforms and languages. Why Use JsonResult?"
+          "text": "Why Use JsonResult?"
         },
         {
           "type": "list_item",
@@ -2144,17 +2164,24 @@
           "type": "code",
           "page": 7,
           "lines": [
-            "{",
-            "Id = Guid.NewGuid(),",
-            "FirstName = \"James\",",
-            "LastName = \"Smith\",",
-            "Age = 25",
-            "};",
-            "return Json(person);",
-            "}",
+            "    {",
+            "        Id = Guid.NewGuid(),",
+            "        FirstName = \"James\",",
+            "        LastName = \"Smith\",",
+            "        Age = 25",
+            "    };",
+            "    return Json(person);",
+            "}"
+          ],
+          "text": "    {\n        Id = Guid.NewGuid(),\n        FirstName = \"James\",\n        LastName = \"Smith\",\n        Age = 25\n    };\n    return Json(person);\n}"
+        },
+        {
+          "type": "prose",
+          "page": 7,
+          "lines": [
             "In this modified Person action:"
           ],
-          "text": "{\nId = Guid.NewGuid(),\nFirstName = \"James\",\nLastName = \"Smith\",\nAge = 25\n};\nreturn Json(person);\n}\nIn this modified Person action:"
+          "text": "In this modified Person action:"
         },
         {
           "type": "list_item",
@@ -2182,29 +2209,36 @@
           "text": "3. Response: The resulting JSON string is returned as a JsonResult, with the Content-Type\nheader automatically set to application/json."
         },
         {
+          "type": "heading",
+          "page": 7,
+          "lines": [
+            "Output"
+          ],
+          "text": "Output"
+        },
+        {
           "type": "prose",
           "page": 7,
           "lines": [
-            "Output:",
             "The response sent to the client would look like this:"
           ],
-          "text": "Output: The response sent to the client would look like this:"
+          "text": "The response sent to the client would look like this:"
         },
         {
           "type": "code",
           "page": 7,
           "lines": [
             "{",
-            "\"id\": \"123e4567-e89b-12d3-a456-426614174000\",",
-            "\"firstName\": \"James\",",
-            "\"lastName\": \"Smith\",",
-            "\"age\": 25",
+            "    \"id\": \"123e4567-e89b-12d3-a456-426614174000\",",
+            "    \"firstName\": \"James\",",
+            "    \"lastName\": \"Smith\",",
+            "    \"age\": 25",
             "}"
           ],
-          "text": "{\n\"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n\"firstName\": \"James\",\n\"lastName\": \"Smith\",\n\"age\": 25\n}"
+          "text": "{\n    \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n    \"firstName\": \"James\",\n    \"lastName\": \"Smith\",\n    \"age\": 25\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 7,
           "lines": [
             "File Results"
@@ -2519,17 +2553,10 @@
           "type": "list_item",
           "page": 8,
           "lines": [
-            "o Benefits: Provides security by restricting file access to the web root or configured"
-          ],
-          "text": "o Benefits: Provides security by restricting file access to the web root or configured"
-        },
-        {
-          "type": "code",
-          "page": 8,
-          "lines": [
+            "o Benefits: Provides security by restricting file access to the web root or configured",
             "virtual paths."
           ],
-          "text": "virtual paths."
+          "text": "o Benefits: Provides security by restricting file access to the web root or configured\nvirtual paths."
         },
         {
           "type": "list_item",
@@ -2896,21 +2923,21 @@
             "[Route(\"file-download\")]",
             "public VirtualFileResult FileDownload()",
             "{",
-            "return File(\"/sample.pdf\", \"application/pdf\"); // Serves from wwwroot",
+            "    return File(\"/sample.pdf\", \"application/pdf\"); // Serves from wwwroot",
             "}",
             "[Route(\"file-download2\")]",
             "public PhysicalFileResult FileDownload2()",
             "{",
-            "return PhysicalFile(@\"c:\\aspnetcore\\sample.pdf\", \"application/pdf\"); // Full path",
+            "    return PhysicalFile(@\"c:\\aspnetcore\\sample.pdf\", \"application/pdf\"); // Full path",
             "}",
             "[Route(\"file-download3\")]",
             "public FileContentResult FileDownload3()",
             "{",
-            "byte[] bytes = System.IO.File.ReadAllBytes(@\"c:\\aspnetcore\\sample.pdf\");",
-            "return File(bytes, \"application/pdf\"); // In-memory bytes",
+            "    byte[] bytes = System.IO.File.ReadAllBytes(@\"c:\\aspnetcore\\sample.pdf\");",
+            "    return File(bytes, \"application/pdf\"); // In-memory bytes",
             "}"
           ],
-          "text": "// HomeController.cs\n[Route(\"file-download\")]\npublic VirtualFileResult FileDownload()\n{\nreturn File(\"/sample.pdf\", \"application/pdf\"); // Serves from wwwroot\n}\n[Route(\"file-download2\")]\npublic PhysicalFileResult FileDownload2()\n{\nreturn PhysicalFile(@\"c:\\aspnetcore\\sample.pdf\", \"application/pdf\"); // Full path\n}\n[Route(\"file-download3\")]\npublic FileContentResult FileDownload3()\n{\nbyte[] bytes = System.IO.File.ReadAllBytes(@\"c:\\aspnetcore\\sample.pdf\");\nreturn File(bytes, \"application/pdf\"); // In-memory bytes\n}"
+          "text": "// HomeController.cs\n[Route(\"file-download\")]\npublic VirtualFileResult FileDownload()\n{\n    return File(\"/sample.pdf\", \"application/pdf\"); // Serves from wwwroot\n}\n[Route(\"file-download2\")]\npublic PhysicalFileResult FileDownload2()\n{\n    return PhysicalFile(@\"c:\\aspnetcore\\sample.pdf\", \"application/pdf\"); // Full path\n}\n[Route(\"file-download3\")]\npublic FileContentResult FileDownload3()\n{\n    byte[] bytes = System.IO.File.ReadAllBytes(@\"c:\\aspnetcore\\sample.pdf\");\n    return File(bytes, \"application/pdf\"); // In-memory bytes\n}"
         }
       ],
       "char_count_raw": 925,
@@ -3801,19 +3828,26 @@
           "page": 12,
           "lines": [
             "{",
-            "// Book id should be applied",
-            "if (!Request.Query.ContainsKey(\"bookid\"))",
-            "{",
-            "Response.StatusCode = 400; // Setting status code manually",
-            "return Content(\"Book id is not supplied\");",
-            "}",
-            "// ... other validation checks ...",
-            "// If all checks pass",
-            "return File(\"/sample.pdf\", \"application/pdf\");",
-            "}",
+            "    // Book id should be applied",
+            "    if (!Request.Query.ContainsKey(\"bookid\"))",
+            "    {",
+            "        Response.StatusCode = 400; // Setting status code manually",
+            "        return Content(\"Book id is not supplied\");",
+            "    }",
+            "    // ... other validation checks ...",
+            "    // If all checks pass",
+            "    return File(\"/sample.pdf\", \"application/pdf\");",
+            "}"
+          ],
+          "text": "{\n    // Book id should be applied\n    if (!Request.Query.ContainsKey(\"bookid\"))\n    {\n        Response.StatusCode = 400; // Setting status code manually\n        return Content(\"Book id is not supplied\");\n    }\n    // ... other validation checks ...\n    // If all checks pass\n    return File(\"/sample.pdf\", \"application/pdf\");\n}"
+        },
+        {
+          "type": "prose",
+          "page": 12,
+          "lines": [
             "In this action method:"
           ],
-          "text": "{\n// Book id should be applied\nif (!Request.Query.ContainsKey(\"bookid\"))\n{\nResponse.StatusCode = 400; // Setting status code manually\nreturn Content(\"Book id is not supplied\");\n}\n// ... other validation checks ...\n// If all checks pass\nreturn File(\"/sample.pdf\", \"application/pdf\");\n}\nIn this action method:"
+          "text": "In this action method:"
         },
         {
           "type": "list_item",
@@ -4436,24 +4470,24 @@
             "[Route(\"book\")]",
             "public IActionResult Index()",
             "{",
-            "// ... (validation checks similar to the previous example) ...",
-            "if (bookId <= 0)",
-            "{",
-            "return BadRequest(\"Book id can't be less than or equal to zero\");",
-            "}",
-            "// Note the use of NotFound here",
-            "if (bookId > 1000)",
-            "{",
-            "return NotFound(\"Book id can't be greater than 1000\");",
-            "}",
-            "if (Convert.ToBoolean(Request.Query[\"isloggedin\"]) == false)",
-            "{",
-            "return StatusCode(401); // Customizable status code",
-            "}",
-            "return File(\"/sample.pdf\", \"application/json\");",
+            "    // ... (validation checks similar to the previous example) ...",
+            "    if (bookId <= 0)",
+            "    {",
+            "        return BadRequest(\"Book id can't be less than or equal to zero\");",
+            "    }",
+            "    // Note the use of NotFound here",
+            "    if (bookId > 1000)",
+            "    {",
+            "        return NotFound(\"Book id can't be greater than 1000\");",
+            "    }",
+            "    if (Convert.ToBoolean(Request.Query[\"isloggedin\"]) == false)",
+            "    {",
+            "        return StatusCode(401); // Customizable status code",
+            "    }",
+            "    return File(\"/sample.pdf\", \"application/json\");",
             "}"
           ],
-          "text": "// HomeController.cs\n[Route(\"book\")]\npublic IActionResult Index()\n{\n// ... (validation checks similar to the previous example) ...\nif (bookId <= 0)\n{\nreturn BadRequest(\"Book id can't be less than or equal to zero\");\n}\n// Note the use of NotFound here\nif (bookId > 1000)\n{\nreturn NotFound(\"Book id can't be greater than 1000\");\n}\nif (Convert.ToBoolean(Request.Query[\"isloggedin\"]) == false)\n{\nreturn StatusCode(401); // Customizable status code\n}\nreturn File(\"/sample.pdf\", \"application/json\");\n}"
+          "text": "// HomeController.cs\n[Route(\"book\")]\npublic IActionResult Index()\n{\n    // ... (validation checks similar to the previous example) ...\n    if (bookId <= 0)\n    {\n        return BadRequest(\"Book id can't be less than or equal to zero\");\n    }\n    // Note the use of NotFound here\n    if (bookId > 1000)\n    {\n        return NotFound(\"Book id can't be greater than 1000\");\n    }\n    if (Convert.ToBoolean(Request.Query[\"isloggedin\"]) == false)\n    {\n        return StatusCode(401); // Customizable status code\n    }\n    return File(\"/sample.pdf\", \"application/json\");\n}"
         },
         {
           "type": "prose",
@@ -4722,25 +4756,11 @@
           "type": "list_item",
           "page": 15,
           "lines": [
-            "o For the authentication failure case (isloggedin is false), we use StatusCode(401) to"
-          ],
-          "text": "o For the authentication failure case (isloggedin is false), we use StatusCode(401) to"
-        },
-        {
-          "type": "code",
-          "page": 15,
-          "lines": [
-            "return the standard 401 Unauthorized status code. You could also use return"
-          ],
-          "text": "return the standard 401 Unauthorized status code. You could also use return"
-        },
-        {
-          "type": "prose",
-          "page": 15,
-          "lines": [
+            "o For the authentication failure case (isloggedin is false), we use StatusCode(401) to",
+            "return the standard 401 Unauthorized status code. You could also use return",
             "Unauthorized(); as a shortcut."
           ],
-          "text": "Unauthorized(); as a shortcut."
+          "text": "o For the authentication failure case (isloggedin is false), we use StatusCode(401) to\nreturn the standard 401 Unauthorized status code. You could also use return\nUnauthorized(); as a shortcut."
         },
         {
           "type": "heading",
@@ -5495,24 +5515,23 @@
           "type": "code",
           "page": 17,
           "lines": [
-            "// ... validation logic (same as previous example) ...",
-            "// Conditional Redirects",
-            "if (someConditionIsTrue)",
-            "{",
-            "return RedirectToAction(\"Books\", \"Store\", new { id = bookId }); // Temporary, to a different",
-            "action",
-            "}",
-            "else",
-            "{",
-            "return LocalRedirectPermanent($\"store/books/{bookId}\"); // Permanent, local redirect",
-            "}",
-            "// ... other redirect examples ...",
-            "}"
+            "    // ... validation logic (same as previous example) ...",
+            "    // Conditional Redirects",
+            "    if (someConditionIsTrue)",
+            "    {",
+            "        return RedirectToAction(\"Books\", \"Store\", new { id = bookId }); // Temporary, to a different action",
+            "    }",
+            "    else",
+            "    {",
+            "        return LocalRedirectPermanent($\"store/books/{bookId}\"); // Permanent, local redirect",
+            "    }",
+            "    // ... other redirect examples ...",
+            "    }"
           ],
-          "text": "// ... validation logic (same as previous example) ...\n// Conditional Redirects\nif (someConditionIsTrue)\n{\nreturn RedirectToAction(\"Books\", \"Store\", new { id = bookId }); // Temporary, to a different\naction\n}\nelse\n{\nreturn LocalRedirectPermanent($\"store/books/{bookId}\"); // Permanent, local redirect\n}\n// ... other redirect examples ...\n}"
+          "text": "    // ... validation logic (same as previous example) ...\n    // Conditional Redirects\n    if (someConditionIsTrue)\n    {\n        return RedirectToAction(\"Books\", \"Store\", new { id = bookId }); // Temporary, to a different action\n    }\n    else\n    {\n        return LocalRedirectPermanent($\"store/books/{bookId}\"); // Permanent, local redirect\n    }\n    // ... other redirect examples ...\n    }"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 17,
           "lines": [
             "Explanation of Redirect Types"
@@ -5584,17 +5603,10 @@
           "type": "list_item",
           "page": 17,
           "lines": [
-            "• External vs. Internal: Use RedirectResult for external URLs and LocalRedirectResult for"
-          ],
-          "text": "• External vs. Internal: Use RedirectResult for external URLs and LocalRedirectResult for"
-        },
-        {
-          "type": "code",
-          "page": 17,
-          "lines": [
+            "• External vs. Internal: Use RedirectResult for external URLs and LocalRedirectResult for",
             "internal URLs."
           ],
-          "text": "internal URLs."
+          "text": "• External vs. Internal: Use RedirectResult for external URLs and LocalRedirectResult for\ninternal URLs."
         },
         {
           "type": "list_item",

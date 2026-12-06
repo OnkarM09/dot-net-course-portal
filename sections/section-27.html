@@ -436,11 +436,9 @@
       </div>
       <pre><code class="language-bash">dotnet add package Swashbuckle.AspNetCore</code></pre>
     </div>
-  <ol>
-  <li>Configure Swagger in <code>Program.cs</code>
-In your <code>Program.cs</code> file, you need to add Swagger services and configure the Swagger middleware.</li>
-</ol>
-<p>ConfigureServices Method:</p>
+  
+<h3 id="2-configure-swagger-in-programcs">2. Configure Swagger in Program.cs</h3>
+<p>In your <code>Program.cs</code> file, you need to add Swagger services and configure the Swagger middleware. ConfigureServices Method:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -452,69 +450,89 @@ In your <code>Program.cs</code> file, you need to add Swagger services and confi
       </div>
       <pre><code class="language-csharp">public void ConfigureServices(IServiceCollection services)
 {
-services.AddControllers();
-// Register Swagger services
-services.AddSwaggerGen(c =&gt;
-{
-c.SwaggerDoc(&quot;v1&quot;, new OpenApiInfo { Title = &quot;My API&quot;, Version = &quot;v1&quot; });
-// Optionally, include XML comments for richer documentation
-// var xmlFile = $&quot;{Assembly.GetExecutingAssembly().GetName().Name}.xml&quot;;
-// var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile
-);
-// c.IncludeXmlComments(xmlPath
-);
-});
-}
-Configure Method:
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-{
-if (env.IsDevelopment())
-{
-app.UseDeveloperExceptionPage();
-}
-else
-{
-app.UseExceptionHandler(&quot;/Home/Error&quot;);
-app.UseHsts();
-}
-app.UseHttpsRedirection();
-app.UseStaticFiles();
-app.UseRouting();
-app.UseAuthorization();
-// Use Swagger
-app.UseSwagger();
-// Use Swagger UI
-app.UseSwaggerUI(c =&gt;
-{
-c.SwaggerEndpoint(&quot;/swagger/v1/swagger.json&quot;, &quot;My API V1&quot;);
-c.RoutePrefix = string.Empty; ) // Set Swagger UI at the app&#39;s root (optional
-});
-app.UseEndpoints(endpoints =&gt;
-{
-endpoints.MapControllers();
-});
+    services.AddControllers();
+    // Register Swagger services
+    services.AddSwaggerGen(c =&gt;
+    {
+        c.SwaggerDoc(&quot;v1&quot;, new OpenApiInfo { Title = &quot;My API&quot;, Version = &quot;v1&quot; });
+        // Optionally, include XML comments for richer documentation
+        // var xmlFile = $&quot;{Assembly.GetExecutingAssembly().GetName().Name}.xml&quot;;
+        // var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+        // c.IncludeXmlComments(xmlPath);
+    });
 }</code></pre>
     </div>
-  <ol>
-  <li>XML Comments for Enhanced Documentation
-To enhance the documentation, you can include XML comments. This requires enabling XML
-documentation in your project file and configuring Swagger to include these comments.</li>
-</ol>
-<p>Project File (.csproj): &lt;PropertyGroup&gt; &lt;GenerateDocumentationFile&gt;true&lt;/GenerateDocumentationFile&gt; &lt;NoWarn&gt;1591&lt;/NoWarn&gt; &lt;!-- Suppress missing XML comment warnings --&gt; &lt;/PropertyGroup&gt; Update Swagger Configuration: c.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, &quot;MyApi.xml&quot;));</p>
+  <p>Configure Method:</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+{
+    if (env.IsDevelopment())
+    {
+        app.UseDeveloperExceptionPage();
+    }
+    else
+    {
+        app.UseExceptionHandler(&quot;/Home/Error&quot;);
+        app.UseHsts();
+    }
+    app.UseHttpsRedirection();
+    app.UseStaticFiles();
+    app.UseRouting();
+    app.UseAuthorization();
+    // Use Swagger
+    app.UseSwagger();
+    // Use Swagger UI
+    app.UseSwaggerUI(c =&gt;
+    {
+        c.SwaggerEndpoint(&quot;/swagger/v1/swagger.json&quot;, &quot;My API V1&quot;);
+        c.RoutePrefix = string.Empty; // Set Swagger UI at the app&#39;s root (optional)
+    });
+    app.UseEndpoints(endpoints =&gt;
+    {
+        endpoints.MapControllers();
+    });
+}</code></pre>
+    </div>
+  
+<h3 id="3-xml-comments-for-enhanced-documentation">3. XML Comments for Enhanced Documentation</h3>
+<p>To enhance the documentation, you can include XML comments. This requires enabling XML documentation in your project file and configuring Swagger to include these comments. Project File (.csproj):</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">Razor / HTML</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-razor">&lt;PropertyGroup&gt;
+    &lt;GenerateDocumentationFile&gt;true&lt;/GenerateDocumentationFile&gt;
+    &lt;NoWarn&gt;1591&lt;/NoWarn&gt; &lt;!-- Suppress missing XML comment warnings --&gt;
+&lt;/PropertyGroup&gt;</code></pre>
+    </div>
+  <p>Update Swagger Configuration: c.IncludeXmlComments(<code>Path.Combine(AppContext.BaseDirectory, &quot;MyApi.xml&quot;)</code>);</p>
 
 <h3 id="4-testing-the-api-documentation">4. Testing the API Documentation</h3>
 <p>Once configured, run your application and navigate to the Swagger UI (usually at /swagger or the root if configured) to see the interactive API documentation. Swagger UI allows you to explore and test your API endpoints directly from the browser.</p>
 
 <h3 id="detailed-explanation-of-code">Detailed Explanation of Code</h3>
 <ul>
-  <li>AddSwaggerGen Method: Registers the Swagger generator with default settings. You can
+  <li><strong>AddSwaggerGen Method:</strong> Registers the Swagger generator with default settings. You can
 provide additional options such as custom filters or document settings.</li>
-  <li>SwaggerDoc Method: Defines a Swagger document with a title and version. You can create
+  <li><strong>SwaggerDoc Method:</strong> Defines a Swagger document with a title and version. You can create
 multiple versions if needed.</li>
-  <li>UseSwagger and UseSwaggerUI Methods: Middleware components to serve the Swagger
+  <li><strong>UseSwagger and UseSwaggerUI Methods:</strong> Middleware components to serve the Swagger
 JSON endpoint and the interactive UI, respectively. SwaggerEndpoint specifies the path to
 the Swagger JSON file.</li>
-  <li>XML Comments: Provides additional metadata for API methods and models, which is
+  <li><strong>XML Comments:</strong> Provides additional metadata for API methods and models, which is
 displayed in Swagger UI.</li>
 </ul>
 
@@ -526,9 +544,9 @@ displayed in Swagger UI.</li>
 
 <h2 id="how-content-negotiation-works">How Content Negotiation Works</h2>
 <ol>
-  <li>Client Request: The client sends an HTTP request with the Accept header specifying the
+  <li><strong>Client Request:</strong> The client sends an HTTP request with the Accept header specifying the
 desired media type (e.g., application/json, application/xml).</li>
-  <li>Server Response: The server uses formatters to serialize the response data into the specified
+  <li><strong>Server Response:</strong> The server uses formatters to serialize the response data into the specified
 format. If the requested format is not supported or available, the server may return a
 default format or an error.</li>
 </ol>
@@ -549,26 +567,24 @@ default format or an error.</li>
         </button>
       </div>
       <pre><code class="language-csharp">services.AddControllers()
-.AddJsonOptions(options =&gt;
-{
-options.JsonSerializerOptions.PropertyNamingPolicy = null; // Disable camel casing
-});
-Example Configuration with Newtonsoft.Json:
-First, install the Microsoft.AspNetCore.Mvc.NewtonsoftJson NuGet package:
-dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson
-Then configure it in Program.cs:
-services.AddControllers()
-.AddNewtonsoftJson(options =&gt;
-{
-options.SerializerSettings.ContractResolver = new
-CamelCasePropertyNamesContractResolver();
-});</code></pre>
+    .AddJsonOptions(options =&gt;
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = null; // Disable camel casing
+    });</code></pre>
     </div>
-  <ol>
-  <li>XML Formatter
-To enable XML formatting, you need to add the AddXmlSerializerFormatters method.</li>
-</ol>
-<p>Example Configuration:</p>
+  <p>Example Configuration with Newtonsoft.Json: First, install the Microsoft.AspNetCore.Mvc.NewtonsoftJson NuGet package:</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">CLI</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-bash">dotnet add package Microsoft.AspNetCore.Mvc.NewtonsoftJson</code></pre>
+    </div>
+  <p>Then configure it in <code>Program.cs</code>:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -579,7 +595,26 @@ To enable XML formatting, you need to add the AddXmlSerializerFormatters method.
         </button>
       </div>
       <pre><code class="language-csharp">services.AddControllers()
-.AddXmlSerializerFormatters(); // Add XML formatter</code></pre>
+        .AddNewtonsoftJson(options =&gt;
+        {
+            options.SerializerSettings.ContractResolver = new
+CamelCasePropertyNamesContractResolver();
+        });</code></pre>
+    </div>
+  
+<h3 id="2-xml-formatter">2. XML Formatter</h3>
+<p>To enable XML formatting, you need to add the AddXmlSerializerFormatters method. Example Configuration:</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">services.AddControllers()
+    .AddXmlSerializerFormatters(); // Add XML formatter</code></pre>
     </div>
   
 <h3 id="3-custom-formatters">3. Custom Formatters</h3>
@@ -595,34 +630,44 @@ To enable XML formatting, you need to add the AddXmlSerializerFormatters method.
       </div>
       <pre><code class="language-csharp">public class CustomXmlOutputFormatter : TextOutputFormatter
 {
-public CustomXmlOutputFormatter()
-{
-SupportedMediaTypes.Add(MediaTypeHeaderValue.Parse(&quot;application/custom-xml&quot;));
-}
-public override bool CanWriteResult(OutputFormatterCanWriteContext context)
-{
-return context.ContentType.Equals(MediaTypeHeaderValue.Parse(&quot;application/custom-xml&quot;));
-}
-public override Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding
+    public CustomXmlOutputFormatter()
+    {
+        SupportedMediaTypes.Add(MediaTypeHeaderValue.Parse(&quot;application/custom-xml&quot;));
+    }
+    public override bool CanWriteResult(OutputFormatterCanWriteContext context)
+    {
+        return context.ContentType.Equals(MediaTypeHeaderValue.Parse(&quot;application/custom-xml&quot;));
+    }
+    public override Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding
 selectedEncoding)
+    {
+        // Implement custom XML serialization logic here
+    }
+}</code></pre>
+    </div>
+  <p>Register the custom formatter:</p>
+
+    <div class="code-block">
+      <div class="code-toolbar">
+        <span class="language-label">C#</span>
+        <button class="copy-code-btn" type="button" aria-label="Copy code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span class="copy-feedback">Copy</span>
+        </button>
+      </div>
+      <pre><code class="language-csharp">services.AddControllers(options =&gt;
 {
-// Implement custom XML serialization logic here
-}
-}
-Register the custom formatter:
-services.AddControllers(options =&gt;
-{
-options.OutputFormatters.Add(new CustomXmlOutputFormatter());
+    options.OutputFormatters.Add(new CustomXmlOutputFormatter());
 });</code></pre>
     </div>
   
 <h3 id="detailed-explanation-of-code-1">Detailed Explanation of Code</h3>
 <ul>
-  <li>AddJsonOptions: Configures JSON serialization settings, such as property naming policies.</li>
-  <li>AddNewtonsoftJson: Adds support for JSON serialization using Newtonsoft.Json, allowing
+  <li><strong>AddJsonOptions:</strong> Configures JSON serialization settings, such as property naming policies.</li>
+  <li><strong>AddNewtonsoftJson:</strong> Adds support for JSON serialization using Newtonsoft.Json, allowing
 for more advanced configuration.</li>
-  <li>AddXmlSerializerFormatters: Enables XML serialization using the XML serializer.</li>
-  <li>Custom Formatters: Allow you to create formatters for unsupported media types or
+  <li><strong>AddXmlSerializerFormatters:</strong> Enables XML serialization using the XML serializer.</li>
+  <li><strong>Custom Formatters:</strong> Allow you to create formatters for unsupported media types or
 customize serialization logic.</li>
 </ul>
 
@@ -635,13 +680,13 @@ response format.</li>
 
 <h3 id="key-points-to-remember">Key Points to Remember</h3>
 <ol>
-  <li>Content Negotiation: Determines the format of the response based on the client&#39;s Accept
+  <li><strong>Content Negotiation:</strong> Determines the format of the response based on the client&#39;s Accept
 header.</li>
-  <li>Built-in Formatters: ASP.NET Core provides JSON and XML formatters out of the box.</li>
-  <li>Custom Formatters: You can create custom formatters to support additional media types.</li>
-  <li>Configuration: Use AddJsonOptions, AddNewtonsoftJson, and AddXmlSerializerFormatters
+  <li><strong>Built-in Formatters:</strong> ASP.NET Core provides JSON and XML formatters out of the box.</li>
+  <li><strong>Custom Formatters:</strong> You can create custom formatters to support additional media types.</li>
+  <li><strong>Configuration:</strong> Use AddJsonOptions, AddNewtonsoftJson, and AddXmlSerializerFormatters
 to configure formatters.</li>
-  <li>Testing: Use tools like Postman or curl to test different response formats.</li>
+  <li><strong>Testing:</strong> Use tools like Postman or curl to test different response formats.</li>
 </ol>
 
 <h2 id="api-versions">API Versions</h2>
@@ -665,12 +710,9 @@ to configure formatters.</li>
       </div>
       <pre><code class="language-bash">dotnet add package Asp.Versioning.Mvc</code></pre>
     </div>
-  <ol>
-  <li>Configure API Versioning in <code>Program.cs</code>
-Add and configure the API versioning services using the new package in the ConfigureServices
-method.</li>
-</ol>
-<p>Example Configuration:</p>
+  
+<h3 id="2-configure-api-versioning-in-programcs">2. Configure API Versioning in Program.cs</h3>
+<p>Add and configure the API versioning services using the new package in the ConfigureServices method. Example Configuration:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -684,12 +726,10 @@ method.</li>
 // Add API versioning
 services.AddApiVersioning(options =&gt;
 {
-options.ReportApiVersions = true; // Include API versions in response headers
-options.AssumeDefaultVersionWhenUnspecified = true; // Assume default version if none
-specified
-options.DefaultApiVersion = new ApiVersion(1, 0); // Set default API version
-options.ApiVersionReader = new HeaderApiVersionReader(&quot;api-version&quot;); // Read version from
-header
+    options.ReportApiVersions = true; // Include API versions in response headers
+    options.AssumeDefaultVersionWhenUnspecified = true; // Assume default version if none specified
+    options.DefaultApiVersion = new ApiVersion(1, 0); // Set default API version
+    options.ApiVersionReader = new HeaderApiVersionReader(&quot;api-version&quot;); // Read version from header
 });</code></pre>
     </div>
   
@@ -710,19 +750,19 @@ header
 [Route(&quot;api/[controller]&quot;)]
 public class ProductsController : ControllerBase
 {
-[HttpGet]
-[ApiVersion(&quot;1.0&quot;)]
-public IActionResult GetV1()
-{
-return Ok(&quot;API Version 1.0&quot;);
-}
-[HttpGet]
-[ApiVersion(&quot;2.0&quot;)]
-[Route(&quot;v2&quot;)]
-public IActionResult GetV2()
-{
-return Ok(&quot;API Version 2.0&quot;);
-}
+    [HttpGet]
+    [ApiVersion(&quot;1.0&quot;)]
+    public IActionResult GetV1()
+    {
+        return Ok(&quot;API Version 1.0&quot;);
+    }
+    [HttpGet]
+    [ApiVersion(&quot;2.0&quot;)]
+    [Route(&quot;v2&quot;)]
+    public IActionResult GetV2()
+    {
+        return Ok(&quot;API Version 2.0&quot;);
+    }
 }</code></pre>
     </div>
   
@@ -743,19 +783,17 @@ return Ok(&quot;API Version 2.0&quot;);
 [Route(&quot;api/v{version:apiVersion}/[controller]&quot;)]
 public class ProductsController : ControllerBase
 {
-[HttpGet]
-public IActionResult Get()
-{
-// Handle request for the specified API version
-return Ok(&quot;API Versioned&quot;);
-}
+    [HttpGet]
+    public IActionResult Get()
+    {
+        // Handle request for the specified API version
+        return Ok(&quot;API Versioned&quot;);
+    }
 }</code></pre>
     </div>
-  <ol>
-  <li>Use URL or Query String Versioning
-Besides headers, you can use URL segments or query strings for versioning.</li>
-</ol>
-<p>Example of URL Versioning:</p>
+  
+<h3 id="5-use-url-or-query-string-versioning">5. Use URL or Query String Versioning</h3>
+<p>Besides headers, you can use URL segments or query strings for versioning. Example of URL Versioning:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -769,12 +807,12 @@ Besides headers, you can use URL segments or query strings for versioning.</li>
 [Route(&quot;api/v{version:apiVersion}/products&quot;)]
 public class ProductsController : ControllerBase
 {
-[HttpGet]
-public IActionResult Get()
-{
-// Handle request for the specified API version
-return Ok(&quot;API Versioned via URL&quot;);
-}
+    [HttpGet]
+    public IActionResult Get()
+    {
+        // Handle request for the specified API version
+        return Ok(&quot;API Versioned via URL&quot;);
+    }
 }</code></pre>
     </div>
   <p>Example of Query String Versioning:</p>
@@ -789,31 +827,31 @@ return Ok(&quot;API Versioned via URL&quot;);
       </div>
       <pre><code class="language-csharp">public void ConfigureServices(IServiceCollection services)
 {
-services.AddApiVersioning(options =&gt;
-{
-options.ApiVersionReader = new QueryStringApiVersionReader(&quot;api-version&quot;); // Read version
-from query string
-});
+    services.AddApiVersioning(options =&gt;
+    {
+        options.ApiVersionReader = new QueryStringApiVersionReader(&quot;api-version&quot;); // Read version from query string
+    });
 }
 [ApiController]
 [Route(&quot;api/products&quot;)]
 public class ProductsController : ControllerBase
 {
-[HttpGet]
-public IActionResult Get()
-{
-// Handle request for the specified API version
-return Ok(&quot;API Versioned via Query String&quot;);
-}
+    [HttpGet]
+    public IActionResult Get()
+    {
+        // Handle request for the specified API version
+        return Ok(&quot;API Versioned via Query String&quot;);
+    }
 }</code></pre>
     </div>
-  <h3>Detailed Explanation of Code</h3>
+  
+<h3 id="detailed-explanation-of-code-2">Detailed Explanation of Code</h3>
 <ul>
-  <li>AddApiVersioning: Configures API versioning services, including options for default version,
+  <li><strong>AddApiVersioning:</strong> Configures API versioning services, including options for default version,
 version reporting, and version readers.</li>
   <li>[ApiVersion] Attribute: Specifies the supported versions for a controller or action method.</li>
-  <li>Routes: Define versioned routes to access different API versions.</li>
-  <li>Version Readers: Methods to extract version information from request headers, URLs, or
+  <li><strong>Routes:</strong> Define versioned routes to access different API versions.</li>
+  <li><strong>Version Readers:</strong> Methods to extract version information from request headers, URLs, or
 query strings.</li>
 </ul>
 <p>Example Request with Postman:</p>
@@ -823,14 +861,14 @@ query strings.</li>
 
 <h3 id="key-points-to-remember-1">Key Points to Remember</h3>
 <ol>
-  <li>API Versioning: Allows multiple versions of an API to coexist and ensures backward
+  <li><strong>API Versioning:</strong> Allows multiple versions of an API to coexist and ensures backward
 compatibility.</li>
-  <li>New Package: Use Asp.Versioning.Mvc instead of the deprecated
+  <li><strong>New Package:</strong> Use Asp.Versioning.Mvc instead of the deprecated
 Microsoft.AspNetCore.Mvc.Versioning.</li>
-  <li>Configuration: Set up API versioning in <code>Program.cs</code> using AddApiVersioning.</li>
-  <li>Versioning Methods: Use header, URL segment, or query string methods to handle API
+  <li><strong>Configuration:</strong> Set up API versioning in <code>Program.cs</code> using AddApiVersioning.</li>
+  <li><strong>Versioning Methods:</strong> Use header, URL segment, or query string methods to handle API
 versions.</li>
-  <li>Testing: Validate versioning using tools like Postman or curl to ensure proper version
+  <li><strong>Testing:</strong> Validate versioning using tools like Postman or curl to ensure proper version
 handling.</li>
 </ol>
 
@@ -911,6 +949,14 @@ handling.</li>
         </li>
       
         <li class="toc-item">
+          <a href="#2-configure-swagger-in-programcs" class="toc-link toc-sub">2. Configure Swagger in Program.cs</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#3-xml-comments-for-enhanced-documentation" class="toc-link toc-sub">3. XML Comments for Enhanced Documentation</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#4-testing-the-api-documentation" class="toc-link toc-sub">4. Testing the API Documentation</a>
         </li>
       
@@ -936,6 +982,10 @@ handling.</li>
       
         <li class="toc-item">
           <a href="#1-json-formatter" class="toc-link toc-sub">1. JSON Formatter</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#2-xml-formatter" class="toc-link toc-sub">2. XML Formatter</a>
         </li>
       
         <li class="toc-item">
@@ -971,6 +1021,10 @@ handling.</li>
         </li>
       
         <li class="toc-item">
+          <a href="#2-configure-api-versioning-in-programcs" class="toc-link toc-sub">2. Configure API Versioning in Program.cs</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#3-define-api-versions-in-controllers" class="toc-link toc-sub">3. Define API Versions in Controllers</a>
         </li>
       
@@ -984,6 +1038,14 @@ handling.</li>
       
         <li class="toc-item">
           <a href="#example-1" class="toc-link toc-sub">Example</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#5-use-url-or-query-string-versioning" class="toc-link toc-sub">5. Use URL or Query String Versioning</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#detailed-explanation-of-code-2" class="toc-link toc-sub">Detailed Explanation of Code</a>
         </li>
       
         <li class="toc-item">

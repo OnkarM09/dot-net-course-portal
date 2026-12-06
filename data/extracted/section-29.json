@@ -973,11 +973,11 @@
           "page": 3,
           "lines": [
             "{",
-            "\"alg\": \"HS256\",",
-            "\"typ\": \"JWT\"",
+            "  \"alg\": \"HS256\",",
+            "  \"typ\": \"JWT\"",
             "}"
           ],
-          "text": "{\n\"alg\": \"HS256\",\n\"typ\": \"JWT\"\n}"
+          "text": "{\n  \"alg\": \"HS256\",\n  \"typ\": \"JWT\"\n}"
         }
       ],
       "char_count_raw": 1498,
@@ -1272,12 +1272,12 @@
           "page": 4,
           "lines": [
             "{",
-            "\"user_id\": \"12345\",",
-            "\"role\": \"admin\",",
-            "\"exp\": 1704067199",
+            "  \"user_id\": \"12345\",",
+            "  \"role\": \"admin\",",
+            "  \"exp\": 1704067199",
             "}"
           ],
-          "text": "{\n\"user_id\": \"12345\",\n\"role\": \"admin\",\n\"exp\": 1704067199\n}"
+          "text": "{\n  \"user_id\": \"12345\",\n  \"role\": \"admin\",\n  \"exp\": 1704067199\n}"
         },
         {
           "type": "list_item",
@@ -1606,16 +1606,16 @@
             "using System.Text;",
             "public string GenerateJwtToken(string userId, string role, string secretKey)",
             "{",
-            "var claims = new[]",
-            "{",
-            "new Claim(JwtRegisteredClaimNames.Sub, userId),",
-            "new Claim(\"role\", role),",
-            "new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())",
-            "};",
-            "var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));",
-            "var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);"
+            "    var claims = new[]",
+            "    {",
+            "        new Claim(JwtRegisteredClaimNames.Sub, userId),",
+            "        new Claim(\"role\", role),",
+            "        new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())",
+            "    };",
+            "    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));",
+            "    var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);"
           ],
-          "text": "using System;\nusing System.IdentityModel.Tokens.Jwt;\nusing System.Security.Claims;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\npublic string GenerateJwtToken(string userId, string role, string secretKey)\n{\nvar claims = new[]\n{\nnew Claim(JwtRegisteredClaimNames.Sub, userId),\nnew Claim(\"role\", role),\nnew Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())\n};\nvar key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));\nvar creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);"
+          "text": "using System;\nusing System.IdentityModel.Tokens.Jwt;\nusing System.Security.Claims;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\npublic string GenerateJwtToken(string userId, string role, string secretKey)\n{\n    var claims = new[]\n    {\n        new Claim(JwtRegisteredClaimNames.Sub, userId),\n        new Claim(\"role\", role),\n        new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())\n    };\n    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));\n    var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);"
         }
       ],
       "char_count_raw": 1154,
@@ -1821,35 +1821,49 @@
           "type": "code",
           "page": 6,
           "lines": [
-            "var token = new JwtSecurityToken(",
-            "issuer: \"my_app\",",
-            "audience: \"my_app\",",
-            "claims: claims,",
-            "expires: DateTime.Now.AddMinutes(30),",
-            "signingCredentials: creds);",
-            "return new JwtSecurityTokenHandler().WriteToken(token);",
-            "}",
-            "Verifying a JWT:",
+            "    var token = new JwtSecurityToken(",
+            "    issuer: \"my_app\",",
+            "    audience: \"my_app\",",
+            "    claims: claims,",
+            "    expires: DateTime.Now.AddMinutes(30),",
+            "    signingCredentials: creds);",
+            "    return new JwtSecurityTokenHandler().WriteToken(token);",
+            "}"
+          ],
+          "text": "    var token = new JwtSecurityToken(\n    issuer: \"my_app\",\n    audience: \"my_app\",\n    claims: claims,\n    expires: DateTime.Now.AddMinutes(30),\n    signingCredentials: creds);\n    return new JwtSecurityTokenHandler().WriteToken(token);\n}"
+        },
+        {
+          "type": "prose",
+          "page": 6,
+          "lines": [
+            "Verifying a JWT:"
+          ],
+          "text": "Verifying a JWT:"
+        },
+        {
+          "type": "code",
+          "page": 6,
+          "lines": [
             "public ClaimsPrincipal ValidateJwtToken(string token, string secretKey)",
             "{",
-            "var tokenHandler = new JwtSecurityTokenHandler();",
-            "var key = Encoding.UTF8.GetBytes(secretKey);",
-            "var validationParameters = new TokenValidationParameters",
-            "{",
-            "ValidateIssuerSigningKey = true,",
-            "IssuerSigningKey = new SymmetricSecurityKey(key),",
-            "ValidateIssuer = false,",
-            "ValidateAudience = false",
-            "};",
-            "try",
-            "{",
-            "var principal = tokenHandler.ValidateToken(token, validationParameters, out _);",
-            "return principal;",
-            "}",
-            "catch (Exception)",
-            "{"
+            "    var tokenHandler = new JwtSecurityTokenHandler();",
+            "    var key = Encoding.UTF8.GetBytes(secretKey);",
+            "    var validationParameters = new TokenValidationParameters",
+            "    {",
+            "        ValidateIssuerSigningKey = true,",
+            "        IssuerSigningKey = new SymmetricSecurityKey(key),",
+            "        ValidateIssuer = false,",
+            "        ValidateAudience = false",
+            "    };",
+            "    try",
+            "    {",
+            "        var principal = tokenHandler.ValidateToken(token, validationParameters, out _);",
+            "        return principal;",
+            "    }",
+            "    catch (Exception)",
+            "    {"
           ],
-          "text": "var token = new JwtSecurityToken(\nissuer: \"my_app\",\naudience: \"my_app\",\nclaims: claims,\nexpires: DateTime.Now.AddMinutes(30),\nsigningCredentials: creds);\nreturn new JwtSecurityTokenHandler().WriteToken(token);\n}\nVerifying a JWT:\npublic ClaimsPrincipal ValidateJwtToken(string token, string secretKey)\n{\nvar tokenHandler = new JwtSecurityTokenHandler();\nvar key = Encoding.UTF8.GetBytes(secretKey);\nvar validationParameters = new TokenValidationParameters\n{\nValidateIssuerSigningKey = true,\nIssuerSigningKey = new SymmetricSecurityKey(key),\nValidateIssuer = false,\nValidateAudience = false\n};\ntry\n{\nvar principal = tokenHandler.ValidateToken(token, validationParameters, out _);\nreturn principal;\n}\ncatch (Exception)\n{"
+          "text": "public ClaimsPrincipal ValidateJwtToken(string token, string secretKey)\n{\n    var tokenHandler = new JwtSecurityTokenHandler();\n    var key = Encoding.UTF8.GetBytes(secretKey);\n    var validationParameters = new TokenValidationParameters\n    {\n        ValidateIssuerSigningKey = true,\n        IssuerSigningKey = new SymmetricSecurityKey(key),\n        ValidateIssuer = false,\n        ValidateAudience = false\n    };\n    try\n    {\n        var principal = tokenHandler.ValidateToken(token, validationParameters, out _);\n        return principal;\n    }\n    catch (Exception)\n    {"
         }
       ],
       "char_count_raw": 718,
@@ -2048,12 +2062,19 @@
           "type": "code",
           "page": 7,
           "lines": [
-            "return null; // Token is invalid or expired",
-            "}",
-            "}",
+            "        return null; // Token is invalid or expired",
+            "    }",
+            "}"
+          ],
+          "text": "        return null; // Token is invalid or expired\n    }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 7,
+          "lines": [
             "In the above example:"
           ],
-          "text": "return null; // Token is invalid or expired\n}\n}\nIn the above example:"
+          "text": "In the above example:"
         },
         {
           "type": "list_item",
@@ -2081,16 +2102,23 @@
           "text": "Best Practices and Common Pitfalls of JWT"
         },
         {
+          "type": "heading",
+          "page": 7,
+          "lines": [
+            "When working with JWTs, security and efficiency are essential. Here’s a guide to the best practices"
+          ],
+          "text": "When working with JWTs, security and efficiency are essential. Here’s a guide to the best practices"
+        },
+        {
           "type": "prose",
           "page": 7,
           "lines": [
-            "When working with JWTs, security and efficiency are essential. Here’s a guide to the best practices",
             "and common pitfalls to avoid:"
           ],
-          "text": "When working with JWTs, security and efficiency are essential. Here’s a guide to the best practices and common pitfalls to avoid:"
+          "text": "and common pitfalls to avoid:"
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 7,
           "lines": [
             "1. Best Practices"
@@ -2098,7 +2126,7 @@
           "text": "1. Best Practices"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 7,
           "lines": [
             "a. Use Strong Secret Keys (for Symmetric Algorithms like HS256)"
@@ -2126,17 +2154,10 @@
           "type": "list_item",
           "page": 7,
           "lines": [
-            "• Rotate keys periodically to minimize the risk of token tampering."
-          ],
-          "text": "• Rotate keys periodically to minimize the risk of token tampering."
-        },
-        {
-          "type": "heading",
-          "page": 7,
-          "lines": [
+            "• Rotate keys periodically to minimize the risk of token tampering.",
             "b. Use Asymmetric Algorithms (e.g., RS256) for Public Key Verification"
           ],
-          "text": "b. Use Asymmetric Algorithms (e.g., RS256) for Public Key Verification"
+          "text": "• Rotate keys periodically to minimize the risk of token tampering.\nb. Use Asymmetric Algorithms (e.g., RS256) for Public Key Verification"
         },
         {
           "type": "list_item",
@@ -2152,17 +2173,10 @@
           "page": 7,
           "lines": [
             "• In RS256, the private key is used to sign the JWT, and the public key is used to verify it, so",
-            "you can share the public key with different services without exposing the private key."
-          ],
-          "text": "• In RS256, the private key is used to sign the JWT, and the public key is used to verify it, so\nyou can share the public key with different services without exposing the private key."
-        },
-        {
-          "type": "heading",
-          "page": 7,
-          "lines": [
+            "you can share the public key with different services without exposing the private key.",
             "c. Limit the Claims in the JWT Payload"
           ],
-          "text": "c. Limit the Claims in the JWT Payload"
+          "text": "• In RS256, the private key is used to sign the JWT, and the public key is used to verify it, so\nyou can share the public key with different services without exposing the private key.\nc. Limit the Claims in the JWT Payload"
         },
         {
           "type": "list_item",
@@ -2362,7 +2376,7 @@
       ],
       "blocks": [
         {
-          "type": "heading",
+          "type": "prose",
           "page": 8,
           "lines": [
             "d. Set Expiration Times and Use Short-Lived Tokens"
@@ -2383,17 +2397,10 @@
           "page": 8,
           "lines": [
             "• Set a reasonable token lifespan based on the application's security requirements. Typically,",
-            "tokens are set to expire within minutes or hours for high-security apps."
-          ],
-          "text": "• Set a reasonable token lifespan based on the application's security requirements. Typically,\ntokens are set to expire within minutes or hours for high-security apps."
-        },
-        {
-          "type": "heading",
-          "page": 8,
-          "lines": [
+            "tokens are set to expire within minutes or hours for high-security apps.",
             "e. Implement Refresh Tokens for Long-Lived Sessions"
           ],
-          "text": "e. Implement Refresh Tokens for Long-Lived Sessions"
+          "text": "• Set a reasonable token lifespan based on the application's security requirements. Typically,\ntokens are set to expire within minutes or hours for high-security apps.\ne. Implement Refresh Tokens for Long-Lived Sessions"
         },
         {
           "type": "list_item",
@@ -2409,17 +2416,10 @@
           "page": 8,
           "lines": [
             "• Refresh tokens are stored securely on the client side (usually in HTTP-only cookies) and are",
-            "only exchanged when a new JWT is needed."
-          ],
-          "text": "• Refresh tokens are stored securely on the client side (usually in HTTP-only cookies) and are\nonly exchanged when a new JWT is needed."
-        },
-        {
-          "type": "heading",
-          "page": 8,
-          "lines": [
+            "only exchanged when a new JWT is needed.",
             "f. Store Tokens Securely"
           ],
-          "text": "f. Store Tokens Securely"
+          "text": "• Refresh tokens are stored securely on the client side (usually in HTTP-only cookies) and are\nonly exchanged when a new JWT is needed.\nf. Store Tokens Securely"
         },
         {
           "type": "list_item",
@@ -2435,17 +2435,10 @@
           "page": 8,
           "lines": [
             "• Avoid storing tokens in localStorage or sessionStorage if possible, as they are vulnerable to",
-            "XSS attacks."
-          ],
-          "text": "• Avoid storing tokens in localStorage or sessionStorage if possible, as they are vulnerable to\nXSS attacks."
-        },
-        {
-          "type": "heading",
-          "page": 8,
-          "lines": [
+            "XSS attacks.",
             "g. Validate All Claims in the Token"
           ],
-          "text": "g. Validate All Claims in the Token"
+          "text": "• Avoid storing tokens in localStorage or sessionStorage if possible, as they are vulnerable to\nXSS attacks.\ng. Validate All Claims in the Token"
         },
         {
           "type": "list_item",
@@ -2460,17 +2453,10 @@
           "type": "list_item",
           "page": 8,
           "lines": [
-            "• Always validate the exp (expiration) claim to ensure the token hasn’t expired."
-          ],
-          "text": "• Always validate the exp (expiration) claim to ensure the token hasn’t expired."
-        },
-        {
-          "type": "heading",
-          "page": 8,
-          "lines": [
+            "• Always validate the exp (expiration) claim to ensure the token hasn’t expired.",
             "h. Monitor for JWT Revocation"
           ],
-          "text": "h. Monitor for JWT Revocation"
+          "text": "• Always validate the exp (expiration) claim to ensure the token hasn’t expired.\nh. Monitor for JWT Revocation"
         },
         {
           "type": "list_item",
@@ -2712,7 +2698,7 @@
       ],
       "blocks": [
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 9,
           "lines": [
             "2. Common Pitfalls"
@@ -2720,7 +2706,7 @@
           "text": "2. Common Pitfalls"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 9,
           "lines": [
             "a. Overly Long Token Expiration Times"
@@ -2732,17 +2718,10 @@
           "page": 9,
           "lines": [
             "• Avoid issuing tokens with excessively long lifespans, as this increases the risk if a token is",
-            "compromised. Keep token expiration times short and utilize refresh tokens for long sessions."
-          ],
-          "text": "• Avoid issuing tokens with excessively long lifespans, as this increases the risk if a token is\ncompromised. Keep token expiration times short and utilize refresh tokens for long sessions."
-        },
-        {
-          "type": "heading",
-          "page": 9,
-          "lines": [
+            "compromised. Keep token expiration times short and utilize refresh tokens for long sessions.",
             "b. Including Sensitive Data in the Payload"
           ],
-          "text": "b. Including Sensitive Data in the Payload"
+          "text": "• Avoid issuing tokens with excessively long lifespans, as this increases the risk if a token is\ncompromised. Keep token expiration times short and utilize refresh tokens for long sessions.\nb. Including Sensitive Data in the Payload"
         },
         {
           "type": "list_item",
@@ -2750,51 +2729,30 @@
           "lines": [
             "• Avoid putting sensitive information like passwords, credit card numbers, or private keys in",
             "the JWT payload. JWTs can be easily decoded without the secret key, exposing any",
-            "information inside the payload."
-          ],
-          "text": "• Avoid putting sensitive information like passwords, credit card numbers, or private keys in\nthe JWT payload. JWTs can be easily decoded without the secret key, exposing any\ninformation inside the payload."
-        },
-        {
-          "type": "heading",
-          "page": 9,
-          "lines": [
+            "information inside the payload.",
             "c. Lack of Signature Validation"
           ],
-          "text": "c. Lack of Signature Validation"
+          "text": "• Avoid putting sensitive information like passwords, credit card numbers, or private keys in\nthe JWT payload. JWTs can be easily decoded without the secret key, exposing any\ninformation inside the payload.\nc. Lack of Signature Validation"
         },
         {
           "type": "list_item",
           "page": 9,
           "lines": [
             "• Always verify the JWT’s signature to ensure it was issued by a trusted source. Skipping this",
-            "step opens the application to forged tokens and security vulnerabilities."
-          ],
-          "text": "• Always verify the JWT’s signature to ensure it was issued by a trusted source. Skipping this\nstep opens the application to forged tokens and security vulnerabilities."
-        },
-        {
-          "type": "heading",
-          "page": 9,
-          "lines": [
+            "step opens the application to forged tokens and security vulnerabilities.",
             "d. Using Weak Signing Algorithms"
           ],
-          "text": "d. Using Weak Signing Algorithms"
+          "text": "• Always verify the JWT’s signature to ensure it was issued by a trusted source. Skipping this\nstep opens the application to forged tokens and security vulnerabilities.\nd. Using Weak Signing Algorithms"
         },
         {
           "type": "list_item",
           "page": 9,
           "lines": [
             "• Some algorithms (e.g., none) don’t sign the JWT at all, making it easy to modify and reissue.",
-            "Always use secure signing algorithms like HS256 or RS256."
-          ],
-          "text": "• Some algorithms (e.g., none) don’t sign the JWT at all, making it easy to modify and reissue.\nAlways use secure signing algorithms like HS256 or RS256."
-        },
-        {
-          "type": "heading",
-          "page": 9,
-          "lines": [
+            "Always use secure signing algorithms like HS256 or RS256.",
             "e. Not Using HTTPS"
           ],
-          "text": "e. Not Using HTTPS"
+          "text": "• Some algorithms (e.g., none) don’t sign the JWT at all, making it easy to modify and reissue.\nAlways use secure signing algorithms like HS256 or RS256.\ne. Not Using HTTPS"
         },
         {
           "type": "list_item",
@@ -2833,11 +2791,11 @@
             "using System.Text;",
             "public class JwtHelper",
             "{",
-            "private readonly string _secretKey;",
-            "private readonly int _expiryMinutes;",
-            "public JwtHelper(string secretKey, int expiryMinutes)"
+            "    private readonly string _secretKey;",
+            "    private readonly int _expiryMinutes;",
+            "    public JwtHelper(string secretKey, int expiryMinutes)"
           ],
-          "text": "using System;\nusing System.IdentityModel.Tokens.Jwt;\nusing System.Security.Claims;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\npublic class JwtHelper\n{\nprivate readonly string _secretKey;\nprivate readonly int _expiryMinutes;\npublic JwtHelper(string secretKey, int expiryMinutes)"
+          "text": "using System;\nusing System.IdentityModel.Tokens.Jwt;\nusing System.Security.Claims;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\npublic class JwtHelper\n{\n    private readonly string _secretKey;\n    private readonly int _expiryMinutes;\n    public JwtHelper(string secretKey, int expiryMinutes)"
         }
       ],
       "char_count_raw": 1555,
@@ -3037,33 +2995,33 @@
           "page": 10,
           "lines": [
             "{",
-            "_secretKey = secretKey;",
-            "_expiryMinutes = expiryMinutes;",
+            "    _secretKey = secretKey;",
+            "    _expiryMinutes = expiryMinutes;",
             "}",
             "// Generate a short-lived JWT with minimal claims",
             "public string GenerateToken(string userId, string role)",
             "{",
-            "var claims = new[]",
-            "{",
-            "new Claim(JwtRegisteredClaimNames.Sub, userId),",
-            "new Claim(\"role\", role),",
-            "new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())",
-            "};",
-            "var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));",
-            "var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);",
-            "var token = new JwtSecurityToken(",
-            "issuer: \"my_app\",",
-            "audience: \"my_app\",",
-            "claims: claims,",
-            "expires: DateTime.UtcNow.AddMinutes(_expiryMinutes),",
-            "signingCredentials: creds);",
-            "return new JwtSecurityTokenHandler().WriteToken(token);",
+            "    var claims = new[]",
+            "    {",
+            "        new Claim(JwtRegisteredClaimNames.Sub, userId),",
+            "        new Claim(\"role\", role),",
+            "        new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())",
+            "    };",
+            "    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));",
+            "    var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);",
+            "    var token = new JwtSecurityToken(",
+            "    issuer: \"my_app\",",
+            "    audience: \"my_app\",",
+            "    claims: claims,",
+            "    expires: DateTime.UtcNow.AddMinutes(_expiryMinutes),",
+            "    signingCredentials: creds);",
+            "    return new JwtSecurityTokenHandler().WriteToken(token);",
             "}",
             "// Validate the JWT by checking expiration, issuer, and signature",
             "public ClaimsPrincipal ValidateToken(string token)",
             "{"
           ],
-          "text": "{\n_secretKey = secretKey;\n_expiryMinutes = expiryMinutes;\n}\n// Generate a short-lived JWT with minimal claims\npublic string GenerateToken(string userId, string role)\n{\nvar claims = new[]\n{\nnew Claim(JwtRegisteredClaimNames.Sub, userId),\nnew Claim(\"role\", role),\nnew Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())\n};\nvar key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));\nvar creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);\nvar token = new JwtSecurityToken(\nissuer: \"my_app\",\naudience: \"my_app\",\nclaims: claims,\nexpires: DateTime.UtcNow.AddMinutes(_expiryMinutes),\nsigningCredentials: creds);\nreturn new JwtSecurityTokenHandler().WriteToken(token);\n}\n// Validate the JWT by checking expiration, issuer, and signature\npublic ClaimsPrincipal ValidateToken(string token)\n{"
+          "text": "{\n    _secretKey = secretKey;\n    _expiryMinutes = expiryMinutes;\n}\n// Generate a short-lived JWT with minimal claims\npublic string GenerateToken(string userId, string role)\n{\n    var claims = new[]\n    {\n        new Claim(JwtRegisteredClaimNames.Sub, userId),\n        new Claim(\"role\", role),\n        new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())\n    };\n    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));\n    var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);\n    var token = new JwtSecurityToken(\n    issuer: \"my_app\",\n    audience: \"my_app\",\n    claims: claims,\n    expires: DateTime.UtcNow.AddMinutes(_expiryMinutes),\n    signingCredentials: creds);\n    return new JwtSecurityTokenHandler().WriteToken(token);\n}\n// Validate the JWT by checking expiration, issuer, and signature\npublic ClaimsPrincipal ValidateToken(string token)\n{"
         }
       ],
       "char_count_raw": 821,
@@ -3269,30 +3227,30 @@
           "type": "code",
           "page": 11,
           "lines": [
-            "var tokenHandler = new JwtSecurityTokenHandler();",
-            "var key = Encoding.UTF8.GetBytes(_secretKey);",
-            "var validationParameters = new TokenValidationParameters",
-            "{",
-            "ValidateIssuerSigningKey = true,",
-            "IssuerSigningKey = new SymmetricSecurityKey(key),",
-            "ValidateIssuer = true,",
-            "ValidateAudience = true,",
-            "ValidIssuer = \"my_app\",",
-            "ValidAudience = \"my_app\",",
-            "ClockSkew = TimeSpan.Zero",
-            "};",
-            "try",
-            "{",
-            "return tokenHandler.ValidateToken(token, validationParameters, out _);",
-            "}",
-            "catch",
-            "{",
-            "return null; // Invalid token",
-            "}",
-            "}",
+            "        var tokenHandler = new JwtSecurityTokenHandler();",
+            "        var key = Encoding.UTF8.GetBytes(_secretKey);",
+            "        var validationParameters = new TokenValidationParameters",
+            "        {",
+            "            ValidateIssuerSigningKey = true,",
+            "            IssuerSigningKey = new SymmetricSecurityKey(key),",
+            "            ValidateIssuer = true,",
+            "            ValidateAudience = true,",
+            "            ValidIssuer = \"my_app\",",
+            "            ValidAudience = \"my_app\",",
+            "            ClockSkew = TimeSpan.Zero",
+            "        };",
+            "        try",
+            "        {",
+            "            return tokenHandler.ValidateToken(token, validationParameters, out _);",
+            "        }",
+            "        catch",
+            "        {",
+            "            return null; // Invalid token",
+            "        }",
+            "    }",
             "}"
           ],
-          "text": "var tokenHandler = new JwtSecurityTokenHandler();\nvar key = Encoding.UTF8.GetBytes(_secretKey);\nvar validationParameters = new TokenValidationParameters\n{\nValidateIssuerSigningKey = true,\nIssuerSigningKey = new SymmetricSecurityKey(key),\nValidateIssuer = true,\nValidateAudience = true,\nValidIssuer = \"my_app\",\nValidAudience = \"my_app\",\nClockSkew = TimeSpan.Zero\n};\ntry\n{\nreturn tokenHandler.ValidateToken(token, validationParameters, out _);\n}\ncatch\n{\nreturn null; // Invalid token\n}\n}\n}"
+          "text": "        var tokenHandler = new JwtSecurityTokenHandler();\n        var key = Encoding.UTF8.GetBytes(_secretKey);\n        var validationParameters = new TokenValidationParameters\n        {\n            ValidateIssuerSigningKey = true,\n            IssuerSigningKey = new SymmetricSecurityKey(key),\n            ValidateIssuer = true,\n            ValidateAudience = true,\n            ValidIssuer = \"my_app\",\n            ValidAudience = \"my_app\",\n            ClockSkew = TimeSpan.Zero\n        };\n        try\n        {\n            return tokenHandler.ValidateToken(token, validationParameters, out _);\n        }\n        catch\n        {\n            return null; // Invalid token\n        }\n    }\n}"
         },
         {
           "type": "prose",
@@ -3480,14 +3438,21 @@
           "text": "4. Token Revocation Example"
         },
         {
+          "type": "heading",
+          "page": 12,
+          "lines": [
+            "You could store revoked tokens in a cache like Redis with an expiration equal to the token’s"
+          ],
+          "text": "You could store revoked tokens in a cache like Redis with an expiration equal to the token’s"
+        },
+        {
           "type": "prose",
           "page": 12,
           "lines": [
-            "You could store revoked tokens in a cache like Redis with an expiration equal to the token’s",
             "expiration time, then check each token against this list when validating. Although this approach adds",
             "state management, it effectively addresses early revocation requirements."
           ],
-          "text": "You could store revoked tokens in a cache like Redis with an expiration equal to the token’s expiration time, then check each token against this list when validating. Although this approach adds state management, it effectively addresses early revocation requirements."
+          "text": "expiration time, then check each token against this list when validating. Although this approach adds state management, it effectively addresses early revocation requirements."
         },
         {
           "type": "heading",
@@ -3520,10 +3485,17 @@
           "page": 12,
           "lines": [
             "To enable JWT-based authentication, start by configuring the authentication service within the",
-            "Startup.cs file (or Program.cs/AppSettings.json in newer versions of ASP.NET Core):",
+            "Startup.cs file (or Program.cs/AppSettings.json in newer versions of ASP.NET Core):"
+          ],
+          "text": "To enable JWT-based authentication, start by configuring the authentication service within the Startup.cs file (or Program.cs/AppSettings.json in newer versions of ASP.NET Core):"
+        },
+        {
+          "type": "heading",
+          "page": 12,
+          "lines": [
             "Step 1: Install the Necessary NuGet Packages"
           ],
-          "text": "To enable JWT-based authentication, start by configuring the authentication service within the Startup.cs file (or Program.cs/AppSettings.json in newer versions of ASP.NET Core): Step 1: Install the Necessary NuGet Packages"
+          "text": "Step 1: Install the Necessary NuGet Packages"
         },
         {
           "type": "code",
@@ -3534,25 +3506,32 @@
           "text": "dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer"
         },
         {
+          "type": "heading",
+          "page": 12,
+          "lines": [
+            "Step 2: Add JWT Settings to appsettings.json"
+          ],
+          "text": "Step 2: Add JWT Settings to appsettings.json"
+        },
+        {
           "type": "prose",
           "page": 12,
           "lines": [
-            "Step 2: Add JWT Settings to appsettings.json",
             "In your appsettings.json file, define the JWT options (such as Issuer, Audience, and SecretKey):"
           ],
-          "text": "Step 2: Add JWT Settings to appsettings.json In your appsettings.json file, define the JWT options (such as Issuer, Audience, and SecretKey):"
+          "text": "In your appsettings.json file, define the JWT options (such as Issuer, Audience, and SecretKey):"
         },
         {
           "type": "code",
           "page": 12,
           "lines": [
             "\"JwtSettings\": {",
-            "\"SecretKey\": \"Your_Secret_Key_Here\",",
-            "\"Issuer\": \"my_app\",",
-            "\"Audience\": \"my_app_audience\"",
+            "  \"SecretKey\": \"Your_Secret_Key_Here\",",
+            "  \"Issuer\": \"my_app\",",
+            "  \"Audience\": \"my_app_audience\"",
             "}"
           ],
-          "text": "\"JwtSettings\": {\n\"SecretKey\": \"Your_Secret_Key_Here\",\n\"Issuer\": \"my_app\",\n\"Audience\": \"my_app_audience\"\n}"
+          "text": "\"JwtSettings\": {\n  \"SecretKey\": \"Your_Secret_Key_Here\",\n  \"Issuer\": \"my_app\",\n  \"Audience\": \"my_app_audience\"\n}"
         }
       ],
       "char_count_raw": 1178,
@@ -3790,25 +3769,25 @@
             "var secretKey = jwtSettings.GetValue<string>(\"SecretKey\");",
             "builder.Services.AddAuthentication(options =>",
             "{",
-            "options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;",
-            "options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;",
+            "    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;",
+            "    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;",
             "})",
             ".AddJwtBearer(options =>",
             "{",
-            "options.TokenValidationParameters = new TokenValidationParameters",
-            "{",
-            "ValidateIssuer = true,",
-            "ValidateAudience = true,",
-            "ValidateLifetime = true,",
-            "ValidateIssuerSigningKey = true,",
-            "ValidIssuer = jwtSettings.GetValue<string>(\"Issuer\"),",
-            "ValidAudience = jwtSettings.GetValue<string>(\"Audience\"),",
-            "IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey))",
-            "};",
+            "    options.TokenValidationParameters = new TokenValidationParameters",
+            "    {",
+            "        ValidateIssuer = true,",
+            "        ValidateAudience = true,",
+            "        ValidateLifetime = true,",
+            "        ValidateIssuerSigningKey = true,",
+            "        ValidIssuer = jwtSettings.GetValue<string>(\"Issuer\"),",
+            "        ValidAudience = jwtSettings.GetValue<string>(\"Audience\"),",
+            "        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey))",
+            "    };",
             "});",
             "builder.Services.AddAuthorization();"
           ],
-          "text": "using Microsoft.AspNetCore.Authentication.JwtBearer;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\nvar builder = WebApplication.CreateBuilder(args);\n// Retrieve settings from appsettings.json\nvar jwtSettings = builder.Configuration.GetSection(\"JwtSettings\");\nvar secretKey = jwtSettings.GetValue<string>(\"SecretKey\");\nbuilder.Services.AddAuthentication(options =>\n{\noptions.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;\noptions.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;\n})\n.AddJwtBearer(options =>\n{\noptions.TokenValidationParameters = new TokenValidationParameters\n{\nValidateIssuer = true,\nValidateAudience = true,\nValidateLifetime = true,\nValidateIssuerSigningKey = true,\nValidIssuer = jwtSettings.GetValue<string>(\"Issuer\"),\nValidAudience = jwtSettings.GetValue<string>(\"Audience\"),\nIssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey))\n};\n});\nbuilder.Services.AddAuthorization();"
+          "text": "using Microsoft.AspNetCore.Authentication.JwtBearer;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\nvar builder = WebApplication.CreateBuilder(args);\n// Retrieve settings from appsettings.json\nvar jwtSettings = builder.Configuration.GetSection(\"JwtSettings\");\nvar secretKey = jwtSettings.GetValue<string>(\"SecretKey\");\nbuilder.Services.AddAuthentication(options =>\n{\n    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;\n    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;\n})\n.AddJwtBearer(options =>\n{\n    options.TokenValidationParameters = new TokenValidationParameters\n    {\n        ValidateIssuer = true,\n        ValidateAudience = true,\n        ValidateLifetime = true,\n        ValidateIssuerSigningKey = true,\n        ValidIssuer = jwtSettings.GetValue<string>(\"Issuer\"),\n        ValidAudience = jwtSettings.GetValue<string>(\"Audience\"),\n        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey))\n    };\n});\nbuilder.Services.AddAuthorization();"
         }
       ],
       "char_count_raw": 1079,
@@ -4029,12 +4008,12 @@
           "text": "Example Controller with Secured Endpoints"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 14,
           "lines": [
-            "Here’s an example of a controller with secured actions:"
+            "Here’s an example of a controller with secured actions"
           ],
-          "text": "Here’s an example of a controller with secured actions:"
+          "text": "Here’s an example of a controller with secured actions"
         },
         {
           "type": "code",
@@ -4046,23 +4025,23 @@
             "[Route(\"api/[controller]\")]",
             "public class SecureDataController : ControllerBase",
             "{",
-            "// Only authenticated users can access this endpoint",
-            "[HttpGet(\"secure-info\")]",
-            "[Authorize]",
-            "public IActionResult GetSecureInfo()",
-            "{",
-            "return Ok(\"This is a secure endpoint only accessible to authenticated users.\");",
-            "}",
-            "// Role-based authorization: Only users with the \"Admin\" role can access",
-            "[HttpGet(\"admin-data\")]",
-            "[Authorize(Roles = \"Admin\")]",
-            "public IActionResult GetAdminData()",
-            "{",
-            "return Ok(\"This is an admin-protected endpoint.\");",
-            "}",
+            "    // Only authenticated users can access this endpoint",
+            "    [HttpGet(\"secure-info\")]",
+            "    [Authorize]",
+            "    public IActionResult GetSecureInfo()",
+            "    {",
+            "        return Ok(\"This is a secure endpoint only accessible to authenticated users.\");",
+            "    }",
+            "    // Role-based authorization: Only users with the \"Admin\" role can access",
+            "    [HttpGet(\"admin-data\")]",
+            "    [Authorize(Roles = \"Admin\")]",
+            "    public IActionResult GetAdminData()",
+            "    {",
+            "        return Ok(\"This is an admin-protected endpoint.\");",
+            "    }",
             "}"
           ],
-          "text": "using Microsoft.AspNetCore.Authorization;\nusing Microsoft.AspNetCore.Mvc;\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class SecureDataController : ControllerBase\n{\n// Only authenticated users can access this endpoint\n[HttpGet(\"secure-info\")]\n[Authorize]\npublic IActionResult GetSecureInfo()\n{\nreturn Ok(\"This is a secure endpoint only accessible to authenticated users.\");\n}\n// Role-based authorization: Only users with the \"Admin\" role can access\n[HttpGet(\"admin-data\")]\n[Authorize(Roles = \"Admin\")]\npublic IActionResult GetAdminData()\n{\nreturn Ok(\"This is an admin-protected endpoint.\");\n}\n}"
+          "text": "using Microsoft.AspNetCore.Authorization;\nusing Microsoft.AspNetCore.Mvc;\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class SecureDataController : ControllerBase\n{\n    // Only authenticated users can access this endpoint\n    [HttpGet(\"secure-info\")]\n    [Authorize]\n    public IActionResult GetSecureInfo()\n    {\n        return Ok(\"This is a secure endpoint only accessible to authenticated users.\");\n    }\n    // Role-based authorization: Only users with the \"Admin\" role can access\n    [HttpGet(\"admin-data\")]\n    [Authorize(Roles = \"Admin\")]\n    public IActionResult GetAdminData()\n    {\n        return Ok(\"This is an admin-protected endpoint.\");\n    }\n}"
         }
       ],
       "char_count_raw": 903,
@@ -4337,15 +4316,15 @@
             "[Route(\"api/[controller]\")]",
             "public class AuthController : ControllerBase",
             "{",
-            "private readonly IConfiguration _configuration;",
-            "public AuthController(IConfiguration configuration)",
-            "{",
-            "_configuration = configuration;",
-            "}",
-            "[HttpPost(\"login\")]",
-            "public IActionResult Login([FromBody] LoginModel model)"
+            "    private readonly IConfiguration _configuration;",
+            "    public AuthController(IConfiguration configuration)",
+            "    {",
+            "        _configuration = configuration;",
+            "    }",
+            "    [HttpPost(\"login\")]",
+            "    public IActionResult Login([FromBody] LoginModel model)"
           ],
-          "text": "using Microsoft.AspNetCore.Mvc;\nusing System;\nusing System.IdentityModel.Tokens.Jwt;\nusing System.Security.Claims;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class AuthController : ControllerBase\n{\nprivate readonly IConfiguration _configuration;\npublic AuthController(IConfiguration configuration)\n{\n_configuration = configuration;\n}\n[HttpPost(\"login\")]\npublic IActionResult Login([FromBody] LoginModel model)"
+          "text": "using Microsoft.AspNetCore.Mvc;\nusing System;\nusing System.IdentityModel.Tokens.Jwt;\nusing System.Security.Claims;\nusing Microsoft.IdentityModel.Tokens;\nusing System.Text;\n[ApiController]\n[Route(\"api/[controller]\")]\npublic class AuthController : ControllerBase\n{\n    private readonly IConfiguration _configuration;\n    public AuthController(IConfiguration configuration)\n    {\n        _configuration = configuration;\n    }\n    [HttpPost(\"login\")]\n    public IActionResult Login([FromBody] LoginModel model)"
         }
       ],
       "char_count_raw": 1098,
@@ -4545,33 +4524,33 @@
           "page": 16,
           "lines": [
             "{",
-            "// Simplified example: In practice, you would validate against a user database",
-            "if (model.Username == \"testuser\" && model.Password == \"password\")",
-            "{",
-            "var token = GenerateJwtToken(model.Username);",
-            "return Ok(new { Token = token });",
-            "}",
-            "return Unauthorized(\"Invalid credentials\");",
+            "    // Simplified example: In practice, you would validate against a user database",
+            "    if (model.Username == \"testuser\" && model.Password == \"password\")",
+            "    {",
+            "        var token = GenerateJwtToken(model.Username);",
+            "        return Ok(new { Token = token });",
+            "    }",
+            "    return Unauthorized(\"Invalid credentials\");",
             "}",
             "private string GenerateJwtToken(string username)",
             "{",
-            "var jwtSettings = _configuration.GetSection(\"JwtSettings\");",
-            "var secretKey = jwtSettings.GetValue<string>(\"SecretKey\");",
-            "var claims = new[]",
-            "{",
-            "new Claim(JwtRegisteredClaimNames.Sub, username),",
-            "new Claim(\"role\", \"User\"),",
-            "new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())",
-            "};",
-            "var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));",
-            "var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);",
-            "var token = new JwtSecurityToken(",
-            "issuer: jwtSettings.GetValue<string>(\"Issuer\"),",
-            "audience: jwtSettings.GetValue<string>(\"Audience\"),",
-            "claims: claims,",
-            "expires: DateTime.UtcNow.AddMinutes(30),"
+            "    var jwtSettings = _configuration.GetSection(\"JwtSettings\");",
+            "    var secretKey = jwtSettings.GetValue<string>(\"SecretKey\");",
+            "    var claims = new[]",
+            "    {",
+            "        new Claim(JwtRegisteredClaimNames.Sub, username),",
+            "        new Claim(\"role\", \"User\"),",
+            "        new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())",
+            "    };",
+            "    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));",
+            "    var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);",
+            "    var token = new JwtSecurityToken(",
+            "    issuer: jwtSettings.GetValue<string>(\"Issuer\"),",
+            "    audience: jwtSettings.GetValue<string>(\"Audience\"),",
+            "    claims: claims,",
+            "    expires: DateTime.UtcNow.AddMinutes(30),"
           ],
-          "text": "{\n// Simplified example: In practice, you would validate against a user database\nif (model.Username == \"testuser\" && model.Password == \"password\")\n{\nvar token = GenerateJwtToken(model.Username);\nreturn Ok(new { Token = token });\n}\nreturn Unauthorized(\"Invalid credentials\");\n}\nprivate string GenerateJwtToken(string username)\n{\nvar jwtSettings = _configuration.GetSection(\"JwtSettings\");\nvar secretKey = jwtSettings.GetValue<string>(\"SecretKey\");\nvar claims = new[]\n{\nnew Claim(JwtRegisteredClaimNames.Sub, username),\nnew Claim(\"role\", \"User\"),\nnew Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())\n};\nvar key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));\nvar creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);\nvar token = new JwtSecurityToken(\nissuer: jwtSettings.GetValue<string>(\"Issuer\"),\naudience: jwtSettings.GetValue<string>(\"Audience\"),\nclaims: claims,\nexpires: DateTime.UtcNow.AddMinutes(30),"
+          "text": "{\n    // Simplified example: In practice, you would validate against a user database\n    if (model.Username == \"testuser\" && model.Password == \"password\")\n    {\n        var token = GenerateJwtToken(model.Username);\n        return Ok(new { Token = token });\n    }\n    return Unauthorized(\"Invalid credentials\");\n}\nprivate string GenerateJwtToken(string username)\n{\n    var jwtSettings = _configuration.GetSection(\"JwtSettings\");\n    var secretKey = jwtSettings.GetValue<string>(\"SecretKey\");\n    var claims = new[]\n    {\n        new Claim(JwtRegisteredClaimNames.Sub, username),\n        new Claim(\"role\", \"User\"),\n        new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())\n    };\n    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));\n    var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);\n    var token = new JwtSecurityToken(\n    issuer: jwtSettings.GetValue<string>(\"Issuer\"),\n    audience: jwtSettings.GetValue<string>(\"Audience\"),\n    claims: claims,\n    expires: DateTime.UtcNow.AddMinutes(30),"
         }
       ],
       "char_count_raw": 948,
@@ -4763,13 +4742,20 @@
           "type": "code",
           "page": 17,
           "lines": [
-            "signingCredentials: creds);",
-            "return new JwtSecurityTokenHandler().WriteToken(token);",
-            "}",
-            "}",
+            "            signingCredentials: creds);",
+            "        return new JwtSecurityTokenHandler().WriteToken(token);",
+            "    }",
+            "}"
+          ],
+          "text": "            signingCredentials: creds);\n        return new JwtSecurityTokenHandler().WriteToken(token);\n    }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 17,
+          "lines": [
             "In this example:"
           ],
-          "text": "signingCredentials: creds);\nreturn new JwtSecurityTokenHandler().WriteToken(token);\n}\n}\nIn this example:"
+          "text": "In this example:"
         },
         {
           "type": "list_item",
@@ -5105,12 +5091,12 @@
           "text": "2. How Refresh Tokens Work in JWT Authentication"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 18,
           "lines": [
-            "Here’s a simplified flow:"
+            "Here’s a simplified flow"
           ],
-          "text": "Here’s a simplified flow:"
+          "text": "Here’s a simplified flow"
         },
         {
           "type": "list_item",
@@ -5218,13 +5204,13 @@
           "lines": [
             "public class RefreshToken",
             "{",
-            "public string Token { get; set; }",
-            "public string UserId { get; set; }",
-            "public DateTime ExpiryDate { get; set; }",
-            "public bool IsRevoked { get; set; }",
+            "    public string Token { get; set; }",
+            "    public string UserId { get; set; }",
+            "    public DateTime ExpiryDate { get; set; }",
+            "    public bool IsRevoked { get; set; }",
             "}"
           ],
-          "text": "public class RefreshToken\n{\npublic string Token { get; set; }\npublic string UserId { get; set; }\npublic DateTime ExpiryDate { get; set; }\npublic bool IsRevoked { get; set; }\n}"
+          "text": "public class RefreshToken\n{\n    public string Token { get; set; }\n    public string UserId { get; set; }\n    public DateTime ExpiryDate { get; set; }\n    public bool IsRevoked { get; set; }\n}"
         },
         {
           "type": "prose",
@@ -5241,9 +5227,9 @@
           "lines": [
             "private string GenerateRefreshToken()",
             "{",
-            "var randomNumber = new byte[32];"
+            "    var randomNumber = new byte[32];"
           ],
-          "text": "private string GenerateRefreshToken()\n{\nvar randomNumber = new byte[32];"
+          "text": "private string GenerateRefreshToken()\n{\n    var randomNumber = new byte[32];"
         }
       ],
       "char_count_raw": 1400,
@@ -5449,14 +5435,14 @@
           "type": "code",
           "page": 19,
           "lines": [
-            "using (var rng = RandomNumberGenerator.Create())",
-            "{",
-            "rng.GetBytes(randomNumber);",
-            "return Convert.ToBase64String(randomNumber);",
-            "}",
+            "    using (var rng = RandomNumberGenerator.Create())",
+            "    {",
+            "        rng.GetBytes(randomNumber);",
+            "        return Convert.ToBase64String(randomNumber);",
+            "    }",
             "}"
           ],
-          "text": "using (var rng = RandomNumberGenerator.Create())\n{\nrng.GetBytes(randomNumber);\nreturn Convert.ToBase64String(randomNumber);\n}\n}"
+          "text": "    using (var rng = RandomNumberGenerator.Create())\n    {\n        rng.GetBytes(randomNumber);\n        return Convert.ToBase64String(randomNumber);\n    }\n}"
         },
         {
           "type": "prose",
@@ -5474,27 +5460,34 @@
             "[HttpPost(\"login\")]",
             "public IActionResult Login([FromBody] LoginModel model)",
             "{",
-            "if (model.Username == \"testuser\" && model.Password == \"password\")",
-            "{",
-            "var jwtToken = GenerateJwtToken(model.Username);",
-            "var refreshToken = GenerateRefreshToken();",
-            "// Store refreshToken in database associated with user",
-            "SaveRefreshTokenToDatabase(model.Username, refreshToken);",
-            "return Ok(new { Token = jwtToken, RefreshToken = refreshToken });",
-            "}",
-            "return Unauthorized(\"Invalid credentials\");",
+            "    if (model.Username == \"testuser\" && model.Password == \"password\")",
+            "    {",
+            "        var jwtToken = GenerateJwtToken(model.Username);",
+            "        var refreshToken = GenerateRefreshToken();",
+            "        // Store refreshToken in database associated with user",
+            "        SaveRefreshTokenToDatabase(model.Username, refreshToken);",
+            "        return Ok(new { Token = jwtToken, RefreshToken = refreshToken });",
+            "    }",
+            "    return Unauthorized(\"Invalid credentials\");",
             "}"
           ],
-          "text": "[HttpPost(\"login\")]\npublic IActionResult Login([FromBody] LoginModel model)\n{\nif (model.Username == \"testuser\" && model.Password == \"password\")\n{\nvar jwtToken = GenerateJwtToken(model.Username);\nvar refreshToken = GenerateRefreshToken();\n// Store refreshToken in database associated with user\nSaveRefreshTokenToDatabase(model.Username, refreshToken);\nreturn Ok(new { Token = jwtToken, RefreshToken = refreshToken });\n}\nreturn Unauthorized(\"Invalid credentials\");\n}"
+          "text": "[HttpPost(\"login\")]\npublic IActionResult Login([FromBody] LoginModel model)\n{\n    if (model.Username == \"testuser\" && model.Password == \"password\")\n    {\n        var jwtToken = GenerateJwtToken(model.Username);\n        var refreshToken = GenerateRefreshToken();\n        // Store refreshToken in database associated with user\n        SaveRefreshTokenToDatabase(model.Username, refreshToken);\n        return Ok(new { Token = jwtToken, RefreshToken = refreshToken });\n    }\n    return Unauthorized(\"Invalid credentials\");\n}"
+        },
+        {
+          "type": "heading",
+          "page": 19,
+          "lines": [
+            "Step 2: Implement Refresh Token Endpoint"
+          ],
+          "text": "Step 2: Implement Refresh Token Endpoint"
         },
         {
           "type": "prose",
           "page": 19,
           "lines": [
-            "Step 2: Implement Refresh Token Endpoint",
             "Create an endpoint in AuthController to allow clients to refresh their JWT using the refresh token:"
           ],
-          "text": "Step 2: Implement Refresh Token Endpoint Create an endpoint in AuthController to allow clients to refresh their JWT using the refresh token:"
+          "text": "Create an endpoint in AuthController to allow clients to refresh their JWT using the refresh token:"
         },
         {
           "type": "code",
@@ -5503,9 +5496,9 @@
             "[HttpPost(\"refresh-token\")]",
             "public IActionResult RefreshToken([FromBody] RefreshTokenRequest request)",
             "{",
-            "var savedToken = GetStoredRefreshToken(request.RefreshToken);"
+            "    var savedToken = GetStoredRefreshToken(request.RefreshToken);"
           ],
-          "text": "[HttpPost(\"refresh-token\")]\npublic IActionResult RefreshToken([FromBody] RefreshTokenRequest request)\n{\nvar savedToken = GetStoredRefreshToken(request.RefreshToken);"
+          "text": "[HttpPost(\"refresh-token\")]\npublic IActionResult RefreshToken([FromBody] RefreshTokenRequest request)\n{\n    var savedToken = GetStoredRefreshToken(request.RefreshToken);"
         }
       ],
       "char_count_raw": 1010,
@@ -5669,20 +5662,27 @@
           "type": "code",
           "page": 20,
           "lines": [
-            "if (savedToken == null || savedToken.IsRevoked || savedToken.ExpiryDate < DateTime.UtcNow)",
-            "{",
-            "return Unauthorized(\"Invalid or expired refresh token.\");",
-            "}",
-            "// Issue new JWT and refresh token",
-            "var newJwtToken = GenerateJwtToken(savedToken.UserId);",
-            "var newRefreshToken = GenerateRefreshToken();",
-            "// Update refresh token in the database",
-            "UpdateStoredRefreshToken(savedToken, newRefreshToken);",
-            "return Ok(new { Token = newJwtToken, RefreshToken = newRefreshToken });",
-            "}",
+            "    if (savedToken == null || savedToken.IsRevoked || savedToken.ExpiryDate < DateTime.UtcNow)",
+            "    {",
+            "        return Unauthorized(\"Invalid or expired refresh token.\");",
+            "    }",
+            "    // Issue new JWT and refresh token",
+            "    var newJwtToken = GenerateJwtToken(savedToken.UserId);",
+            "    var newRefreshToken = GenerateRefreshToken();",
+            "    // Update refresh token in the database",
+            "    UpdateStoredRefreshToken(savedToken, newRefreshToken);",
+            "    return Ok(new { Token = newJwtToken, RefreshToken = newRefreshToken });",
+            "}"
+          ],
+          "text": "    if (savedToken == null || savedToken.IsRevoked || savedToken.ExpiryDate < DateTime.UtcNow)\n    {\n        return Unauthorized(\"Invalid or expired refresh token.\");\n    }\n    // Issue new JWT and refresh token\n    var newJwtToken = GenerateJwtToken(savedToken.UserId);\n    var newRefreshToken = GenerateRefreshToken();\n    // Update refresh token in the database\n    UpdateStoredRefreshToken(savedToken, newRefreshToken);\n    return Ok(new { Token = newJwtToken, RefreshToken = newRefreshToken });\n}"
+        },
+        {
+          "type": "prose",
+          "page": 20,
+          "lines": [
             "In this endpoint:"
           ],
-          "text": "if (savedToken == null || savedToken.IsRevoked || savedToken.ExpiryDate < DateTime.UtcNow)\n{\nreturn Unauthorized(\"Invalid or expired refresh token.\");\n}\n// Issue new JWT and refresh token\nvar newJwtToken = GenerateJwtToken(savedToken.UserId);\nvar newRefreshToken = GenerateRefreshToken();\n// Update refresh token in the database\nUpdateStoredRefreshToken(savedToken, newRefreshToken);\nreturn Ok(new { Token = newJwtToken, RefreshToken = newRefreshToken });\n}\nIn this endpoint:"
+          "text": "In this endpoint:"
         },
         {
           "type": "list_item",

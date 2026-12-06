@@ -143,7 +143,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 23 – SOLID Principles – Cheat Sheet"
@@ -438,7 +438,7 @@
           "text": "Direct Dependency"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "Controller (Client)"
@@ -451,21 +451,21 @@
           "lines": [
             "public class MyController : Controller",
             "{",
-            "private readonly MyService _service;",
-            "public MyController()",
-            "{",
-            "_service = new MyService(); //direct",
-            "}",
-            "public IActionResult ActionMethod()",
-            "{",
-            "_service.ServiceMethod();",
-            "}",
+            "  private readonly MyService _service;",
+            "  public MyController()",
+            "  {",
+            "    _service = new MyService(); //direct",
+            "  }",
+            "  public IActionResult ActionMethod()",
+            "  {",
+            "    _service.ServiceMethod();",
+            "  }",
             "}"
           ],
-          "text": "public class MyController : Controller\n{\nprivate readonly MyService _service;\npublic MyController()\n{\n_service = new MyService(); //direct\n}\npublic IActionResult ActionMethod()\n{\n_service.ServiceMethod();\n}\n}"
+          "text": "public class MyController : Controller\n{\n  private readonly MyService _service;\n  public MyController()\n  {\n    _service = new MyService(); //direct\n  }\n  public IActionResult ActionMethod()\n  {\n    _service.ServiceMethod();\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "Service (Dependency)"
@@ -478,13 +478,13 @@
           "lines": [
             "public class MyService",
             "{",
-            "public void ServiceMethod()",
-            "{",
-            "…",
-            "}",
+            "  public void ServiceMethod()",
+            "  {",
+            "    …",
+            "  }",
             "}"
           ],
-          "text": "public class MyService\n{\npublic void ServiceMethod()\n{\n…\n}\n}"
+          "text": "public class MyService\n{\n  public void ServiceMethod()\n  {\n    …\n  }\n}"
         }
       ],
       "char_count_raw": 366,
@@ -750,7 +750,7 @@
           "text": "Dependency Injection"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "Constructor Injection"
@@ -1130,10 +1130,17 @@
           "lines": [
             "Eg:",
             "Assume, a class has two methods: GetPersons() and AddPerson().",
-            "Instead of creating both methods in a single interface, create them as two different interfaces:",
+            "Instead of creating both methods in a single interface, create them as two different interfaces:"
+          ],
+          "text": "Eg: Assume, a class has two methods: GetPersons() and AddPerson(). Instead of creating both methods in a single interface, create them as two different interfaces:"
+        },
+        {
+          "type": "heading",
+          "page": 7,
+          "lines": [
             "IPersonGetter, IPersonAdder"
           ],
-          "text": "Eg: Assume, a class has two methods: GetPersons() and AddPerson(). Instead of creating both methods in a single interface, create them as two different interfaces: IPersonGetter, IPersonAdder"
+          "text": "IPersonGetter, IPersonAdder"
         },
         {
           "type": "list_item",
@@ -1366,13 +1373,20 @@
           "text": "class PersonGetter : IPersonGetter (GetPersons() method retrieves list of persons)\nclass SortedPersonGetter : IPersonGetter (GetPersons() method retrieves sorted list of persons)"
         },
         {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "Interfaces"
+          ],
+          "text": "Interfaces"
+        },
+        {
           "type": "prose",
           "page": 8,
           "lines": [
-            "Interfaces",
             "Create alternative implementation of the class by implementing the same interface."
           ],
-          "text": "Interfaces Create alternative implementation of the class by implementing the same interface."
+          "text": "Create alternative implementation of the class by implementing the same interface."
         },
         {
           "type": "heading",
@@ -1399,7 +1413,7 @@
           "text": "Liskov Substitution Principle (LSP)"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 8,
           "lines": [
             "Parent Class"
@@ -1412,14 +1426,14 @@
           "lines": [
             "public class ParentClass",
             "{",
-            "public virtual int Calculate(int? a, int? b)",
-            "{",
-            "//if 'a' or 'b' is null, throw ArgumentNullException",
-            "//return sum of 'a' and 'b'",
-            "}",
+            "  public virtual int Calculate(int? a, int? b)",
+            "  {",
+            "    //if 'a' or 'b' is null, throw ArgumentNullException",
+            "    //return sum of 'a' and 'b'",
+            "  }",
             "}"
           ],
-          "text": "public class ParentClass\n{\npublic virtual int Calculate(int? a, int? b)\n{\n//if 'a' or 'b' is null, throw ArgumentNullException\n//return sum of 'a' and 'b'\n}\n}"
+          "text": "public class ParentClass\n{\n  public virtual int Calculate(int? a, int? b)\n  {\n    //if 'a' or 'b' is null, throw ArgumentNullException\n    //return sum of 'a' and 'b'\n  }\n}"
         }
       ],
       "char_count_raw": 960,
@@ -1622,7 +1636,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "Child Class"
@@ -1635,26 +1649,33 @@
           "lines": [
             "public class ChildClass : ParentClass",
             "{",
-            "public override int Calculate(int? a, int b)",
-            "{",
-            "//if 'a' or 'b' is null, throw ArgumentNullException",
-            "//if 'a' or 'b' is negative, throw ArgumentException",
-            "//return product of 'a' and 'b'",
-            "}",
+            "  public override int Calculate(int? a, int b)",
+            "  {",
+            "    //if 'a' or 'b' is null, throw ArgumentNullException",
+            "    //if 'a' or 'b' is negative, throw ArgumentException",
+            "    //return product of 'a' and 'b'",
+            "  }",
             "}"
           ],
-          "text": "public class ChildClass : ParentClass\n{\npublic override int Calculate(int? a, int b)\n{\n//if 'a' or 'b' is null, throw ArgumentNullException\n//if 'a' or 'b' is negative, throw ArgumentException\n//return product of 'a' and 'b'\n}\n}"
+          "text": "public class ChildClass : ParentClass\n{\n  public override int Calculate(int? a, int b)\n  {\n    //if 'a' or 'b' is null, throw ArgumentNullException\n    //if 'a' or 'b' is negative, throw ArgumentException\n    //return product of 'a' and 'b'\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 9,
+          "lines": [
+            "[Violates LSP]"
+          ],
+          "text": "[Violates LSP]"
         },
         {
           "type": "prose",
           "page": 9,
           "lines": [
-            "[Violates LSP]",
             "Functions that use references of base classes must be able to use objects of derived classes without",
             "breaking / changing its functionality.",
             "The child classes that override methods of base class, should provide same behavior."
           ],
-          "text": "[Violates LSP] Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior."
+          "text": "Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior."
         },
         {
           "type": "heading",
@@ -1686,8 +1707,22 @@
           "page": 9,
           "lines": [
             "ParentClass variable = new ChildClass();",
-            "variable.Method(); //executes ChildClass.Method",
-            "[Both methods should offer same functionality]",
+            "variable.Method(); //executes ChildClass.Method"
+          ],
+          "text": "ParentClass variable = new ChildClass(); variable.Method(); //executes ChildClass.Method"
+        },
+        {
+          "type": "heading",
+          "page": 9,
+          "lines": [
+            "[Both methods should offer same functionality]"
+          ],
+          "text": "[Both methods should offer same functionality]"
+        },
+        {
+          "type": "prose",
+          "page": 9,
+          "lines": [
             "Functions that use references of base classes must be able to use objects of derived classes without",
             "breaking / changing its functionality.",
             "The child classes that override methods of base class, should provide same behavior.",
@@ -1695,7 +1730,7 @@
             "same behavior:",
             "With same input, it should provide same output (return value)."
           ],
-          "text": "ParentClass variable = new ChildClass(); variable.Method(); //executes ChildClass.Method [Both methods should offer same functionality] Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior. If a derived class overrides a method of base class; then the method of derived class should provide same behavior: With same input, it should provide same output (return value)."
+          "text": "Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior. If a derived class overrides a method of base class; then the method of derived class should provide same behavior: With same input, it should provide same output (return value)."
         }
       ],
       "char_count_raw": 1169,

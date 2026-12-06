@@ -1,6 +1,6 @@
 /**
  * Offline Search Index for ASP.NET Core Masterclass Documentation Portal
- * Auto-generated on 2026-11-15T13:06:44.794Z
+ * Auto-generated on 2026-11-15T13:36:08.646Z
  */
 window.SEARCH_INDEX = [
   {
@@ -158,6 +158,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 01 topic: Asp.Net Core Blazor"
   },
   {
+    "id": "01-aspnet-web-forms-vs-aspnet-mvc-vs-aspnet-core",
+    "title": "Asp.Net Web Forms [vs] Asp.Net Mvc [vs] Asp.Net Core",
+    "sectionNum": "01",
+    "sectionTitle": "Section 01: Introduction",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-01.html#aspnet-web-forms-vs-aspnet-mvc-vs-aspnet-core",
+    "keywords": [
+      "Asp.Net Web Forms [vs] Asp.Net Mvc [vs] Asp.Net Core",
+      "Introduction",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 01 topic: Asp.Net Web Forms [vs] Asp.Net Mvc [vs] Asp.Net Core"
+  },
+  {
     "id": "01-aspnet-web-forms",
     "title": "Asp.Net Web Forms",
     "sectionNum": "01",
@@ -198,21 +212,6 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 01 topic: Asp.Net Core"
-  },
-  {
-    "id": "01-cheat-sheet-quick-reference",
-    "title": "Introduction — Cheat Sheet & Quick Reference",
-    "sectionNum": "01",
-    "sectionTitle": "Section 01: Introduction",
-    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
-    "url": "section-01.html#cheat-sheet-quick-reference",
-    "keywords": [
-      "Cheat Sheet",
-      "Quick Reference",
-      "Introduction",
-      "Module 1: Foundations, HTTP, Middleware & Routing"
-    ],
-    "snippet": "Comprehensive Cheat Sheet reference matrix and key takeaways for Section 01."
   },
   {
     "id": "sec-02",
@@ -257,6 +256,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 02 topic: Creating a New ASP.NET Core Empty Project"
   },
   {
+    "id": "02-explanation-of-the-code-in-detail",
+    "title": "Explanation of the Code in Detail",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#explanation-of-the-code-in-detail",
+    "keywords": [
+      "Explanation of the Code in Detail",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Explanation of the Code in Detail"
+  },
+  {
     "id": "02-summary",
     "title": "Summary",
     "sectionNum": "02",
@@ -299,6 +312,48 @@ window.SEARCH_INDEX = [
     "snippet": "Section 02 topic: Kestrel Server"
   },
   {
+    "id": "02-overview",
+    "title": "Overview",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#overview",
+    "keywords": [
+      "Overview",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Overview"
+  },
+  {
+    "id": "02-responsibilities",
+    "title": "Responsibilities",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#responsibilities",
+    "keywords": [
+      "Responsibilities",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Responsibilities"
+  },
+  {
+    "id": "02-use-case",
+    "title": "Use Case",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#use-case",
+    "keywords": [
+      "Use Case",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Use Case"
+  },
+  {
     "id": "02-reverse-proxy-servers",
     "title": "Reverse Proxy Servers",
     "sectionNum": "02",
@@ -311,6 +366,48 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 02 topic: Reverse Proxy Servers"
+  },
+  {
+    "id": "02-overview-1",
+    "title": "Overview",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#overview-1",
+    "keywords": [
+      "Overview",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Overview"
+  },
+  {
+    "id": "02-responsibilities-1",
+    "title": "Responsibilities",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#responsibilities-1",
+    "keywords": [
+      "Responsibilities",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Responsibilities"
+  },
+  {
+    "id": "02-use-case-1",
+    "title": "Use Case",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#use-case-1",
+    "keywords": [
+      "Use Case",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Use Case"
   },
   {
     "id": "02-responsibilities-of-kestrel-and-reverse-proxy-servers",
@@ -327,6 +424,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 02 topic: Responsibilities of Kestrel and Reverse Proxy Servers"
   },
   {
+    "id": "02-kestrel",
+    "title": "Kestrel",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#kestrel",
+    "keywords": [
+      "Kestrel",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Kestrel"
+  },
+  {
+    "id": "02-reverse-proxy",
+    "title": "Reverse Proxy",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#reverse-proxy",
+    "keywords": [
+      "Reverse Proxy",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Reverse Proxy"
+  },
+  {
     "id": "02-explanation-of-aspnet-core-logs",
     "title": "Explanation of ASP.NET Core Logs",
     "sectionNum": "02",
@@ -339,6 +464,62 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 02 topic: Explanation of ASP.NET Core Logs"
+  },
+  {
+    "id": "02-1-application-start-log-listening-on-port",
+    "title": "1. Application Start Log: Listening on Port",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#1-application-start-log-listening-on-port",
+    "keywords": [
+      "1. Application Start Log: Listening on Port",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: 1. Application Start Log: Listening on Port"
+  },
+  {
+    "id": "02-2-application-started-log",
+    "title": "2. Application Started Log",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#2-application-started-log",
+    "keywords": [
+      "2. Application Started Log",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: 2. Application Started Log"
+  },
+  {
+    "id": "02-3-hosting-environment-log",
+    "title": "3. Hosting Environment Log",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#3-hosting-environment-log",
+    "keywords": [
+      "3. Hosting Environment Log",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: 3. Hosting Environment Log"
+  },
+  {
+    "id": "02-4-content-root-path-log",
+    "title": "4. Content Root Path Log",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#4-content-root-path-log",
+    "keywords": [
+      "4. Content Root Path Log",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: 4. Content Root Path Log"
   },
   {
     "id": "02-summary-1",
@@ -355,6 +536,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 02 topic: Summary"
   },
   {
+    "id": "02-detailed-notes-for-launchsettingsjson",
+    "title": "Detailed Notes for launchSettings.json",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#detailed-notes-for-launchsettingsjson",
+    "keywords": [
+      "Detailed Notes for launchSettings.json",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Detailed Notes for launchSettings.json"
+  },
+  {
     "id": "02-structure-of-launchsettingsjson",
     "title": "Structure of launchSettings.json",
     "sectionNum": "02",
@@ -367,6 +562,34 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 02 topic: Structure of launchSettings.json"
+  },
+  {
+    "id": "02-example-launchsettingsjson-code",
+    "title": "Example launchSettings.json Code",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#example-launchsettingsjson-code",
+    "keywords": [
+      "Example launchSettings.json Code",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Example launchSettings.json Code"
+  },
+  {
+    "id": "02-explanation-of-the-example",
+    "title": "Explanation of the Example",
+    "sectionNum": "02",
+    "sectionTitle": "Section 02: Getting Started",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-02.html#explanation-of-the-example",
+    "keywords": [
+      "Explanation of the Example",
+      "Getting Started",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 02 topic: Explanation of the Example"
   },
   {
     "id": "02-summary-2",
@@ -426,6 +649,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 03 topic: HTTP Protocol"
   },
   {
+    "id": "03-overview",
+    "title": "Overview",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#overview",
+    "keywords": [
+      "Overview",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Overview"
+  },
+  {
+    "id": "03-requestresponse-model",
+    "title": "Request/Response Model",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#requestresponse-model",
+    "keywords": [
+      "Request/Response Model",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Request/Response Model"
+  },
+  {
     "id": "03-http-server",
     "title": "HTTP Server",
     "sectionNum": "03",
@@ -438,6 +689,48 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 03 topic: HTTP Server"
+  },
+  {
+    "id": "03-definition",
+    "title": "Definition",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#definition",
+    "keywords": [
+      "Definition",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Definition"
+  },
+  {
+    "id": "03-examples",
+    "title": "Examples",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#examples",
+    "keywords": [
+      "Examples",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Examples"
+  },
+  {
+    "id": "03-kestrel",
+    "title": "Kestrel",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#kestrel",
+    "keywords": [
+      "Kestrel",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Kestrel"
   },
   {
     "id": "03-request-and-response-flow-with-kestrel",
@@ -496,6 +789,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 03 topic: HTTP Response Message Format"
   },
   {
+    "id": "03-response-message-format",
+    "title": "Response Message Format",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#response-message-format",
+    "keywords": [
+      "Response Message Format",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Response Message Format"
+  },
+  {
     "id": "03-example",
     "title": "Example",
     "sectionNum": "03",
@@ -508,6 +815,20 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 03 topic: Example"
+  },
+  {
+    "id": "03-commonly-used-response-headers",
+    "title": "Commonly Used Response Headers",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#commonly-used-response-headers",
+    "keywords": [
+      "Commonly Used Response Headers",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Commonly Used Response Headers"
   },
   {
     "id": "03-default-response-headers-in-kestrel",
@@ -538,6 +859,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 03 topic: HTTP Status Codes"
   },
   {
+    "id": "03-overview-1",
+    "title": "Overview",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#overview-1",
+    "keywords": [
+      "Overview",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Overview"
+  },
+  {
+    "id": "03-common-status-codes",
+    "title": "Common Status Codes",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#common-status-codes",
+    "keywords": [
+      "Common Status Codes",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Common Status Codes"
+  },
+  {
     "id": "03-setting-status-codes-and-response-headers-in-aspnet-core",
     "title": "Setting Status Codes and Response Headers in ASP.NET Core",
     "sectionNum": "03",
@@ -550,6 +899,62 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 03 topic: Setting Status Codes and Response Headers in ASP.NET Core"
+  },
+  {
+    "id": "03-example-code-1",
+    "title": "Example Code 1",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#example-code-1",
+    "keywords": [
+      "Example Code 1",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Example Code 1"
+  },
+  {
+    "id": "03-explanation",
+    "title": "Explanation",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#explanation",
+    "keywords": [
+      "Explanation",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Explanation"
+  },
+  {
+    "id": "03-example-code-2",
+    "title": "Example Code 2",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#example-code-2",
+    "keywords": [
+      "Example Code 2",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Example Code 2"
+  },
+  {
+    "id": "03-explanation-1",
+    "title": "Explanation",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#explanation-1",
+    "keywords": [
+      "Explanation",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Explanation"
   },
   {
     "id": "03-summary",
@@ -636,6 +1041,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 03 topic: The Request Object in ASP.NET Core"
   },
   {
+    "id": "03-code-1-displaying-request-path-and-method",
+    "title": "Code 1: Displaying Request Path and Method",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#code-1-displaying-request-path-and-method",
+    "keywords": [
+      "Code 1: Displaying Request Path and Method",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Code 1: Displaying Request Path and Method"
+  },
+  {
+    "id": "03-code-2-handling-get-requests-with-query-parameters",
+    "title": "Code 2: Handling GET Requests with Query Parameters",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#code-2-handling-get-requests-with-query-parameters",
+    "keywords": [
+      "Code 2: Handling GET Requests with Query Parameters",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Code 2: Handling GET Requests with Query Parameters"
+  },
+  {
     "id": "03-code-3-extracting-the-user-agent-header",
     "title": "Code 3: Extracting the User-Agent Header",
     "sectionNum": "03",
@@ -648,6 +1081,20 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 03 topic: Code 3: Extracting the User-Agent Header"
+  },
+  {
+    "id": "03-summary-about-http-request",
+    "title": "Summary about HTTP Request",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#summary-about-http-request",
+    "keywords": [
+      "Summary about HTTP Request",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Summary about HTTP Request"
   },
   {
     "id": "03-http-methods",
@@ -678,6 +1125,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 03 topic: GET: Retrieving Data"
   },
   {
+    "id": "03-example-get-request",
+    "title": "Example GET Request",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#example-get-request",
+    "keywords": [
+      "Example GET Request",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Example GET Request"
+  },
+  {
     "id": "03-post-submitting-data",
     "title": "POST: Submitting Data",
     "sectionNum": "03",
@@ -690,6 +1151,20 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 03 topic: POST: Submitting Data"
+  },
+  {
+    "id": "03-example-post-request",
+    "title": "Example POST Request",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#example-post-request",
+    "keywords": [
+      "Example POST Request",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: Example POST Request"
   },
   {
     "id": "03-choosing-between-get-and-post",
@@ -762,6 +1237,48 @@ window.SEARCH_INDEX = [
     "snippet": "Section 03 topic: Summary"
   },
   {
+    "id": "03-http-hypertext-transfer-protocol",
+    "title": "HTTP (Hypertext Transfer Protocol)",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#http-hypertext-transfer-protocol",
+    "keywords": [
+      "HTTP (Hypertext Transfer Protocol)",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: HTTP (Hypertext Transfer Protocol)"
+  },
+  {
+    "id": "03-http-requests-1",
+    "title": "HTTP Requests",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#http-requests-1",
+    "keywords": [
+      "HTTP Requests",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: HTTP Requests"
+  },
+  {
+    "id": "03-http-responses",
+    "title": "HTTP Responses",
+    "sectionNum": "03",
+    "sectionTitle": "Section 03: HTTP",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-03.html#http-responses",
+    "keywords": [
+      "HTTP Responses",
+      "HTTP",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 03 topic: HTTP Responses"
+  },
+  {
     "id": "03-cheat-sheet-quick-reference",
     "title": "HTTP — Cheat Sheet & Quick Reference",
     "sectionNum": "03",
@@ -819,6 +1336,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 04 topic: Middleware Chain (Request Pipeline)"
   },
   {
+    "id": "04-appuse-vs-apprun",
+    "title": "app.Use vs. app.Run",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#appuse-vs-apprun",
+    "keywords": [
+      "app.Use vs. app.Run",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: app.Use vs. app.Run"
+  },
+  {
+    "id": "04-code-1-the-consequence-of-multiple-apprun-calls",
+    "title": "Code 1: The Consequence of Multiple app.Run Calls",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#code-1-the-consequence-of-multiple-apprun-calls",
+    "keywords": [
+      "Code 1: The Consequence of Multiple app.Run Calls",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: Code 1: The Consequence of Multiple app.Run Calls"
+  },
+  {
     "id": "04-code-2-chaining-middleware-with-appuse-and-apprun",
     "title": "Code 2: Chaining Middleware with app.Use and app.Run",
     "sectionNum": "04",
@@ -847,6 +1392,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 04 topic: Key Points to Remember"
   },
   {
+    "id": "04-custom-middleware-in-aspnet-cor",
+    "title": "Custom Middleware in ASP.NET Cor",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#custom-middleware-in-aspnet-cor",
+    "keywords": [
+      "Custom Middleware in ASP.NET Cor",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: Custom Middleware in ASP.NET Cor"
+  },
+  {
     "id": "04-anatomy-of-a-custom-middleware-class",
     "title": "Anatomy of a Custom Middleware Class",
     "sectionNum": "04",
@@ -873,6 +1432,20 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 04 topic: Code Explanation"
+  },
+  {
+    "id": "04-how-it-works",
+    "title": "How It Works",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#how-it-works",
+    "keywords": [
+      "How It Works",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: How It Works"
   },
   {
     "id": "04-output",
@@ -945,6 +1518,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 04 topic: Program.cs (or Startup.cs): Using the Middleware"
   },
   {
+    "id": "04-how-it-works-1",
+    "title": "How It Works",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#how-it-works-1",
+    "keywords": [
+      "How It Works",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: How It Works"
+  },
+  {
     "id": "04-key-points",
     "title": "Key Points",
     "sectionNum": "04",
@@ -1001,6 +1588,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 04 topic: Flexibility and Exceptions"
   },
   {
+    "id": "04-example-programcs-or-startupcs",
+    "title": "Example (Program.cs or Startup.cs)",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#example-programcs-or-startupcs",
+    "keywords": [
+      "Example (Program.cs or Startup.cs)",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: Example (Program.cs or Startup.cs)"
+  },
+  {
     "id": "04-usewhen",
     "title": "UseWhen()",
     "sectionNum": "04",
@@ -1015,6 +1616,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 04 topic: UseWhen()"
   },
   {
+    "id": "04-syntax",
+    "title": "Syntax",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#syntax",
+    "keywords": [
+      "Syntax",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: Syntax"
+  },
+  {
     "id": "04-how-usewhen-works",
     "title": "How UseWhen() Works",
     "sectionNum": "04",
@@ -1027,6 +1642,20 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 04 topic: How UseWhen() Works"
+  },
+  {
+    "id": "04-code-example-explained",
+    "title": "Code Example: Explained",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#code-example-explained",
+    "keywords": [
+      "Code Example: Explained",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: Code Example: Explained"
   },
   {
     "id": "04-output-1",
@@ -1069,6 +1698,62 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 04 topic: Key Points to Remember"
+  },
+  {
+    "id": "04-conceptual-understanding",
+    "title": "Conceptual Understanding",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#conceptual-understanding",
+    "keywords": [
+      "Conceptual Understanding",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: Conceptual Understanding"
+  },
+  {
+    "id": "04-appuse-vs-apprun-1",
+    "title": "app.Use vs. app.Run",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#appuse-vs-apprun-1",
+    "keywords": [
+      "app.Use vs. app.Run",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: app.Use vs. app.Run"
+  },
+  {
+    "id": "04-custom-middleware",
+    "title": "Custom Middleware",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#custom-middleware",
+    "keywords": [
+      "Custom Middleware",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: Custom Middleware"
+  },
+  {
+    "id": "04-bonus-points",
+    "title": "Bonus Points",
+    "sectionNum": "04",
+    "sectionTitle": "Section 04: Middleware",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-04.html#bonus-points",
+    "keywords": [
+      "Bonus Points",
+      "Middleware",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 04 topic: Bonus Points"
   },
   {
     "id": "04-cheat-sheet-quick-reference",
@@ -1224,6 +1909,20 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 05 topic: Route Constraints"
+  },
+  {
+    "id": "05-why-use-route-constraints",
+    "title": "Why Use Route Constraints?",
+    "sectionNum": "05",
+    "sectionTitle": "Section 05: Routing",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-05.html#why-use-route-constraints",
+    "keywords": [
+      "Why Use Route Constraints?",
+      "Routing",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 05 topic: Why Use Route Constraints?"
   },
   {
     "id": "05-common-route-constraints",
@@ -1394,6 +2093,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 05 topic: UseStaticFiles() Middleware: Enabling Static File Serving"
   },
   {
+    "id": "05-explanation",
+    "title": "Explanation",
+    "sectionNum": "05",
+    "sectionTitle": "Section 05: Routing",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-05.html#explanation",
+    "keywords": [
+      "Explanation",
+      "Routing",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 05 topic: Explanation"
+  },
+  {
     "id": "05-important-considerations",
     "title": "Important Considerations",
     "sectionNum": "05",
@@ -1406,6 +2119,20 @@ window.SEARCH_INDEX = [
       "Module 1: Foundations, HTTP, Middleware & Routing"
     ],
     "snippet": "Section 05 topic: Important Considerations"
+  },
+  {
+    "id": "05-keypoints-to-remember",
+    "title": "KeyPoints to remember",
+    "sectionNum": "05",
+    "sectionTitle": "Section 05: Routing",
+    "moduleTitle": "Module 1: Foundations, HTTP, Middleware & Routing",
+    "url": "section-05.html#keypoints-to-remember",
+    "keywords": [
+      "KeyPoints to remember",
+      "Routing",
+      "Module 1: Foundations, HTTP, Middleware & Routing"
+    ],
+    "snippet": "Section 05 topic: KeyPoints to remember"
   },
   {
     "id": "05-routing-1",
@@ -1633,6 +2360,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 06 topic: ContentResult"
   },
   {
+    "id": "06-why-use-contentresult",
+    "title": "Why Use ContentResult?",
+    "sectionNum": "06",
+    "sectionTitle": "Section 06: Controllers & IActionResult",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-06.html#why-use-contentresult",
+    "keywords": [
+      "Why Use ContentResult?",
+      "Controllers & IActionResult",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 06 topic: Why Use ContentResult?"
+  },
+  {
     "id": "06-creating-a-contentresult",
     "title": "Creating a ContentResult",
     "sectionNum": "06",
@@ -1661,6 +2402,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 06 topic: JsonResult"
   },
   {
+    "id": "06-why-use-jsonresult",
+    "title": "Why Use JsonResult?",
+    "sectionNum": "06",
+    "sectionTitle": "Section 06: Controllers & IActionResult",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-06.html#why-use-jsonresult",
+    "keywords": [
+      "Why Use JsonResult?",
+      "Controllers & IActionResult",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 06 topic: Why Use JsonResult?"
+  },
+  {
     "id": "06-creating-a-jsonresult",
     "title": "Creating a JsonResult",
     "sectionNum": "06",
@@ -1673,6 +2428,34 @@ window.SEARCH_INDEX = [
       "Module 2: Controllers, Model Binding & Validation"
     ],
     "snippet": "Section 06 topic: Creating a JsonResult"
+  },
+  {
+    "id": "06-output",
+    "title": "Output",
+    "sectionNum": "06",
+    "sectionTitle": "Section 06: Controllers & IActionResult",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-06.html#output",
+    "keywords": [
+      "Output",
+      "Controllers & IActionResult",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 06 topic: Output"
+  },
+  {
+    "id": "06-file-results",
+    "title": "File Results",
+    "sectionNum": "06",
+    "sectionTitle": "Section 06: Controllers & IActionResult",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-06.html#file-results",
+    "keywords": [
+      "File Results",
+      "Controllers & IActionResult",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 06 topic: File Results"
   },
   {
     "id": "06-types-of-file-results",
@@ -1841,6 +2624,20 @@ window.SEARCH_INDEX = [
       "Module 2: Controllers, Model Binding & Validation"
     ],
     "snippet": "Section 06 topic: Types of Redirect Results"
+  },
+  {
+    "id": "06-explanation-of-redirect-types",
+    "title": "Explanation of Redirect Types",
+    "sectionNum": "06",
+    "sectionTitle": "Section 06: Controllers & IActionResult",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-06.html#explanation-of-redirect-types",
+    "keywords": [
+      "Explanation of Redirect Types",
+      "Controllers & IActionResult",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 06 topic: Explanation of Redirect Types"
   },
   {
     "id": "06-choosing-the-right-redirect",
@@ -2012,6 +2809,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 07 topic: Query Strings in Detail"
   },
   {
+    "id": "07-best-practices-query-strings",
+    "title": "Best Practices (Query Strings)",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#best-practices-query-strings",
+    "keywords": [
+      "Best Practices (Query Strings)",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: Best Practices (Query Strings)"
+  },
+  {
+    "id": "07-things-to-avoid-query-strings",
+    "title": "Things to Avoid (Query Strings)",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#things-to-avoid-query-strings",
+    "keywords": [
+      "Things to Avoid (Query Strings)",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: Things to Avoid (Query Strings)"
+  },
+  {
     "id": "07-route-data-in-detail",
     "title": "Route Data in Detail",
     "sectionNum": "07",
@@ -2024,6 +2849,76 @@ window.SEARCH_INDEX = [
       "Module 2: Controllers, Model Binding & Validation"
     ],
     "snippet": "Section 07 topic: Route Data in Detail"
+  },
+  {
+    "id": "07-best-practices-route-data",
+    "title": "Best Practices (Route Data)",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#best-practices-route-data",
+    "keywords": [
+      "Best Practices (Route Data)",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: Best Practices (Route Data)"
+  },
+  {
+    "id": "07-fromquery-and-fromroute",
+    "title": "[FromQuery] and [FromRoute]",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#fromquery-and-fromroute",
+    "keywords": [
+      "[FromQuery] and [FromRoute]",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: [FromQuery] and [FromRoute]"
+  },
+  {
+    "id": "07-fromquery",
+    "title": "[FromQuery]",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#fromquery",
+    "keywords": [
+      "[FromQuery]",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: [FromQuery]"
+  },
+  {
+    "id": "07-fromroute",
+    "title": "[FromRoute]",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#fromroute",
+    "keywords": [
+      "[FromRoute]",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: [FromRoute]"
+  },
+  {
+    "id": "07-combined-binding",
+    "title": "Combined Binding",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#combined-binding",
+    "keywords": [
+      "Combined Binding",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: Combined Binding"
   },
   {
     "id": "07-notes",
@@ -2052,6 +2947,20 @@ window.SEARCH_INDEX = [
       "Module 2: Controllers, Model Binding & Validation"
     ],
     "snippet": "Section 07 topic: Model Classes"
+  },
+  {
+    "id": "07-model-binding-with-model-classes",
+    "title": "Model Binding with Model Classes",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#model-binding-with-model-classes",
+    "keywords": [
+      "Model Binding with Model Classes",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: Model Binding with Model Classes"
   },
   {
     "id": "07-notes-1",
@@ -2180,6 +3089,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 07 topic: Model State in Controllers"
   },
   {
+    "id": "07-custom-validation-with-validationattribute",
+    "title": "Custom Validation with ValidationAttribute",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#custom-validation-with-validationattribute",
+    "keywords": [
+      "Custom Validation with ValidationAttribute",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: Custom Validation with ValidationAttribute"
+  },
+  {
     "id": "07-key-steps",
     "title": "Key Steps",
     "sectionNum": "07",
@@ -2250,6 +3173,48 @@ window.SEARCH_INDEX = [
     "snippet": "Section 07 topic: Notes"
   },
   {
+    "id": "07-bind-and-bindnever-attributes",
+    "title": "[Bind] and [BindNever] Attributes",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#bind-and-bindnever-attributes",
+    "keywords": [
+      "[Bind] and [BindNever] Attributes",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: [Bind] and [BindNever] Attributes"
+  },
+  {
+    "id": "07-bind-attribute",
+    "title": "[Bind] Attribute",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#bind-attribute",
+    "keywords": [
+      "[Bind] Attribute",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: [Bind] Attribute"
+  },
+  {
+    "id": "07-bindnever-attribute",
+    "title": "[BindNever] Attribute",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#bindnever-attribute",
+    "keywords": [
+      "[BindNever] Attribute",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: [BindNever] Attribute"
+  },
+  {
     "id": "07-notes-5",
     "title": "Notes",
     "sectionNum": "07",
@@ -2264,6 +3229,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 07 topic: Notes"
   },
   {
+    "id": "07-frombody-attribute",
+    "title": "[FromBody] Attribute",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#frombody-attribute",
+    "keywords": [
+      "[FromBody] Attribute",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: [FromBody] Attribute"
+  },
+  {
     "id": "07-how-it-works",
     "title": "How It Works",
     "sectionNum": "07",
@@ -2276,6 +3255,20 @@ window.SEARCH_INDEX = [
       "Module 2: Controllers, Model Binding & Validation"
     ],
     "snippet": "Section 07 topic: How It Works"
+  },
+  {
+    "id": "07-benefits-of-frombody",
+    "title": "Benefits of [FromBody]",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#benefits-of-frombody",
+    "keywords": [
+      "Benefits of [FromBody]",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: Benefits of [FromBody]"
   },
   {
     "id": "07-important-considerations",
@@ -2460,6 +3453,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 07 topic: Sample Request Data (Postman)"
   },
   {
+    "id": "07-important-considerations-2",
+    "title": "Important Considerations",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#important-considerations-2",
+    "keywords": [
+      "Important Considerations",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: Important Considerations"
+  },
+  {
     "id": "07-collection-binding",
     "title": "Collection Binding",
     "sectionNum": "07",
@@ -2544,6 +3551,48 @@ window.SEARCH_INDEX = [
     "snippet": "Section 07 topic: Notes"
   },
   {
+    "id": "07-fromheader-attribute",
+    "title": "[FromHeader] Attribute",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#fromheader-attribute",
+    "keywords": [
+      "[FromHeader] Attribute",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: [FromHeader] Attribute"
+  },
+  {
+    "id": "07-how-fromheader-works",
+    "title": "How [FromHeader] Works",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#how-fromheader-works",
+    "keywords": [
+      "How [FromHeader] Works",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: How [FromHeader] Works"
+  },
+  {
+    "id": "07-why-use-fromheader",
+    "title": "Why Use [FromHeader]?",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#why-use-fromheader",
+    "keywords": [
+      "Why Use [FromHeader]?",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: Why Use [FromHeader]?"
+  },
+  {
     "id": "07-sample-request-data-postman-2",
     "title": "Sample Request Data (Postman)",
     "sectionNum": "07",
@@ -2558,12 +3607,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 07 topic: Sample Request Data (Postman)"
   },
   {
-    "id": "07-important-considerations-2",
+    "id": "07-important-considerations-3",
     "title": "Important Considerations",
     "sectionNum": "07",
     "sectionTitle": "Section 07: Model Binding and Validations",
     "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
-    "url": "section-07.html#important-considerations-2",
+    "url": "section-07.html#important-considerations-3",
     "keywords": [
       "Important Considerations",
       "Model Binding and Validations",
@@ -2612,6 +3661,20 @@ window.SEARCH_INDEX = [
       "Module 2: Controllers, Model Binding & Validation"
     ],
     "snippet": "Section 07 topic: 2. Model Validation: Ensuring Data Integrity"
+  },
+  {
+    "id": "07-3-model-state",
+    "title": "3. Model State",
+    "sectionNum": "07",
+    "sectionTitle": "Section 07: Model Binding and Validations",
+    "moduleTitle": "Module 2: Controllers, Model Binding & Validation",
+    "url": "section-07.html#3-model-state",
+    "keywords": [
+      "3. Model State",
+      "Model Binding and Validations",
+      "Module 2: Controllers, Model Binding & Validation"
+    ],
+    "snippet": "Section 07 topic: 3. Model State"
   },
   {
     "id": "07-4-attributes-fine-tuning-model-binding-and-validation",
@@ -2853,6 +3916,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 08 topic: Control Flow in Razor Views"
   },
   {
+    "id": "08-notes-1",
+    "title": "Notes",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#notes-1",
+    "keywords": [
+      "Notes",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Notes"
+  },
+  {
     "id": "08-local-functions-in-razor-views",
     "title": "Local Functions in Razor Views",
     "sectionNum": "08",
@@ -2879,6 +3956,20 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 08 topic: Syntax and Features"
+  },
+  {
+    "id": "08-why-use-local-functions",
+    "title": "Why Use Local Functions?",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#why-use-local-functions",
+    "keywords": [
+      "Why Use Local Functions?",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Why Use Local Functions?"
   },
   {
     "id": "08-important-considerations",
@@ -2951,12 +4042,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 08 topic: Important Considerations"
   },
   {
-    "id": "08-notes-1",
+    "id": "08-notes-2",
     "title": "Notes",
     "sectionNum": "08",
     "sectionTitle": "Section 08: Razor Views",
     "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-08.html#notes-1",
+    "url": "section-08.html#notes-2",
     "keywords": [
       "Notes",
       "Razor Views",
@@ -2993,6 +4084,48 @@ window.SEARCH_INDEX = [
     "snippet": "Section 08 topic: Availability in Controllers and Views"
   },
   {
+    "id": "08-code-of-viewdata",
+    "title": "Code of ViewData",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#code-of-viewdata",
+    "keywords": [
+      "Code of ViewData",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Code of ViewData"
+  },
+  {
+    "id": "08-code-of-viewbag",
+    "title": "Code of ViewBag",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#code-of-viewbag",
+    "keywords": [
+      "Code of ViewBag",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Code of ViewBag"
+  },
+  {
+    "id": "08-best-practices",
+    "title": "Best Practices",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#best-practices",
+    "keywords": [
+      "Best Practices",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Best Practices"
+  },
+  {
     "id": "08-things-to-avoid",
     "title": "Things to Avoid",
     "sectionNum": "08",
@@ -3021,6 +4154,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 08 topic: Strongly Typed Views"
   },
   {
+    "id": "08-the-model-directive",
+    "title": "The @model Directive",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#the-model-directive",
+    "keywords": [
+      "The @model Directive",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: The @model Directive"
+  },
+  {
     "id": "08-when-to-use-strongly-typed-views",
     "title": "When to Use Strongly Typed Views",
     "sectionNum": "08",
@@ -3035,12 +4182,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 08 topic: When to Use Strongly Typed Views"
   },
   {
-    "id": "08-best-practices",
+    "id": "08-best-practices-1",
     "title": "Best Practices",
     "sectionNum": "08",
     "sectionTitle": "Section 08: Razor Views",
     "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-08.html#best-practices",
+    "url": "section-08.html#best-practices-1",
     "keywords": [
       "Best Practices",
       "Razor Views",
@@ -3105,6 +4252,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 08 topic: Strongly Typed Views with Multiple Models"
   },
   {
+    "id": "08-why-use-view-models",
+    "title": "Why Use View Models?",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#why-use-view-models",
+    "keywords": [
+      "Why Use View Models?",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Why Use View Models?"
+  },
+  {
     "id": "08-creating-and-using-view-models",
     "title": "Creating and Using View Models",
     "sectionNum": "08",
@@ -3133,18 +4294,46 @@ window.SEARCH_INDEX = [
     "snippet": "Section 08 topic: Code Example: PersonAndProductWrapperModel"
   },
   {
-    "id": "08-_viewimportscshtml",
-    "title": "_ViewImports.cshtml",
+    "id": "08-view-personandproductcshtml",
+    "title": "View (PersonAndProduct.cshtml)",
     "sectionNum": "08",
     "sectionTitle": "Section 08: Razor Views",
     "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-08.html#_viewimportscshtml",
+    "url": "section-08.html#view-personandproductcshtml",
     "keywords": [
-      "_ViewImports.cshtml",
+      "View (PersonAndProduct.cshtml)",
       "Razor Views",
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
-    "snippet": "Section 08 topic: _ViewImports.cshtml"
+    "snippet": "Section 08 topic: View (PersonAndProduct.cshtml)"
+  },
+  {
+    "id": "08-key-points",
+    "title": "Key Points",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#key-points",
+    "keywords": [
+      "Key Points",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Key Points"
+  },
+  {
+    "id": "08-what-can-you-put-in-_viewimportscshtml",
+    "title": "What Can You Put in _ViewImports.cshtml?",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#what-can-you-put-in-_viewimportscshtml",
+    "keywords": [
+      "What Can You Put in _ViewImports.cshtml?",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: What Can You Put in _ViewImports.cshtml?"
   },
   {
     "id": "08-how-it-works",
@@ -3173,6 +4362,34 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 08 topic: Code Example: _ViewImports.cshtml"
+  },
+  {
+    "id": "08-benefits-of-using-_viewimportscshtml",
+    "title": "Benefits of Using _ViewImports.cshtml",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#benefits-of-using-_viewimportscshtml",
+    "keywords": [
+      "Benefits of Using _ViewImports.cshtml",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Benefits of Using _ViewImports.cshtml"
+  },
+  {
+    "id": "08-code-of-view",
+    "title": "Code of View",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#code-of-view",
+    "keywords": [
+      "Code of View",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Code of View"
   },
   {
     "id": "08-important-considerations-2",
@@ -3215,6 +4432,20 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 08 topic: Shared Views"
+  },
+  {
+    "id": "08-why-use-shared-views",
+    "title": "Why Use Shared Views?",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#why-use-shared-views",
+    "keywords": [
+      "Why Use Shared Views?",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Why Use Shared Views?"
   },
   {
     "id": "08-how-shared-views-work",
@@ -3399,6 +4630,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 08 topic: 8. Shared Views"
   },
   {
+    "id": "08-interview-tips",
+    "title": "Interview Tips",
+    "sectionNum": "08",
+    "sectionTitle": "Section 08: Razor Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-08.html#interview-tips",
+    "keywords": [
+      "Interview Tips",
+      "Razor Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 08 topic: Interview Tips"
+  },
+  {
     "id": "08-cheat-sheet-quick-reference",
     "title": "Razor Views — Cheat Sheet & Quick Reference",
     "sectionNum": "08",
@@ -3442,6 +4687,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 09 topic: Layout Views"
   },
   {
+    "id": "09-why-use-layout-views",
+    "title": "Why Use Layout Views?",
+    "sectionNum": "09",
+    "sectionTitle": "Section 09: Layout Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-09.html#why-use-layout-views",
+    "keywords": [
+      "Why Use Layout Views?",
+      "Layout Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 09 topic: Why Use Layout Views?"
+  },
+  {
     "id": "09-how-layout-views-work",
     "title": "How Layout Views Work",
     "sectionNum": "09",
@@ -3468,20 +4727,6 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 09 topic: Code Example"
-  },
-  {
-    "id": "09-_layoutcshtml-layout-view",
-    "title": "_Layout.cshtml (Layout View)",
-    "sectionNum": "09",
-    "sectionTitle": "Section 09: Layout Views",
-    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-09.html#_layoutcshtml-layout-view",
-    "keywords": [
-      "_Layout.cshtml (Layout View)",
-      "Layout Views",
-      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
-    ],
-    "snippet": "Section 09 topic: _Layout.cshtml (Layout View)"
   },
   {
     "id": "09-indexcshtml-content-view",
@@ -3540,18 +4785,18 @@ window.SEARCH_INDEX = [
     "snippet": "Section 09 topic: Notes"
   },
   {
-    "id": "09-_viewstartcshtml",
-    "title": "_ViewStart.cshtml",
+    "id": "09-what-can-you-put-in-_viewstartcshtml",
+    "title": "What Can You Put in _ViewStart.cshtml?",
     "sectionNum": "09",
     "sectionTitle": "Section 09: Layout Views",
     "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-09.html#_viewstartcshtml",
+    "url": "section-09.html#what-can-you-put-in-_viewstartcshtml",
     "keywords": [
-      "_ViewStart.cshtml",
+      "What Can You Put in _ViewStart.cshtml?",
       "Layout Views",
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
-    "snippet": "Section 09 topic: _ViewStart.cshtml"
+    "snippet": "Section 09 topic: What Can You Put in _ViewStart.cshtml?"
   },
   {
     "id": "09-how-it-works",
@@ -3566,6 +4811,20 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 09 topic: How It Works"
+  },
+  {
+    "id": "09-code-example-1",
+    "title": "Code Example",
+    "sectionNum": "09",
+    "sectionTitle": "Section 09: Layout Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-09.html#code-example-1",
+    "keywords": [
+      "Code Example",
+      "Layout Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 09 topic: Code Example"
   },
   {
     "id": "09-benefits-of-using-_viewstartcshtml",
@@ -3652,6 +4911,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 09 topic: Code Example: Dynamic Layout Based on ViewBag.ProductID"
   },
   {
+    "id": "09-explanation",
+    "title": "Explanation",
+    "sectionNum": "09",
+    "sectionTitle": "Section 09: Layout Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-09.html#explanation",
+    "keywords": [
+      "Explanation",
+      "Layout Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 09 topic: Explanation"
+  },
+  {
     "id": "09-additional-considerations",
     "title": "Additional Considerations",
     "sectionNum": "09",
@@ -3678,6 +4951,20 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 09 topic: Important Considerations"
+  },
+  {
+    "id": "09-example-usage-in-controller-productscontrollercs",
+    "title": "Example Usage in Controller (ProductsController.cs)",
+    "sectionNum": "09",
+    "sectionTitle": "Section 09: Layout Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-09.html#example-usage-in-controller-productscontrollercs",
+    "keywords": [
+      "Example Usage in Controller (ProductsController.cs)",
+      "Layout Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 09 topic: Example Usage in Controller (ProductsController.cs)"
   },
   {
     "id": "09-layout-view-sections",
@@ -3708,32 +4995,18 @@ window.SEARCH_INDEX = [
     "snippet": "Section 09 topic: Key Concepts"
   },
   {
-    "id": "09-code-example-1",
+    "id": "09-code-example-2",
     "title": "Code Example",
     "sectionNum": "09",
     "sectionTitle": "Section 09: Layout Views",
     "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-09.html#code-example-1",
+    "url": "section-09.html#code-example-2",
     "keywords": [
       "Code Example",
       "Layout Views",
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 09 topic: Code Example"
-  },
-  {
-    "id": "09-_layoutcshtml-layout-view-1",
-    "title": "_Layout.cshtml (Layout View)",
-    "sectionNum": "09",
-    "sectionTitle": "Section 09: Layout Views",
-    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-09.html#_layoutcshtml-layout-view-1",
-    "keywords": [
-      "_Layout.cshtml (Layout View)",
-      "Layout Views",
-      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
-    ],
-    "snippet": "Section 09 topic: _Layout.cshtml (Layout View)"
   },
   {
     "id": "09-viewshomecontactcshtml-content-view",
@@ -3792,6 +5065,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 09 topic: Nested Layout Views"
   },
   {
+    "id": "09-why-use-nested-layouts",
+    "title": "Why Use Nested Layouts?",
+    "sectionNum": "09",
+    "sectionTitle": "Section 09: Layout Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-09.html#why-use-nested-layouts",
+    "keywords": [
+      "Why Use Nested Layouts?",
+      "Layout Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 09 topic: Why Use Nested Layouts?"
+  },
+  {
     "id": "09-implementing-nested-layouts",
     "title": "Implementing Nested Layouts",
     "sectionNum": "09",
@@ -3818,48 +5105,6 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 09 topic: Code Example: In-Depth"
-  },
-  {
-    "id": "09-_masterlayoutcshtml-parent-layout",
-    "title": "_MasterLayout.cshtml (Parent Layout)",
-    "sectionNum": "09",
-    "sectionTitle": "Section 09: Layout Views",
-    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-09.html#_masterlayoutcshtml-parent-layout",
-    "keywords": [
-      "_MasterLayout.cshtml (Parent Layout)",
-      "Layout Views",
-      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
-    ],
-    "snippet": "Section 09 topic: _MasterLayout.cshtml (Parent Layout)"
-  },
-  {
-    "id": "09-_layoutcshtml-child-layout",
-    "title": "_Layout.cshtml (Child Layout)",
-    "sectionNum": "09",
-    "sectionTitle": "Section 09: Layout Views",
-    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-09.html#_layoutcshtml-child-layout",
-    "keywords": [
-      "_Layout.cshtml (Child Layout)",
-      "Layout Views",
-      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
-    ],
-    "snippet": "Section 09 topic: _Layout.cshtml (Child Layout)"
-  },
-  {
-    "id": "09-_viewstartcshtml-1",
-    "title": "_ViewStart.cshtml",
-    "sectionNum": "09",
-    "sectionTitle": "Section 09: Layout Views",
-    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-09.html#_viewstartcshtml-1",
-    "keywords": [
-      "_ViewStart.cshtml",
-      "Layout Views",
-      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
-    ],
-    "snippet": "Section 09 topic: _ViewStart.cshtml"
   },
   {
     "id": "09-how-the-nesting-works",
@@ -3946,20 +5191,6 @@ window.SEARCH_INDEX = [
     "snippet": "Section 09 topic: Nested Layouts"
   },
   {
-    "id": "09-_viewstartcshtml-2",
-    "title": "_ViewStart.cshtml",
-    "sectionNum": "09",
-    "sectionTitle": "Section 09: Layout Views",
-    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-09.html#_viewstartcshtml-2",
-    "keywords": [
-      "_ViewStart.cshtml",
-      "Layout Views",
-      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
-    ],
-    "snippet": "Section 09 topic: _ViewStart.cshtml"
-  },
-  {
     "id": "09-additional-tips",
     "title": "Additional Tips",
     "sectionNum": "09",
@@ -4031,6 +5262,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 10 topic: Partial Views"
   },
   {
+    "id": "10-why-use-partial-views",
+    "title": "Why Use Partial Views?",
+    "sectionNum": "10",
+    "sectionTitle": "Section 10: Partial Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-10.html#why-use-partial-views",
+    "keywords": [
+      "Why Use Partial Views?",
+      "Partial Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 10 topic: Why Use Partial Views?"
+  },
+  {
     "id": "10-notes",
     "title": "Notes",
     "sectionNum": "10",
@@ -4057,20 +5302,6 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 10 topic: Code Example"
-  },
-  {
-    "id": "10-_listpartialviewcshtml-partial-view",
-    "title": "_ListPartialView.cshtml (Partial View)",
-    "sectionNum": "10",
-    "sectionTitle": "Section 10: Partial Views",
-    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-10.html#_listpartialviewcshtml-partial-view",
-    "keywords": [
-      "_ListPartialView.cshtml (Partial View)",
-      "Partial Views",
-      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
-    ],
-    "snippet": "Section 10 topic: _ListPartialView.cshtml (Partial View)"
   },
   {
     "id": "10-viewshomeindexcshtml-main-view",
@@ -4171,18 +5402,18 @@ window.SEARCH_INDEX = [
     "snippet": "Section 10 topic: Code Example"
   },
   {
-    "id": "10-_listpartialviewcshtml-strongly-typed-partial-view",
-    "title": "_ListPartialView.cshtml (Strongly Typed Partial View)",
+    "id": "10-listmodelcs-model",
+    "title": "ListModel.cs (Model)",
     "sectionNum": "10",
     "sectionTitle": "Section 10: Partial Views",
     "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
-    "url": "section-10.html#_listpartialviewcshtml-strongly-typed-partial-view",
+    "url": "section-10.html#listmodelcs-model",
     "keywords": [
-      "_ListPartialView.cshtml (Strongly Typed Partial View)",
+      "ListModel.cs (Model)",
       "Partial Views",
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
-    "snippet": "Section 10 topic: _ListPartialView.cshtml (Strongly Typed Partial View)"
+    "snippet": "Section 10 topic: ListModel.cs (Model)"
   },
   {
     "id": "10-indexcshtml-main-view",
@@ -4241,6 +5472,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 10 topic: PartialViewResult"
   },
   {
+    "id": "10-why-use-partialviewresult",
+    "title": "Why Use PartialViewResult?",
+    "sectionNum": "10",
+    "sectionTitle": "Section 10: Partial Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-10.html#why-use-partialviewresult",
+    "keywords": [
+      "Why Use PartialViewResult?",
+      "Partial Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 10 topic: Why Use PartialViewResult?"
+  },
+  {
     "id": "10-creating-a-partialviewresult",
     "title": "Creating a PartialViewResult",
     "sectionNum": "10",
@@ -4295,6 +5540,20 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 10 topic: HomeController.cs (Controller)"
+  },
+  {
+    "id": "10-important-points",
+    "title": "Important Points",
+    "sectionNum": "10",
+    "sectionTitle": "Section 10: Partial Views",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-10.html#important-points",
+    "keywords": [
+      "Important Points",
+      "Partial Views",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 10 topic: Important Points"
   },
   {
     "id": "10-key-points-to-remember",
@@ -4480,6 +5739,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 11 topic: How to Implement View Components"
   },
   {
+    "id": "11-explanation",
+    "title": "Explanation",
+    "sectionNum": "11",
+    "sectionTitle": "Section 11: View Components",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-11.html#explanation",
+    "keywords": [
+      "Explanation",
+      "View Components",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 11 topic: Explanation"
+  },
+  {
     "id": "11-notes",
     "title": "Notes",
     "sectionNum": "11",
@@ -4534,6 +5807,20 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 11 topic: How to Implement Strongly Typed View Components"
+  },
+  {
+    "id": "11-persongridmodelcs-view-model",
+    "title": "PersonGridModel.cs (View Model)",
+    "sectionNum": "11",
+    "sectionTitle": "Section 11: View Components",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-11.html#persongridmodelcs-view-model",
+    "keywords": [
+      "PersonGridModel.cs (View Model)",
+      "View Components",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 11 topic: PersonGridModel.cs (View Model)"
   },
   {
     "id": "11-gridviewcomponentcs",
@@ -4604,6 +5891,20 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 11 topic: How to Pass Parameters to View Components"
+  },
+  {
+    "id": "11-gridviewcomponentcs-1",
+    "title": "GridViewComponent.cs",
+    "sectionNum": "11",
+    "sectionTitle": "Section 11: View Components",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-11.html#gridviewcomponentcs-1",
+    "keywords": [
+      "GridViewComponent.cs",
+      "View Components",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 11 topic: GridViewComponent.cs"
   },
   {
     "id": "11-viewshomeindexcshtml",
@@ -5167,6 +6468,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 12 topic: Registration Examples"
   },
   {
+    "id": "12-lifetime-best-practices",
+    "title": "Lifetime Best Practices",
+    "sectionNum": "12",
+    "sectionTitle": "Section 12: Dependency Injection",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-12.html#lifetime-best-practices",
+    "keywords": [
+      "Lifetime Best Practices",
+      "Dependency Injection",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 12 topic: Lifetime Best Practices"
+  },
+  {
     "id": "12-dependency-injection-techniques-in-aspnet-core",
     "title": "Dependency Injection Techniques in ASP.NET Core",
     "sectionNum": "12",
@@ -5237,6 +6552,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 12 topic: 1. Constructor Injection as the Default"
   },
   {
+    "id": "12-2-use-interfaces-for-dependencies",
+    "title": "2. Use Interfaces for Dependencies",
+    "sectionNum": "12",
+    "sectionTitle": "Section 12: Dependency Injection",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-12.html#2-use-interfaces-for-dependencies",
+    "keywords": [
+      "2. Use Interfaces for Dependencies",
+      "Dependency Injection",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 12 topic: 2. Use Interfaces for Dependencies"
+  },
+  {
+    "id": "12-3-avoid-service-locator-anti-pattern",
+    "title": "3. Avoid Service Locator Anti-Pattern",
+    "sectionNum": "12",
+    "sectionTitle": "Section 12: Dependency Injection",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-12.html#3-avoid-service-locator-anti-pattern",
+    "keywords": [
+      "3. Avoid Service Locator Anti-Pattern",
+      "Dependency Injection",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 12 topic: 3. Avoid Service Locator Anti-Pattern"
+  },
+  {
     "id": "12-4-register-dependencies-at-the-composition-root",
     "title": "4. Register Dependencies at the Composition Root",
     "sectionNum": "12",
@@ -5305,6 +6648,20 @@ window.SEARCH_INDEX = [
       "Module 4: Dependency Injection, Environments & Configuration"
     ],
     "snippet": "Section 12 topic: 8. Leverage Options Pattern for Configuration"
+  },
+  {
+    "id": "12-9-consider-pure-di-for-testability",
+    "title": "9. Consider Pure DI for Testability",
+    "sectionNum": "12",
+    "sectionTitle": "Section 12: Dependency Injection",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-12.html#9-consider-pure-di-for-testability",
+    "keywords": [
+      "9. Consider Pure DI for Testability",
+      "Dependency Injection",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 12 topic: 9. Consider Pure DI for Testability"
   },
   {
     "id": "12-10-dont-overuse-di",
@@ -5700,6 +7057,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 13 topic: Best Practices"
   },
   {
+    "id": "13-example-programcs",
+    "title": "Example (Program.cs)",
+    "sectionNum": "13",
+    "sectionTitle": "Section 13: Environments",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-13.html#example-programcs",
+    "keywords": [
+      "Example (Program.cs)",
+      "Environments",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 13 topic: Example (Program.cs)"
+  },
+  {
     "id": "13-notes",
     "title": "Notes",
     "sectionNum": "13",
@@ -5756,6 +7127,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 13 topic: Structure"
   },
   {
+    "id": "13-setting-the-aspnetcore_environment-variable",
+    "title": "Setting the ASPNETCORE_ENVIRONMENT Variable",
+    "sectionNum": "13",
+    "sectionTitle": "Section 13: Environments",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-13.html#setting-the-aspnetcore_environment-variable",
+    "keywords": [
+      "Setting the ASPNETCORE_ENVIRONMENT Variable",
+      "Environments",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 13 topic: Setting the ASPNETCORE_ENVIRONMENT Variable"
+  },
+  {
     "id": "13-example-setting-the-development-environment",
     "title": "Example: Setting the Development Environment",
     "sectionNum": "13",
@@ -5768,6 +7153,20 @@ window.SEARCH_INDEX = [
       "Module 4: Dependency Injection, Environments & Configuration"
     ],
     "snippet": "Section 13 topic: Example: Setting the Development Environment"
+  },
+  {
+    "id": "13-how-it-works",
+    "title": "How It Works",
+    "sectionNum": "13",
+    "sectionTitle": "Section 13: Environments",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-13.html#how-it-works",
+    "keywords": [
+      "How It Works",
+      "Environments",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 13 topic: How It Works"
   },
   {
     "id": "13-important-considerations",
@@ -5868,6 +7267,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 13 topic: Notes"
   },
   {
+    "id": "13-environment-tag-helper",
+    "title": "<environment> Tag Helper",
+    "sectionNum": "13",
+    "sectionTitle": "Section 13: Environments",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-13.html#environment-tag-helper",
+    "keywords": [
+      "<environment> Tag Helper",
+      "Environments",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 13 topic: <environment> Tag Helper"
+  },
+  {
     "id": "13-syntax",
     "title": "Syntax",
     "sectionNum": "13",
@@ -5896,12 +7309,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 13 topic: Environment Names"
   },
   {
-    "id": "13-how-it-works",
+    "id": "13-how-it-works-1",
     "title": "How It Works",
     "sectionNum": "13",
     "sectionTitle": "Section 13: Environments",
     "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
-    "url": "section-13.html#how-it-works",
+    "url": "section-13.html#how-it-works-1",
     "keywords": [
       "How It Works",
       "Environments",
@@ -6036,6 +7449,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 13 topic: Example: Running Your App with Different Environments"
   },
   {
+    "id": "13-key-points-to-remember",
+    "title": "Key Points to Remember",
+    "sectionNum": "13",
+    "sectionTitle": "Section 13: Environments",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-13.html#key-points-to-remember",
+    "keywords": [
+      "Key Points to Remember",
+      "Environments",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 13 topic: Key Points to Remember"
+  },
+  {
     "id": "13-interview-tips",
     "title": "Interview Tips",
     "sectionNum": "13",
@@ -6119,6 +7546,20 @@ window.SEARCH_INDEX = [
       "Module 4: Dependency Injection, Environments & Configuration"
     ],
     "snippet": "Section 14 topic: Common Configuration Sources"
+  },
+  {
+    "id": "14-adding-and-managing-configuration-sources-in-programcs",
+    "title": "Adding and Managing Configuration Sources in Program.cs",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#adding-and-managing-configuration-sources-in-programcs",
+    "keywords": [
+      "Adding and Managing Configuration Sources in Program.cs",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Adding and Managing Configuration Sources in Program.cs"
   },
   {
     "id": "14-when-to-use-which-configuration-source",
@@ -6233,6 +7674,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 14 topic: Hierarchical Configuration"
   },
   {
+    "id": "14-json-based-hierarchical-configuration-appsettingsjson",
+    "title": "JSON-Based Hierarchical Configuration (appsettings.json)",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#json-based-hierarchical-configuration-appsettingsjson",
+    "keywords": [
+      "JSON-Based Hierarchical Configuration (appsettings.json)",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: JSON-Based Hierarchical Configuration (appsettings.json)"
+  },
+  {
     "id": "14-accessing-hierarchical-configuration-with-iconfiguration",
     "title": "Accessing Hierarchical Configuration with IConfiguration",
     "sectionNum": "14",
@@ -6245,6 +7700,34 @@ window.SEARCH_INDEX = [
       "Module 4: Dependency Injection, Environments & Configuration"
     ],
     "snippet": "Section 14 topic: Accessing Hierarchical Configuration with IConfiguration"
+  },
+  {
+    "id": "14-code-examples",
+    "title": "Code Examples",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#code-examples",
+    "keywords": [
+      "Code Examples",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Code Examples"
+  },
+  {
+    "id": "14-best-practices-2",
+    "title": "Best Practices",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#best-practices-2",
+    "keywords": [
+      "Best Practices",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Best Practices"
   },
   {
     "id": "14-example-options-pattern-1",
@@ -6317,6 +7800,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 14 topic: How to Implement the Options Pattern"
   },
   {
+    "id": "14-related-methods-for-configuration-access",
+    "title": "Related Methods for Configuration Access",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#related-methods-for-configuration-access",
+    "keywords": [
+      "Related Methods for Configuration Access",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Related Methods for Configuration Access"
+  },
+  {
     "id": "14-example-options-pattern-with-getsection-and-bind",
     "title": "Example: Options Pattern with GetSection and Bind",
     "sectionNum": "14",
@@ -6329,6 +7826,48 @@ window.SEARCH_INDEX = [
       "Module 4: Dependency Injection, Environments & Configuration"
     ],
     "snippet": "Section 14 topic: Example: Options Pattern with GetSection and Bind"
+  },
+  {
+    "id": "14-environment-specific-configuration-files",
+    "title": "Environment-Specific Configuration Files",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#environment-specific-configuration-files",
+    "keywords": [
+      "Environment-Specific Configuration Files",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Environment-Specific Configuration Files"
+  },
+  {
+    "id": "14-purpose",
+    "title": "Purpose",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#purpose",
+    "keywords": [
+      "Purpose",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Purpose"
+  },
+  {
+    "id": "14-order-of-precedence",
+    "title": "Order of Precedence",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#order-of-precedence",
+    "keywords": [
+      "Order of Precedence",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Order of Precedence"
   },
   {
     "id": "14-example-overriding-connection-strings",
@@ -6345,12 +7884,26 @@ window.SEARCH_INDEX = [
     "snippet": "Section 14 topic: Example: Overriding Connection Strings"
   },
   {
-    "id": "14-best-practices-2",
+    "id": "14-code-example-getsection-and-getvalue",
+    "title": "Code Example: GetSection() and GetValue()",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#code-example-getsection-and-getvalue",
+    "keywords": [
+      "Code Example: GetSection() and GetValue()",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Code Example: GetSection() and GetValue()"
+  },
+  {
+    "id": "14-best-practices-3",
     "title": "Best Practices",
     "sectionNum": "14",
     "sectionTitle": "Section 14: Configuration",
     "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
-    "url": "section-14.html#best-practices-2",
+    "url": "section-14.html#best-practices-3",
     "keywords": [
       "Best Practices",
       "Configuration",
@@ -6415,6 +7968,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 14 topic: How to Set User Secrets Using the dotnet Command"
   },
   {
+    "id": "14-accessing-user-secrets-in-your-code",
+    "title": "Accessing User Secrets in Your Code",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#accessing-user-secrets-in-your-code",
+    "keywords": [
+      "Accessing User Secrets in Your Code",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Accessing User Secrets in Your Code"
+  },
+  {
+    "id": "14-best-practices-for-secrets-management",
+    "title": "Best Practices for Secrets Management",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#best-practices-for-secrets-management",
+    "keywords": [
+      "Best Practices for Secrets Management",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Best Practices for Secrets Management"
+  },
+  {
     "id": "14-example-storing-an-api-key-as-a-user-secret",
     "title": "Example: Storing an API Key as a User Secret",
     "sectionNum": "14",
@@ -6427,6 +8008,34 @@ window.SEARCH_INDEX = [
       "Module 4: Dependency Injection, Environments & Configuration"
     ],
     "snippet": "Section 14 topic: Example: Storing an API Key as a User Secret"
+  },
+  {
+    "id": "14-accessing-in-your-code-example",
+    "title": "Accessing in Your Code (Example)",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#accessing-in-your-code-example",
+    "keywords": [
+      "Accessing in Your Code (Example)",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Accessing in Your Code (Example)"
+  },
+  {
+    "id": "14-caveats",
+    "title": "Caveats",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#caveats",
+    "keywords": [
+      "Caveats",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Caveats"
   },
   {
     "id": "14-set-configuration-values-from-environment-variables",
@@ -6485,6 +8094,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 14 topic: PowerShell (Windows, macOS, Linux)"
   },
   {
+    "id": "14-command-prompt-windows",
+    "title": "Command Prompt (Windows)",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#command-prompt-windows",
+    "keywords": [
+      "Command Prompt (Windows)",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Command Prompt (Windows)"
+  },
+  {
+    "id": "14-bash-macos-linux",
+    "title": "Bash (macOS, Linux)",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#bash-macos-linux",
+    "keywords": [
+      "Bash (macOS, Linux)",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Bash (macOS, Linux)"
+  },
+  {
     "id": "14-example-setting-a-database-connection-string",
     "title": "Example: Setting a Database Connection String",
     "sectionNum": "14",
@@ -6497,6 +8134,20 @@ window.SEARCH_INDEX = [
       "Module 4: Dependency Injection, Environments & Configuration"
     ],
     "snippet": "Section 14 topic: Example: Setting a Database Connection String"
+  },
+  {
+    "id": "14-notes",
+    "title": "Notes",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#notes",
+    "keywords": [
+      "Notes",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Notes"
   },
   {
     "id": "14-the-mechanics-of-environment-variable-configuration",
@@ -6541,6 +8192,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 14 topic: PowerShell (Windows, macOS, Linux)"
   },
   {
+    "id": "14-command-prompt-windows-1",
+    "title": "Command Prompt (Windows)",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#command-prompt-windows-1",
+    "keywords": [
+      "Command Prompt (Windows)",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Command Prompt (Windows)"
+  },
+  {
+    "id": "14-bash-macos-linux-1",
+    "title": "Bash (macOS, Linux)",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#bash-macos-linux-1",
+    "keywords": [
+      "Bash (macOS, Linux)",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Bash (macOS, Linux)"
+  },
+  {
     "id": "14-example-setting-a-database-connection-string-1",
     "title": "Example: Setting a Database Connection String",
     "sectionNum": "14",
@@ -6553,6 +8232,20 @@ window.SEARCH_INDEX = [
       "Module 4: Dependency Injection, Environments & Configuration"
     ],
     "snippet": "Section 14 topic: Example: Setting a Database Connection String"
+  },
+  {
+    "id": "14-important-considerations",
+    "title": "Important Considerations",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#important-considerations",
+    "keywords": [
+      "Important Considerations",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Important Considerations"
   },
   {
     "id": "14-custom-json-files",
@@ -6595,6 +8288,20 @@ window.SEARCH_INDEX = [
       "Module 4: Dependency Injection, Environments & Configuration"
     ],
     "snippet": "Section 14 topic: Accessing Custom Configuration Values"
+  },
+  {
+    "id": "14-best-practices-4",
+    "title": "Best Practices",
+    "sectionNum": "14",
+    "sectionTitle": "Section 14: Configuration",
+    "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
+    "url": "section-14.html#best-practices-4",
+    "keywords": [
+      "Best Practices",
+      "Configuration",
+      "Module 4: Dependency Injection, Environments & Configuration"
+    ],
+    "snippet": "Section 14 topic: Best Practices"
   },
   {
     "id": "14-example-options-pattern-with-custom-json-file",
@@ -6681,12 +8388,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 14 topic: Code Breakdown"
   },
   {
-    "id": "14-best-practices-3",
+    "id": "14-best-practices-5",
     "title": "Best Practices",
     "sectionNum": "14",
     "sectionTitle": "Section 14: Configuration",
     "moduleTitle": "Module 4: Dependency Injection, Environments & Configuration",
-    "url": "section-14.html#best-practices-3",
+    "url": "section-14.html#best-practices-5",
     "keywords": [
       "Best Practices",
       "Configuration",
@@ -6766,6 +8473,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 15 topic: Introduction to Unit Testing"
   },
   {
+    "id": "15-xunit",
+    "title": "xUnit",
+    "sectionNum": "15",
+    "sectionTitle": "Section 15: xUnit",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-15.html#xunit",
+    "keywords": [
+      "xUnit",
+      "xUnit",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 15 topic: xUnit"
+  },
+  {
     "id": "15-best-practices-for-unit-testing",
     "title": "Best Practices for Unit Testing",
     "sectionNum": "15",
@@ -6794,6 +8515,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 15 topic: Things to Avoid in Unit Testing"
   },
   {
+    "id": "15-example-test-class-conceptual",
+    "title": "Example Test Class (Conceptual)",
+    "sectionNum": "15",
+    "sectionTitle": "Section 15: xUnit",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-15.html#example-test-class-conceptual",
+    "keywords": [
+      "Example Test Class (Conceptual)",
+      "xUnit",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 15 topic: Example Test Class (Conceptual)"
+  },
+  {
+    "id": "15-xunit-attributes",
+    "title": "xUnit Attributes",
+    "sectionNum": "15",
+    "sectionTitle": "Section 15: xUnit",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-15.html#xunit-attributes",
+    "keywords": [
+      "xUnit Attributes",
+      "xUnit",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 15 topic: xUnit Attributes"
+  },
+  {
     "id": "15-xunit-assertions",
     "title": "xUnit Assertions",
     "sectionNum": "15",
@@ -6820,6 +8569,20 @@ window.SEARCH_INDEX = [
       "Module 5: Testing (xUnit), CRUD Operations & EF Core"
     ],
     "snippet": "Section 15 topic: Unit Testing"
+  },
+  {
+    "id": "15-code-example",
+    "title": "Code Example",
+    "sectionNum": "15",
+    "sectionTitle": "Section 15: xUnit",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-15.html#code-example",
+    "keywords": [
+      "Code Example",
+      "xUnit",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 15 topic: Code Example"
   },
   {
     "id": "15-detailed-explanation",
@@ -6948,6 +8711,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 15 topic: Unit Testing"
   },
   {
+    "id": "15-why-unit-test-crud-operations-and-business-logic",
+    "title": "Why Unit Test CRUD Operations and Business Logic?",
+    "sectionNum": "15",
+    "sectionTitle": "Section 15: xUnit",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-15.html#why-unit-test-crud-operations-and-business-logic",
+    "keywords": [
+      "Why Unit Test CRUD Operations and Business Logic?",
+      "xUnit",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 15 topic: Why Unit Test CRUD Operations and Business Logic?"
+  },
+  {
     "id": "15-key-principles",
     "title": "Key Principles",
     "sectionNum": "15",
@@ -6962,18 +8739,32 @@ window.SEARCH_INDEX = [
     "snippet": "Section 15 topic: Key Principles"
   },
   {
-    "id": "15-code-example",
+    "id": "15-code-example-1",
     "title": "Code Example",
     "sectionNum": "15",
     "sectionTitle": "Section 15: xUnit",
     "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-15.html#code-example",
+    "url": "section-15.html#code-example-1",
     "keywords": [
       "Code Example",
       "xUnit",
       "Module 5: Testing (xUnit), CRUD Operations & EF Core"
     ],
     "snippet": "Section 15 topic: Code Example"
+  },
+  {
+    "id": "15-explanation-of-the-test-case-addcountry_propercountrydetails",
+    "title": "Explanation of the Test Case AddCountry_ProperCountryDetails",
+    "sectionNum": "15",
+    "sectionTitle": "Section 15: xUnit",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-15.html#explanation-of-the-test-case-addcountry_propercountrydetails",
+    "keywords": [
+      "Explanation of the Test Case AddCountry_ProperCountryDetails",
+      "xUnit",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 15 topic: Explanation of the Test Case AddCountry_ProperCountryDetails"
   },
   {
     "id": "15-additional-considerations",
@@ -7032,12 +8823,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 15 topic: AAA (Arrange-Act-Assert) Pattern"
   },
   {
-    "id": "15-xunit-attributes",
+    "id": "15-xunit-attributes-1",
     "title": "xUnit Attributes",
     "sectionNum": "15",
     "sectionTitle": "Section 15: xUnit",
     "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-15.html#xunit-attributes",
+    "url": "section-15.html#xunit-attributes-1",
     "keywords": [
       "xUnit Attributes",
       "xUnit",
@@ -7510,6 +9301,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 17 topic: Index (Read)"
   },
   {
+    "id": "17-create-edit",
+    "title": "Create & Edit",
+    "sectionNum": "17",
+    "sectionTitle": "Section 17: Tag Helpers",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-17.html#create-edit",
+    "keywords": [
+      "Create & Edit",
+      "Tag Helpers",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 17 topic: Create & Edit"
+  },
+  {
     "id": "17-delete",
     "title": "Delete",
     "sectionNum": "17",
@@ -7522,6 +9327,20 @@ window.SEARCH_INDEX = [
       "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
     ],
     "snippet": "Section 17 topic: Delete"
+  },
+  {
+    "id": "17-key",
+    "title": "Key",
+    "sectionNum": "17",
+    "sectionTitle": "Section 17: Tag Helpers",
+    "moduleTitle": "Module 3: Razor Views, Partial Views, View Components & Tag Helpers",
+    "url": "section-17.html#key",
+    "keywords": [
+      "Key",
+      "Tag Helpers",
+      "Module 3: Razor Views, Partial Views, View Components & Tag Helpers"
+    ],
+    "snippet": "Section 17 topic: Key"
   },
   {
     "id": "17-cheat-sheet-quick-reference",
@@ -7679,6 +9498,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: How EF Core Works: A Simplified View"
   },
   {
+    "id": "18-ef-core-approaches-which-one-to-choose",
+    "title": "EF Core Approaches: Which One to Choose?",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#ef-core-approaches-which-one-to-choose",
+    "keywords": [
+      "EF Core Approaches: Which One to Choose?",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: EF Core Approaches: Which One to Choose?"
+  },
+  {
     "id": "18-notes-1",
     "title": "Notes",
     "sectionNum": "18",
@@ -7719,6 +9552,20 @@ window.SEARCH_INDEX = [
       "Module 5: Testing (xUnit), CRUD Operations & EF Core"
     ],
     "snippet": "Section 18 topic: DbSet: Your Entity Collection"
+  },
+  {
+    "id": "18-code-example-personsdbcontext",
+    "title": "Code Example: PersonsDbContext",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#code-example-personsdbcontext",
+    "keywords": [
+      "Code Example: PersonsDbContext",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: Code Example: PersonsDbContext"
   },
   {
     "id": "18-notes-2",
@@ -7945,6 +9792,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: Using Code First Migrations with the Package Manager Console"
   },
   {
+    "id": "18-important-considerations-1",
+    "title": "Important Considerations",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#important-considerations-1",
+    "keywords": [
+      "Important Considerations",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: Important Considerations"
+  },
+  {
     "id": "18-best-practices-2",
     "title": "Best Practices",
     "sectionNum": "18",
@@ -8099,6 +9960,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: Fluent API"
   },
   {
+    "id": "18-why-use-the-fluent-api",
+    "title": "Why Use the Fluent API?",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#why-use-the-fluent-api",
+    "keywords": [
+      "Why Use the Fluent API?",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: Why Use the Fluent API?"
+  },
+  {
     "id": "18-using-the-fluent-api",
     "title": "Using the Fluent API",
     "sectionNum": "18",
@@ -8183,6 +10058,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: LINQ Queries with Table Relations"
   },
   {
+    "id": "18-include-method-in-linq-queries",
+    "title": "Include() Method in LINQ Queries",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#include-method-in-linq-queries",
+    "keywords": [
+      "Include() Method in LINQ Queries",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: Include() Method in LINQ Queries"
+  },
+  {
+    "id": "18-best-practices-4",
+    "title": "Best Practices",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#best-practices-4",
+    "keywords": [
+      "Best Practices",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: Best Practices"
+  },
+  {
     "id": "18-things-to-avoid",
     "title": "Things to Avoid",
     "sectionNum": "18",
@@ -8225,12 +10128,26 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: Controller Actions"
   },
   {
-    "id": "18-best-practices-4",
+    "id": "18-ef-core-crud-operations-in-the-personsservice",
+    "title": "EF Core CRUD Operations (in the PersonsService)",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#ef-core-crud-operations-in-the-personsservice",
+    "keywords": [
+      "EF Core CRUD Operations (in the PersonsService)",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: EF Core CRUD Operations (in the PersonsService)"
+  },
+  {
+    "id": "18-best-practices-5",
     "title": "Best Practices",
     "sectionNum": "18",
     "sectionTitle": "Section 18: EntityFrameworkCore",
     "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-18.html#best-practices-4",
+    "url": "section-18.html#best-practices-5",
     "keywords": [
       "Best Practices",
       "EntityFrameworkCore",
@@ -8281,6 +10198,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: Notes About Rotativa"
   },
   {
+    "id": "18-code-example-2",
+    "title": "Code Example",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#code-example-2",
+    "keywords": [
+      "Code Example",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: Code Example"
+  },
+  {
     "id": "18-controller-action-personscontrollercs",
     "title": "Controller Action (PersonsController.cs)",
     "sectionNum": "18",
@@ -8309,12 +10240,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: View (PersonsPDF.cshtml)"
   },
   {
-    "id": "18-best-practices-5",
+    "id": "18-best-practices-6",
     "title": "Best Practices",
     "sectionNum": "18",
     "sectionTitle": "Section 18: EntityFrameworkCore",
     "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-18.html#best-practices-5",
+    "url": "section-18.html#best-practices-6",
     "keywords": [
       "Best Practices",
       "EntityFrameworkCore",
@@ -8379,6 +10310,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: Notes About CsvHelper"
   },
   {
+    "id": "18-code-example-3",
+    "title": "Code Example",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#code-example-3",
+    "keywords": [
+      "Code Example",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: Code Example"
+  },
+  {
     "id": "18-controller-action-personscontrollercs-1",
     "title": "Controller Action (PersonsController.cs)",
     "sectionNum": "18",
@@ -8393,12 +10338,26 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: Controller Action (PersonsController.cs)"
   },
   {
-    "id": "18-best-practices-6",
+    "id": "18-service-method-personsservicegetpersonscsv",
+    "title": "Service Method (PersonsService.GetPersonsCSV())",
+    "sectionNum": "18",
+    "sectionTitle": "Section 18: EntityFrameworkCore",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-18.html#service-method-personsservicegetpersonscsv",
+    "keywords": [
+      "Service Method (PersonsService.GetPersonsCSV())",
+      "EntityFrameworkCore",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 18 topic: Service Method (PersonsService.GetPersonsCSV())"
+  },
+  {
+    "id": "18-best-practices-7",
     "title": "Best Practices",
     "sectionNum": "18",
     "sectionTitle": "Section 18: EntityFrameworkCore",
     "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-18.html#best-practices-6",
+    "url": "section-18.html#best-practices-7",
     "keywords": [
       "Best Practices",
       "EntityFrameworkCore",
@@ -8547,12 +10506,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 18 topic: Generating Files"
   },
   {
-    "id": "18-best-practices-7",
+    "id": "18-best-practices-8",
     "title": "Best Practices",
     "sectionNum": "18",
     "sectionTitle": "Section 18: EntityFrameworkCore",
     "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-18.html#best-practices-7",
+    "url": "section-18.html#best-practices-8",
     "keywords": [
       "Best Practices",
       "EntityFrameworkCore",
@@ -8646,6 +10605,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 19 topic: Important Fluent Assertions Methods with Examples"
   },
   {
+    "id": "19-autofixture",
+    "title": "AutoFixture",
+    "sectionNum": "19",
+    "sectionTitle": "Section 19: Unit Testing - Advanced",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-19.html#autofixture",
+    "keywords": [
+      "AutoFixture",
+      "Unit Testing - Advanced",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 19 topic: AutoFixture"
+  },
+  {
     "id": "19-benefits-of-autofixture",
     "title": "Benefits of AutoFixture",
     "sectionNum": "19",
@@ -8674,6 +10647,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 19 topic: Integrating AutoFixture with xUnit in ASP.NET Core"
   },
   {
+    "id": "19-example-with-autofixture",
+    "title": "Example with AutoFixture",
+    "sectionNum": "19",
+    "sectionTitle": "Section 19: Unit Testing - Advanced",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-19.html#example-with-autofixture",
+    "keywords": [
+      "Example with AutoFixture",
+      "Unit Testing - Advanced",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 19 topic: Example with AutoFixture"
+  },
+  {
+    "id": "19-mocking",
+    "title": "Mocking",
+    "sectionNum": "19",
+    "sectionTitle": "Section 19: Unit Testing - Advanced",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-19.html#mocking",
+    "keywords": [
+      "Mocking",
+      "Unit Testing - Advanced",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 19 topic: Mocking"
+  },
+  {
     "id": "19-moq",
     "title": "Moq",
     "sectionNum": "19",
@@ -8700,6 +10701,20 @@ window.SEARCH_INDEX = [
       "Module 5: Testing (xUnit), CRUD Operations & EF Core"
     ],
     "snippet": "Section 19 topic: How Mocking Works Internally (with Moq)"
+  },
+  {
+    "id": "19-code",
+    "title": "Code",
+    "sectionNum": "19",
+    "sectionTitle": "Section 19: Unit Testing - Advanced",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-19.html#code",
+    "keywords": [
+      "Code",
+      "Unit Testing - Advanced",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 19 topic: Code"
   },
   {
     "id": "19-best-practices",
@@ -8786,18 +10801,46 @@ window.SEARCH_INDEX = [
     "snippet": "Section 19 topic: Best Practices"
   },
   {
-    "id": "19-code",
+    "id": "19-code-1",
     "title": "Code",
     "sectionNum": "19",
     "sectionTitle": "Section 19: Unit Testing - Advanced",
     "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-19.html#code",
+    "url": "section-19.html#code-1",
     "keywords": [
       "Code",
       "Unit Testing - Advanced",
       "Module 5: Testing (xUnit), CRUD Operations & EF Core"
     ],
     "snippet": "Section 19 topic: Code"
+  },
+  {
+    "id": "19-customwebapplicationfactory",
+    "title": "CustomWebApplicationFactory",
+    "sectionNum": "19",
+    "sectionTitle": "Section 19: Unit Testing - Advanced",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-19.html#customwebapplicationfactory",
+    "keywords": [
+      "CustomWebApplicationFactory",
+      "Unit Testing - Advanced",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 19 topic: CustomWebApplicationFactory"
+  },
+  {
+    "id": "19-personscontrollerintegrationtest",
+    "title": "PersonsControllerIntegrationTest",
+    "sectionNum": "19",
+    "sectionTitle": "Section 19: Unit Testing - Advanced",
+    "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
+    "url": "section-19.html#personscontrollerintegrationtest",
+    "keywords": [
+      "PersonsControllerIntegrationTest",
+      "Unit Testing - Advanced",
+      "Module 5: Testing (xUnit), CRUD Operations & EF Core"
+    ],
+    "snippet": "Section 19 topic: PersonsControllerIntegrationTest"
   },
   {
     "id": "19-notes",
@@ -8856,12 +10899,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 19 topic: Mocking (Moq)"
   },
   {
-    "id": "19-autofixture",
+    "id": "19-autofixture-1",
     "title": "AutoFixture",
     "sectionNum": "19",
     "sectionTitle": "Section 19: Unit Testing - Advanced",
     "moduleTitle": "Module 5: Testing (xUnit), CRUD Operations & EF Core",
-    "url": "section-19.html#autofixture",
+    "url": "section-19.html#autofixture-1",
     "keywords": [
       "AutoFixture",
       "Unit Testing - Advanced",
@@ -9095,6 +11138,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 20 topic: HTTP Logging"
   },
   {
+    "id": "20-code-example-programcs",
+    "title": "Code Example: Program.cs",
+    "sectionNum": "20",
+    "sectionTitle": "Section 20: Logging",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-20.html#code-example-programcs",
+    "keywords": [
+      "Code Example: Program.cs",
+      "Logging",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 20 topic: Code Example: Program.cs"
+  },
+  {
     "id": "20-controller",
     "title": "Controller",
     "sectionNum": "20",
@@ -9107,20 +11164,6 @@ window.SEARCH_INDEX = [
       "Module 6: Enterprise Architecture, Filters, Logging & Identity"
     ],
     "snippet": "Section 20 topic: Controller"
-  },
-  {
-    "id": "20-appsettingsjson",
-    "title": "appsettings.json",
-    "sectionNum": "20",
-    "sectionTitle": "Section 20: Logging",
-    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
-    "url": "section-20.html#appsettingsjson",
-    "keywords": [
-      "appsettings.json",
-      "Logging",
-      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
-    ],
-    "snippet": "Section 20 topic: appsettings.json"
   },
   {
     "id": "20-notes",
@@ -9177,20 +11220,6 @@ window.SEARCH_INDEX = [
       "Module 6: Enterprise Architecture, Filters, Logging & Identity"
     ],
     "snippet": "Section 20 topic: Controller: Leveraging the Injected Logger"
-  },
-  {
-    "id": "20-appsettingsjson-1",
-    "title": "appsettings.json",
-    "sectionNum": "20",
-    "sectionTitle": "Section 20: Logging",
-    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
-    "url": "section-20.html#appsettingsjson-1",
-    "keywords": [
-      "appsettings.json",
-      "Logging",
-      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
-    ],
-    "snippet": "Section 20 topic: appsettings.json"
   },
   {
     "id": "20-key-points-to-remember",
@@ -9516,6 +11545,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 21 topic: PersonsListActionFilter"
   },
   {
+    "id": "21-responseheaderactionfilter",
+    "title": "ResponseHeaderActionFilter",
+    "sectionNum": "21",
+    "sectionTitle": "Section 21: Filters",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-21.html#responseheaderactionfilter",
+    "keywords": [
+      "ResponseHeaderActionFilter",
+      "Filters",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 21 topic: ResponseHeaderActionFilter"
+  },
+  {
     "id": "21-personscontroller",
     "title": "PersonsController",
     "sectionNum": "21",
@@ -9584,6 +11627,20 @@ window.SEARCH_INDEX = [
       "Module 6: Enterprise Architecture, Filters, Logging & Identity"
     ],
     "snippet": "Section 21 topic: Short-Circuiting Action Filters"
+  },
+  {
+    "id": "21-code-explanation-personcreateandeditpostactionfilter",
+    "title": "Code Explanation: PersonCreateAndEditPostActionFilter",
+    "sectionNum": "21",
+    "sectionTitle": "Section 21: Filters",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-21.html#code-explanation-personcreateandeditpostactionfilter",
+    "keywords": [
+      "Code Explanation: PersonCreateAndEditPostActionFilter",
+      "Filters",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 21 topic: Code Explanation: PersonCreateAndEditPostActionFilter"
   },
   {
     "id": "21-notes-1",
@@ -9710,6 +11767,20 @@ window.SEARCH_INDEX = [
       "Module 6: Enterprise Architecture, Filters, Logging & Identity"
     ],
     "snippet": "Section 21 topic: IAlwaysRunResultFilter"
+  },
+  {
+    "id": "21-notes-3",
+    "title": "Notes",
+    "sectionNum": "21",
+    "sectionTitle": "Section 21: Filters",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-21.html#notes-3",
+    "keywords": [
+      "Notes",
+      "Filters",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 21 topic: Notes"
   },
   {
     "id": "21-code-explanation-3",
@@ -9852,12 +11923,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 21 topic: Applying the SkipFilter Attribute"
   },
   {
-    "id": "21-notes-3",
+    "id": "21-notes-4",
     "title": "Notes",
     "sectionNum": "21",
     "sectionTitle": "Section 21: Filters",
     "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
-    "url": "section-21.html#notes-3",
+    "url": "section-21.html#notes-4",
     "keywords": [
       "Notes",
       "Filters",
@@ -9892,6 +11963,20 @@ window.SEARCH_INDEX = [
       "Module 6: Enterprise Architecture, Filters, Logging & Identity"
     ],
     "snippet": "Section 21 topic: Filter Attribute Classes: Encapsulating Filter Metadata"
+  },
+  {
+    "id": "21-ifilterfactory-interface",
+    "title": "IFilterFactory Interface",
+    "sectionNum": "21",
+    "sectionTitle": "Section 21: Filters",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-21.html#ifilterfactory-interface",
+    "keywords": [
+      "IFilterFactory Interface",
+      "Filters",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 21 topic: IFilterFactory Interface"
   },
   {
     "id": "21-code-explanation-5",
@@ -9950,12 +12035,12 @@ window.SEARCH_INDEX = [
     "snippet": "Section 21 topic: PersonsController (Filter Application)"
   },
   {
-    "id": "21-notes-4",
+    "id": "21-notes-5",
     "title": "Notes",
     "sectionNum": "21",
     "sectionTitle": "Section 21: Filters",
     "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
-    "url": "section-21.html#notes-4",
+    "url": "section-21.html#notes-5",
     "keywords": [
       "Notes",
       "Filters",
@@ -10415,6 +12500,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 24 topic: Core Layers"
   },
   {
+    "id": "24-dependency-direction",
+    "title": "Dependency Direction",
+    "sectionNum": "24",
+    "sectionTitle": "Section 24: Clean Architecture",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-24.html#dependency-direction",
+    "keywords": [
+      "Dependency Direction",
+      "Clean Architecture",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 24 topic: Dependency Direction"
+  },
+  {
     "id": "24-sample-code-implementation-persons-records-management",
     "title": "Sample Code Implementation (Persons Records Management)",
     "sectionNum": "24",
@@ -10427,6 +12526,20 @@ window.SEARCH_INDEX = [
       "Module 6: Enterprise Architecture, Filters, Logging & Identity"
     ],
     "snippet": "Section 24 topic: Sample Code Implementation (Persons Records Management)"
+  },
+  {
+    "id": "24-explanation",
+    "title": "Explanation",
+    "sectionNum": "24",
+    "sectionTitle": "Section 24: Clean Architecture",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-24.html#explanation",
+    "keywords": [
+      "Explanation",
+      "Clean Architecture",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 24 topic: Explanation"
   },
   {
     "id": "24-notes",
@@ -10513,6 +12626,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 24 topic: Interview Tips"
   },
   {
+    "id": "24-remember",
+    "title": "Remember",
+    "sectionNum": "24",
+    "sectionTitle": "Section 24: Clean Architecture",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-24.html#remember",
+    "keywords": [
+      "Remember",
+      "Clean Architecture",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 24 topic: Remember"
+  },
+  {
     "id": "24-cheat-sheet-quick-reference",
     "title": "Clean Architecture — Cheat Sheet & Quick Reference",
     "sectionNum": "24",
@@ -10596,6 +12723,48 @@ window.SEARCH_INDEX = [
       "Module 6: Enterprise Architecture, Filters, Logging & Identity"
     ],
     "snippet": "Section 25 topic: Detailed Code Explanation"
+  },
+  {
+    "id": "25-accountcontroller",
+    "title": "AccountController",
+    "sectionNum": "25",
+    "sectionTitle": "Section 25: Identity and Authorization",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-25.html#accountcontroller",
+    "keywords": [
+      "AccountController",
+      "Identity and Authorization",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 25 topic: AccountController"
+  },
+  {
+    "id": "25-programcs",
+    "title": "Program.cs",
+    "sectionNum": "25",
+    "sectionTitle": "Section 25: Identity and Authorization",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-25.html#programcs",
+    "keywords": [
+      "Program.cs",
+      "Identity and Authorization",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 25 topic: Program.cs"
+  },
+  {
+    "id": "25-notes",
+    "title": "Notes",
+    "sectionNum": "25",
+    "sectionTitle": "Section 25: Identity and Authorization",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-25.html#notes",
+    "keywords": [
+      "Notes",
+      "Identity and Authorization",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 25 topic: Notes"
   },
   {
     "id": "25-key-points-to-remember",
@@ -10710,6 +12879,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 25 topic: Code Snippets"
   },
   {
+    "id": "25-interview-tips",
+    "title": "Interview Tips",
+    "sectionNum": "25",
+    "sectionTitle": "Section 25: Identity and Authorization",
+    "moduleTitle": "Module 6: Enterprise Architecture, Filters, Logging & Identity",
+    "url": "section-25.html#interview-tips",
+    "keywords": [
+      "Interview Tips",
+      "Identity and Authorization",
+      "Module 6: Enterprise Architecture, Filters, Logging & Identity"
+    ],
+    "snippet": "Section 25 topic: Interview Tips"
+  },
+  {
     "id": "25-cheat-sheet-quick-reference",
     "title": "Identity and Authorization — Cheat Sheet & Quick Reference",
     "sectionNum": "25",
@@ -10767,6 +12950,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 26 topic: 1. Understanding Web API"
   },
   {
+    "id": "26-key-concepts",
+    "title": "Key Concepts",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#key-concepts",
+    "keywords": [
+      "Key Concepts",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Key Concepts"
+  },
+  {
     "id": "26-2-restful-architecture",
     "title": "2. RESTful Architecture",
     "sectionNum": "26",
@@ -10779,6 +12976,20 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 26 topic: 2. RESTful Architecture"
+  },
+  {
+    "id": "26-restful-principles",
+    "title": "RESTful Principles",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#restful-principles",
+    "keywords": [
+      "RESTful Principles",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: RESTful Principles"
   },
   {
     "id": "26-3-restful-constraints-in-web-api",
@@ -10821,6 +13032,34 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 26 topic: 4. Implementing a Simple Web API with REST Principles"
+  },
+  {
+    "id": "26-step-1-create-a-new-aspnet-core-web-api-project",
+    "title": "Step 1: Create a New ASP.NET Core Web API Project",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#step-1-create-a-new-aspnet-core-web-api-project",
+    "keywords": [
+      "Step 1: Create a New ASP.NET Core Web API Project",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Step 1: Create a New ASP.NET Core Web API Project"
+  },
+  {
+    "id": "26-explanation-of-code",
+    "title": "Explanation of Code",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#explanation-of-code",
+    "keywords": [
+      "Explanation of Code",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Explanation of Code"
   },
   {
     "id": "26-5-http-status-codes",
@@ -10879,6 +13118,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 26 topic: 1. What is a Web API Controller?"
   },
   {
+    "id": "26-basic-structure-of-a-web-api-controller",
+    "title": "Basic Structure of a Web API Controller",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#basic-structure-of-a-web-api-controller",
+    "keywords": [
+      "Basic Structure of a Web API Controller",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Basic Structure of a Web API Controller"
+  },
+  {
     "id": "26-2-action-methods-in-web-api-controllers",
     "title": "2. Action Methods in Web API Controllers",
     "sectionNum": "26",
@@ -10905,6 +13158,34 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 26 topic: Example: CRUD Operations for a Products API"
+  },
+  {
+    "id": "26-heres-a-more-detailed-example-of-how-each-action-method-maps-to-an-http-verb",
+    "title": "Here’s a more detailed example of how each action method maps to an HTTP verb",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#heres-a-more-detailed-example-of-how-each-action-method-maps-to-an-http-verb",
+    "keywords": [
+      "Here’s a more detailed example of how each action method maps to an HTTP verb",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Here’s a more detailed example of how each action method maps to an HTTP verb"
+  },
+  {
+    "id": "26-explanation-of-the-code",
+    "title": "Explanation of the Code",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#explanation-of-the-code",
+    "keywords": [
+      "Explanation of the Code",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Explanation of the Code"
   },
   {
     "id": "26-3-attribute-routing",
@@ -10961,6 +13242,20 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 26 topic: 5. Validation in Web API Controllers"
+  },
+  {
+    "id": "26-example-validating-a-product-model",
+    "title": "Example: Validating a Product Model",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#example-validating-a-product-model",
+    "keywords": [
+      "Example: Validating a Product Model",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Example: Validating a Product Model"
   },
   {
     "id": "26-validating-in-the-controller",
@@ -11075,6 +13370,76 @@ window.SEARCH_INDEX = [
     "snippet": "Section 26 topic: 3. Differences Between API and MVC Controllers"
   },
   {
+    "id": "26-4-controllerbase-vs-controller",
+    "title": "4. ControllerBase vs. Controller",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#4-controllerbase-vs-controller",
+    "keywords": [
+      "4. ControllerBase vs. Controller",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: 4. ControllerBase vs. Controller"
+  },
+  {
+    "id": "26-controllerbase-for-api-controllers",
+    "title": "ControllerBase (for API Controllers)",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#controllerbase-for-api-controllers",
+    "keywords": [
+      "ControllerBase (for API Controllers)",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: ControllerBase (for API Controllers)"
+  },
+  {
+    "id": "26-controller-for-mvc-controllers",
+    "title": "Controller (for MVC Controllers)",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#controller-for-mvc-controllers",
+    "keywords": [
+      "Controller (for MVC Controllers)",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Controller (for MVC Controllers)"
+  },
+  {
+    "id": "26-5-return-types-in-api-controllers-vs-mvc-controllers",
+    "title": "5. Return Types in API Controllers vs. MVC Controllers",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#5-return-types-in-api-controllers-vs-mvc-controllers",
+    "keywords": [
+      "5. Return Types in API Controllers vs. MVC Controllers",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: 5. Return Types in API Controllers vs. MVC Controllers"
+  },
+  {
+    "id": "26-in-api-controllers",
+    "title": "In API Controllers",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#in-api-controllers",
+    "keywords": [
+      "In API Controllers",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: In API Controllers"
+  },
+  {
     "id": "26-example-1",
     "title": "Example",
     "sectionNum": "26",
@@ -11087,6 +13452,20 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 26 topic: Example"
+  },
+  {
+    "id": "26-in-mvc-controllers",
+    "title": "In MVC Controllers",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#in-mvc-controllers",
+    "keywords": [
+      "In MVC Controllers",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: In MVC Controllers"
   },
   {
     "id": "26-example-2",
@@ -11241,6 +13620,20 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 26 topic: Step 4: Register the DbContext in Program.cs"
+  },
+  {
+    "id": "26-2-create-the-model",
+    "title": "2. Create the Model",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#2-create-the-model",
+    "keywords": [
+      "2. Create the Model",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: 2. Create the Model"
   },
   {
     "id": "26-3-crud-operations-in-web-api-with-ef-core",
@@ -11425,6 +13818,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 26 topic: Different Return Types of Web API Action Methods"
   },
   {
+    "id": "26-lets-explore-the-most-commonly-used-return-types-in-web-api",
+    "title": "Let’s explore the most commonly used return types in Web API",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#lets-explore-the-most-commonly-used-return-types-in-web-api",
+    "keywords": [
+      "Let’s explore the most commonly used return types in Web API",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Let’s explore the most commonly used return types in Web API"
+  },
+  {
     "id": "26-1-void",
     "title": "1. Void",
     "sectionNum": "26",
@@ -11593,6 +14000,76 @@ window.SEARCH_INDEX = [
     "snippet": "Section 26 topic: Overview of ControllerBase"
   },
   {
+    "id": "26-key-features",
+    "title": "Key Features",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#key-features",
+    "keywords": [
+      "Key Features",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Key Features"
+  },
+  {
+    "id": "26-example-usage",
+    "title": "Example Usage",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#example-usage",
+    "keywords": [
+      "Example Usage",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Example Usage"
+  },
+  {
+    "id": "26-explanation-of-key-elements",
+    "title": "Explanation of Key Elements",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#explanation-of-key-elements",
+    "keywords": [
+      "Explanation of Key Elements",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Explanation of Key Elements"
+  },
+  {
+    "id": "26-key-methods-of-controllerbase",
+    "title": "Key Methods of ControllerBase",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#key-methods-of-controllerbase",
+    "keywords": [
+      "Key Methods of ControllerBase",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Key Methods of ControllerBase"
+  },
+  {
+    "id": "26-advantages-of-using-controllerbase",
+    "title": "Advantages of Using ControllerBase",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#advantages-of-using-controllerbase",
+    "keywords": [
+      "Advantages of Using ControllerBase",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Advantages of Using ControllerBase"
+  },
+  {
     "id": "26-key-points-to-remember-5",
     "title": "Key Points to Remember",
     "sectionNum": "26",
@@ -11619,6 +14096,34 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 26 topic: Summary"
+  },
+  {
+    "id": "26-in-this-section-weve-covered-several-foundational-concepts-related-to-aspnet-core-web-api",
+    "title": "In this section, we’ve covered several foundational concepts related to ASP.NET Core Web API",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#in-this-section-weve-covered-several-foundational-concepts-related-to-aspnet-core-web-api",
+    "keywords": [
+      "In this section, we’ve covered several foundational concepts related to ASP.NET Core Web API",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: In this section, we’ve covered several foundational concepts related to ASP.NET Core Web API"
+  },
+  {
+    "id": "26-heres-a-consolidated-overview-of-each-concept",
+    "title": "Here’s a consolidated overview of each concept",
+    "sectionNum": "26",
+    "sectionTitle": "Section 26: Web API",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-26.html#heres-a-consolidated-overview-of-each-concept",
+    "keywords": [
+      "Here’s a consolidated overview of each concept",
+      "Web API",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 26 topic: Here’s a consolidated overview of each concept"
   },
   {
     "id": "26-1-aspnet-core-web-api-and-restful-principles",
@@ -11818,6 +14323,34 @@ window.SEARCH_INDEX = [
     "snippet": "Section 27 topic: 1. Install Swagger NuGet Packages"
   },
   {
+    "id": "27-2-configure-swagger-in-programcs",
+    "title": "2. Configure Swagger in Program.cs",
+    "sectionNum": "27",
+    "sectionTitle": "Section 27: Swagger",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-27.html#2-configure-swagger-in-programcs",
+    "keywords": [
+      "2. Configure Swagger in Program.cs",
+      "Swagger",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 27 topic: 2. Configure Swagger in Program.cs"
+  },
+  {
+    "id": "27-3-xml-comments-for-enhanced-documentation",
+    "title": "3. XML Comments for Enhanced Documentation",
+    "sectionNum": "27",
+    "sectionTitle": "Section 27: Swagger",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-27.html#3-xml-comments-for-enhanced-documentation",
+    "keywords": [
+      "3. XML Comments for Enhanced Documentation",
+      "Swagger",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 27 topic: 3. XML Comments for Enhanced Documentation"
+  },
+  {
     "id": "27-4-testing-the-api-documentation",
     "title": "4. Testing the API Documentation",
     "sectionNum": "27",
@@ -11914,6 +14447,20 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 27 topic: 1. JSON Formatter"
+  },
+  {
+    "id": "27-2-xml-formatter",
+    "title": "2. XML Formatter",
+    "sectionNum": "27",
+    "sectionTitle": "Section 27: Swagger",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-27.html#2-xml-formatter",
+    "keywords": [
+      "2. XML Formatter",
+      "Swagger",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 27 topic: 2. XML Formatter"
   },
   {
     "id": "27-3-custom-formatters",
@@ -12028,6 +14575,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 27 topic: 1. Install the New API Versioning NuGet Package"
   },
   {
+    "id": "27-2-configure-api-versioning-in-programcs",
+    "title": "2. Configure API Versioning in Program.cs",
+    "sectionNum": "27",
+    "sectionTitle": "Section 27: Swagger",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-27.html#2-configure-api-versioning-in-programcs",
+    "keywords": [
+      "2. Configure API Versioning in Program.cs",
+      "Swagger",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 27 topic: 2. Configure API Versioning in Program.cs"
+  },
+  {
     "id": "27-3-define-api-versions-in-controllers",
     "title": "3. Define API Versions in Controllers",
     "sectionNum": "27",
@@ -12082,6 +14643,34 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 27 topic: Example"
+  },
+  {
+    "id": "27-5-use-url-or-query-string-versioning",
+    "title": "5. Use URL or Query String Versioning",
+    "sectionNum": "27",
+    "sectionTitle": "Section 27: Swagger",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-27.html#5-use-url-or-query-string-versioning",
+    "keywords": [
+      "5. Use URL or Query String Versioning",
+      "Swagger",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 27 topic: 5. Use URL or Query String Versioning"
+  },
+  {
+    "id": "27-detailed-explanation-of-code-2",
+    "title": "Detailed Explanation of Code",
+    "sectionNum": "27",
+    "sectionTitle": "Section 27: Swagger",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-27.html#detailed-explanation-of-code-2",
+    "keywords": [
+      "Detailed Explanation of Code",
+      "Swagger",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 27 topic: Detailed Explanation of Code"
   },
   {
     "id": "27-key-points-to-remember-1",
@@ -12197,6 +14786,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 28 topic: 2. Configure CORS in Program.cs"
   },
   {
+    "id": "28-3-understanding-the-configuration",
+    "title": "3. Understanding the Configuration",
+    "sectionNum": "28",
+    "sectionTitle": "Section 28: Angular and CORS",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-28.html#3-understanding-the-configuration",
+    "keywords": [
+      "3. Understanding the Configuration",
+      "Angular and CORS",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 28 topic: 3. Understanding the Configuration"
+  },
+  {
     "id": "28-4-more-detailed-cors-policies",
     "title": "4. More Detailed CORS Policies",
     "sectionNum": "28",
@@ -12223,6 +14826,34 @@ window.SEARCH_INDEX = [
       "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
     ],
     "snippet": "Section 28 topic: Testing CORS Configuration"
+  },
+  {
+    "id": "28-using-angulars-httpclient-to-make-a-request",
+    "title": "Using Angular’s HttpClient to make a request",
+    "sectionNum": "28",
+    "sectionTitle": "Section 28: Angular and CORS",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-28.html#using-angulars-httpclient-to-make-a-request",
+    "keywords": [
+      "Using Angular’s HttpClient to make a request",
+      "Angular and CORS",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 28 topic: Using Angular’s HttpClient to make a request"
+  },
+  {
+    "id": "28-explanation-of-code",
+    "title": "Explanation of Code",
+    "sectionNum": "28",
+    "sectionTitle": "Section 28: Angular and CORS",
+    "moduleTitle": "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration",
+    "url": "section-28.html#explanation-of-code",
+    "keywords": [
+      "Explanation of Code",
+      "Angular and CORS",
+      "Module 7: RESTful Web APIs, Swagger, Versioning & Angular Integration"
+    ],
+    "snippet": "Section 28 topic: Explanation of Code"
   },
   {
     "id": "28-key-points-to-remember",
@@ -12450,186 +15081,46 @@ window.SEARCH_INDEX = [
     "snippet": "Section 29 topic: Best Practices and Common Pitfalls of JWT"
   },
   {
-    "id": "29-a-use-strong-secret-keys-for-symmetric-algorithms-like-hs256",
-    "title": "a. Use Strong Secret Keys (for Symmetric Algorithms like HS256)",
+    "id": "29-when-working-with-jwts-security-and-efficiency-are-essential-heres-a-guide-to-the-best-practices",
+    "title": "When working with JWTs, security and efficiency are essential. Here’s a guide to the best practices",
     "sectionNum": "29",
     "sectionTitle": "Section 29: JWT with Web API",
     "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#a-use-strong-secret-keys-for-symmetric-algorithms-like-hs256",
+    "url": "section-29.html#when-working-with-jwts-security-and-efficiency-are-essential-heres-a-guide-to-the-best-practices",
     "keywords": [
-      "a. Use Strong Secret Keys (for Symmetric Algorithms like HS256)",
+      "When working with JWTs, security and efficiency are essential. Here’s a guide to the best practices",
       "JWT with Web API",
       "Module 8: API Security (JWT) & Modern Minimal APIs"
     ],
-    "snippet": "Section 29 topic: a. Use Strong Secret Keys (for Symmetric Algorithms like HS256)"
+    "snippet": "Section 29 topic: When working with JWTs, security and efficiency are essential. Here’s a guide to the best practices"
   },
   {
-    "id": "29-b-use-asymmetric-algorithms-eg-rs256-for-public-key-verification",
-    "title": "b. Use Asymmetric Algorithms (e.g., RS256) for Public Key Verification",
+    "id": "29-1-best-practices",
+    "title": "1. Best Practices",
     "sectionNum": "29",
     "sectionTitle": "Section 29: JWT with Web API",
     "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#b-use-asymmetric-algorithms-eg-rs256-for-public-key-verification",
+    "url": "section-29.html#1-best-practices",
     "keywords": [
-      "b. Use Asymmetric Algorithms (e.g., RS256) for Public Key Verification",
+      "1. Best Practices",
       "JWT with Web API",
       "Module 8: API Security (JWT) & Modern Minimal APIs"
     ],
-    "snippet": "Section 29 topic: b. Use Asymmetric Algorithms (e.g., RS256) for Public Key Verification"
+    "snippet": "Section 29 topic: 1. Best Practices"
   },
   {
-    "id": "29-c-limit-the-claims-in-the-jwt-payload",
-    "title": "c. Limit the Claims in the JWT Payload",
+    "id": "29-2-common-pitfalls",
+    "title": "2. Common Pitfalls",
     "sectionNum": "29",
     "sectionTitle": "Section 29: JWT with Web API",
     "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#c-limit-the-claims-in-the-jwt-payload",
+    "url": "section-29.html#2-common-pitfalls",
     "keywords": [
-      "c. Limit the Claims in the JWT Payload",
+      "2. Common Pitfalls",
       "JWT with Web API",
       "Module 8: API Security (JWT) & Modern Minimal APIs"
     ],
-    "snippet": "Section 29 topic: c. Limit the Claims in the JWT Payload"
-  },
-  {
-    "id": "29-d-set-expiration-times-and-use-short-lived-tokens",
-    "title": "d. Set Expiration Times and Use Short-Lived Tokens",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#d-set-expiration-times-and-use-short-lived-tokens",
-    "keywords": [
-      "d. Set Expiration Times and Use Short-Lived Tokens",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: d. Set Expiration Times and Use Short-Lived Tokens"
-  },
-  {
-    "id": "29-e-implement-refresh-tokens-for-long-lived-sessions",
-    "title": "e. Implement Refresh Tokens for Long-Lived Sessions",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#e-implement-refresh-tokens-for-long-lived-sessions",
-    "keywords": [
-      "e. Implement Refresh Tokens for Long-Lived Sessions",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: e. Implement Refresh Tokens for Long-Lived Sessions"
-  },
-  {
-    "id": "29-f-store-tokens-securely",
-    "title": "f. Store Tokens Securely",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#f-store-tokens-securely",
-    "keywords": [
-      "f. Store Tokens Securely",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: f. Store Tokens Securely"
-  },
-  {
-    "id": "29-g-validate-all-claims-in-the-token",
-    "title": "g. Validate All Claims in the Token",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#g-validate-all-claims-in-the-token",
-    "keywords": [
-      "g. Validate All Claims in the Token",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: g. Validate All Claims in the Token"
-  },
-  {
-    "id": "29-h-monitor-for-jwt-revocation",
-    "title": "h. Monitor for JWT Revocation",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#h-monitor-for-jwt-revocation",
-    "keywords": [
-      "h. Monitor for JWT Revocation",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: h. Monitor for JWT Revocation"
-  },
-  {
-    "id": "29-a-overly-long-token-expiration-times",
-    "title": "a. Overly Long Token Expiration Times",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#a-overly-long-token-expiration-times",
-    "keywords": [
-      "a. Overly Long Token Expiration Times",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: a. Overly Long Token Expiration Times"
-  },
-  {
-    "id": "29-b-including-sensitive-data-in-the-payload",
-    "title": "b. Including Sensitive Data in the Payload",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#b-including-sensitive-data-in-the-payload",
-    "keywords": [
-      "b. Including Sensitive Data in the Payload",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: b. Including Sensitive Data in the Payload"
-  },
-  {
-    "id": "29-c-lack-of-signature-validation",
-    "title": "c. Lack of Signature Validation",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#c-lack-of-signature-validation",
-    "keywords": [
-      "c. Lack of Signature Validation",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: c. Lack of Signature Validation"
-  },
-  {
-    "id": "29-d-using-weak-signing-algorithms",
-    "title": "d. Using Weak Signing Algorithms",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#d-using-weak-signing-algorithms",
-    "keywords": [
-      "d. Using Weak Signing Algorithms",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: d. Using Weak Signing Algorithms"
-  },
-  {
-    "id": "29-e-not-using-https",
-    "title": "e. Not Using HTTPS",
-    "sectionNum": "29",
-    "sectionTitle": "Section 29: JWT with Web API",
-    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
-    "url": "section-29.html#e-not-using-https",
-    "keywords": [
-      "e. Not Using HTTPS",
-      "JWT with Web API",
-      "Module 8: API Security (JWT) & Modern Minimal APIs"
-    ],
-    "snippet": "Section 29 topic: e. Not Using HTTPS"
+    "snippet": "Section 29 topic: 2. Common Pitfalls"
   },
   {
     "id": "29-3-example-code-jwt-best-practices-in-aspnet-core",
@@ -12660,6 +15151,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 29 topic: 4. Token Revocation Example"
   },
   {
+    "id": "29-you-could-store-revoked-tokens-in-a-cache-like-redis-with-an-expiration-equal-to-the-tokens",
+    "title": "You could store revoked tokens in a cache like Redis with an expiration equal to the token’s",
+    "sectionNum": "29",
+    "sectionTitle": "Section 29: JWT with Web API",
+    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
+    "url": "section-29.html#you-could-store-revoked-tokens-in-a-cache-like-redis-with-an-expiration-equal-to-the-tokens",
+    "keywords": [
+      "You could store revoked tokens in a cache like Redis with an expiration equal to the token’s",
+      "JWT with Web API",
+      "Module 8: API Security (JWT) & Modern Minimal APIs"
+    ],
+    "snippet": "Section 29 topic: You could store revoked tokens in a cache like Redis with an expiration equal to the token’s"
+  },
+  {
     "id": "29-jwt-authentication-and-authorization-with-jwt-in-aspnet-core-web-api",
     "title": "JWT Authentication and Authorization with JWT in ASP.NET Core Web API",
     "sectionNum": "29",
@@ -12686,6 +15191,34 @@ window.SEARCH_INDEX = [
       "Module 8: API Security (JWT) & Modern Minimal APIs"
     ],
     "snippet": "Section 29 topic: 1. Setting Up JWT Authentication in ASP.NET Core"
+  },
+  {
+    "id": "29-step-1-install-the-necessary-nuget-packages",
+    "title": "Step 1: Install the Necessary NuGet Packages",
+    "sectionNum": "29",
+    "sectionTitle": "Section 29: JWT with Web API",
+    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
+    "url": "section-29.html#step-1-install-the-necessary-nuget-packages",
+    "keywords": [
+      "Step 1: Install the Necessary NuGet Packages",
+      "JWT with Web API",
+      "Module 8: API Security (JWT) & Modern Minimal APIs"
+    ],
+    "snippet": "Section 29 topic: Step 1: Install the Necessary NuGet Packages"
+  },
+  {
+    "id": "29-step-2-add-jwt-settings-to-appsettingsjson",
+    "title": "Step 2: Add JWT Settings to appsettings.json",
+    "sectionNum": "29",
+    "sectionTitle": "Section 29: JWT with Web API",
+    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
+    "url": "section-29.html#step-2-add-jwt-settings-to-appsettingsjson",
+    "keywords": [
+      "Step 2: Add JWT Settings to appsettings.json",
+      "JWT with Web API",
+      "Module 8: API Security (JWT) & Modern Minimal APIs"
+    ],
+    "snippet": "Section 29 topic: Step 2: Add JWT Settings to appsettings.json"
   },
   {
     "id": "29-step-3-configure-authentication-in-programcs",
@@ -12728,6 +15261,20 @@ window.SEARCH_INDEX = [
       "Module 8: API Security (JWT) & Modern Minimal APIs"
     ],
     "snippet": "Section 29 topic: Example Controller with Secured Endpoints"
+  },
+  {
+    "id": "29-heres-an-example-of-a-controller-with-secured-actions",
+    "title": "Here’s an example of a controller with secured actions",
+    "sectionNum": "29",
+    "sectionTitle": "Section 29: JWT with Web API",
+    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
+    "url": "section-29.html#heres-an-example-of-a-controller-with-secured-actions",
+    "keywords": [
+      "Here’s an example of a controller with secured actions",
+      "JWT with Web API",
+      "Module 8: API Security (JWT) & Modern Minimal APIs"
+    ],
+    "snippet": "Section 29 topic: Here’s an example of a controller with secured actions"
   },
   {
     "id": "29-3-generating-jwt-tokens-for-users",
@@ -12814,6 +15361,20 @@ window.SEARCH_INDEX = [
     "snippet": "Section 29 topic: 2. How Refresh Tokens Work in JWT Authentication"
   },
   {
+    "id": "29-heres-a-simplified-flow",
+    "title": "Here’s a simplified flow",
+    "sectionNum": "29",
+    "sectionTitle": "Section 29: JWT with Web API",
+    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
+    "url": "section-29.html#heres-a-simplified-flow",
+    "keywords": [
+      "Here’s a simplified flow",
+      "JWT with Web API",
+      "Module 8: API Security (JWT) & Modern Minimal APIs"
+    ],
+    "snippet": "Section 29 topic: Here’s a simplified flow"
+  },
+  {
     "id": "29-3-implementing-refresh-tokens-in-aspnet-core",
     "title": "3. Implementing Refresh Tokens in ASP.NET Core",
     "sectionNum": "29",
@@ -12840,6 +15401,20 @@ window.SEARCH_INDEX = [
       "Module 8: API Security (JWT) & Modern Minimal APIs"
     ],
     "snippet": "Section 29 topic: Step 1: Extend AuthController with Refresh Token Logic"
+  },
+  {
+    "id": "29-step-2-implement-refresh-token-endpoint",
+    "title": "Step 2: Implement Refresh Token Endpoint",
+    "sectionNum": "29",
+    "sectionTitle": "Section 29: JWT with Web API",
+    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
+    "url": "section-29.html#step-2-implement-refresh-token-endpoint",
+    "keywords": [
+      "Step 2: Implement Refresh Token Endpoint",
+      "JWT with Web API",
+      "Module 8: API Security (JWT) & Modern Minimal APIs"
+    ],
+    "snippet": "Section 29 topic: Step 2: Implement Refresh Token Endpoint"
   },
   {
     "id": "29-step-3-store-and-validate-refresh-tokens-in-database",
@@ -13079,6 +15654,20 @@ window.SEARCH_INDEX = [
       "Module 8: API Security (JWT) & Modern Minimal APIs"
     ],
     "snippet": "Section 30 topic: 7. IEndpointFilter Interface"
+  },
+  {
+    "id": "30-detailed-explanation-of-code",
+    "title": "Detailed Explanation of Code",
+    "sectionNum": "30",
+    "sectionTitle": "Section 30: Minimal API",
+    "moduleTitle": "Module 8: API Security (JWT) & Modern Minimal APIs",
+    "url": "section-30.html#detailed-explanation-of-code",
+    "keywords": [
+      "Detailed Explanation of Code",
+      "Minimal API",
+      "Module 8: API Security (JWT) & Modern Minimal APIs"
+    ],
+    "snippet": "Section 30 topic: Detailed Explanation of Code"
   },
   {
     "id": "30-key-points-to-remember",

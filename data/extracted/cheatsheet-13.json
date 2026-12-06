@@ -199,7 +199,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 13 – Environments – Cheat Sheet"
@@ -282,29 +282,36 @@
           "text": "Environment Setting"
         },
         {
+          "type": "heading",
+          "page": 1,
+          "lines": [
+            "Set Environment in launchSettings.json"
+          ],
+          "text": "Set Environment in launchSettings.json"
+        },
+        {
           "type": "prose",
           "page": 1,
           "lines": [
-            "Set Environment in launchSettings.json",
             "in launchSettings.json"
           ],
-          "text": "Set Environment in launchSettings.json in launchSettings.json"
+          "text": "in launchSettings.json"
         },
         {
           "type": "code",
           "page": 1,
           "lines": [
             "{",
-            "\"profiles\":",
-            "{",
-            "\"profileName\":",
-            "{",
-            "\"environmentVariables\":",
-            "{",
-            "\"DOTNET_ENVIRONMENT\": \"EnvironmentNameHere\",",
-            "\"ASPNETCORE_ENVIRONMENT\": \"EnvironmentNameHere\""
+            "  \"profiles\":",
+            "  {",
+            "  \"profileName\":",
+            "  {",
+            "    \"environmentVariables\":",
+            "    {",
+            "    \"DOTNET_ENVIRONMENT\": \"EnvironmentNameHere\",",
+            "    \"ASPNETCORE_ENVIRONMENT\": \"EnvironmentNameHere\""
           ],
-          "text": "{\n\"profiles\":\n{\n\"profileName\":\n{\n\"environmentVariables\":\n{\n\"DOTNET_ENVIRONMENT\": \"EnvironmentNameHere\",\n\"ASPNETCORE_ENVIRONMENT\": \"EnvironmentNameHere\""
+          "text": "{\n  \"profiles\":\n  {\n  \"profileName\":\n  {\n    \"environmentVariables\":\n    {\n    \"DOTNET_ENVIRONMENT\": \"EnvironmentNameHere\",\n    \"ASPNETCORE_ENVIRONMENT\": \"EnvironmentNameHere\""
         }
       ],
       "char_count_raw": 817,
@@ -461,15 +468,15 @@
           "type": "code",
           "page": 2,
           "lines": [
-            "}",
-            "}",
-            "}",
+            "    }",
+            "  }",
+            "  }",
             "}"
           ],
-          "text": "}\n}\n}\n}"
+          "text": "    }\n  }\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "Access Environment in Program.cs"
@@ -477,7 +484,7 @@
           "text": "Access Environment in Program.cs"
         },
         {
-          "type": "code",
+          "type": "prose",
           "page": 2,
           "lines": [
             "app.Environment"
@@ -485,7 +492,7 @@
           "text": "app.Environment"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "IWebHostEnvironment"
@@ -685,7 +692,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
             "Access Environment in Controller and other classes"
@@ -700,17 +707,17 @@
             "using Microsoft.AspNetCore.Hosting;",
             "public class ControllerName : Controller",
             "{",
-            "private readonly IWebHostEnvironment _webHost;",
-            "public ControllerName(IWebHostEnvironment webHost)",
-            "{",
-            "_webHost = webHost;",
-            "}",
+            "  private readonly IWebHostEnvironment _webHost;",
+            "  public ControllerName(IWebHostEnvironment webHost)",
+            "  {",
+            "  _webHost = webHost;",
+            "  }",
             "}"
           ],
-          "text": "using Microsoft.AspNetCore.Mvc;\nusing Microsoft.AspNetCore.Hosting;\npublic class ControllerName : Controller\n{\nprivate readonly IWebHostEnvironment _webHost;\npublic ControllerName(IWebHostEnvironment webHost)\n{\n_webHost = webHost;\n}\n}"
+          "text": "using Microsoft.AspNetCore.Mvc;\nusing Microsoft.AspNetCore.Hosting;\npublic class ControllerName : Controller\n{\n  private readonly IWebHostEnvironment _webHost;\n  public ControllerName(IWebHostEnvironment webHost)\n  {\n  _webHost = webHost;\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
             "Developer Exception Page"
@@ -785,13 +792,20 @@
       ],
       "blocks": [
         {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "Enable developer exception page"
+          ],
+          "text": "Enable developer exception page"
+        },
+        {
           "type": "prose",
           "page": 4,
           "lines": [
-            "Enable developer exception page",
             "in Program.cs"
           ],
-          "text": "Enable developer exception page in Program.cs"
+          "text": "in Program.cs"
         },
         {
           "type": "code",
@@ -799,19 +813,26 @@
           "lines": [
             "if (app.Environment.IsDevelopment()",
             "{",
-            "app.UseDeveloperExceptionPage();",
+            "  app.UseDeveloperExceptionPage();",
             "}"
           ],
-          "text": "if (app.Environment.IsDevelopment()\n{\napp.UseDeveloperExceptionPage();\n}"
+          "text": "if (app.Environment.IsDevelopment()\n{\n  app.UseDeveloperExceptionPage();\n}"
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "Process-Level Environment"
+          ],
+          "text": "Process-Level Environment"
         },
         {
           "type": "prose",
           "page": 4,
           "lines": [
-            "Process-Level Environment",
             "The environment variables are stored & accessible within the same process only."
           ],
-          "text": "Process-Level Environment The environment variables are stored & accessible within the same process only."
+          "text": "The environment variables are stored & accessible within the same process only."
         }
       ],
       "char_count_raw": 225,
@@ -944,14 +965,21 @@
       ],
       "blocks": [
         {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "Setting Environment Variables in Process"
+          ],
+          "text": "Setting Environment Variables in Process"
+        },
+        {
           "type": "prose",
           "page": 5,
           "lines": [
-            "Setting Environment Variables in Process",
             "in \"Windows PowerShell\" / \"Developer PowerShell in VS\"",
             "$Env:Environment=\"EnvironmentName\""
           ],
-          "text": "Setting Environment Variables in Process in \"Windows PowerShell\" / \"Developer PowerShell in VS\" $Env:Environment=\"EnvironmentName\""
+          "text": "in \"Windows PowerShell\" / \"Developer PowerShell in VS\" $Env:Environment=\"EnvironmentName\""
         },
         {
           "type": "code",
@@ -962,7 +990,7 @@
           "text": "dotnet run --no-launch-profile"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
             "<environment> tag helper"
@@ -970,7 +998,7 @@
           "text": "<environment> tag helper"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 5,
           "lines": [
             "include"
@@ -978,36 +1006,71 @@
           "text": "include"
         },
         {
+          "type": "code",
+          "page": 5,
+          "lines": [
+            "<environment include=\"Environment1,Environment2\">"
+          ],
+          "text": "<environment include=\"Environment1,Environment2\">"
+        },
+        {
           "type": "prose",
           "page": 5,
           "lines": [
-            "<environment include=\"Environment1,Environment2\">",
-            "html content here",
-            "</environment>",
-            "It renders the content only when the current environment name matches with either of the",
-            "specified environment names in the \"include\" property."
+            "html content here"
           ],
-          "text": "<environment include=\"Environment1,Environment2\"> html content here </environment> It renders the content only when the current environment name matches with either of the specified environment names in the \"include\" property."
+          "text": "html content here"
         },
         {
-          "type": "heading",
+          "type": "code",
           "page": 5,
           "lines": [
+            "</environment>"
+          ],
+          "text": "</environment>"
+        },
+        {
+          "type": "prose",
+          "page": 5,
+          "lines": [
+            "It renders the content only when the current environment name matches with either of the",
+            "specified environment names in the \"include\" property.",
             "exclude"
           ],
-          "text": "exclude"
+          "text": "It renders the content only when the current environment name matches with either of the specified environment names in the \"include\" property. exclude"
+        },
+        {
+          "type": "code",
+          "page": 5,
+          "lines": [
+            "<environment exclude=\"Environment1,Environment2\">"
+          ],
+          "text": "<environment exclude=\"Environment1,Environment2\">"
         },
         {
           "type": "prose",
           "page": 5,
           "lines": [
-            "<environment exclude=\"Environment1,Environment2\">",
-            "html content here",
-            "</environment>",
+            "html content here"
+          ],
+          "text": "html content here"
+        },
+        {
+          "type": "code",
+          "page": 5,
+          "lines": [
+            "</environment>"
+          ],
+          "text": "</environment>"
+        },
+        {
+          "type": "prose",
+          "page": 5,
+          "lines": [
             "It renders the content only when the current environment name doesn't match with either of the",
             "specified environment names in the \"exclude\" property."
           ],
-          "text": "<environment exclude=\"Environment1,Environment2\"> html content here </environment> It renders the content only when the current environment name doesn't match with either of the specified environment names in the \"exclude\" property."
+          "text": "It renders the content only when the current environment name doesn't match with either of the specified environment names in the \"exclude\" property."
         }
       ],
       "char_count_raw": 663,

@@ -5,7 +5,7 @@
   "normalized_section": "07",
   "is_cheatsheet": false,
   "total_pages": 31,
-  "total_raw_chars": 42993,
+  "total_raw_chars": 42975,
   "total_repaired_chars": 42944,
   "pages": [
     {
@@ -199,7 +199,7 @@
           "text": "ASP.NET Core - True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 7: Model Binding and Validations – Notes"
@@ -350,10 +350,17 @@
           "type": "list_item",
           "page": 1,
           "lines": [
-            "• Example: /products?category=electronics&sort=price_desc",
-            "Best Practices (Query Strings):"
+            "• Example: /products?category=electronics&sort=price_desc"
           ],
-          "text": "• Example: /products?category=electronics&sort=price_desc\nBest Practices (Query Strings):"
+          "text": "• Example: /products?category=electronics&sort=price_desc"
+        },
+        {
+          "type": "heading",
+          "page": 1,
+          "lines": [
+            "Best Practices (Query Strings)"
+          ],
+          "text": "Best Practices (Query Strings)"
         }
       ],
       "char_count_raw": 1556,
@@ -605,12 +612,12 @@
           "text": "• Encoding: Properly encode special characters in query string values."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
-            "Things to Avoid (Query Strings):"
+            "Things to Avoid (Query Strings)"
           ],
-          "text": "Things to Avoid (Query Strings):"
+          "text": "Things to Avoid (Query Strings)"
         },
         {
           "type": "list_item",
@@ -679,12 +686,12 @@
           "text": "• Example: /products/12345 (12345 would be the value of the id parameter)."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
-            "Best Practices (Route Data):"
+            "Best Practices (Route Data)"
           ],
-          "text": "Best Practices (Route Data):"
+          "text": "Best Practices (Route Data)"
         },
         {
           "type": "list_item",
@@ -726,10 +733,10 @@
             "[Route(\"bookstore/{bookid?}/{isloggedin?}\")] // Route with optional parameters",
             "public IActionResult Index(int? bookid, bool? isloggedin)",
             "{",
-            "// ... validation logic (same as previous example) ...",
-            "return Content($\"Book id: {bookid}, isloggedin: {isloggedin}\", \"text/plain\");"
+            "    // ... validation logic (same as previous example) ...",
+            "    return Content($\"Book id: {bookid}, isloggedin: {isloggedin}\", \"text/plain\");"
           ],
-          "text": "// HomeController.cs\n[Route(\"bookstore/{bookid?}/{isloggedin?}\")] // Route with optional parameters\npublic IActionResult Index(int? bookid, bool? isloggedin)\n{\n// ... validation logic (same as previous example) ...\nreturn Content($\"Book id: {bookid}, isloggedin: {isloggedin}\", \"text/plain\");"
+          "text": "// HomeController.cs\n[Route(\"bookstore/{bookid?}/{isloggedin?}\")] // Route with optional parameters\npublic IActionResult Index(int? bookid, bool? isloggedin)\n{\n    // ... validation logic (same as previous example) ...\n    return Content($\"Book id: {bookid}, isloggedin: {isloggedin}\", \"text/plain\");"
         }
       ],
       "char_count_raw": 1543,
@@ -935,10 +942,17 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "}",
+            "}"
+          ],
+          "text": "}"
+        },
+        {
+          "type": "prose",
+          "page": 3,
+          "lines": [
             "In this action method:"
           ],
-          "text": "}\nIn this action method:"
+          "text": "In this action method:"
         },
         {
           "type": "list_item",
@@ -965,12 +979,19 @@
             "[Route(\"store/books/{id}\")] // Route with a required parameter",
             "public IActionResult Books()",
             "{",
-            "int id = Convert.ToInt32(Request.RouteValues[\"id\"]);",
-            "return Content($\"<h1>Book Store {id}</h1>\", \"text/html\");",
-            "}",
+            "    int id = Convert.ToInt32(Request.RouteValues[\"id\"]);",
+            "    return Content($\"<h1>Book Store {id}</h1>\", \"text/html\");",
+            "}"
+          ],
+          "text": "// StoreController.cs\n[Route(\"store/books/{id}\")] // Route with a required parameter\npublic IActionResult Books()\n{\n    int id = Convert.ToInt32(Request.RouteValues[\"id\"]);\n    return Content($\"<h1>Book Store {id}</h1>\", \"text/html\");\n}"
+        },
+        {
+          "type": "prose",
+          "page": 3,
+          "lines": [
             "In this action method:"
           ],
-          "text": "// StoreController.cs\n[Route(\"store/books/{id}\")] // Route with a required parameter\npublic IActionResult Books()\n{\nint id = Convert.ToInt32(Request.RouteValues[\"id\"]);\nreturn Content($\"<h1>Book Store {id}</h1>\", \"text/html\");\n}\nIn this action method:"
+          "text": "In this action method:"
         },
         {
           "type": "list_item",
@@ -989,7 +1010,7 @@
           "text": "• id is bound from the route data (Request.RouteValues"
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 3,
           "lines": [
             "[FromQuery] and [FromRoute]"
@@ -1007,7 +1028,7 @@
           "text": "While ASP.NET Core's model binding automatically tries to match action method parameters to different parts of the request (form data, route values, query strings), you can use the [FromQuery] and [FromRoute] attributes to explicitly tell the model binder where to look for specific values."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 3,
           "lines": [
             "[FromQuery]"
@@ -1250,7 +1271,7 @@
       ],
       "blocks": [
         {
-          "type": "code",
+          "type": "heading",
           "page": 4,
           "lines": [
             "[FromRoute]"
@@ -1309,10 +1330,10 @@
             "[Route(\"bookstore/{bookid?}/{isloggedin?}\")] // Route with optional parameters",
             "public IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin)",
             "{",
-            "// ... (rest of the validation and response logic) ...",
-            "}"
+            "    // ... (rest of the validation and response logic) ...",
+            "    }"
           ],
-          "text": "// HomeController.cs\n[Route(\"bookstore/{bookid?}/{isloggedin?}\")] // Route with optional parameters\npublic IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin)\n{\n// ... (rest of the validation and response logic) ...\n}"
+          "text": "// HomeController.cs\n[Route(\"bookstore/{bookid?}/{isloggedin?}\")] // Route with optional parameters\npublic IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin)\n{\n    // ... (rest of the validation and response logic) ...\n    }"
         },
         {
           "type": "prose",
@@ -1343,14 +1364,21 @@
           "text": "• isloggedin (FromRoute): The model binder will specifically look for the isloggedin value in\nthe route data. If the parameter is not present in the route, it will default to null due to the\nnullable boolean type (bool?)."
         },
         {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "Combined Binding"
+          ],
+          "text": "Combined Binding"
+        },
+        {
           "type": "prose",
           "page": 4,
           "lines": [
-            "Combined Binding:",
             "By using both [FromQuery] and [FromRoute] on different parameters in the same action method,",
             "you can effectively bind values from both the query string and route data simultaneously."
           ],
-          "text": "Combined Binding: By using both [FromQuery] and [FromRoute] on different parameters in the same action method, you can effectively bind values from both the query string and route data simultaneously."
+          "text": "By using both [FromQuery] and [FromRoute] on different parameters in the same action method, you can effectively bind values from both the query string and route data simultaneously."
         }
       ],
       "char_count_raw": 1333,
@@ -1682,16 +1710,15 @@
           "type": "code",
           "page": 5,
           "lines": [
-            "// Book.cs (Model)",
-            "namespace IActionResultExample.Models",
+            "// Book.cs (Model) namespace IActionResultExample.Models",
             "{",
-            "public class Book",
-            "{",
-            "public int? BookId { get; set; }",
-            "public string? Author { get; set; }",
-            "public override string ToString() // For easy display in this example"
+            "    public class Book",
+            "    {",
+            "        public int? BookId { get; set; }",
+            "        public string? Author { get; set; }",
+            "        public override string ToString() // For easy display in this example"
           ],
-          "text": "// Book.cs (Model)\nnamespace IActionResultExample.Models\n{\npublic class Book\n{\npublic int? BookId { get; set; }\npublic string? Author { get; set; }\npublic override string ToString() // For easy display in this example"
+          "text": "// Book.cs (Model) namespace IActionResultExample.Models\n{\n    public class Book\n    {\n        public int? BookId { get; set; }\n        public string? Author { get; set; }\n        public override string ToString() // For easy display in this example"
         }
       ],
       "char_count_raw": 1450,
@@ -1699,7 +1726,7 @@
     },
     {
       "page_number": 6,
-      "raw_text": "{\nreturn $\"Book object - Book id: {BookId}, Author: {Author}\";\n}\n}\n}\nModel Binding with Model Classes\nModel binding with model classes simplifies the process of populating your model objects with data\nfrom incoming HTTP requests. Instead of manually extracting values from query strings, route data,\nor form data, you can directly use the model class as a parameter in your action method.\n• How it Works:\n1. Action Parameter: Declare an action method parameter of your model class type.\n2. Model Binding: The model binder automatically maps incoming request data to the\nproperties of your model class based on their names.\n3. Attribute Usage: You can use attributes like [FromQuery], [FromRoute], and\n[FromBody] to specify where the model binder should look for the data for each\nproperty.\nCode\n// HomeController.cs\n[Route(\"bookstore/{bookid?}/{isloggedin?}\")]\n//Url: /bookstore/1/false?bookid=20&isloggedin=true&author=harsha\npublic IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin, Book book)\n{\n// ... validation and response logic ...\nreturn Content($\"Book id: {bookid}, Book: {book}\", \"text/plain\");\n}\nIn this code:\n1. Model Class Parameter: The action method Index has a parameter named book.\n",
+      "raw_text": "{\nreturn $\"Book object - Book id: {BookId}, Author: {Author}\";\n}\n}\n}\nModel Binding with Model Classes\nModel binding with model classes simplifies the process of populating your model objects with data\nfrom incoming HTTP requests. Instead of manually extracting values from query strings, route data,\nor form data, you can directly use the model class as a parameter in your action method.\n• How it Works:\n1. Action Parameter: Declare an action method parameter of your model class type.\n2. Model Binding: The model binder automatically maps incoming request data to the\nproperties of your model class based on their names.\n3. Attribute Usage: You can use attributes like [FromQuery], [FromRoute], and\n[FromBody] to specify where the model binder should look for the data for each\nproperty.\nCode\n// HomeController.cs\n[Route(\"bookstore/{bookid?}/{isloggedin?}\")]\n//Url: /bookstore/1/false?bookid=20&isloggedin=true&author=\npublic IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin, Book book)\n{\n// ... validation and response logic ...\nreturn Content($\"Book id: {bookid}, Book: {book}\", \"text/plain\");\n}\nIn this code:\n1. Model Class Parameter: The action method Index has a parameter named book.\n",
       "repaired_text": "{\nreturn $\"Book object - Book id: {BookId}, Author: {Author}\";\n}\n}\n}\nModel Binding with Model Classes\nModel binding with model classes simplifies the process of populating your model objects with data\nfrom incoming HTTP requests. Instead of manually extracting values from query strings, route data,\nor form data, you can directly use the model class as a parameter in your action method.\n• How it Works:\n1. Action Parameter: Declare an action method parameter of your model class type.\n2. Model Binding: The model binder automatically maps incoming request data to the\nproperties of your model class based on their names.\n3. Attribute Usage: You can use attributes like [FromQuery], [FromRoute], and\n[FromBody] to specify where the model binder should look for the data for each\nproperty.\nCode\n// HomeController.cs\n[Route(\"bookstore/{bookid?}/{isloggedin?}\")]\n//Url: /bookstore/1/false?bookid=20&isloggedin=true&author=\npublic IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin, Book book)\n{\n// ... validation and response logic ...\nreturn Content($\"Book id: {bookid}, Book: {book}\", \"text/plain\");\n}\nIn this code:\n1. Model Class Parameter: The action method Index has a parameter named book.",
       "lines": [
         {
@@ -1837,7 +1864,7 @@
         },
         {
           "text": "//Url: /bookstore/1/false?bookid=20&isloggedin=true&author=",
-          "rawText": "//Url: /bookstore/1/false?bookid=20&isloggedin=true&author=harsha",
+          "rawText": "//Url: /bookstore/1/false?bookid=20&isloggedin=true&author=",
           "startX": 72,
           "y": 260,
           "isBold": false
@@ -1897,24 +1924,31 @@
           "type": "code",
           "page": 6,
           "lines": [
-            "{",
-            "return $\"Book object - Book id: {BookId}, Author: {Author}\";",
-            "}",
-            "}",
+            "        {",
+            "            return $\"Book object - Book id: {BookId}, Author: {Author}\";",
+            "        }",
+            "    }",
             "}"
           ],
-          "text": "{\nreturn $\"Book object - Book id: {BookId}, Author: {Author}\";\n}\n}\n}"
+          "text": "        {\n            return $\"Book object - Book id: {BookId}, Author: {Author}\";\n        }\n    }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 6,
+          "lines": [
+            "Model Binding with Model Classes"
+          ],
+          "text": "Model Binding with Model Classes"
         },
         {
           "type": "prose",
           "page": 6,
           "lines": [
-            "Model Binding with Model Classes",
             "Model binding with model classes simplifies the process of populating your model objects with data",
             "from incoming HTTP requests. Instead of manually extracting values from query strings, route data,",
             "or form data, you can directly use the model class as a parameter in your action method."
           ],
-          "text": "Model Binding with Model Classes Model binding with model classes simplifies the process of populating your model objects with data from incoming HTTP requests. Instead of manually extracting values from query strings, route data, or form data, you can directly use the model class as a parameter in your action method."
+          "text": "Model binding with model classes simplifies the process of populating your model objects with data from incoming HTTP requests. Instead of manually extracting values from query strings, route data, or form data, you can directly use the model class as a parameter in your action method."
         },
         {
           "type": "list_item",
@@ -1975,11 +2009,11 @@
             "//Url: /bookstore/1/false?bookid=20&isloggedin=true&author=",
             "public IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin, Book book)",
             "{",
-            "// ... validation and response logic ...",
-            "return Content($\"Book id: {bookid}, Book: {book}\", \"text/plain\");",
+            "    // ... validation and response logic ...",
+            "    return Content($\"Book id: {bookid}, Book: {book}\", \"text/plain\");",
             "}"
           ],
-          "text": "// HomeController.cs\n[Route(\"bookstore/{bookid?}/{isloggedin?}\")]\n//Url: /bookstore/1/false?bookid=20&isloggedin=true&author=\npublic IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin, Book book)\n{\n// ... validation and response logic ...\nreturn Content($\"Book id: {bookid}, Book: {book}\", \"text/plain\");\n}"
+          "text": "// HomeController.cs\n[Route(\"bookstore/{bookid?}/{isloggedin?}\")]\n//Url: /bookstore/1/false?bookid=20&isloggedin=true&author=\npublic IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin, Book book)\n{\n    // ... validation and response logic ...\n    return Content($\"Book id: {bookid}, Book: {book}\", \"text/plain\");\n}"
         },
         {
           "type": "prose",
@@ -1998,12 +2032,12 @@
           "text": "1. Model Class Parameter: The action method Index has a parameter named book."
         }
       ],
-      "char_count_raw": 1223,
+      "char_count_raw": 1217,
       "char_count_repaired": 1216
     },
     {
       "page_number": 7,
-      "raw_text": "2. [FromQuery] Attribute: The BookId property of the Book class has the [FromQuery]\nattribute, indicating that its value should be retrieved from the query string.\n3. Automatic Binding: When a request like\n/bookstore/1/false?bookid=20&isloggedin=true&author=harsha comes in:\no bookid (int?) will be 20 (from the query string, due to [FromQuery]).\no isloggedin (bool?) will be true (from the route data, due to [FromRoute]).\no book.Author (string?) will be \"harsha\" (from the query string, because no attribute\nwas specified for the Author property so it defaults to looking in the query string).\nNotes\n• Simplified Code: Model binding reduces boilerplate code for extracting data from requests.\n• Strong Typing: You work with strongly typed model objects in your actions.\n• Clear Intent: Attributes like [FromQuery], [FromRoute], and [FromBody] make your code\nmore explicit.\n• Automatic Conversion: The model binder tries to convert request data to match the types of\nyour model properties.\n• Complex Types: You can bind complex objects from JSON or XML data in request bodies\n(using [FromBody]).\n• Validation: Leverage model validation attributes to ensure data integrity.\nURL Encoding\nURL encoding (or percent-encoding) is a mechanism to encode special characters in URLs that are\nnot allowed in their raw form. This encoding is essential to ensure that URLs are transmitted\ncorrectly and that the server interprets them correctly.\n• Special Characters: Characters like spaces, ampersands (&), question marks (?), and non-\nASCII characters need to be encoded.\n• Encoding Format: Special characters are replaced with a percent sign (%) followed by two\nhexadecimal digits representing their ASCII code.\n• Example: A space is encoded as %20, and an ampersand is encoded as %26.\n",
+      "raw_text": "2. [FromQuery] Attribute: The BookId property of the Book class has the [FromQuery]\nattribute, indicating that its value should be retrieved from the query string.\n3. Automatic Binding: When a request like\n/bookstore/1/false?bookid=20&isloggedin=true&author= comes in:\no bookid (int?) will be 20 (from the query string, due to [FromQuery]).\no isloggedin (bool?) will be true (from the route data, due to [FromRoute]).\no book.Author (string?) will be \"\" (from the query string, because no attribute\nwas specified for the Author property so it defaults to looking in the query string).\nNotes\n• Simplified Code: Model binding reduces boilerplate code for extracting data from requests.\n• Strong Typing: You work with strongly typed model objects in your actions.\n• Clear Intent: Attributes like [FromQuery], [FromRoute], and [FromBody] make your code\nmore explicit.\n• Automatic Conversion: The model binder tries to convert request data to match the types of\nyour model properties.\n• Complex Types: You can bind complex objects from JSON or XML data in request bodies\n(using [FromBody]).\n• Validation: Leverage model validation attributes to ensure data integrity.\nURL Encoding\nURL encoding (or percent-encoding) is a mechanism to encode special characters in URLs that are\nnot allowed in their raw form. This encoding is essential to ensure that URLs are transmitted\ncorrectly and that the server interprets them correctly.\n• Special Characters: Characters like spaces, ampersands (&), question marks (?), and non-\nASCII characters need to be encoded.\n• Encoding Format: Special characters are replaced with a percent sign (%) followed by two\nhexadecimal digits representing their ASCII code.\n• Example: A space is encoded as %20, and an ampersand is encoded as %26.\n",
       "repaired_text": "2. [FromQuery] Attribute: The BookId property of the Book class has the [FromQuery]\nattribute, indicating that its value should be retrieved from the query string.\n3. Automatic Binding: When a request like\n/bookstore/1/false?bookid=20&isloggedin=true&author= comes in:\no bookid (int?) will be 20 (from the query string, due to [FromQuery]).\no isloggedin (bool?) will be true (from the route data, due to [FromRoute]).\no book.Author (string?) will be \"\" (from the query string, because no attribute\nwas specified for the Author property so it defaults to looking in the query string).\nNotes\n• Simplified Code: Model binding reduces boilerplate code for extracting data from requests.\n• Strong Typing: You work with strongly typed model objects in your actions.\n• Clear Intent: Attributes like [FromQuery], [FromRoute], and [FromBody] make your code\nmore explicit.\n• Automatic Conversion: The model binder tries to convert request data to match the types of\nyour model properties.\n• Complex Types: You can bind complex objects from JSON or XML data in request bodies\n(using [FromBody]).\n• Validation: Leverage model validation attributes to ensure data integrity.\nURL Encoding\nURL encoding (or percent-encoding) is a mechanism to encode special characters in URLs that are\nnot allowed in their raw form. This encoding is essential to ensure that URLs are transmitted\ncorrectly and that the server interprets them correctly.\n• Special Characters: Characters like spaces, ampersands (&), question marks (?), and non-\nASCII characters need to be encoded.\n• Encoding Format: Special characters are replaced with a percent sign (%) followed by two\nhexadecimal digits representing their ASCII code.\n• Example: A space is encoded as %20, and an ampersand is encoded as %26.",
       "lines": [
         {
@@ -2029,7 +2063,7 @@
         },
         {
           "text": "/bookstore/1/false?bookid=20&isloggedin=true&author= comes in:",
-          "rawText": "/bookstore/1/false?bookid=20&isloggedin=true&author=harsha comes in:",
+          "rawText": "/bookstore/1/false?bookid=20&isloggedin=true&author= comes in:",
           "startX": 108,
           "y": 708,
           "isBold": false
@@ -2050,7 +2084,7 @@
         },
         {
           "text": "o book.Author (string?) will be \"\" (from the query string, because no attribute",
-          "rawText": "o book.Author (string?) will be \"harsha\" (from the query string, because no attribute",
+          "rawText": "o book.Author (string?) will be \"\" (from the query string, because no attribute",
           "startX": 126,
           "y": 641,
           "isBold": false
@@ -2344,7 +2378,7 @@
           "text": "• Example: A space is encoded as %20, and an ampersand is encoded as %26."
         }
       ],
-      "char_count_raw": 1777,
+      "char_count_raw": 1765,
       "char_count_repaired": 1764
     },
     {
@@ -3344,21 +3378,21 @@
             "// Person.cs (Model)",
             "public class Person",
             "{",
-            "// ... other properties",
-            "[Required(ErrorMessage = \"{0} can't be blank\")]",
-            "[Compare(\"Password\", ErrorMessage = \"{0} and {1} do not match\")]",
-            "[Display(Name = \"Re-enter Password\")]",
-            "public string? ConfirmPassword { get; set; }",
-            "// ... other properties",
+            "    // ... other properties",
+            "    [Required(ErrorMessage = \"{0} can't be blank\")]",
+            "    [Compare(\"Password\", ErrorMessage = \"{0} and {1} do not match\")]",
+            "    [Display(Name = \"Re-enter Password\")]",
+            "    public string? ConfirmPassword { get; set; }",
+            "    // ... other properties",
             "}",
             "// (In your controller action)",
             "public IActionResult Create(Person person)",
             "{",
-            "if (!ModelState.IsValid)",
-            "{",
-            "return View(person); // Return to the view with validation errors"
+            "    if (!ModelState.IsValid)",
+            "    {",
+            "        return View(person); // Return to the view with validation errors"
           ],
-          "text": "// Person.cs (Model)\npublic class Person\n{\n// ... other properties\n[Required(ErrorMessage = \"{0} can't be blank\")]\n[Compare(\"Password\", ErrorMessage = \"{0} and {1} do not match\")]\n[Display(Name = \"Re-enter Password\")]\npublic string? ConfirmPassword { get; set; }\n// ... other properties\n}\n// (In your controller action)\npublic IActionResult Create(Person person)\n{\nif (!ModelState.IsValid)\n{\nreturn View(person); // Return to the view with validation errors"
+          "text": "// Person.cs (Model)\npublic class Person\n{\n    // ... other properties\n    [Required(ErrorMessage = \"{0} can't be blank\")]\n    [Compare(\"Password\", ErrorMessage = \"{0} and {1} do not match\")]\n    [Display(Name = \"Re-enter Password\")]\n    public string? ConfirmPassword { get; set; }\n    // ... other properties\n}\n// (In your controller action)\npublic IActionResult Create(Person person)\n{\n    if (!ModelState.IsValid)\n    {\n        return View(person); // Return to the view with validation errors"
         }
       ],
       "char_count_raw": 969,
@@ -3564,11 +3598,11 @@
           "type": "code",
           "page": 11,
           "lines": [
-            "}",
-            "// Model is valid, proceed with saving data",
+            "    }",
+            "    // Model is valid, proceed with saving data",
             "}"
           ],
-          "text": "}\n// Model is valid, proceed with saving data\n}"
+          "text": "    }\n    // Model is valid, proceed with saving data\n}"
         },
         {
           "type": "prose",
@@ -3600,18 +3634,18 @@
           "type": "list_item",
           "page": 11,
           "lines": [
-            "3. Error Display: The view typically uses the @Html.ValidationSummary() and"
+            "3. Error Display: The view typically uses the @Html.ValidationSummary() and",
+            "@Html.ValidationMessageFor() helper methods to display error messages to the user."
           ],
-          "text": "3. Error Display: The view typically uses the @Html.ValidationSummary() and"
+          "text": "3. Error Display: The view typically uses the @Html.ValidationSummary() and\n@Html.ValidationMessageFor() helper methods to display error messages to the user."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 11,
           "lines": [
-            "@Html.ValidationMessageFor() helper methods to display error messages to the user.",
             "Custom Validation with ValidationAttribute"
           ],
-          "text": "@Html.ValidationMessageFor() helper methods to display error messages to the user.\nCustom Validation with ValidationAttribute"
+          "text": "Custom Validation with ValidationAttribute"
         },
         {
           "type": "prose",
@@ -3688,9 +3722,9 @@
           "lines": [
             "public class DateRangeValidatorAttribute : ValidationAttribute",
             "{",
-            "public string OtherPropertyName { get; set; }"
+            "    public string OtherPropertyName { get; set; }"
           ],
-          "text": "public class DateRangeValidatorAttribute : ValidationAttribute\n{\npublic string OtherPropertyName { get; set; }"
+          "text": "public class DateRangeValidatorAttribute : ValidationAttribute\n{\n    public string OtherPropertyName { get; set; }"
         }
       ],
       "char_count_raw": 1476,
@@ -3903,36 +3937,36 @@
           "type": "code",
           "page": 12,
           "lines": [
-            "// Constructor",
-            "public DateRangeValidatorAttribute(string otherPropertyName)",
-            "{",
-            "OtherPropertyName = otherPropertyName;",
-            "}",
-            "protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)",
-            "{",
-            "if (value != null)",
-            "{",
-            "// Get the \"to_date\"",
-            "DateTime toDate = Convert.ToDateTime(value);",
-            "// Get the \"from_date\"",
-            "var otherProperty = validationContext.ObjectType.GetProperty(OtherPropertyName);",
-            "if (otherProperty != null)",
-            "{",
-            "DateTime fromDate =",
-            "Convert.ToDateTime(otherProperty.GetValue(validationContext.ObjectInstance));",
-            "if (fromDate > toDate)",
-            "{",
-            "return new ValidationResult(ErrorMessage, new string[] { OtherPropertyName,",
-            "validationContext.MemberName }); // Indicate the specific properties involved in the error",
-            "}",
-            "else",
-            "{",
-            "return ValidationResult.Success;",
-            "}",
-            "}",
-            "return null; // Return null if otherProperty is null"
+            "    // Constructor",
+            "    public DateRangeValidatorAttribute(string otherPropertyName)",
+            "    {",
+            "        OtherPropertyName = otherPropertyName;",
+            "    }",
+            "    protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)",
+            "    {",
+            "        if (value != null)",
+            "        {",
+            "            // Get the \"to_date\"",
+            "            DateTime toDate = Convert.ToDateTime(value);",
+            "            // Get the \"from_date\"",
+            "            var otherProperty = validationContext.ObjectType.GetProperty(OtherPropertyName);",
+            "            if (otherProperty != null)",
+            "            {",
+            "                DateTime fromDate =",
+            "                Convert.ToDateTime(otherProperty.GetValue(validationContext.ObjectInstance));",
+            "                if (fromDate > toDate)",
+            "                {",
+            "                    return new ValidationResult(ErrorMessage, new string[] { OtherPropertyName,",
+            "                    validationContext.MemberName }); // Indicate the specific properties involved in the error",
+            "                }",
+            "                else",
+            "                {",
+            "                    return ValidationResult.Success;",
+            "                }",
+            "            }",
+            "            return null; // Return null if otherProperty is null"
           ],
-          "text": "// Constructor\npublic DateRangeValidatorAttribute(string otherPropertyName)\n{\nOtherPropertyName = otherPropertyName;\n}\nprotected override ValidationResult? IsValid(object? value, ValidationContext validationContext)\n{\nif (value != null)\n{\n// Get the \"to_date\"\nDateTime toDate = Convert.ToDateTime(value);\n// Get the \"from_date\"\nvar otherProperty = validationContext.ObjectType.GetProperty(OtherPropertyName);\nif (otherProperty != null)\n{\nDateTime fromDate =\nConvert.ToDateTime(otherProperty.GetValue(validationContext.ObjectInstance));\nif (fromDate > toDate)\n{\nreturn new ValidationResult(ErrorMessage, new string[] { OtherPropertyName,\nvalidationContext.MemberName }); // Indicate the specific properties involved in the error\n}\nelse\n{\nreturn ValidationResult.Success;\n}\n}\nreturn null; // Return null if otherProperty is null"
+          "text": "    // Constructor\n    public DateRangeValidatorAttribute(string otherPropertyName)\n    {\n        OtherPropertyName = otherPropertyName;\n    }\n    protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)\n    {\n        if (value != null)\n        {\n            // Get the \"to_date\"\n            DateTime toDate = Convert.ToDateTime(value);\n            // Get the \"from_date\"\n            var otherProperty = validationContext.ObjectType.GetProperty(OtherPropertyName);\n            if (otherProperty != null)\n            {\n                DateTime fromDate =\n                Convert.ToDateTime(otherProperty.GetValue(validationContext.ObjectInstance));\n                if (fromDate > toDate)\n                {\n                    return new ValidationResult(ErrorMessage, new string[] { OtherPropertyName,\n                    validationContext.MemberName }); // Indicate the specific properties involved in the error\n                }\n                else\n                {\n                    return ValidationResult.Success;\n                }\n            }\n            return null; // Return null if otherProperty is null"
         }
       ],
       "char_count_raw": 827,
@@ -4138,12 +4172,12 @@
           "type": "code",
           "page": 13,
           "lines": [
-            "}",
-            "return null; // Return null if value is null",
-            "}",
+            "        }",
+            "        return null; // Return null if value is null",
+            "    }",
             "}"
           ],
-          "text": "}\nreturn null; // Return null if value is null\n}\n}"
+          "text": "        }\n        return null; // Return null if value is null\n    }\n}"
         },
         {
           "type": "list_item",
@@ -4210,19 +4244,19 @@
           "lines": [
             "public class MinimumYearValidatorAttribute : ValidationAttribute",
             "{",
-            "public int MinimumYear { get; set; } = 2000;",
-            "public string DefaultErrorMessage { get; set; } = \"Year should not be less than {0}\";",
-            "// ... (constructors) ...",
-            "protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)",
-            "{",
-            "if (value != null)",
-            "{",
-            "DateTime date = (DateTime)value;",
-            "if (date.Year >= MinimumYear)",
-            "{",
-            "return ValidationResult.Success;"
+            "    public int MinimumYear { get; set; } = 2000;",
+            "    public string DefaultErrorMessage { get; set; } = \"Year should not be less than {0}\";",
+            "    // ... (constructors) ...",
+            "    protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)",
+            "    {",
+            "        if (value != null)",
+            "        {",
+            "            DateTime date = (DateTime)value;",
+            "            if (date.Year >= MinimumYear)",
+            "            {",
+            "                return ValidationResult.Success;"
           ],
-          "text": "public class MinimumYearValidatorAttribute : ValidationAttribute\n{\npublic int MinimumYear { get; set; } = 2000;\npublic string DefaultErrorMessage { get; set; } = \"Year should not be less than {0}\";\n// ... (constructors) ...\nprotected override ValidationResult? IsValid(object? value, ValidationContext validationContext)\n{\nif (value != null)\n{\nDateTime date = (DateTime)value;\nif (date.Year >= MinimumYear)\n{\nreturn ValidationResult.Success;"
+          "text": "public class MinimumYearValidatorAttribute : ValidationAttribute\n{\n    public int MinimumYear { get; set; } = 2000;\n    public string DefaultErrorMessage { get; set; } = \"Year should not be less than {0}\";\n    // ... (constructors) ...\n    protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)\n    {\n        if (value != null)\n        {\n            DateTime date = (DateTime)value;\n            if (date.Year >= MinimumYear)\n            {\n                return ValidationResult.Success;"
         }
       ],
       "char_count_raw": 950,
@@ -4414,18 +4448,18 @@
           "type": "code",
           "page": 14,
           "lines": [
-            "}",
-            "else",
-            "{",
-            "return new ValidationResult(string.Format(ErrorMessage ?? DefaultErrorMessage,",
-            "MinimumYear)); // Use custom or default error message",
-            "}",
-            "}",
-            "return null;",
-            "}",
+            "            }",
+            "            else",
+            "            {",
+            "                return new ValidationResult(string.Format(ErrorMessage ?? DefaultErrorMessage,",
+            "                MinimumYear)); // Use custom or default error message",
+            "            }",
+            "        }",
+            "        return null;",
+            "    }",
             "}"
           ],
-          "text": "}\nelse\n{\nreturn new ValidationResult(string.Format(ErrorMessage ?? DefaultErrorMessage,\nMinimumYear)); // Use custom or default error message\n}\n}\nreturn null;\n}\n}"
+          "text": "            }\n            else\n            {\n                return new ValidationResult(string.Format(ErrorMessage ?? DefaultErrorMessage,\n                MinimumYear)); // Use custom or default error message\n            }\n        }\n        return null;\n    }\n}"
         },
         {
           "type": "list_item",
@@ -4787,21 +4821,21 @@
             "// Person.cs (Model)",
             "public class Person : IValidatableObject",
             "{",
-            "// ... (properties with data annotations) ...",
-            "public DateTime? DateOfBirth { get; set; }",
-            "public int? Age { get; set; } // New property",
-            "// ... (other properties and methods) ...",
-            "public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)",
-            "{",
-            "if (DateOfBirth.HasValue == false && Age.HasValue == false)",
-            "{",
-            "yield return new ValidationResult(\"Either of Date of Birth or Age must be supplied\", new[] {",
+            "    // ... (properties with data annotations) ...",
+            "    public DateTime? DateOfBirth { get; set; }",
+            "    public int? Age { get; set; } // New property",
+            "    // ... (other properties and methods) ...",
+            "    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)",
+            "    {",
+            "        if (DateOfBirth.HasValue == false && Age.HasValue == false)",
+            "        {",
+            "            yield return new ValidationResult(\"Either of Date of Birth or Age must be supplied\", new[] {",
             "nameof(Age) }); // Yield an error",
-            "}",
-            "}",
+            "        }",
+            "    }",
             "}"
           ],
-          "text": "// Person.cs (Model)\npublic class Person : IValidatableObject\n{\n// ... (properties with data annotations) ...\npublic DateTime? DateOfBirth { get; set; }\npublic int? Age { get; set; } // New property\n// ... (other properties and methods) ...\npublic IEnumerable<ValidationResult> Validate(ValidationContext validationContext)\n{\nif (DateOfBirth.HasValue == false && Age.HasValue == false)\n{\nyield return new ValidationResult(\"Either of Date of Birth or Age must be supplied\", new[] {\nnameof(Age) }); // Yield an error\n}\n}\n}"
+          "text": "// Person.cs (Model)\npublic class Person : IValidatableObject\n{\n    // ... (properties with data annotations) ...\n    public DateTime? DateOfBirth { get; set; }\n    public int? Age { get; set; } // New property\n    // ... (other properties and methods) ...\n    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)\n    {\n        if (DateOfBirth.HasValue == false && Age.HasValue == false)\n        {\n            yield return new ValidationResult(\"Either of Date of Birth or Age must be supplied\", new[] {\nnameof(Age) }); // Yield an error\n        }\n    }\n}"
         }
       ],
       "char_count_raw": 1230,
@@ -5101,7 +5135,7 @@
           "text": "• Integration with Data Annotations: IValidatableObject works in conjunction with data\nannotations, providing a comprehensive validation approach."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 16,
           "lines": [
             "[Bind] and [BindNever] Attributes"
@@ -5118,7 +5152,7 @@
           "text": "Model binding is powerful, but sometimes you want more granular control over which properties get populated from incoming request data. This is where [Bind] and [BindNever] come in."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 16,
           "lines": [
             "[Bind] Attribute"
@@ -5350,20 +5384,27 @@
             "[HttpPost]",
             "public IActionResult Create([Bind(\"Title\", \"Description\")] Product product)",
             "{",
-            "// Only the Title and Description properties will be bound from the request.",
-            "}"
+            "    // Only the Title and Description properties will be bound from the request.",
+            "    }"
           ],
-          "text": "[HttpPost]\npublic IActionResult Create([Bind(\"Title\", \"Description\")] Product product)\n{\n// Only the Title and Description properties will be bound from the request.\n}"
+          "text": "[HttpPost]\npublic IActionResult Create([Bind(\"Title\", \"Description\")] Product product)\n{\n    // Only the Title and Description properties will be bound from the request.\n    }"
         },
         {
           "type": "prose",
           "page": 17,
           "lines": [
             "In this example, even if the incoming request contains data for other properties of the Product class",
-            "(like Price or Category), they will be ignored during model binding.",
+            "(like Price or Category), they will be ignored during model binding."
+          ],
+          "text": "In this example, even if the incoming request contains data for other properties of the Product class (like Price or Category), they will be ignored during model binding."
+        },
+        {
+          "type": "heading",
+          "page": 17,
+          "lines": [
             "[BindNever] Attribute"
           ],
-          "text": "In this example, even if the incoming request contains data for other properties of the Product class (like Price or Category), they will be ignored during model binding. [BindNever] Attribute"
+          "text": "[BindNever] Attribute"
         },
         {
           "type": "list_item",
@@ -5396,12 +5437,12 @@
           "lines": [
             "public class Product",
             "{",
-            "// ... other properties",
-            "[BindNever]",
-            "public DateTime CreatedAt { get; set; } // Never bind from request",
+            "    // ... other properties",
+            "    [BindNever]",
+            "    public DateTime CreatedAt { get; set; } // Never bind from request",
             "}"
           ],
-          "text": "public class Product\n{\n// ... other properties\n[BindNever]\npublic DateTime CreatedAt { get; set; } // Never bind from request\n}"
+          "text": "public class Product\n{\n    // ... other properties\n    [BindNever]\n    public DateTime CreatedAt { get; set; } // Never bind from request\n}"
         },
         {
           "type": "prose",
@@ -5420,9 +5461,9 @@
             "// Person.cs (Model)",
             "public class Person : IValidatableObject",
             "{",
-            "// ... (other properties)"
+            "    // ... (other properties)"
           ],
-          "text": "// Person.cs (Model)\npublic class Person : IValidatableObject\n{\n// ... (other properties)"
+          "text": "// Person.cs (Model)\npublic class Person : IValidatableObject\n{\n    // ... (other properties)"
         }
       ],
       "char_count_raw": 917,
@@ -5604,28 +5645,21 @@
       ],
       "blocks": [
         {
-          "type": "prose",
-          "page": 18,
-          "lines": [
-            "[BindNever] // This property will not be bound during model binding"
-          ],
-          "text": "[BindNever] // This property will not be bound during model binding"
-        },
-        {
           "type": "code",
           "page": 18,
           "lines": [
-            "public DateTime? DateOfBirth { get; set; }",
-            "// ... (other properties and methods) ...",
-            "}",
+            "    [BindNever] // This property will not be bound during model binding",
+            "    public DateTime? DateOfBirth { get; set; }",
+            "    // ... (other properties and methods) ...",
+            "    }",
             "// HomeController.cs",
             "[Route(\"register\")]",
             "public IActionResult Index(Person person)",
             "{",
-            "// ... (validation and response logic) ...",
-            "}"
+            "    // ... (validation and response logic) ...",
+            "    }"
           ],
-          "text": "public DateTime? DateOfBirth { get; set; }\n// ... (other properties and methods) ...\n}\n// HomeController.cs\n[Route(\"register\")]\npublic IActionResult Index(Person person)\n{\n// ... (validation and response logic) ...\n}"
+          "text": "    [BindNever] // This property will not be bound during model binding\n    public DateTime? DateOfBirth { get; set; }\n    // ... (other properties and methods) ...\n    }\n// HomeController.cs\n[Route(\"register\")]\npublic IActionResult Index(Person person)\n{\n    // ... (validation and response logic) ...\n    }"
         },
         {
           "type": "prose",
@@ -5926,7 +5960,7 @@
       ],
       "blocks": [
         {
-          "type": "code",
+          "type": "heading",
           "page": 19,
           "lines": [
             "[FromBody] Attribute"
@@ -5992,7 +6026,7 @@
           "text": "4. Validation: After binding, the model undergoes validation to ensure it adheres to the rules\ndefined by data annotations or custom validation logic."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 19,
           "lines": [
             "Benefits of [FromBody]"
@@ -6044,9 +6078,9 @@
             "\"Password\": \"william123\", \"ConfirmPassword\": \"william123\" }",
             "public IActionResult Index([FromBody] Person person)",
             "{",
-            "if (!ModelState.IsValid)"
+            "    if (!ModelState.IsValid)"
           ],
-          "text": "// HomeController.cs\n[Route(\"register\")]\n// Example JSON: { \"PersonName\": \"William\", \"Email\": \"william@example.com\", \"Phone\": \"123456\",\n\"Password\": \"william123\", \"ConfirmPassword\": \"william123\" }\npublic IActionResult Index([FromBody] Person person)\n{\nif (!ModelState.IsValid)"
+          "text": "// HomeController.cs\n[Route(\"register\")]\n// Example JSON: { \"PersonName\": \"William\", \"Email\": \"william@example.com\", \"Phone\": \"123456\",\n\"Password\": \"william123\", \"ConfirmPassword\": \"william123\" }\npublic IActionResult Index([FromBody] Person person)\n{\n    if (!ModelState.IsValid)"
         }
       ],
       "char_count_raw": 1884,
@@ -6252,13 +6286,13 @@
           "type": "code",
           "page": 20,
           "lines": [
-            "{",
-            "// ... (handle validation errors) ...",
-            "}",
-            "return Content($\"{person}\");",
+            "    {",
+            "        // ... (handle validation errors) ...",
+            "        }",
+            "    return Content($\"{person}\");",
             "}"
           ],
-          "text": "{\n// ... (handle validation errors) ...\n}\nreturn Content($\"{person}\");\n}"
+          "text": "    {\n        // ... (handle validation errors) ...\n        }\n    return Content($\"{person}\");\n}"
         },
         {
           "type": "prose",
@@ -7291,10 +7325,17 @@
           "type": "code",
           "page": 23,
           "lines": [
-            "}",
+            "}"
+          ],
+          "text": "}"
+        },
+        {
+          "type": "prose",
+          "page": 23,
+          "lines": [
             "The core of your custom logic resides in the BindModelAsync method, where you:"
           ],
-          "text": "}\nThe core of your custom logic resides in the BindModelAsync method, where you:"
+          "text": "The core of your custom logic resides in the BindModelAsync method, where you:"
         },
         {
           "type": "list_item",
@@ -7343,17 +7384,24 @@
             "// PersonModelBinder.cs",
             "public class PersonModelBinder : IModelBinder",
             "{",
-            "public Task BindModelAsync(ModelBindingContext bindingContext)",
-            "{",
-            "Person person = new Person();",
-            "// ... (Logic to extract and populate properties from the ValueProvider) ...",
-            "bindingContext.Result = ModelBindingResult.Success(person);",
-            "return Task.CompletedTask;",
-            "}",
-            "}",
+            "    public Task BindModelAsync(ModelBindingContext bindingContext)",
+            "    {",
+            "        Person person = new Person();",
+            "        // ... (Logic to extract and populate properties from the ValueProvider) ...",
+            "        bindingContext.Result = ModelBindingResult.Success(person);",
+            "        return Task.CompletedTask;",
+            "    }",
+            "}"
+          ],
+          "text": "// PersonModelBinder.cs\npublic class PersonModelBinder : IModelBinder\n{\n    public Task BindModelAsync(ModelBindingContext bindingContext)\n    {\n        Person person = new Person();\n        // ... (Logic to extract and populate properties from the ValueProvider) ...\n        bindingContext.Result = ModelBindingResult.Success(person);\n        return Task.CompletedTask;\n    }\n}"
+        },
+        {
+          "type": "prose",
+          "page": 23,
+          "lines": [
             "In this example, PersonModelBinder:"
           ],
-          "text": "// PersonModelBinder.cs\npublic class PersonModelBinder : IModelBinder\n{\npublic Task BindModelAsync(ModelBindingContext bindingContext)\n{\nPerson person = new Person();\n// ... (Logic to extract and populate properties from the ValueProvider) ...\nbindingContext.Result = ModelBindingResult.Success(person);\nreturn Task.CompletedTask;\n}\n}\nIn this example, PersonModelBinder:"
+          "text": "In this example, PersonModelBinder:"
         },
         {
           "type": "list_item",
@@ -7603,35 +7651,20 @@
           "type": "code",
           "page": 24,
           "lines": [
-            "// (This code is not provided in your original request, but it's a common way to register a custom"
-          ],
-          "text": "// (This code is not provided in your original request, but it's a common way to register a custom"
-        },
-        {
-          "type": "prose",
-          "page": 24,
-          "lines": [
-            "model binder)"
-          ],
-          "text": "model binder)"
-        },
-        {
-          "type": "code",
-          "page": 24,
-          "lines": [
+            "// (This code is not provided in your original request, but it's a common way to register a custom model binder)",
             "public class PersonBinderProvider : IModelBinderProvider",
             "{",
-            "public IModelBinder? GetBinder(ModelBinderProviderContext context)",
-            "{",
-            "if (context.Metadata.ModelType == typeof(Person))",
-            "{",
-            "return new BinderTypeModelBinder(typeof(PersonModelBinder));",
-            "}",
-            "return null;",
-            "}",
+            "    public IModelBinder? GetBinder(ModelBinderProviderContext context)",
+            "    {",
+            "        if (context.Metadata.ModelType == typeof(Person))",
+            "        {",
+            "            return new BinderTypeModelBinder(typeof(PersonModelBinder));",
+            "        }",
+            "        return null;",
+            "    }",
             "}"
           ],
-          "text": "public class PersonBinderProvider : IModelBinderProvider\n{\npublic IModelBinder? GetBinder(ModelBinderProviderContext context)\n{\nif (context.Metadata.ModelType == typeof(Person))\n{\nreturn new BinderTypeModelBinder(typeof(PersonModelBinder));\n}\nreturn null;\n}\n}"
+          "text": "// (This code is not provided in your original request, but it's a common way to register a custom model binder)\npublic class PersonBinderProvider : IModelBinderProvider\n{\n    public IModelBinder? GetBinder(ModelBinderProviderContext context)\n    {\n        if (context.Metadata.ModelType == typeof(Person))\n        {\n            return new BinderTypeModelBinder(typeof(PersonModelBinder));\n        }\n        return null;\n    }\n}"
         },
         {
           "type": "prose",
@@ -7656,10 +7689,10 @@
           "lines": [
             "// Program.cs (or Startup.cs)",
             "builder.Services.AddControllers(options => {",
-            "options.ModelBinderProviders.Insert(0, new PersonBinderProvider());",
+            "    options.ModelBinderProviders.Insert(0, new PersonBinderProvider());",
             "});"
           ],
-          "text": "// Program.cs (or Startup.cs)\nbuilder.Services.AddControllers(options => {\noptions.ModelBinderProviders.Insert(0, new PersonBinderProvider());\n});"
+          "text": "// Program.cs (or Startup.cs)\nbuilder.Services.AddControllers(options => {\n    options.ModelBinderProviders.Insert(0, new PersonBinderProvider());\n});"
         },
         {
           "type": "prose",
@@ -7879,20 +7912,20 @@
           "page": 25,
           "lines": [
             "{",
-            "\"FirstName\": \"John\",",
-            "\"LastName\": \"Doe\",",
-            "\"Email\": \"john.doe@example.com\",",
-            "\"Phone\": \"1234567890\",",
-            "\"Password\": \"password123\",",
-            "\"ConfirmPassword\": \"password123\",",
-            "\"Price\": 59.99,",
-            "\"DateOfBirth\": \"2000-01-01\"",
+            "    \"FirstName\": \"John\",",
+            "    \"LastName\": \"Doe\",",
+            "    \"Email\": \"john.doe@example.com\",",
+            "    \"Phone\": \"1234567890\",",
+            "    \"Password\": \"password123\",",
+            "    \"ConfirmPassword\": \"password123\",",
+            "    \"Price\": 59.99,",
+            "    \"DateOfBirth\": \"2000-01-01\"",
             "}"
           ],
-          "text": "{\n\"FirstName\": \"John\",\n\"LastName\": \"Doe\",\n\"Email\": \"john.doe@example.com\",\n\"Phone\": \"1234567890\",\n\"Password\": \"password123\",\n\"ConfirmPassword\": \"password123\",\n\"Price\": 59.99,\n\"DateOfBirth\": \"2000-01-01\"\n}"
+          "text": "{\n    \"FirstName\": \"John\",\n    \"LastName\": \"Doe\",\n    \"Email\": \"john.doe@example.com\",\n    \"Phone\": \"1234567890\",\n    \"Password\": \"password123\",\n    \"ConfirmPassword\": \"password123\",\n    \"Price\": 59.99,\n    \"DateOfBirth\": \"2000-01-01\"\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 25,
           "lines": [
             "Important Considerations"
@@ -8237,17 +8270,17 @@
             "// Person.cs (Model)",
             "public class Person",
             "{",
-            "// ... other properties",
-            "public List<string?> Tags { get; set; } = new List<string?>(); // Collection property",
+            "    // ... other properties",
+            "    public List<string?> Tags { get; set; } = new List<string?>(); // Collection property",
             "}",
             "// HomeController.cs",
             "public IActionResult Index(Person person)",
             "{",
-            "// ... validation and response logic ...",
-            "return Content($\"Person: {person}, Tags: {string.Join(\",\", person.Tags)}\", \"text/plain\");",
+            "    // ... validation and response logic ...",
+            "    return Content($\"Person: {person}, Tags: {string.Join(\",\", person.Tags)}\", \"text/plain\");",
             "}"
           ],
-          "text": "// Person.cs (Model)\npublic class Person\n{\n// ... other properties\npublic List<string?> Tags { get; set; } = new List<string?>(); // Collection property\n}\n// HomeController.cs\npublic IActionResult Index(Person person)\n{\n// ... validation and response logic ...\nreturn Content($\"Person: {person}, Tags: {string.Join(\",\", person.Tags)}\", \"text/plain\");\n}"
+          "text": "// Person.cs (Model)\npublic class Person\n{\n    // ... other properties\n    public List<string?> Tags { get; set; } = new List<string?>(); // Collection property\n}\n// HomeController.cs\npublic IActionResult Index(Person person)\n{\n    // ... validation and response logic ...\n    return Content($\"Person: {person}, Tags: {string.Join(\",\", person.Tags)}\", \"text/plain\");\n}"
         }
       ],
       "char_count_raw": 1403,
@@ -8464,27 +8497,27 @@
           "page": 27,
           "lines": [
             "{",
-            "\"PersonName\": \"Alice\",",
-            "\"Email\": \"alice@example.com\",",
-            "\"Phone\": \"1234567890\",",
-            "\"Password\": \"alicepassword\",",
-            "\"ConfirmPassword\": \"alicepassword\",",
-            "\"Price\": 59.99,",
-            "\"DateOfBirth\": \"1995-03-15\",",
-            "\"Tags\": [\"music\", \"reading\", \"coding\"]",
-            "}",
-            "Response The response should look like:",
-            "Person object - Person name: Alice, Email: alice@example.com, Phone: 1234567890, Password:"
+            "    \"PersonName\": \"Alice\",",
+            "    \"Email\": \"alice@example.com\",",
+            "    \"Phone\": \"1234567890\",",
+            "    \"Password\": \"alicepassword\",",
+            "    \"ConfirmPassword\": \"alicepassword\",",
+            "    \"Price\": 59.99,",
+            "    \"DateOfBirth\": \"1995-03-15\",",
+            "    \"Tags\": [\"music\", \"reading\", \"coding\"]",
+            "}"
           ],
-          "text": "{\n\"PersonName\": \"Alice\",\n\"Email\": \"alice@example.com\",\n\"Phone\": \"1234567890\",\n\"Password\": \"alicepassword\",\n\"ConfirmPassword\": \"alicepassword\",\n\"Price\": 59.99,\n\"DateOfBirth\": \"1995-03-15\",\n\"Tags\": [\"music\", \"reading\", \"coding\"]\n}\nResponse The response should look like:\nPerson object - Person name: Alice, Email: alice@example.com, Phone: 1234567890, Password:"
+          "text": "{\n    \"PersonName\": \"Alice\",\n    \"Email\": \"alice@example.com\",\n    \"Phone\": \"1234567890\",\n    \"Password\": \"alicepassword\",\n    \"ConfirmPassword\": \"alicepassword\",\n    \"Price\": 59.99,\n    \"DateOfBirth\": \"1995-03-15\",\n    \"Tags\": [\"music\", \"reading\", \"coding\"]\n}"
         },
         {
           "type": "prose",
           "page": 27,
           "lines": [
+            "Response The response should look like:",
+            "Person object - Person name: Alice, Email: alice@example.com, Phone: 1234567890, Password:",
             "alicepassword, Confirm Password: alicepassword, Price: 59.99, Tags: music,reading,coding"
           ],
-          "text": "alicepassword, Confirm Password: alicepassword, Price: 59.99, Tags: music,reading,coding"
+          "text": "Response The response should look like: Person object - Person name: Alice, Email: alice@example.com, Phone: 1234567890, Password: alicepassword, Confirm Password: alicepassword, Price: 59.99, Tags: music,reading,coding"
         },
         {
           "type": "heading",
@@ -8771,7 +8804,7 @@
           "text": "• Custom Model Binders: If you have complex collection binding scenarios, you can create\ncustom model binders to handle them."
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 28,
           "lines": [
             "[FromHeader] Attribute"
@@ -8785,10 +8818,17 @@
             "In ASP.NET Core MVC, the [FromHeader] attribute is used to instruct the model binder to fetch",
             "values for action method parameters directly from HTTP request headers. HTTP headers are key-",
             "value pairs that provide metadata about the request, such as the client's browser type (User-Agent),",
-            "accepted content types (Accept), and authorization tokens.",
+            "accepted content types (Accept), and authorization tokens."
+          ],
+          "text": "In ASP.NET Core MVC, the [FromHeader] attribute is used to instruct the model binder to fetch values for action method parameters directly from HTTP request headers. HTTP headers are key- value pairs that provide metadata about the request, such as the client's browser type (User-Agent), accepted content types (Accept), and authorization tokens."
+        },
+        {
+          "type": "heading",
+          "page": 28,
+          "lines": [
             "How [FromHeader] Works"
           ],
-          "text": "In ASP.NET Core MVC, the [FromHeader] attribute is used to instruct the model binder to fetch values for action method parameters directly from HTTP request headers. HTTP headers are key- value pairs that provide metadata about the request, such as the client's browser type (User-Agent), accepted content types (Accept), and authorization tokens. How [FromHeader] Works"
+          "text": "How [FromHeader] Works"
         },
         {
           "type": "list_item",
@@ -8819,7 +8859,7 @@
           "text": "3. Value Assignment: If the matching header is found, its value is assigned to the\ncorresponding action parameter. If the header is not present or its value cannot be\nconverted to the parameter's type, the model state will be marked as invalid."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 28,
           "lines": [
             "Why Use [FromHeader]?"
@@ -9098,11 +9138,11 @@
           "lines": [
             "public IActionResult Index(Person person, [FromHeader(Name = \"User-Agent\")] string UserAgent)",
             "{",
-            "// ... (model validation logic) ...",
-            "return Content($\"{person}, {UserAgent}\"); // Include User-Agent in the response",
+            "    // ... (model validation logic) ...",
+            "    return Content($\"{person}, {UserAgent}\"); // Include User-Agent in the response",
             "}"
           ],
-          "text": "public IActionResult Index(Person person, [FromHeader(Name = \"User-Agent\")] string UserAgent)\n{\n// ... (model validation logic) ...\nreturn Content($\"{person}, {UserAgent}\"); // Include User-Agent in the response\n}"
+          "text": "public IActionResult Index(Person person, [FromHeader(Name = \"User-Agent\")] string UserAgent)\n{\n    // ... (model validation logic) ...\n    return Content($\"{person}, {UserAgent}\"); // Include User-Agent in the response\n}"
         },
         {
           "type": "prose",
@@ -9116,25 +9156,11 @@
           "type": "list_item",
           "page": 29,
           "lines": [
-            "1. UserAgent Parameter: The action method now includes a UserAgent parameter with the"
-          ],
-          "text": "1. UserAgent Parameter: The action method now includes a UserAgent parameter with the"
-        },
-        {
-          "type": "code",
-          "page": 29,
-          "lines": [
-            "[FromHeader] attribute. The Name property of the attribute is set to \"User-Agent,\""
-          ],
-          "text": "[FromHeader] attribute. The Name property of the attribute is set to \"User-Agent,\""
-        },
-        {
-          "type": "prose",
-          "page": 29,
-          "lines": [
+            "1. UserAgent Parameter: The action method now includes a UserAgent parameter with the",
+            "[FromHeader] attribute. The Name property of the attribute is set to \"User-Agent,\"",
             "indicating that this parameter should be bound to the value of the User-Agent header."
           ],
-          "text": "indicating that this parameter should be bound to the value of the User-Agent header."
+          "text": "1. UserAgent Parameter: The action method now includes a UserAgent parameter with the\n[FromHeader] attribute. The Name property of the attribute is set to \"User-Agent,\"\nindicating that this parameter should be bound to the value of the User-Agent header."
         },
         {
           "type": "list_item",
@@ -9577,12 +9603,12 @@
           "text": "o Custom Validation Attributes: Create your own attributes inheriting from\nValidationAttribute for more complex rules."
         },
         {
-          "type": "list_item",
+          "type": "heading",
           "page": 30,
           "lines": [
-            "3. Model State:"
+            "3. Model State"
           ],
-          "text": "3. Model State:"
+          "text": "3. Model State"
         },
         {
           "type": "list_item",

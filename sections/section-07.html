@@ -414,8 +414,7 @@
 
       <!-- Body Content -->
       <article class="docs-content">
-        <p>Section 7: Model Binding and Validations – Notes</p>
-
+        
 <h2 id="model-binding">Model Binding</h2>
 <p>Model binding is a powerful feature in ASP.NET Core MVC that automates the process of extracting data from various parts of an HTTP request (form data, route values, query strings) and converting it into strongly typed C# objects that you can use directly in your action methods.</p>
 
@@ -426,53 +425,58 @@
 <p>ASP.NET Core model binding follows a specific order when looking for data sources:</p>
 <ol>
   <li>Form Data (POST requests): Values submitted through HTML forms.</li>
-  <li>Route Data: Values extracted from the URL route template (e.g., /products/{id}).</li>
-  <li>Query String: Values appended to the URL after a question mark (?).</li>
+  <li><strong>Route Data:</strong> Values extracted from the URL route template (e.g., /products/{id}).</li>
+  <li><strong>Query String:</strong> Values appended to the URL after a question mark (?).</li>
 </ol>
 
 <h2 id="parts-of-model-binding">Parts of Model Binding</h2>
 <ul>
-  <li>Form Data: Typically used for submitting data from HTML forms using POST requests.</li>
-  <li>Route Data: Values captured from the URL segments defined in your route templates.</li>
-  <li>Query String: Parameters passed in the URL after the question mark (?).</li>
+  <li><strong>Form Data:</strong> Typically used for submitting data from HTML forms using POST requests.</li>
+  <li><strong>Route Data:</strong> Values captured from the URL segments defined in your route templates.</li>
+  <li><strong>Query String:</strong> Parameters passed in the URL after the question mark (?).</li>
 </ul>
 
 <h2 id="query-strings-in-detail">Query Strings in Detail</h2>
 <ul>
-  <li>Purpose: To pass parameters to your application through the URL.</li>
-  <li>Syntax: ?key1=value1&amp;key2=value2 (multiple key-value pairs separated by ampersands).</li>
-  <li>Usage: Useful for filtering, sorting, and pagination.</li>
-  <li>Example: /products?category=electronics&amp;sort=price_desc
-Best Practices (Query Strings):</li>
-  <li>Limit Sensitive Data: Avoid passing sensitive information like passwords or credit card
-details in query strings.</li>
-  <li>Sanitize Input: Always sanitize and validate query string values to prevent security
-vulnerabilities.</li>
-  <li>Keep It Simple: Use clear and meaningful parameter names. Avoid excessively long query
-strings.</li>
-  <li>Encoding: Properly encode special characters in query string values.</li>
+  <li><strong>Purpose:</strong> To pass parameters to your application through the URL.</li>
+  <li><strong>Syntax:</strong> ?key1=value1&amp;key2=value2 (multiple key-value pairs separated by ampersands).</li>
+  <li><strong>Usage:</strong> Useful for filtering, sorting, and pagination.</li>
+  <li><strong>Example:</strong> /products?category=electronics&amp;sort=price_desc</li>
 </ul>
-<p>Things to Avoid (Query Strings):</p>
+
+<h3 id="best-practices-query-strings">Best Practices (Query Strings)</h3>
 <ul>
-  <li>Sensitive Data: Never pass sensitive data like passwords or authentication tokens in query
+  <li><strong>Limit Sensitive Data:</strong> Avoid passing sensitive information like passwords or credit card
+details in query strings.</li>
+  <li><strong>Sanitize Input:</strong> Always sanitize and validate query string values to prevent security
+vulnerabilities.</li>
+  <li><strong>Keep It Simple:</strong> Use clear and meaningful parameter names. Avoid excessively long query
 strings.</li>
-  <li>Complex Objects: Avoid passing complex objects as query strings due to URL length
+  <li><strong>Encoding:</strong> Properly encode special characters in query string values.</li>
+</ul>
+
+<h2 id="things-to-avoid-query-strings">Things to Avoid (Query Strings)</h2>
+<ul>
+  <li><strong>Sensitive Data:</strong> Never pass sensitive data like passwords or authentication tokens in query
+strings.</li>
+  <li><strong>Complex Objects:</strong> Avoid passing complex objects as query strings due to URL length
 limitations.</li>
-  <li>Overuse: Don&#39;t overload URLs with too many query parameters.</li>
+  <li><strong>Overuse:</strong> Don&#39;t overload URLs with too many query parameters.</li>
 </ul>
 
 <h2 id="route-data-in-detail">Route Data in Detail</h2>
 <ul>
-  <li>Purpose: Capture dynamic values from the URL based on the route template.</li>
-  <li>Syntax: /products/{id}, where id is a route parameter.</li>
-  <li>Usage: Essential for RESTful APIs and for creating clean, readable URLs.</li>
-  <li>Example: /products/12345 (12345 would be the value of the id parameter).</li>
+  <li><strong>Purpose:</strong> Capture dynamic values from the URL based on the route template.</li>
+  <li><strong>Syntax:</strong> /products/{id}, where id is a route parameter.</li>
+  <li><strong>Usage:</strong> Essential for RESTful APIs and for creating clean, readable URLs.</li>
+  <li><strong>Example:</strong> /products/12345 (12345 would be the value of the id parameter).</li>
 </ul>
-<p>Best Practices (Route Data):</p>
+
+<h3 id="best-practices-route-data">Best Practices (Route Data)</h3>
 <ul>
-  <li>Choose Clear Names: Use descriptive names for route parameters.</li>
-  <li>Constraints: Apply route constraints (e.g., int, guid) to ensure valid data types.</li>
-  <li>Custom Constraints: Create custom constraints for more complex validation.</li>
+  <li><strong>Choose Clear Names:</strong> Use descriptive names for route parameters.</li>
+  <li><strong>Constraints:</strong> Apply route constraints (e.g., int, guid) to ensure valid data types.</li>
+  <li><strong>Custom Constraints:</strong> Create custom constraints for more complex validation.</li>
 </ul>
 <p>Code</p>
 
@@ -488,12 +492,12 @@ limitations.</li>
 [Route(&quot;bookstore/{bookid?}/{isloggedin?}&quot;)] // Route with optional parameters
 public IActionResult Index(int? bookid, bool? isloggedin)
 {
-// ... validation logic (same as previous example) ...
-return Content($&quot;Book id: {bookid}, isloggedin: {isloggedin}&quot;, &quot;text/plain&quot;);
-}
-In this action method:</code></pre>
+    // ... validation logic (same as previous example) ...
+    return Content($&quot;Book id: {bookid}, isloggedin: {isloggedin}&quot;, &quot;text/plain&quot;);
+}</code></pre>
     </div>
-  <ul>
+  <p>In this action method:</p>
+<ul>
   <li>bookid and isloggedin parameters are automatically bound from the query string and route
 data.</li>
 </ul>
@@ -511,41 +515,23 @@ data.</li>
 [Route(&quot;store/books/{id}&quot;)] // Route with a required parameter
 public IActionResult Books()
 {
-int id = Convert.ToInt32(Request.RouteValues[&quot;id&quot;]);
-return Content($&quot;&lt;h1&gt;Book Store {id}&lt;/h1&gt;&quot;, &quot;text/html&quot;);
-}
-In this action method:</code></pre>
+    int id = Convert.ToInt32(Request.RouteValues[&quot;id&quot;]);
+    return Content($&quot;&lt;h1&gt;Book Store {id}&lt;/h1&gt;&quot;, &quot;text/html&quot;);
+}</code></pre>
     </div>
-  <ul>
+  <p>In this action method:</p>
+<ul>
   <li>id is a required parameter.</li>
-  <li>id is bound from the route data (Request.RouteValues</li>
+  <li>id is bound from the route data (<code>Request.RouteValues</code></li>
 </ul>
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[FromQuery] and [FromRoute]</code></pre>
-    </div>
-  <p>While ASP.NET Core&#39;s model binding automatically tries to match action method parameters to different parts of the request (form data, route values, query strings), you can use the [FromQuery] and [FromRoute] attributes to explicitly tell the model binder where to look for specific values.</p>
+<h2 id="fromquery-and-fromroute">[FromQuery] and [FromRoute]</h2>
+<p>While ASP.NET Core&#39;s model binding automatically tries to match action method parameters to different parts of the request (form data, route values, query strings), you can use the <code>[FromQuery]</code> and <code>[FromRoute]</code> attributes to explicitly tell the model binder where to look for specific values.</p>
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[FromQuery]</code></pre>
-    </div>
-  <ul>
-  <li>Purpose: Instructs the model binder to extract the parameter value from the query string.</li>
-  <li>Usage: Apply this attribute to action method parameters that you expect to receive values
+<h2 id="fromquery">[FromQuery]</h2>
+<ul>
+  <li><strong>Purpose:</strong> Instructs the model binder to extract the parameter value from the query string.</li>
+  <li><strong>Usage:</strong> Apply this attribute to action method parameters that you expect to receive values
 from the query string portion of the URL (the part after the &quot;?&quot;).</li>
   <li>Example:</li>
 </ul>
@@ -562,19 +548,10 @@ from the query string portion of the URL (the part after the &quot;?&quot;).</li
     </div>
   <p>In this example, the page parameter would be bound to the value of the page query parameter in the URL (e.g., /products?page=3).</p>
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[FromRoute]</code></pre>
-    </div>
-  <ul>
-  <li>Purpose: Instructs the model binder to extract the parameter value from the route data.</li>
-  <li>Usage: Apply this attribute to action method parameters that you expect to receive values
+<h2 id="fromroute">[FromRoute]</h2>
+<ul>
+  <li><strong>Purpose:</strong> Instructs the model binder to extract the parameter value from the route data.</li>
+  <li><strong>Usage:</strong> Apply this attribute to action method parameters that you expect to receive values
 from the route template of the URL.</li>
   <li>Example:</li>
 </ul>
@@ -606,8 +583,8 @@ In this example, the id parameter would be bound to the value of the id segment 
 [Route(&quot;bookstore/{bookid?}/{isloggedin?}&quot;)] // Route with optional parameters
 public IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin)
 {
-// ... (rest of the validation and response logic) ...
-}</code></pre>
+    // ... (rest of the validation and response logic) ...
+    }</code></pre>
     </div>
   <p>In this code:</p>
 <ul>
@@ -618,18 +595,20 @@ nullable type (int?).</li>
 the route data. If the parameter is not present in the route, it will default to null due to the
 nullable boolean type (bool?).</li>
 </ul>
-<p>Combined Binding: By using both [FromQuery] and [FromRoute] on different parameters in the same action method, you can effectively bind values from both the query string and route data simultaneously.</p>
+
+<h2 id="combined-binding">Combined Binding</h2>
+<p>By using both <code>[FromQuery]</code> and <code>[FromRoute]</code> on different parameters in the same action method, you can effectively bind values from both the query string and route data simultaneously.</p>
 
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>Explicit Binding: Use [FromQuery] and [FromRoute] for explicit control over where the
+  <li><strong>Explicit Binding:</strong> Use <code>[FromQuery]</code> and <code>[FromRoute]</code> for explicit control over where the
 model binder gets values for your action method parameters.</li>
-  <li>Flexibility: You can combine both attributes in the same action to bind from multiple
+  <li><strong>Flexibility:</strong> You can combine both attributes in the same action to bind from multiple
 sources.</li>
-  <li>Default Behavior: Even without these attributes, ASP.NET Core&#39;s model binding will try to
+  <li><strong>Default Behavior:</strong> Even without these attributes, ASP.NET Core&#39;s model binding will try to
 intelligently determine the binding source. However, using these attributes makes your code
 more explicit and less prone to unexpected behavior.</li>
-  <li>Type Conversion: The model binder automatically attempts to convert values to the
+  <li><strong>Type Conversion:</strong> The model binder automatically attempts to convert values to the
 appropriate data types for your action method parameters.</li>
 </ul>
 
@@ -637,9 +616,9 @@ appropriate data types for your action method parameters.</li>
 <p>In ASP.NET Core MVC, model classes are the foundation for representing the data your application works with. They typically mirror the structure of your data, whether it comes from a database, an API, or other sources.</p>
 <ul>
   <li>Purpose:</li>
-  <li>Structure: Provide a well-defined structure for your data, including properties that
+  <li><strong>Structure:</strong> Provide a well-defined structure for your data, including properties that
 correspond to the fields or attributes of your data entities.</li>
-  <li>Validation: Enforce data validation rules using attributes like [Required],</li>
+  <li><strong>Validation:</strong> Enforce data validation rules using attributes like <code>[Required]</code>,</li>
 </ul>
 
     <div class="code-block">
@@ -653,7 +632,7 @@ correspond to the fields or attributes of your data entities.</li>
       <pre><code class="language-csharp">[StringLength], and [Range].</code></pre>
     </div>
   <ul>
-  <li>Organization: Keep your application&#39;s data logic organized and maintainable.</li>
+  <li><strong>Organization:</strong> Keep your application&#39;s data logic organized and maintainable.</li>
   <li>Example Model Class:</li>
 </ul>
 
@@ -665,28 +644,28 @@ correspond to the fields or attributes of your data entities.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// Book.cs (Model
-)
-namespace IActionResultExample.Models
+      <pre><code class="language-csharp">// Book.cs (Model) namespace IActionResultExample.Models
 {
-public class Book
-{
-public int? BookId { get; set; }
-public string? Author { get; set; }
-public override string ToString() // For easy display in this example
-{
-return $&quot;Book object - Book id: {BookId}, Author: {Author}&quot;;
-}
-}
+    public class Book
+    {
+        public int? BookId { get; set; }
+        public string? Author { get; set; }
+        public override string ToString() // For easy display in this example
+        {
+            return $&quot;Book object - Book id: {BookId}, Author: {Author}&quot;;
+        }
+    }
 }</code></pre>
     </div>
-  <p>Model Binding with Model Classes Model binding with model classes simplifies the process of populating your model objects with data from incoming HTTP requests. Instead of manually extracting values from query strings, route data, or form data, you can directly use the model class as a parameter in your action method.</p>
+  
+<h2 id="model-binding-with-model-classes">Model Binding with Model Classes</h2>
+<p>Model binding with model classes simplifies the process of populating your model objects with data from incoming HTTP requests. Instead of manually extracting values from query strings, route data, or form data, you can directly use the model class as a parameter in your action method.</p>
 <ul>
   <li>How it Works:</li>
   <li>1. Action Parameter: Declare an action method parameter of your model class type.</li>
   <li>2. Model Binding: The model binder automatically maps incoming request data to the
 properties of your model class based on their names.</li>
-  <li>3. Attribute Usage: You can use attributes like [FromQuery], [FromRoute], and</li>
+  <li>3. Attribute Usage: You can use attributes like <code>[FromQuery]</code>, <code>[FromRoute]</code>, and</li>
 </ul>
 
     <div class="code-block">
@@ -714,73 +693,73 @@ properties of your model class based on their names.</li>
 //Url: /bookstore/1/false?bookid=20&amp;isloggedin=true&amp;author=
 public IActionResult Index([FromQuery] int? bookid, [FromRoute] bool? isloggedin, Book book)
 {
-// ... validation and response logic ...
-return Content($&quot;Book id: {bookid}, Book: {book}&quot;, &quot;text/plain&quot;);
+    // ... validation and response logic ...
+    return Content($&quot;Book id: {bookid}, Book: {book}&quot;, &quot;text/plain&quot;);
 }</code></pre>
     </div>
   <p>In this code:</p>
 <ul>
   <li>1. Model Class Parameter: The action method Index has a parameter named book.</li>
-  <li>2. [FromQuery] Attribute: The BookId property of the Book class has the [FromQuery]
+  <li>2. <code>[FromQuery]</code> Attribute: The BookId property of the Book class has the <code>[FromQuery]</code>
 attribute, indicating that its value should be retrieved from the query string.</li>
   <li>3. Automatic Binding: When a request like
 /bookstore/1/false?bookid=20&amp;isloggedin=true&amp;author= comes in:</li>
-  <li>bookid (int?) will be 20 (from the query string, due to [FromQuery]).</li>
-  <li>isloggedin (bool?) will be true (from the route data, due to [FromRoute]).</li>
+  <li>bookid (int?) will be 20 (from the query string, due to <code>[FromQuery]</code>).</li>
+  <li>isloggedin (bool?) will be true (from the route data, due to <code>[FromRoute]</code>).</li>
   <li>book.Author (string?) will be &quot;&quot; (from the query string, because no attribute
 was specified for the Author property so it defaults to looking in the query string).</li>
 </ul>
 
 <h2 id="notes-1">Notes</h2>
 <ul>
-  <li>Simplified Code: Model binding reduces boilerplate code for extracting data from requests.</li>
-  <li>Strong Typing: You work with strongly typed model objects in your actions.</li>
-  <li>Clear Intent: Attributes like [FromQuery], [FromRoute], and [FromBody] make your code
+  <li><strong>Simplified Code:</strong> Model binding reduces boilerplate code for extracting data from requests.</li>
+  <li><strong>Strong Typing:</strong> You work with strongly typed model objects in your actions.</li>
+  <li><strong>Clear Intent:</strong> Attributes like <code>[FromQuery]</code>, <code>[FromRoute]</code>, and <code>[FromBody]</code> make your code
 more explicit.</li>
-  <li>Automatic Conversion: The model binder tries to convert request data to match the types of
+  <li><strong>Automatic Conversion:</strong> The model binder tries to convert request data to match the types of
 your model properties.</li>
-  <li>Complex Types: You can bind complex objects from JSON or XML data in request bodies
-(using [FromBody]).</li>
-  <li>Validation: Leverage model validation attributes to ensure data integrity.</li>
+  <li><strong>Complex Types:</strong> You can bind complex objects from JSON or XML data in request bodies
+(using <code>[FromBody]</code>).</li>
+  <li><strong>Validation:</strong> Leverage model validation attributes to ensure data integrity.</li>
 </ul>
 
 <h2 id="url-encoding">URL Encoding</h2>
 <p>URL encoding (or percent-encoding) is a mechanism to encode special characters in URLs that are not allowed in their raw form. This encoding is essential to ensure that URLs are transmitted correctly and that the server interprets them correctly.</p>
 <ul>
-  <li>Special Characters: Characters like spaces, ampersands (&amp;), question marks (?), and non-
+  <li><strong>Special Characters:</strong> Characters like spaces, ampersands (&amp;), question marks (?), and non-
 ASCII characters need to be encoded.</li>
-  <li>Encoding Format: Special characters are replaced with a percent sign (%) followed by two
+  <li><strong>Encoding Format:</strong> Special characters are replaced with a percent sign (%) followed by two
 hexadecimal digits representing their ASCII code.</li>
-  <li>Example: A space is encoded as %20, and an ampersand is encoded as %26.</li>
+  <li><strong>Example:</strong> A space is encoded as %20, and an ampersand is encoded as %26.</li>
 </ul>
 
 <h2 id="content-types-for-form-submission">Content Types for Form Submission</h2>
 <ul>
   <li>1. application/x-www-form-urlencoded:</li>
-  <li>Purpose: The default encoding for HTML forms. It encodes form data as key-value
+  <li><strong>Purpose:</strong> The default encoding for HTML forms. It encodes form data as key-value
 pairs separated by ampersands (&amp;) and with equal signs (=) between keys and
 values. Spaces are converted to plus signs (+).</li>
-  <li>Usage: Suitable for simple forms with text data.</li>
-  <li>Limitations: Not efficient for large amounts of data or binary data (like file uploads).</li>
+  <li><strong>Usage:</strong> Suitable for simple forms with text data.</li>
+  <li><strong>Limitations:</strong> Not efficient for large amounts of data or binary data (like file uploads).</li>
   <li>2. multipart/form-data:</li>
-  <li>Purpose: Designed for submitting forms with files or large amounts of data. Each
+  <li><strong>Purpose:</strong> Designed for submitting forms with files or large amounts of data. Each
 form field is sent as a separate part, with its own content type and headers.</li>
-  <li>Usage: Essential for file uploads.</li>
-  <li>Benefits: Handles binary data efficiently and can support larger payloads.</li>
+  <li><strong>Usage:</strong> Essential for file uploads.</li>
+  <li><strong>Benefits:</strong> Handles binary data efficiently and can support larger payloads.</li>
   <li>3. form-data:</li>
-  <li>Purpose: A newer and more flexible format for form submissions that can handle
+  <li><strong>Purpose:</strong> A newer and more flexible format for form submissions that can handle
 both simple and complex data, including files.</li>
-  <li>Usage: Offers a more modern alternative to multipart/form-data.</li>
-  <li>Benefits: Similar to multipart/form-data but with a more streamlined structure.</li>
+  <li><strong>Usage:</strong> Offers a more modern alternative to multipart/form-data.</li>
+  <li><strong>Benefits:</strong> Similar to multipart/form-data but with a more streamlined structure.</li>
 </ul>
 
 <h2 id="notes-2">Notes</h2>
 <ul>
-  <li>URL Encoding: Essential for ensuring that URLs are properly formed and interpreted.</li>
+  <li><strong>URL Encoding:</strong> Essential for ensuring that URLs are properly formed and interpreted.</li>
   <li>Form Submission:</li>
   <li>application/x-www-form-urlencoded: Default for simple forms.</li>
   <li>multipart/form-data or form-data: Required for file uploads and larger payloads.</li>
-  <li>Model Binding: ASP.NET Core MVC automatically handles binding form data (submitted via
+  <li><strong>Model Binding:</strong> ASP.NET Core MVC automatically handles binding form data (submitted via
 POST) to your model classes based on the Content-Type header.</li>
 </ul>
 
@@ -789,49 +768,49 @@ POST) to your model classes based on the Content-Type header.</li>
 
 <h2 id="why-model-validation-matters">Why Model Validation Matters</h2>
 <ul>
-  <li>Security: Protects against common attacks like SQL injection, cross-site scripting (XSS), and
+  <li><strong>Security:</strong> Protects against common attacks like SQL injection, cross-site scripting (XSS), and
 overposting.</li>
-  <li>Data Integrity: Ensures that the data stored in your database or used in your application
+  <li><strong>Data Integrity:</strong> Ensures that the data stored in your database or used in your application
 logic is valid.</li>
-  <li>User Experience: Provides immediate feedback to users, guiding them to correct input
+  <li><strong>User Experience:</strong> Provides immediate feedback to users, guiding them to correct input
 errors.</li>
 </ul>
 
 <h3 id="best-practices">Best Practices</h3>
 <ol>
-  <li>Validate on Both Sides: Validate data both on the client-side (using JavaScript) for
+  <li><strong>Validate on Both Sides:</strong> Validate data both on the client-side (using JavaScript) for
 immediate feedback and on the server-side for security (as client-side validation can be
 bypassed).</li>
-  <li>Use Data Annotations: Leverage the built-in data annotation attributes provided by the
+  <li><strong>Use Data Annotations:</strong> Leverage the built-in data annotation attributes provided by the
 System.ComponentModel.DataAnnotations namespace to express validation rules concisely.</li>
-  <li>Custom Validation Attributes: Create custom validation attributes for more complex or
+  <li><strong>Custom Validation Attributes:</strong> Create custom validation attributes for more complex or
 domain-specific rules.</li>
-  <li>Model State: Always check the ModelState.IsValid property in your controller actions before
+  <li><strong>Model State:</strong> Always check the <code>ModelState.IsValid</code> property in your controller actions before
 processing the data. If it&#39;s invalid, return an appropriate error response.</li>
-  <li>Display Error Messages: Clearly display error messages to the user, indicating which fields
+  <li><strong>Display Error Messages:</strong> Clearly display error messages to the user, indicating which fields
 are invalid and why.</li>
 </ol>
 
 <h2 id="essential-data-annotations">Essential Data Annotations</h2>
 <p>Here are some of the most commonly used data annotation attributes:</p>
 <ul>
-  <li>[Required]: The field must not be null or empty.</li>
-  <li>[StringLength]: Restricts the maximum or minimum length of a string.</li>
-  <li>[Range]: Specifies a numeric range within which the value must fall.</li>
-  <li>[RegularExpression]: Validates the value against a regular expression pattern.</li>
-  <li>[EmailAddress]: Verifies that the value is a valid email address format.</li>
-  <li>[Compare]: Compares the value of one property to another (e.g., password confirmation).</li>
+  <li><code>[Required]</code>: The field must not be null or empty.</li>
+  <li><code>[StringLength]</code>: Restricts the maximum or minimum length of a string.</li>
+  <li><code>[Range]</code>: Specifies a numeric range within which the value must fall.</li>
+  <li><code>[RegularExpression]</code>: Validates the value against a regular expression pattern.</li>
+  <li><code>[EmailAddress]</code>: Verifies that the value is a valid email address format.</li>
+  <li><code>[Compare]</code>: Compares the value of one property to another (e.g., password confirmation).</li>
   <li>[Phone]: Validates a phone number format.</li>
   <li>[Url]: Validates a URL format.</li>
 </ul>
 
 <h2 id="model-state-in-controllers">Model State in Controllers</h2>
-<p>The ModelState object in your controllers is crucial for validation. It tracks the validation state of your model after the model binder has attempted to populate it from the request.</p>
+<p>The <code>ModelState</code> object in your controllers is crucial for validation. It tracks the validation state of your model after the model binder has attempted to populate it from the request.</p>
 <ul>
-  <li>ModelState.IsValid: A boolean property that indicates whether all validation rules passed
+  <li><code>ModelState.IsValid</code>: A boolean property that indicates whether all validation rules passed
 (true) or if there were any errors (false).</li>
-  <li>ModelState.AddModelError: Manually add a model error for a specific property.</li>
-  <li>Error Messages: Retrieve error messages associated with specific properties.</li>
+  <li><code>ModelState.AddModelError</code>: Manually add a model error for a specific property.</li>
+  <li><strong>Error Messages:</strong> Retrieve error messages associated with specific properties.</li>
 </ul>
 <p>Code</p>
 
@@ -843,49 +822,38 @@ are invalid and why.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// Person.cs (Model
-)
+      <pre><code class="language-csharp">// Person.cs (Model)
 public class Person
 {
-// ... other properties
-[Required(ErrorMessage = &quot;{0} can&#39;t be blank&quot;)]
-[Compare(&quot;Password&quot;, ErrorMessage = &quot;{0} and {1} do not match&quot;)]
-[Display(Name = &quot;Re-enter Password&quot;)]
-public string? ConfirmPassword { get; set; }
-// ... other properties
+    // ... other properties
+    [Required(ErrorMessage = &quot;{0} can&#39;t be blank&quot;)]
+    [Compare(&quot;Password&quot;, ErrorMessage = &quot;{0} and {1} do not match&quot;)]
+    [Display(Name = &quot;Re-enter Password&quot;)]
+    public string? ConfirmPassword { get; set; }
+    // ... other properties
 }
-// (In your controller action
-)
+// (In your controller action)
 public IActionResult Create(Person person)
 {
-if (!ModelState.IsValid)
-{
-return View(person); // Return to the view with validation errors
-}
-// Model is valid, proceed with saving data
+    if (!ModelState.IsValid)
+    {
+        return View(person); // Return to the view with validation errors
+    }
+    // Model is valid, proceed with saving data
 }</code></pre>
     </div>
   <p>In this code:</p>
 <ol>
-  <li>Data Annotations: The Person model uses data annotations to enforce validation rules.</li>
-  <li>Model State Check: The controller action checks ModelState.IsValid. If false, the original
+  <li><strong>Data Annotations:</strong> The Person model uses data annotations to enforce validation rules.</li>
+  <li><strong>Model State Check:</strong> The controller action checks <code>ModelState.IsValid</code>. If false, the original
 view is re-rendered with the model object containing validation errors, allowing the user to
 correct them.</li>
-  <li>Error Display: The view typically uses the @Html.ValidationSummary() and</li>
+  <li><strong>Error Display:</strong> The view typically uses the <code>@Html.ValidationSummary()</code> and
+<code>@Html.ValidationMessageFor()</code> helper methods to display error messages to the user.</li>
 </ol>
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">@Html.ValidationMessageFor() helper methods to display error messages to the user.
-Custom Validation with ValidationAttribute</code></pre>
-    </div>
-  <p>While ASP.NET Core&#39;s built-in validation attributes cover a wide range of scenarios, you&#39;ll inevitably encounter validation rules specific to your application&#39;s business logic. Custom validation attributes, derived from the ValidationAttribute class, empower you to create these tailored validations.</p>
+<h2 id="custom-validation-with-validationattribute">Custom Validation with ValidationAttribute</h2>
+<p>While ASP.NET Core&#39;s built-in validation attributes cover a wide range of scenarios, you&#39;ll inevitably encounter validation rules specific to your application&#39;s business logic. Custom validation attributes, derived from the ValidationAttribute class, empower you to create these tailored validations.</p>
 
 <h2 id="key-steps">Key Steps</h2>
 <ul>
@@ -910,43 +878,43 @@ message.</li>
       </div>
       <pre><code class="language-csharp">public class DateRangeValidatorAttribute : ValidationAttribute
 {
-public string OtherPropertyName { get; set; }
-// Constructor
-public DateRangeValidatorAttribute(string otherPropertyName)
-{
-OtherPropertyName = otherPropertyName;
-}
-protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
-{
-if (value != null)
-{
-// Get the &quot;to_date&quot;
-DateTime toDate = Convert.ToDateTime(value);
-// Get the &quot;from_date&quot;
-var otherProperty = validationContext.ObjectType.GetProperty(OtherPropertyName);
-if (otherProperty != null)
-{
-DateTime fromDate =
-Convert.ToDateTime(otherProperty.GetValue(validationContext.ObjectInstance));
-if (fromDate &gt; toDate)
-{
-return new ValidationResult(ErrorMessage, new string[] { OtherPropertyName,
-validationContext.MemberName }); // Indicate the specific properties involved in the error
-}
-else
-{
-return ValidationResult.Success;
-}
-}
-return null; // Return null if otherProperty is null
-}
-return null; // Return null if value is null
-}
+    public string OtherPropertyName { get; set; }
+    // Constructor
+    public DateRangeValidatorAttribute(string otherPropertyName)
+    {
+        OtherPropertyName = otherPropertyName;
+    }
+    protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
+    {
+        if (value != null)
+        {
+            // Get the &quot;to_date&quot;
+            DateTime toDate = Convert.ToDateTime(value);
+            // Get the &quot;from_date&quot;
+            var otherProperty = validationContext.ObjectType.GetProperty(OtherPropertyName);
+            if (otherProperty != null)
+            {
+                DateTime fromDate =
+                Convert.ToDateTime(otherProperty.GetValue(validationContext.ObjectInstance));
+                if (fromDate &gt; toDate)
+                {
+                    return new ValidationResult(ErrorMessage, new string[] { OtherPropertyName,
+                    validationContext.MemberName }); // Indicate the specific properties involved in the error
+                }
+                else
+                {
+                    return ValidationResult.Success;
+                }
+            }
+            return null; // Return null if otherProperty is null
+        }
+        return null; // Return null if value is null
+    }
 }</code></pre>
     </div>
   <ul>
-  <li>Purpose: Ensures that a date (e.g., ToDate) is not earlier than another date (FromDate).</li>
-  <li>OtherPropertyName: Specifies the name of the property to compare against (in this case,
+  <li><strong>Purpose:</strong> Ensures that a date (e.g., ToDate) is not earlier than another date (FromDate).</li>
+  <li><strong>OtherPropertyName:</strong> Specifies the name of the property to compare against (in this case,
 FromDate).</li>
   <li>IsValid:</li>
   <li>It retrieves the values of both properties using reflection.</li>
@@ -967,58 +935,58 @@ to the user.</li>
       </div>
       <pre><code class="language-csharp">public class MinimumYearValidatorAttribute : ValidationAttribute
 {
-public int MinimumYear { get; set; } = 2000;
-public string DefaultErrorMessage { get; set; } = &quot;Year should not be less than {0}&quot;;
-// ... (constructors) ...
-protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
-{
-if (value != null)
-{
-DateTime date = (DateTime)value;
-if (date.Year &gt;= MinimumYear)
-{
-return ValidationResult.Success;
-}
-else
-{
-return new ValidationResult(string.Format(ErrorMessage ?? DefaultErrorMessage,
-MinimumYear)); // Use custom or default error message
-}
-}
-return null;
-}
+    public int MinimumYear { get; set; } = 2000;
+    public string DefaultErrorMessage { get; set; } = &quot;Year should not be less than {0}&quot;;
+    // ... (constructors) ...
+    protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
+    {
+        if (value != null)
+        {
+            DateTime date = (DateTime)value;
+            if (date.Year &gt;= MinimumYear)
+            {
+                return ValidationResult.Success;
+            }
+            else
+            {
+                return new ValidationResult(string.Format(ErrorMessage ?? DefaultErrorMessage,
+                MinimumYear)); // Use custom or default error message
+            }
+        }
+        return null;
+    }
 }</code></pre>
     </div>
   <ul>
-  <li>Purpose: Ensures that a date (e.g., DateOfBirth) is not earlier than a specified year.</li>
-  <li>MinimumYear: Sets the minimum allowed year (defaulting to 2000).</li>
-  <li>DefaultErrorMessage: Provides a default error message if a custom message isn&#39;t provided.</li>
+  <li><strong>Purpose:</strong> Ensures that a date (e.g., DateOfBirth) is not earlier than a specified year.</li>
+  <li><strong>MinimumYear:</strong> Sets the minimum allowed year (defaulting to 2000).</li>
+  <li><strong>DefaultErrorMessage:</strong> Provides a default error message if a custom message isn&#39;t provided.</li>
   <li>IsValid:</li>
   <li>It checks if the year of the given date is greater than or equal to the minimum year.</li>
 </ul>
 
 <h2 id="ivalidatableobject">IValidatableObject</h2>
-<p>While data annotations ([Required], [StringLength], etc.) provide a concise way to define validation rules on individual model properties, the IValidatableObject interface allows you to perform more complex, model-level validation logic that spans multiple properties or depends on the entire model&#39;s state.</p>
+<p>While data annotations (<code>[Required]</code>, <code>[StringLength]</code>, etc.) provide a concise way to define validation rules on individual model properties, the <code>IValidatableObject</code> interface allows you to perform more complex, model-level validation logic that spans multiple properties or depends on the entire model&#39;s state.</p>
 
 <h2 id="notes-3">Notes</h2>
 <ul>
-  <li>Interface: IValidatableObject is an interface with a single method:
+  <li><strong>Interface:</strong> <code>IValidatableObject</code> is an interface with a single method:
 Validate(ValidationContext context).</li>
-  <li>Validate Method: This method is called by the model binder after individual property-level
+  <li><strong>Validate Method:</strong> This method is called by the model binder after individual property-level
 validations (data annotations) have been checked.</li>
-  <li>Yielding Errors: Within the Validate method, you can yield ValidationResult objects for any
+  <li><strong>Yielding Errors:</strong> Within the Validate method, you can yield ValidationResult objects for any
 errors you find. This allows you to report multiple errors for the entire model at once.</li>
-  <li>Model State Integration: The errors you yield are automatically added to the ModelState
+  <li><strong>Model State Integration:</strong> The errors you yield are automatically added to the <code>ModelState</code>
 object, making them available for error display in your views.</li>
 </ul>
 
 <h2 id="when-to-use-ivalidatableobject">When to Use IValidatableObject</h2>
 <ul>
-  <li>Cross-Property Validation: When validation logic depends on the values of multiple
+  <li><strong>Cross-Property Validation:</strong> When validation logic depends on the values of multiple
 properties (e.g., &quot;Start Date&quot; must be before &quot;End Date&quot;).</li>
-  <li>Complex Business Rules: When your validation rules involve complex logic or database
+  <li><strong>Complex Business Rules:</strong> When your validation rules involve complex logic or database
 lookups.</li>
-  <li>Customizable Errors: When you want more control over the error messages displayed to the
+  <li><strong>Customizable Errors:</strong> When you want more control over the error messages displayed to the
 user.</li>
 </ul>
 <p>Code</p>
@@ -1031,28 +999,27 @@ user.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// Person.cs (Model
-)
+      <pre><code class="language-csharp">// Person.cs (Model)
 public class Person : IValidatableObject
 {
-// ... (properties with data annotations) ...
-public DateTime? DateOfBirth { get; set; }
-public int? Age { get; set; } // New property
-// ... (other properties and methods) ...
-public IEnumerable&lt;ValidationResult&gt; Validate(ValidationContext validationContext)
-{
-if (DateOfBirth.HasValue == false &amp;&amp; Age.HasValue == false)
-{
-yield return new ValidationResult(&quot;Either of Date of Birth or Age must be supplied&quot;, new[] {
+    // ... (properties with data annotations) ...
+    public DateTime? DateOfBirth { get; set; }
+    public int? Age { get; set; } // New property
+    // ... (other properties and methods) ...
+    public IEnumerable&lt;ValidationResult&gt; Validate(ValidationContext validationContext)
+    {
+        if (DateOfBirth.HasValue == false &amp;&amp; Age.HasValue == false)
+        {
+            yield return new ValidationResult(&quot;Either of Date of Birth or Age must be supplied&quot;, new[] {
 nameof(Age) }); // Yield an error
-}
-}
+        }
+    }
 }</code></pre>
     </div>
   <p>In this example:</p>
 <ul>
-  <li>1. Implementation of IValidatableObject: The Person class now implements
-IValidatableObject.</li>
+  <li>1. Implementation of <code>IValidatableObject</code>: The Person class now implements
+<code>IValidatableObject</code>.</li>
   <li>2. Validate Method:</li>
   <li>It checks if either DateOfBirth or Age is provided. If neither is present, it yields a
 ValidationResult indicating that at least one of these properties must be supplied.</li>
@@ -1060,46 +1027,28 @@ ValidationResult indicating that at least one of these properties must be suppli
 new[] { nameof(Age) }. This helps target the error message to the correct field in
 your view.</li>
   <li>3. Model State Update: When you use this model in your controller, the validation errors from
-the Validate method will automatically be added to the ModelState, and you can check
-ModelState.IsValid to determine if the model is valid.</li>
+the Validate method will automatically be added to the <code>ModelState</code>, and you can check
+<code>ModelState.IsValid</code> to determine if the model is valid.</li>
 </ul>
 
 <h2 id="notes-4">Notes</h2>
 <ul>
-  <li>Model-Level Validation: IValidatableObject is ideal for validation logic that goes beyond
+  <li><strong>Model-Level Validation:</strong> <code>IValidatableObject</code> is ideal for validation logic that goes beyond
 individual properties.</li>
-  <li>Yielding Errors: Use the yield return statement to return multiple validation errors from the
+  <li><strong>Yielding Errors:</strong> Use the yield return statement to return multiple validation errors from the
 Validate method.</li>
-  <li>Error Targeting: Associate error messages with specific properties for clear user feedback.</li>
-  <li>Integration with Data Annotations: IValidatableObject works in conjunction with data
+  <li><strong>Error Targeting:</strong> Associate error messages with specific properties for clear user feedback.</li>
+  <li><strong>Integration with Data Annotations:</strong> <code>IValidatableObject</code> works in conjunction with data
 annotations, providing a comprehensive validation approach.</li>
 </ul>
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[Bind] and [BindNever] Attributes</code></pre>
-    </div>
-  <p>Model binding is powerful, but sometimes you want more granular control over which properties get populated from incoming request data. This is where [Bind] and [BindNever] come in.</p>
+<h2 id="bind-and-bindnever-attributes">[Bind] and [BindNever] Attributes</h2>
+<p>Model binding is powerful, but sometimes you want more granular control over which properties get populated from incoming request data. This is where <code>[Bind]</code> and [BindNever] come in.</p>
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[Bind] Attribute</code></pre>
-    </div>
-  <ul>
-  <li>Purpose: Explicitly include specific properties for model binding.</li>
-  <li>Usage: Apply this attribute to your action method parameter (e.g., the model class) and
+<h2 id="bind-attribute">[Bind] Attribute</h2>
+<ul>
+  <li><strong>Purpose:</strong> Explicitly include specific properties for model binding.</li>
+  <li><strong>Usage:</strong> Apply this attribute to your action method parameter (e.g., the model class) and
 provide a list of property names as arguments.</li>
   <li>Example:</li>
 </ul>
@@ -1115,13 +1064,15 @@ provide a list of property names as arguments.</li>
       <pre><code class="language-csharp">[HttpPost]
 public IActionResult Create([Bind(&quot;Title&quot;, &quot;Description&quot;)] Product product)
 {
-// Only the Title and Description properties will be bound from the request.
-}</code></pre>
+    // Only the Title and Description properties will be bound from the request.
+    }</code></pre>
     </div>
-  <p>In this example, even if the incoming request contains data for other properties of the Product class (like Price or Category), they will be ignored during model binding. [BindNever] Attribute</p>
+  <p>In this example, even if the incoming request contains data for other properties of the Product class (like Price or Category), they will be ignored during model binding.</p>
+
+<h2 id="bindnever-attribute">[BindNever] Attribute</h2>
 <ul>
-  <li>Purpose: Exclude specific properties from model binding.</li>
-  <li>Usage: Apply this attribute directly to model properties that you never want to be bound
+  <li><strong>Purpose:</strong> Exclude specific properties from model binding.</li>
+  <li><strong>Usage:</strong> Apply this attribute directly to model properties that you never want to be bound
 from the request.</li>
   <li>Example:</li>
 </ul>
@@ -1136,9 +1087,9 @@ from the request.</li>
       </div>
       <pre><code class="language-csharp">public class Product
 {
-// ... other properties
-[BindNever]
-public DateTime CreatedAt { get; set; } // Never bind from request
+    // ... other properties
+    [BindNever]
+    public DateTime CreatedAt { get; set; } // Never bind from request
 }</code></pre>
     </div>
   <p>In this example, the CreatedAt property will always retain its default value, regardless of whether the incoming request contains data for it. Code</p>
@@ -1151,32 +1102,20 @@ public DateTime CreatedAt { get; set; } // Never bind from request
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// Person.cs (Model
-)
+      <pre><code class="language-csharp">// Person.cs (Model)
 public class Person : IValidatableObject
 {
-// ... (other properties
-)
-}</code></pre>
-    </div>
-  <p>[BindNever] // This property will not be bound during model binding</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">public DateTime? DateOfBirth { get; set; }
-// ... (other properties and methods) ...
-}
+    // ... (other properties)
+    [BindNever] // This property will not be bound during model binding
+    public DateTime? DateOfBirth { get; set; }
+    // ... (other properties and methods) ...
+    }
 // HomeController.cs
 [Route(&quot;register&quot;)]
 public IActionResult Index(Person person)
 {
-// ... (validation and response logic) ...</code></pre>
+    // ... (validation and response logic) ...
+    }</code></pre>
     </div>
   <p>In this code:</p>
 <ol>
@@ -1188,49 +1127,41 @@ property.</li>
 
 <h2 id="notes-5">Notes</h2>
 <ul>
-  <li>Security: [BindNever] is a valuable tool for preventing overposting attacks, where an
+  <li><strong>Security:</strong> [BindNever] is a valuable tool for preventing overposting attacks, where an
 attacker tries to submit data for properties that shouldn&#39;t be modifiable from a client.</li>
-  <li>Explicit Control: [Bind] and [BindNever] give you precise control over which model
+  <li><strong>Explicit Control:</strong> <code>[Bind]</code> and [BindNever] give you precise control over which model
 properties are populated from incoming requests.</li>
-  <li>Default Behavior: Without these attributes, the model binder attempts to bind all public
+  <li><strong>Default Behavior:</strong> Without these attributes, the model binder attempts to bind all public
 properties of your model class.</li>
-  <li>Complex Types: You can use [Bind] on nested complex properties to specify which
+  <li><strong>Complex Types:</strong> You can use <code>[Bind]</code> on nested complex properties to specify which
 properties within those objects should be bound.</li>
 </ul>
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[FromBody] Attribute</code></pre>
-    </div>
-  <p>The [FromBody] attribute is a crucial tool in ASP.NET Core MVC&#39;s model binding arsenal, designed to handle scenarios where the incoming data is contained within the body of an HTTP request. This is especially common when working with APIs and modern web applications that frequently exchange data in formats like JSON or XML.</p>
+<h2 id="frombody-attribute">[FromBody] Attribute</h2>
+<p>The <code>[FromBody]</code> attribute is a crucial tool in ASP.NET Core MVC&#39;s model binding arsenal, designed to handle scenarios where the incoming data is contained within the body of an HTTP request. This is especially common when working with APIs and modern web applications that frequently exchange data in formats like JSON or XML.</p>
 
 <h2 id="how-it-works">How It Works</h2>
 <ol>
-  <li>Request Body Identification: When a request arrives, the model binding middleware
+  <li><strong>Request Body Identification:</strong> When a request arrives, the model binding middleware
 examines the Content-Type header to determine the format of the data in the request body.
 Typically, this is either application/json for JSON data or application/xml for XML data.</li>
-  <li>Input Formatter Selection: Based on the Content-Type, the middleware selects an
+  <li><strong>Input Formatter Selection:</strong> Based on the Content-Type, the middleware selects an
 appropriate input formatter. Input formatters are responsible for deserializing the raw
 request body into a format that the model binder can understand.</li>
-  <li>Model Binding: The model binder takes the deserialized data and attempts to map it to the
+  <li><strong>Model Binding:</strong> The model binder takes the deserialized data and attempts to map it to the
 properties of your model class. This mapping is typically done based on property names, but
 you can customize it using various model binding attributes.</li>
-  <li>Validation: After binding, the model undergoes validation to ensure it adheres to the rules
+  <li><strong>Validation:</strong> After binding, the model undergoes validation to ensure it adheres to the rules
 defined by data annotations or custom validation logic.</li>
 </ol>
-<p>Benefits of [FromBody]</p>
+
+<h2 id="benefits-of-frombody">Benefits of [FromBody]</h2>
 <ul>
-  <li>Complex Data Handling: Easily bind complex objects with nested properties from JSON or
+  <li><strong>Complex Data Handling:</strong> Easily bind complex objects with nested properties from JSON or
 XML payloads.</li>
-  <li>Separation of Concerns: The input formatter handles deserialization, keeping your controller
+  <li><strong>Separation of Concerns:</strong> The input formatter handles deserialization, keeping your controller
 actions clean.</li>
-  <li>API-Friendly: Aligns well with RESTful API practices, where data is often transmitted in the
+  <li><strong>API-Friendly:</strong> Aligns well with RESTful API practices, where data is often transmitted in the
 request body.</li>
 </ul>
 <p>Code</p>
@@ -1246,36 +1177,36 @@ request body.</li>
       <pre><code class="language-csharp">// HomeController.cs
 [Route(&quot;register&quot;)]
 // Example JSON: { &quot;PersonName&quot;: &quot;William&quot;, &quot;Email&quot;: &quot;william@example.com&quot;, &quot;Phone&quot;: &quot;123456&quot;,
-// &quot;Password&quot;: &quot;william123&quot;, &quot;ConfirmPassword&quot;: &quot;william123&quot; }
+&quot;Password&quot;: &quot;william123&quot;, &quot;ConfirmPassword&quot;: &quot;william123&quot; }
 public IActionResult Index([FromBody] Person person)
 {
-if (!ModelState.IsValid)
-{
-// ... (handle validation errors) ...
-}
-return Content($&quot;{person}&quot;);
+    if (!ModelState.IsValid)
+    {
+        // ... (handle validation errors) ...
+        }
+    return Content($&quot;{person}&quot;);
 }</code></pre>
     </div>
   <p>In this code:</p>
 <ol>
-  <li>[FromBody] Attribute: The [FromBody] attribute on the person parameter instructs the
+  <li><code>[FromBody]</code> Attribute: The <code>[FromBody]</code> attribute on the person parameter instructs the
 model binder to look for the data in the request body.</li>
-  <li>JSON Deserialization: If the request has a Content-Type of application/json, the built-in
+  <li><strong>JSON Deserialization:</strong> If the request has a Content-Type of application/json, the built-in
 JSON input formatter will deserialize the JSON data in the request body into a Person object.</li>
-  <li>Model Validation: The ModelState.IsValid check ensures the deserialized Person object
+  <li><strong>Model Validation:</strong> The <code>ModelState.IsValid</code> check ensures the deserialized Person object
 meets your validation criteria.</li>
-  <li>Successful Response: If the model is valid, the Content result returns a string representation
+  <li><strong>Successful Response:</strong> If the model is valid, the Content result returns a string representation
 of the Person object.</li>
 </ol>
 
 <h2 id="important-considerations">Important Considerations</h2>
 <ul>
-  <li>Single [FromBody] Parameter: ASP.NET Core model binding allows only one parameter per
-action method to be decorated with [FromBody]. This is because the request body is
+  <li>Single <code>[FromBody]</code> Parameter: ASP.NET Core model binding allows only one parameter per
+action method to be decorated with <code>[FromBody]</code>. This is because the request body is
 typically a single stream of data.</li>
-  <li>Content-Type: The Content-Type header of the request must match the expected format
+  <li><strong>Content-Type:</strong> The Content-Type header of the request must match the expected format
 (e.g., application/json) for the correct input formatter to be used.</li>
-  <li>Security: Always validate and sanitize data from the request body to protect against
+  <li><strong>Security:</strong> Always validate and sanitize data from the request body to protect against
 vulnerabilities like overposting and injection attacks.</li>
 </ul>
 
@@ -1284,32 +1215,32 @@ vulnerabilities like overposting and injection attacks.</li>
 
 <h2 id="how-input-formatters-work">How Input Formatters Work</h2>
 <ol>
-  <li>Content Negotiation: The model binding process begins with content negotiation, where
+  <li><strong>Content Negotiation:</strong> The model binding process begins with content negotiation, where
 ASP.NET Core examines the Content-Type header of the request to determine the format of
 the incoming data (e.g., JSON, XML).</li>
-  <li>Input Formatter Selection: Based on the Content-Type, ASP.NET Core selects an appropriate
+  <li><strong>Input Formatter Selection:</strong> Based on the Content-Type, ASP.NET Core selects an appropriate
 input formatter that knows how to handle that specific data format.</li>
-  <li>Deserialization: The selected input formatter deserializes the raw data from the request
+  <li><strong>Deserialization:</strong> The selected input formatter deserializes the raw data from the request
 body into C# objects, collections, or other supported types.</li>
-  <li>Model Binding: The deserialized data is then passed to the model binder, which populates
+  <li><strong>Model Binding:</strong> The deserialized data is then passed to the model binder, which populates
 the parameters of your action method.</li>
 </ol>
 
 <h2 id="common-input-formatters">Common Input Formatters</h2>
 <ul>
-  <li>NewtonsoftJsonInputFormatter: Handles JSON (JavaScript Object Notation) data using the
+  <li><strong>NewtonsoftJsonInputFormatter:</strong> Handles JSON (JavaScript Object Notation) data using the
 popular Newtonsoft.Json library.</li>
-  <li>SystemTextJsonInputFormatter: Handles JSON data using the built-in System.Text.Json
+  <li><strong>SystemTextJsonInputFormatter:</strong> Handles JSON data using the built-in System.Text.Json
 serializer.</li>
-  <li>XmlSerializerInputFormatter: Handles XML (Extensible Markup Language) data using the
+  <li><strong>XmlSerializerInputFormatter:</strong> Handles XML (Extensible Markup Language) data using the
 XmlSerializer.</li>
 </ul>
 
 <h2 id="configuring-input-formatters">Configuring Input Formatters</h2>
 <ol>
-  <li>Default Formatters: ASP.NET Core MVC includes NewtonsoftJsonInputFormatter as a default
+  <li><strong>Default Formatters:</strong> ASP.NET Core MVC includes NewtonsoftJsonInputFormatter as a default
 formatter.</li>
-  <li>Additional Formatters: You can add support for other formatters (like
+  <li><strong>Additional Formatters:</strong> You can add support for other formatters (like
 XmlSerializerInputFormatter) by explicitly registering them in your application&#39;s startup
 configuration.</li>
 </ol>
@@ -1332,24 +1263,24 @@ In this code, the .AddXmlSerializerFormatters() extension method registers the</
 
 <h2 id="using-input-formatters">Using Input Formatters</h2>
 <ul>
-  <li>Implicit Binding: If the Content-Type header of the request matches a supported format, the
+  <li><strong>Implicit Binding:</strong> If the Content-Type header of the request matches a supported format, the
 corresponding input formatter is automatically used. You don&#39;t need to explicitly specify
 which formatter to use in your action method.</li>
-  <li>Explicit Binding ([FromBody]): You can use the [FromBody] attribute on an action method
+  <li>Explicit Binding (<code>[FromBody]</code>): You can use the <code>[FromBody]</code> attribute on an action method
 parameter to explicitly tell the model binder to look for the data in the request body. This is
 often used when you have complex objects that need to be deserialized.</li>
 </ul>
 
 <h2 id="important-considerations-1">Important Considerations</h2>
 <ul>
-  <li>Content Negotiation: The success of model binding depends on the client sending a valid
+  <li><strong>Content Negotiation:</strong> The success of model binding depends on the client sending a valid
 Content-Type header that your application supports.</li>
-  <li>Error Handling: Handle potential deserialization errors gracefully. If the input formatter
+  <li><strong>Error Handling:</strong> Handle potential deserialization errors gracefully. If the input formatter
 cannot parse the request body, return an appropriate error response (e.g., 400 Bad
 Request).</li>
-  <li>Security: Always validate and sanitize data deserialized from the request body to protect
+  <li><strong>Security:</strong> Always validate and sanitize data deserialized from the request body to protect
 against security vulnerabilities.</li>
-  <li>Custom Input Formatters: For highly specialized scenarios or custom data formats, you can
+  <li><strong>Custom Input Formatters:</strong> For highly specialized scenarios or custom data formats, you can
 create your own input formatters by implementing the IInputFormatter interface.</li>
 </ul>
 
@@ -1358,10 +1289,10 @@ create your own input formatters by implementing the IInputFormatter interface.<
 
 <h2 id="purpose">Purpose</h2>
 <ul>
-  <li>Flexibility: Handle complex or custom data formats that the default model binder doesn&#39;t
+  <li><strong>Flexibility:</strong> Handle complex or custom data formats that the default model binder doesn&#39;t
 understand.</li>
-  <li>Custom Logic: Implement specific business rules or data transformations during binding.</li>
-  <li>Complete Control: Take full control over the binding process, from parsing the raw data to
+  <li><strong>Custom Logic:</strong> Implement specific business rules or data transformations during binding.</li>
+  <li><strong>Complete Control:</strong> Take full control over the binding process, from parsing the raw data to
 populating your model object.</li>
 </ul>
 
@@ -1377,8 +1308,7 @@ populating your model object.</li>
         </button>
       </div>
       <pre><code class="language-csharp">public interface IModelBinder
-{
-}</code></pre>
+{</code></pre>
     </div>
   <p>Task BindModelAsync(ModelBindingContext bindingContext);</p>
 
@@ -1390,9 +1320,10 @@ populating your model object.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">The core of your custom logic resides in the BindModelAsync method, where you:</code></pre>
+      <pre><code class="language-csharp">}</code></pre>
     </div>
-  <ol>
+  <p>The core of your custom logic resides in the BindModelAsync method, where you:</p>
+<ol>
   <li>Retrieve raw data from the bindingContext.ValueProvider.</li>
   <li>Parse and validate the data according to your requirements.</li>
   <li>Create an instance of your model class and populate its properties.</li>
@@ -1411,17 +1342,17 @@ populating your model object.</li>
       <pre><code class="language-csharp">// PersonModelBinder.cs
 public class PersonModelBinder : IModelBinder
 {
-public Task BindModelAsync(ModelBindingContext bindingContext)
-{
-Person person = new Person();
-// ... (Logic to extract and populate properties from the ValueProvider) ...
-bindingContext.Result = ModelBindingResult.Success(person);
-return Task.CompletedTask;
-}
-}
-In this example, PersonModelBinder:</code></pre>
+    public Task BindModelAsync(ModelBindingContext bindingContext)
+    {
+        Person person = new Person();
+        // ... (Logic to extract and populate properties from the ValueProvider) ...
+        bindingContext.Result = ModelBindingResult.Success(person);
+        return Task.CompletedTask;
+    }
+}</code></pre>
     </div>
-  <ol>
+  <p>In this example, PersonModelBinder:</p>
+<ol>
   <li>Creates a new Person object.</li>
   <li>Extracts values for different properties (e.g., PersonName, Email, Phone) from the
 ValueProvider (which can access form data, query string, route data, etc.).</li>
@@ -1440,28 +1371,17 @@ ValueProvider (which can access form data, query string, route data, etc.).</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// (This code is not provided in your original request, but it&#39;s a common way to register a custom</code></pre>
-    </div>
-  <p>Model binder)</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">public class PersonBinderProvider : IModelBinderProvider
+      <pre><code class="language-csharp">// (This code is not provided in your original request, but it&#39;s a common way to register a custom model binder)
+public class PersonBinderProvider : IModelBinderProvider
 {
-public IModelBinder? GetBinder(ModelBinderProviderContext context)
-{
-if (context.Metadata.ModelType == typeof(Person))
-{
-return new BinderTypeModelBinder(typeof(PersonModelBinder));
-}
-return null;
-}
+    public IModelBinder? GetBinder(ModelBinderProviderContext context)
+    {
+        if (context.Metadata.ModelType == typeof(Person))
+        {
+            return new BinderTypeModelBinder(typeof(PersonModelBinder));
+        }
+        return null;
+    }
 }</code></pre>
     </div>
   <p>This provider checks if the model type is Person, and if so, it returns an instance of your PersonModelBinder.</p>
@@ -1476,10 +1396,9 @@ return null;
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// Program.cs (or Startup.cs
-)
+      <pre><code class="language-csharp">// Program.cs (or Startup.cs)
 builder.Services.AddControllers(options =&gt; {
-options.ModelBinderProviders.Insert(0, new PersonBinderProvider());
+    options.ModelBinderProviders.Insert(0, new PersonBinderProvider());
 });</code></pre>
     </div>
   <p>By inserting your PersonBinderProvider at index 0, you ensure it takes precedence over the default model binders.</p>
@@ -1496,27 +1415,28 @@ options.ModelBinderProviders.Insert(0, new PersonBinderProvider());
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;FirstName&quot;: &quot;John&quot;,
-&quot;LastName&quot;: &quot;Doe&quot;,
-&quot;Email&quot;: &quot;john.doe@example.com&quot;,
-&quot;Phone&quot;: &quot;1234567890&quot;,
-&quot;Password&quot;: &quot;password123&quot;,
-&quot;ConfirmPassword&quot;: &quot;password123&quot;,
-&quot;Price&quot;: 59.99,
-&quot;DateOfBirth&quot;: &quot;2000-01-01&quot;
+    &quot;FirstName&quot;: &quot;John&quot;,
+    &quot;LastName&quot;: &quot;Doe&quot;,
+    &quot;Email&quot;: &quot;john.doe@example.com&quot;,
+    &quot;Phone&quot;: &quot;1234567890&quot;,
+    &quot;Password&quot;: &quot;password123&quot;,
+    &quot;ConfirmPassword&quot;: &quot;password123&quot;,
+    &quot;Price&quot;: 59.99,
+    &quot;DateOfBirth&quot;: &quot;2000-01-01&quot;
 }</code></pre>
     </div>
-  <p>Important Considerations</p>
+  
+<h2 id="important-considerations-2">Important Considerations</h2>
 <ul>
-  <li>Complexity: Custom model binders can become complex, so use them judiciously when the
+  <li><strong>Complexity:</strong> Custom model binders can become complex, so use them judiciously when the
 default behavior is insufficient.</li>
-  <li>Testability: Write unit tests for your custom model binders to ensure they function correctly
+  <li><strong>Testability:</strong> Write unit tests for your custom model binders to ensure they function correctly
 in different scenarios.</li>
-  <li>Performance: Be mindful of performance when implementing complex parsing or validation
+  <li><strong>Performance:</strong> Be mindful of performance when implementing complex parsing or validation
 logic in your binder.</li>
-  <li>Error Handling: Handle potential exceptions during data extraction and validation to provide
+  <li><strong>Error Handling:</strong> Handle potential exceptions during data extraction and validation to provide
 informative error responses.</li>
-  <li>Alternative Approaches: In some cases, using a custom input formatter in conjunction with
+  <li><strong>Alternative Approaches:</strong> In some cases, using a custom input formatter in conjunction with
 a simpler model binder might be a more suitable approach.</li>
 </ul>
 
@@ -1525,18 +1445,18 @@ a simpler model binder might be a more suitable approach.</li>
 
 <h2 id="how-collection-binding-works">How Collection Binding Works</h2>
 <ol>
-  <li>Collection Property in the Model: Your model class should have a property that&#39;s a
+  <li><strong>Collection Property in the Model:</strong> Your model class should have a property that&#39;s a
 collection type (e.g., List&lt;T&gt;, T[]).</li>
-  <li>Naming Convention: The incoming request parameters should follow a specific naming
+  <li><strong>Naming Convention:</strong> The incoming request parameters should follow a specific naming
 convention to indicate which values belong to the collection.</li>
-  <li>Model Binder Magic: The model binder automatically recognizes the naming convention
+  <li><strong>Model Binder Magic:</strong> The model binder automatically recognizes the naming convention
 and populates the collection property accordingly.</li>
 </ol>
 
 <h2 id="naming-conventions-for-collection-binding">Naming Conventions for Collection Binding</h2>
 <ul>
-  <li>Indexed: items[0], items[1], items[2], ... (Used for lists and arrays)</li>
-  <li>Same Name: items, items, items, ... (Used for collections like ICollection&lt;T&gt;)
+  <li><strong>Indexed:</strong> items[0], items[1], items[2], ... (Used for lists and arrays)</li>
+  <li><strong>Same Name:</strong> items, items, items, ... (Used for collections like ICollection&lt;T&gt;)
 Code</li>
 </ul>
 
@@ -1548,18 +1468,17 @@ Code</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// Person.cs (Model
-)
+      <pre><code class="language-csharp">// Person.cs (Model)
 public class Person
 {
-// ... other properties
-public List&lt;string?&gt; Tags { get; set; } = new List&lt;string?&gt;(); // Collection property
+    // ... other properties
+    public List&lt;string?&gt; Tags { get; set; } = new List&lt;string?&gt;(); // Collection property
 }
 // HomeController.cs
 public IActionResult Index(Person person)
 {
-// ... validation and response logic ...
-return Content($&quot;Person: {person}, Tags: {string.Join(&quot;,&quot;, person.Tags)}&quot;, &quot;text/plain&quot;);
+    // ... validation and response logic ...
+    return Content($&quot;Person: {person}, Tags: {string.Join(&quot;,&quot;, person.Tags)}&quot;, &quot;text/plain&quot;);
 }</code></pre>
     </div>
   
@@ -1568,75 +1487,67 @@ return Content($&quot;Person: {person}, Tags: {string.Join(&quot;,&quot;, person
 
     <div class="code-block">
       <div class="code-toolbar">
-        <span class="language-label">C#</span>
+        <span class="language-label">JSON</span>
         <button class="copy-code-btn" type="button" aria-label="Copy code">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">{
-&quot;PersonName&quot;: &quot;Alice&quot;,
-&quot;Email&quot;: &quot;alice@example.com&quot;,
-&quot;Phone&quot;: &quot;1234567890&quot;,
-&quot;Password&quot;: &quot;alicepassword&quot;,
-&quot;ConfirmPassword&quot;: &quot;alicepassword&quot;,
-&quot;Price&quot;: 59.99,
-&quot;DateOfBirth&quot;: &quot;1995-03-15&quot;,
-&quot;Tags&quot;: [&quot;music&quot;, &quot;reading&quot;, &quot;coding&quot;]
-}
-Response The response should look like:
-Person object - Person name: Alice, Email: alice@example.com, Phone: 1234567890, Password:</code></pre>
+      <pre><code class="language-json">{
+    &quot;PersonName&quot;: &quot;Alice&quot;,
+    &quot;Email&quot;: &quot;alice@example.com&quot;,
+    &quot;Phone&quot;: &quot;1234567890&quot;,
+    &quot;Password&quot;: &quot;alicepassword&quot;,
+    &quot;ConfirmPassword&quot;: &quot;alicepassword&quot;,
+    &quot;Price&quot;: 59.99,
+    &quot;DateOfBirth&quot;: &quot;1995-03-15&quot;,
+    &quot;Tags&quot;: [&quot;music&quot;, &quot;reading&quot;, &quot;coding&quot;]
+}</code></pre>
     </div>
-  <p>Alicepassword, Confirm Password: alicepassword, Price: 59.99, Tags: music,reading,coding</p>
+  <p>Response The response should look like: Person object - Person name: Alice, Email: alice@example.com, Phone: 1234567890, Password: alicepassword, Confirm Password: alicepassword, Price: 59.99, Tags: music,reading,coding</p>
 
 <h3 id="detailed-explanation">Detailed Explanation</h3>
 <ol>
-  <li>Collection Property: The Person model has a Tags property, which is a List&lt;string?&gt;.</li>
-  <li>JSON Data: The request body includes a Tags array with string values.</li>
-  <li>Model Binding: The model binder automatically recognizes the Tags array in the JSON data
+  <li><strong>Collection Property:</strong> The Person model has a Tags property, which is a List&lt;string?&gt;.</li>
+  <li><strong>JSON Data:</strong> The request body includes a Tags array with string values.</li>
+  <li><strong>Model Binding:</strong> The model binder automatically recognizes the Tags array in the JSON data
 and populates the Person.Tags list with the corresponding values.</li>
 </ol>
 
 <h2 id="notes-6">Notes</h2>
 <ul>
-  <li>Naming: Follow the correct naming convention (indexed or same name) for your collection
+  <li><strong>Naming:</strong> Follow the correct naming convention (indexed or same name) for your collection
 parameters in the request data.</li>
-  <li>Flexibility: You can bind to a variety of collection types, including lists, arrays, and custom
+  <li><strong>Flexibility:</strong> You can bind to a variety of collection types, including lists, arrays, and custom
 collections that implement ICollection&lt;T&gt;.</li>
-  <li>Validation: Apply validation attributes to your collection properties (e.g., [Required],
+  <li><strong>Validation:</strong> Apply validation attributes to your collection properties (e.g., <code>[Required]</code>,
 [MaxLength]) to ensure data integrity.</li>
-  <li>Custom Model Binders: If you have complex collection binding scenarios, you can create
+  <li><strong>Custom Model Binders:</strong> If you have complex collection binding scenarios, you can create
 custom model binders to handle them.</li>
 </ul>
 
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[FromHeader] Attribute</code></pre>
-    </div>
-  <p>In ASP.NET Core MVC, the [FromHeader] attribute is used to instruct the model binder to fetch values for action method parameters directly from HTTP request headers. HTTP headers are key- value pairs that provide metadata about the request, such as the client&#39;s browser type (User-Agent), accepted content types (Accept), and authorization tokens. How [FromHeader] Works</p>
+<h2 id="fromheader-attribute">[FromHeader] Attribute</h2>
+<p>In ASP.NET Core MVC, the <code>[FromHeader]</code> attribute is used to instruct the model binder to fetch values for action method parameters directly from HTTP request headers. HTTP headers are key- value pairs that provide metadata about the request, such as the client&#39;s browser type (User-Agent), accepted content types (Accept), and authorization tokens.</p>
+
+<h2 id="how-fromheader-works">How [FromHeader] Works</h2>
 <ol>
-  <li>Header Identification: When a request arrives, ASP.NET Core&#39;s model binding system
-identifies action parameters marked with the [FromHeader] attribute.</li>
-  <li>Header Extraction: It then examines the request headers to locate the headers that match
-the names specified in the [FromHeader] attribute.</li>
-  <li>Value Assignment: If the matching header is found, its value is assigned to the
+  <li><strong>Header Identification:</strong> When a request arrives, ASP.NET Core&#39;s model binding system
+identifies action parameters marked with the <code>[FromHeader]</code> attribute.</li>
+  <li><strong>Header Extraction:</strong> It then examines the request headers to locate the headers that match
+the names specified in the <code>[FromHeader]</code> attribute.</li>
+  <li><strong>Value Assignment:</strong> If the matching header is found, its value is assigned to the
 corresponding action parameter. If the header is not present or its value cannot be
 converted to the parameter&#39;s type, the model state will be marked as invalid.</li>
 </ol>
-<p>Why Use [FromHeader]?</p>
+
+<h2 id="why-use-fromheader">Why Use [FromHeader]?</h2>
 <ul>
-  <li>Access to Metadata: HTTP headers contain valuable information about the client, request,
+  <li><strong>Access to Metadata:</strong> HTTP headers contain valuable information about the client, request,
 and the data being transmitted.</li>
-  <li>Custom Parameters: You can define custom headers to pass additional data to your API.</li>
-  <li>Security: Headers are often used for transmitting authentication tokens and other security-
+  <li><strong>Custom Parameters:</strong> You can define custom headers to pass additional data to your API.</li>
+  <li><strong>Security:</strong> Headers are often used for transmitting authentication tokens and other security-
 related information.</li>
-  <li>Content Negotiation: Headers like Accept are used to determine the preferred format for
+  <li><strong>Content Negotiation:</strong> Headers like Accept are used to determine the preferred format for
 the response (e.g., JSON, XML).</li>
 </ul>
 <p>Code</p>
@@ -1653,56 +1564,44 @@ the response (e.g., JSON, XML).</li>
 [Route(&quot;register&quot;)]
 public IActionResult Index(Person person, [FromHeader(Name = &quot;User-Agent&quot;)] string UserAgent)
 {
-// ... (model validation logic) ...
-return Content($&quot;{person}, {UserAgent}&quot;); // Include User-Agent in the response
+    // ... (model validation logic) ...
+    return Content($&quot;{person}, {UserAgent}&quot;); // Include User-Agent in the response
 }</code></pre>
     </div>
   <p>In this code:</p>
 <ol>
-  <li>UserAgent Parameter: The action method now includes a UserAgent parameter with the</li>
-</ol>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[FromHeader] attribute. The Name property of the attribute is set to &quot;User-Agent,&quot;</code></pre>
-    </div>
-  <p>Indicating that this parameter should be bound to the value of the User-Agent header.</p>
-<ol>
-  <li>Header Extraction: When a request is made to the /register endpoint, the model binder will
+  <li><strong>UserAgent Parameter:</strong> The action method now includes a UserAgent parameter with the
+<code>[FromHeader]</code> attribute. The Name property of the attribute is set to &quot;User-Agent,&quot;
+indicating that this parameter should be bound to the value of the User-Agent header.</li>
+  <li><strong>Header Extraction:</strong> When a request is made to the /register endpoint, the model binder will
 look for the User-Agent header in the request and assign its value to the UserAgent
 parameter.</li>
-  <li>Response: The Content result now includes both the person&#39;s information (from the request
+  <li><strong>Response:</strong> The Content result now includes both the person&#39;s information (from the request
 body) and the value of the User-Agent header in the response.</li>
 </ol>
 
 <h2 id="sample-request-data-postman-2">Sample Request Data (Postman)</h2>
 <p>To test this, you would send a POST request to the /register endpoint using Postman, with the same JSON body as before, but this time, you would also need to add a User-Agent header in the Headers tab with a value like: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3</p>
 
-<h2 id="important-considerations-2">Important Considerations</h2>
+<h2 id="important-considerations-3">Important Considerations</h2>
 <ul>
-  <li>Case-Insensitivity: Header names are case-insensitive, so you can use [FromHeader(Name =
-&quot;user-agent&quot;)] or [FromHeader(Name = &quot;USER-AGENT&quot;)].</li>
-  <li>Multiple Headers: You can use [FromHeader] on multiple parameters to bind values from
+  <li><strong>Case-Insensitivity:</strong> Header names are case-insensitive, so you can use [FromHeader(Name =
+&quot;user-agent&quot;)] or <code>[FromHeader(Name = &quot;USER-AGENT&quot;)]</code>.</li>
+  <li><strong>Multiple Headers:</strong> You can use <code>[FromHeader]</code> on multiple parameters to bind values from
 different headers.</li>
-  <li>Default Values: If a header is not present in the request, you can specify a default value for
+  <li><strong>Default Values:</strong> If a header is not present in the request, you can specify a default value for
 the parameter using the ? operator (e.g., string? UserAgent).</li>
-  <li>Alternative: If you need to access multiple headers or have more complex header parsing
-logic, consider using Request.Headers directly in your action method.</li>
+  <li><strong>Alternative:</strong> If you need to access multiple headers or have more complex header parsing
+logic, consider using <code>Request.Headers</code> directly in your action method.</li>
 </ul>
 
 <h3 id="key-points-to-remember">Key Points to Remember</h3>
 
 <h3 id="1-model-binding-bridging-http-and-c">1. Model Binding: Bridging HTTP and C#</h3>
 <ul>
-  <li>Purpose: Automatically maps data from HTTP requests (form data, route values, query
+  <li><strong>Purpose:</strong> Automatically maps data from HTTP requests (form data, route values, query
 strings, headers, body) to action method parameters or model properties.</li>
-  <li>Benefits: Reduces boilerplate code, provides strong typing, and simplifies data handling in
+  <li><strong>Benefits:</strong> Reduces boilerplate code, provides strong typing, and simplifies data handling in
 actions.</li>
   <li>Process:</li>
   <li>1. Request Analysis: Inspects the request&#39;s content type and method.</li>
@@ -1715,54 +1614,57 @@ on name matching and attributes.</li>
 
 <h3 id="2-model-validation-ensuring-data-integrity">2. Model Validation: Ensuring Data Integrity</h3>
 <ul>
-  <li>Purpose: Ensures that data submitted to your application meets predefined criteria before
+  <li><strong>Purpose:</strong> Ensures that data submitted to your application meets predefined criteria before
 processing.</li>
-  <li>Why It Matters: Enhances security, maintains data integrity, and improves user experience.</li>
+  <li><strong>Why It Matters:</strong> Enhances security, maintains data integrity, and improves user experience.</li>
   <li>Approaches:</li>
-  <li>Data Annotations: Use attributes like [Required], [StringLength], [Range], etc. (from
+  <li><strong>Data Annotations:</strong> Use attributes like <code>[Required]</code>, <code>[StringLength]</code>, <code>[Range]</code>, etc. (from
 System.ComponentModel.DataAnnotations) to decorate model properties.</li>
-  <li>IValidatableObject: Implement this interface to perform custom model-level
+  <li><code>IValidatableObject</code>: Implement this interface to perform custom model-level
 validation logic.</li>
-  <li>Custom Validation Attributes: Create your own attributes inheriting from
+  <li><strong>Custom Validation Attributes:</strong> Create your own attributes inheriting from
 ValidationAttribute for more complex rules.</li>
-  <li>3. Model State:</li>
-  <li>Centralized Validation: The ModelState object tracks the validation state of your model
+</ul>
+
+<h3 id="3-model-state">3. Model State</h3>
+<ul>
+  <li><strong>Centralized Validation:</strong> The <code>ModelState</code> object tracks the validation state of your model
 after binding.</li>
-  <li>ModelState.IsValid: A boolean property indicating whether the model is valid or contains
+  <li><code>ModelState.IsValid</code>: A boolean property indicating whether the model is valid or contains
 errors.</li>
-  <li>ModelState.AddModelError: Add custom error messages to the ModelState.</li>
+  <li><code>ModelState.AddModelError</code>: Add custom error messages to the <code>ModelState</code>.</li>
 </ul>
 
 <h3 id="4-attributes-fine-tuning-model-binding-and-validation">4. Attributes: Fine-Tuning Model Binding and Validation</h3>
 <ul>
-  <li>[FromQuery]: Binds parameters from the query string.</li>
-  <li>[FromRoute]: Binds parameters from the route data (URL segments).</li>
-  <li>[FromBody]: Binds complex objects from the request body (JSON, XML).</li>
-  <li>[FromHeader]: Binds parameters from HTTP headers.</li>
-  <li>[Bind]: Explicitly includes specific properties for binding.</li>
+  <li><code>[FromQuery]</code>: Binds parameters from the query string.</li>
+  <li><code>[FromRoute]</code>: Binds parameters from the route data (URL segments).</li>
+  <li><code>[FromBody]</code>: Binds complex objects from the request body (JSON, XML).</li>
+  <li><code>[FromHeader]</code>: Binds parameters from HTTP headers.</li>
+  <li><code>[Bind]</code>: Explicitly includes specific properties for binding.</li>
   <li>[BindNever]: Excludes specific properties from binding (prevents overposting).</li>
 </ul>
 
 <h3 id="5-custom-model-binders">5. Custom Model Binders</h3>
 <ul>
-  <li>Purpose: Create your own logic to extract and map data to models when the default
+  <li><strong>Purpose:</strong> Create your own logic to extract and map data to models when the default
 behavior is insufficient.</li>
-  <li>IModelBinder Interface: Implement this interface to define your custom binding logic.</li>
-  <li>ModelBindingContext: This context object provides access to the value providers, model
+  <li><strong>IModelBinder Interface:</strong> Implement this interface to define your custom binding logic.</li>
+  <li><strong>ModelBindingContext:</strong> This context object provides access to the value providers, model
 metadata, and other relevant information.</li>
 </ul>
 
 <h2 id="additional-tips">Additional Tips</h2>
 <ul>
-  <li>Default Model Binder: Understand the default model binding behavior and when you need
+  <li><strong>Default Model Binder:</strong> Understand the default model binding behavior and when you need
 customization.</li>
-  <li>Input Formatters: Know how input formatters work to deserialize request bodies in different
+  <li><strong>Input Formatters:</strong> Know how input formatters work to deserialize request bodies in different
 formats (JSON, XML).</li>
-  <li>Collection Binding: Be familiar with how to bind collections (lists, arrays) using proper
+  <li><strong>Collection Binding:</strong> Be familiar with how to bind collections (lists, arrays) using proper
 naming conventions.</li>
-  <li>Error Handling: Always check ModelState.IsValid in your actions and handle invalid model
+  <li><strong>Error Handling:</strong> Always check <code>ModelState.IsValid</code> in your actions and handle invalid model
 states gracefully.</li>
-  <li>Security: Prioritize security by validating and sanitizing input data to prevent attacks.</li>
+  <li><strong>Security:</strong> Prioritize security by validating and sanitizing input data to prevent attacks.</li>
 </ul>
 
 <hr style="margin: 3rem 0 2rem 0; border: none; border-top: 1px solid var(--border-subtle);" />
@@ -1772,6 +1674,7 @@ states gracefully.</li>
   <h3 id="model-binding-1">Model Binding</h3>
 <p>Model Binding is a feature of asp.net core that reads values from http requests and pass them as arguments to the action method.</p>
   <h3 id="querystring-vs-routedata">QueryString vs RouteData</h3>
+  <h3 id="fromquery-and-fromroute-1">[FromQuery] and [FromRoute]</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1781,8 +1684,7 @@ states gracefully.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">[FromQuery] and [FromRoute]
-[FromQuery]
+      <pre><code class="language-csharp">[FromQuery]
 //gets the value from query string only
 public IActionResult ActionMethodName( [FromQuery] type parameter)
 {
@@ -1794,7 +1696,8 @@ public IActionResult ActionMethodName( [FromRoute] type parameter)
 }</code></pre>
     </div>
     <h3 id="models">Models</h3>
-<p>Model is a class that represents structure of data (as properties) that you would like to receive from the request and/or send to the response. Also known as POCO (Plain Old CLR Objects). Model</p>
+<p>Model is a class that represents structure of data (as properties) that you would like to receive from the request and/or send to the response. Also known as POCO (Plain Old CLR Objects).</p>
+  <h3 id="model">Model</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1806,40 +1709,22 @@ public IActionResult ActionMethodName( [FromRoute] type parameter)
       </div>
       <pre><code class="language-csharp">class ClassName
 {
-public type PropertyName { get; set; }
+  public type PropertyName { get; set; }
 }</code></pre>
     </div>
-  <p>Form-urlencoded and form-data</p>
-  <h3 id="form-urlencoded-default">form-urlencoded (default)</h3>
+  <p>Form-urlencoded and form-data form-urlencoded (default)</p>
   <h3 id="request-headers">Request Headers</h3>
-<p>Content-Type: application/x-www-form-urlencoded Request Body param1=value1&amp;param2=value2</p>
-  <h3 id="form-data">form-data</h3>
-  <h3 id="request-headers-1">Request Headers</h3>
-<p>Content-Type: multipart/form-data</p>
+  <h3 id="content-type-applicationx-www-form-urlencoded">Content-Type: application/x-www-form-urlencoded</h3>
   <h3 id="request-body">Request Body</h3>
-<p>--------------------------d74496d66958873e Content-Disposition: form-data; name=&quot;param1&quot; value1 --------------------------d74496d66958873e Content-Disposition: form-data; name=&quot;param2&quot; value2 Model Validation</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">class ClassName
-{
-[Attribute] //applies validation rule on this property
-public type PropertyName { get; set; }
-}</code></pre>
-    </div>
-  <p>ModelState</p>
-  <h3 id="isvalid">IsValid</h3>
-<p>Specifies whether there is at least one validation error or not (true or false).</p>
-  <h3 id="values">Values</h3>
-<p>Contains each model property value with corresponding &quot;Errors&quot; property that contains list of validation errors of that model property.</p>
-  <h3 id="errorcount">ErrorCount</h3>
-<p>Returns number of errors.</p>
+<p>Param1=value1&amp;param2=value2 form-data</p>
+  <h3 id="request-headers-1">Request Headers</h3>
+  <h3 id="content-type-multipartform-data">Content-Type: multipart/form-data</h3>
+  <h3 id="request-body-1">Request Body</h3>
+<p>--------------------------d74496d66958873e</p>
+  <h3 id="content-disposition-form-data-nameparam1">Content-Disposition: form-data; name=&quot;param1&quot;</h3>
+<p>Value1 --------------------------d74496d66958873e</p>
+  <h3 id="content-disposition-form-data-nameparam2">Content-Disposition: form-data; name=&quot;param2&quot;</h3>
+<p>Value2</p>
   <h3 id="model-validation-1">Model Validation</h3>
 
     <div class="code-block">
@@ -1850,57 +1735,39 @@ public type PropertyName { get; set; }
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">[Required(ErrorMessage = &quot;value&quot;)]</code></pre>
+      <pre><code class="language-csharp">class ClassName
+{
+  [Attribute] //applies validation rule on this property
+  public type PropertyName { get; set; }
+}</code></pre>
     </div>
-  <p>Specifies that the property value is required (can&#39;t be blank or empty).</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[StringLength(int maximumLength, MinimumLength = value, ErrorMessage = &quot;value&quot;)]</code></pre>
-    </div>
-  <p>Specifies minimum and maximum length (number of characters) allowed in the string.</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[Range(int minimum, int maximum, ErrorMessage = &quot;value&quot;)]</code></pre>
-    </div>
-  <p>Specifies minimum and maximum numerical value allowed.</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[RegularExpression(string pattern, ErrorMessage = &quot;value&quot;)]</code></pre>
-    </div>
-  <p>Specifies the valid pattern (regular expression). [EmailAddress(ErrorMessage = &quot;value&quot;)] Specifies that the value should be a valid email address. [Phone(ErrorMessage = &quot;value&quot;)] Specifies that the value should be a valid phone number). Eg: (999)-999-9999 or 9876543210</p>
-
-    <div class="code-block">
-      <div class="code-toolbar">
-        <span class="language-label">C#</span>
-        <button class="copy-code-btn" type="button" aria-label="Copy code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          <span class="copy-feedback">Copy</span>
-        </button>
-      </div>
-      <pre><code class="language-csharp">[Compare(string otherProperty, ErrorMessage = &quot;value&quot;)]</code></pre>
-    </div>
-  <p>Specifies that the values of current property and other property should be same. [Url(ErrorMessage = &quot;value&quot;)] Specifies that the value should be a valid url (website address). Eg: http://www.example.com [ValidateNever] Specifies that the property should not be validated (excludes the property from model validation). Custom Validations</p>
+    <h3 id="modelstate">ModelState</h3>
+  <h3 id="isvalid">IsValid</h3>
+<p>Specifies whether there is at least one validation error or not (true or false).</p>
+  <h3 id="values">Values</h3>
+<p>Contains each model property value with corresponding &quot;Errors&quot; property that contains list of validation errors of that model property.</p>
+  <h3 id="errorcount">ErrorCount</h3>
+<p>Returns number of errors.</p>
+  <h3 id="model-validation-2">Model Validation</h3>
+  <h3 id="requirederrormessage-value">[Required(ErrorMessage = &quot;value&quot;)]</h3>
+<p>Specifies that the property value is required (can&#39;t be blank or empty).</p>
+  <h3 id="stringlengthint-maximumlength-minimumlength-value-errormessage-value">[StringLength(int maximumLength, MinimumLength = value, ErrorMessage = &quot;value&quot;)]</h3>
+<p>Specifies minimum and maximum length (number of characters) allowed in the string.</p>
+  <h3 id="rangeint-minimum-int-maximum-errormessage-value">[Range(int minimum, int maximum, ErrorMessage = &quot;value&quot;)]</h3>
+<p>Specifies minimum and maximum numerical value allowed.</p>
+  <h3 id="regularexpressionstring-pattern-errormessage-value">[RegularExpression(string pattern, ErrorMessage = &quot;value&quot;)]</h3>
+<p>Specifies the valid pattern (regular expression).</p>
+  <h3 id="emailaddresserrormessage-value">[EmailAddress(ErrorMessage = &quot;value&quot;)]</h3>
+<p>Specifies that the value should be a valid email address.</p>
+  <h3 id="phoneerrormessage-value">[Phone(ErrorMessage = &quot;value&quot;)]</h3>
+<p>Specifies that the value should be a valid phone number). Eg: (999)-999-9999 or 9876543210</p>
+  <h3 id="comparestring-otherproperty-errormessage-value">[Compare(string otherProperty, ErrorMessage = &quot;value&quot;)]</h3>
+<p>Specifies that the values of current property and other property should be same.</p>
+  <h3 id="urlerrormessage-value">[Url(ErrorMessage = &quot;value&quot;)]</h3>
+<p>Specifies that the value should be a valid url (website address). Eg: http://www.example.com</p>
+  <h3 id="validatenever">[ValidateNever]</h3>
+<p>Specifies that the property should not be validated (excludes the property from model validation).</p>
+  <h3 id="custom-validations">Custom Validations</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1912,16 +1779,14 @@ public type PropertyName { get; set; }
       </div>
       <pre><code class="language-csharp">class ClassName : ValidationAttribute
 {
-public override ValidationResult? IsValid(object? value, ValidationContext validationContext)
-{
-//return ValidationResult.Success
-;
-//[or] return new ValidationResult(&quot;error message&quot;
-);
-}
+  public override ValidationResult? IsValid(object? value, ValidationContext validationContext)
+  {
+    //return ValidationResult.Success;
+    //[or] return new ValidationResult(&quot;error message&quot;);
+  }
 }</code></pre>
     </div>
-  <p>ValidationAttribute</p>
+    <h3 id="validationattribute">ValidationAttribute</h3>
 <ul>
   <li>Base class for all validation attributes such as RequiredAttribute,
 RegularExpressionAttribute, RangeAttribute, StringLengthAttribute, CompareAttribute etc.</li>
@@ -1933,7 +1798,7 @@ RegularExpressionAttribute, RangeAttribute, StringLengthAttribute, CompareAttrib
   <li>Provides properties such as ObjectType, ObjectInstance.</li>
 </ul>
   <h3 id="custom-validations-with-multiple-properties">Custom Validations with Multiple Properties</h3>
-<p>IValidatableObject</p>
+  <h3 id="ivalidatableobject-1">IValidatableObject</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1945,14 +1810,14 @@ RegularExpressionAttribute, RangeAttribute, StringLengthAttribute, CompareAttrib
       </div>
       <pre><code class="language-csharp">class ClassName : IValidatableObject
 {
-//model properties here
-public IEnumerable&lt;ValidationResult&gt; Validate(ValidationContext validationContext)
-{
-if (condition)
-{
-yield return new ValidationResult(&quot;error message&quot;);
-}
-}
+  //model properties here
+  public IEnumerable&lt;ValidationResult&gt; Validate(ValidationContext validationContext)
+  {
+    if (condition)
+    {
+      yield return new ValidationResult(&quot;error message&quot;);
+    }
+  }
 }</code></pre>
     </div>
   <ul>
@@ -1963,9 +1828,11 @@ but doesn&#39;t execute if at least one property-level validations result error.
 </ul>
   <h3 id="validationcontext-1">ValidationContext</h3>
 <ul>
-  <li>Acts as a parameter for &quot;Validate()&quot; method of model classes with IValidatableObject.</li>
+  <li>Acts as a parameter for &quot;Validate()&quot; method of model classes with <code>IValidatableObject</code>.</li>
   <li>Provides properties such as ObjectType, ObjectInstance.</li>
 </ul>
+  <h3 id="bind-and-bindnever">[Bind] and [BindNever]</h3>
+  <h3 id="bind">[Bind]</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1975,23 +1842,21 @@ but doesn&#39;t execute if at least one property-level validations result error.
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">[Bind] and [BindNever]
-[Bind]
-class ClassNameController
+      <pre><code class="language-csharp">class ClassNameController
 {
-public IActionResult ActionMethodName( [Bind(nameof(ClassName.PropertyName),
-nameof(ClassName.PropertyName) )] ClassName parameterName)
-{
-}
+  public IActionResult ActionMethodName( [Bind(nameof(ClassName.PropertyName),
+  nameof(ClassName.PropertyName) )] ClassName parameterName)
+  {
+  }
 }</code></pre>
     </div>
   <ul>
-  <li>[Bind] attribute specifies that only the specified properties should be included in model
+  <li><code>[Bind]</code> attribute specifies that only the specified properties should be included in model
 binding.</li>
   <li>Prevents over-posting (post values into unexpected properties) especially in &#39;Create&#39;
 scenarios.</li>
 </ul>
-<p>[BindNever]</p>
+  <h3 id="bindnever">[BindNever]</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2003,8 +1868,8 @@ scenarios.</li>
       </div>
       <pre><code class="language-csharp">class ModelClassName
 {
-[BindNever]
-public type PropertyName { get; set; }
+  [BindNever]
+  public type PropertyName { get; set; }
 }</code></pre>
     </div>
   <ul>
@@ -2012,6 +1877,7 @@ public type PropertyName { get; set; }
 binding.</li>
   <li>Useful when you have fewer properties to eliminate from model binding.</li>
 </ul>
+  <h3 id="frombody">[FromBody]</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2021,15 +1887,14 @@ binding.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">[FromBody]
-//enables the input formatters to read data from request body (as JSON or XML or custom) only
+      <pre><code class="language-csharp">//enables the input formatters to read data from request body (as JSON or XML or custom) only
 public IActionResult ActionMethodName( [FromBody] type parameter)
 {
 }</code></pre>
     </div>
     <h3 id="input-formatters-1">Input Formatters</h3>
   <h3 id="custom-model-binders-1">Custom Model Binders</h3>
-<p>Custom Model Binder</p>
+  <h3 id="custom-model-binder">Custom Model Binder</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2041,16 +1906,16 @@ public IActionResult ActionMethodName( [FromBody] type parameter)
       </div>
       <pre><code class="language-csharp">class ClassName : IModelBinder
 {
-public Task BindModelAsync(ModelBindingContext bindingContext)
-{
-//gets value from request
-bindingContext.ValueProvider.GetValue(&quot;FirstName&quot;);
-//returns model object after reading data from the request
-bindingContext.Result = ModelBindingResult.Success(your_object);
-}
+  public Task BindModelAsync(ModelBindingContext bindingContext)
+  {
+    //gets value from request
+    bindingContext.ValueProvider.GetValue(&quot;FirstName&quot;);
+    //returns model object after reading data from the request
+    bindingContext.Result = ModelBindingResult.Success(your_object);
+  }
 }</code></pre>
     </div>
-  <p>IModelBinder</p>
+    <h3 id="imodelbinder">IModelBinder</h3>
 <ul>
   <li>Base interface for all custom model binders.</li>
   <li>Provides a method called BindModelAsync, to define logic for binding (reading) data from
@@ -2060,9 +1925,9 @@ method.</li>
   <h3 id="modelbindingcontext">ModelBindingContext</h3>
 <ul>
   <li>Acts as a parameter for &quot;BindModelAsync()&quot; method of custom model binder classes.</li>
-  <li>Provides properties such as HttpContext, ModelState, ValueProvider, Result etc..</li>
+  <li>Provides properties such as <code>HttpContext</code>, <code>ModelState</code>, ValueProvider, Result etc..</li>
 </ul>
-<p>Custom Model Binder Providers</p>
+  <h3 id="custom-model-binder-providers">Custom Model Binder Providers</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -2074,14 +1939,14 @@ method.</li>
       </div>
       <pre><code class="language-csharp">class ClassName : IModelBinderProvider
 {
-public IModelBinder GetBinder(ModelBinderProviderContext providerContext)
-{
-//returns type of custom model binder class to be invoked
-return new BinderTypeModelBinder(typeof(YourModelBinderClassName));
-}
+  public IModelBinder GetBinder(ModelBinderProviderContext providerContext)
+  {
+    //returns type of custom model binder class to be invoked
+    return new BinderTypeModelBinder(typeof(YourModelBinderClassName));
+  }
 }</code></pre>
     </div>
-  <p>IModelBinderProvider</p>
+    <h3 id="imodelbinderprovider">IModelBinderProvider</h3>
 <ul>
   <li>Base interface for all custom model binder providers.</li>
   <li>Provides a method called GetBinder, to return the type of custom model binder class.</li>
@@ -2156,7 +2021,35 @@ return new BinderTypeModelBinder(typeof(YourModelBinderClassName));
         </li>
       
         <li class="toc-item">
+          <a href="#best-practices-query-strings" class="toc-link toc-sub">Best Practices (Query Strings)</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#things-to-avoid-query-strings" class="toc-link">Things to Avoid (Query Strings)</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#route-data-in-detail" class="toc-link">Route Data in Detail</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#best-practices-route-data" class="toc-link toc-sub">Best Practices (Route Data)</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#fromquery-and-fromroute" class="toc-link">[FromQuery] and [FromRoute]</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#fromquery" class="toc-link">[FromQuery]</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#fromroute" class="toc-link">[FromRoute]</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#combined-binding" class="toc-link">Combined Binding</a>
         </li>
       
         <li class="toc-item">
@@ -2165,6 +2058,10 @@ return new BinderTypeModelBinder(typeof(YourModelBinderClassName));
       
         <li class="toc-item">
           <a href="#model-classes" class="toc-link">Model Classes</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#model-binding-with-model-classes" class="toc-link">Model Binding with Model Classes</a>
         </li>
       
         <li class="toc-item">
@@ -2204,6 +2101,10 @@ return new BinderTypeModelBinder(typeof(YourModelBinderClassName));
         </li>
       
         <li class="toc-item">
+          <a href="#custom-validation-with-validationattribute" class="toc-link">Custom Validation with ValidationAttribute</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#key-steps" class="toc-link">Key Steps</a>
         </li>
       
@@ -2224,11 +2125,31 @@ return new BinderTypeModelBinder(typeof(YourModelBinderClassName));
         </li>
       
         <li class="toc-item">
+          <a href="#bind-and-bindnever-attributes" class="toc-link">[Bind] and [BindNever] Attributes</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#bind-attribute" class="toc-link">[Bind] Attribute</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#bindnever-attribute" class="toc-link">[BindNever] Attribute</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#notes-5" class="toc-link">Notes</a>
         </li>
       
         <li class="toc-item">
+          <a href="#frombody-attribute" class="toc-link">[FromBody] Attribute</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#how-it-works" class="toc-link">How It Works</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#benefits-of-frombody" class="toc-link">Benefits of [FromBody]</a>
         </li>
       
         <li class="toc-item">
@@ -2284,6 +2205,10 @@ return new BinderTypeModelBinder(typeof(YourModelBinderClassName));
         </li>
       
         <li class="toc-item">
+          <a href="#important-considerations-2" class="toc-link">Important Considerations</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#collection-binding" class="toc-link">Collection Binding</a>
         </li>
       
@@ -2308,11 +2233,23 @@ return new BinderTypeModelBinder(typeof(YourModelBinderClassName));
         </li>
       
         <li class="toc-item">
+          <a href="#fromheader-attribute" class="toc-link">[FromHeader] Attribute</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#how-fromheader-works" class="toc-link">How [FromHeader] Works</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#why-use-fromheader" class="toc-link">Why Use [FromHeader]?</a>
+        </li>
+      
+        <li class="toc-item">
           <a href="#sample-request-data-postman-2" class="toc-link">Sample Request Data (Postman)</a>
         </li>
       
         <li class="toc-item">
-          <a href="#important-considerations-2" class="toc-link">Important Considerations</a>
+          <a href="#important-considerations-3" class="toc-link">Important Considerations</a>
         </li>
       
         <li class="toc-item">
@@ -2325,6 +2262,10 @@ return new BinderTypeModelBinder(typeof(YourModelBinderClassName));
       
         <li class="toc-item">
           <a href="#2-model-validation-ensuring-data-integrity" class="toc-link toc-sub">2. Model Validation: Ensuring Data Integrity</a>
+        </li>
+      
+        <li class="toc-item">
+          <a href="#3-model-state" class="toc-link toc-sub">3. Model State</a>
         </li>
       
         <li class="toc-item">

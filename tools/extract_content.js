@@ -25,6 +25,15 @@ function redactForbidden(text) {
   return result.replace(/WEB ACADEMY BY\s*/gi, '');
 }
 
+// Printed PDFs from the source site contain stray hyperlink footers
+// ("github.com", "www.nuget.org", "MIT github.com", "1. github.com") that
+// overlap code lines. They are navigation artifacts, not lesson content.
+function stripPdfArtifacts(text) {
+  return text
+    .replace(/[ \t]+(?:MIT[ \t]+)?(?:\d+\.[ \t]+)?(?:www\.)?(?:github\.com|nuget\.org)[ \t]*$/i, '')
+    .replace(/^[ \t]*(?:MIT[ \t]+)?(?:\d+\.[ \t]+)?(?:www\.)?(?:github\.com|nuget\.org)[ \t]*$/i, '');
+}
+
 function normalizeLigatures(str) {
   return str
     .replace(/\uFB00/g, 'ff')
@@ -36,12 +45,38 @@ function normalizeLigatures(str) {
     .replace(/[\u200B-\u200D\uFEFF]/g, '');
 }
 
+function looksLikeProse(trimmed) {
+  if (/(=>|;|\{|\}|^\s*\/\/|^\s*\/\*|^\s*\*)/.test(trimmed)) return false;
+  if (/^<!DOCTYPE/i.test(trimmed) || /^<\/?[A-Za-z][^>]*>$/.test(trimmed)) return false;
+  // Markup lines such as "<th>Sl. No</th>" can contain abbreviations ("Sl. No")
+  // that look like sentence punctuation; they are still code, not prose.
+  if (/^<\/?[A-Za-z][A-Za-z0-9-]*(\s[^>]*)?>/.test(trimmed)) return false;
+  if (/[.!]\s+[A-Za-z]/.test(trimmed) && !/[;{}]/.test(trimmed)) return true;
+  if (/(?:^|[^A-Za-z0-9_>])\?\s+[A-Za-z]/.test(trimmed) && !/[;{}]/.test(trimmed)) return true;
+  if (/[.!?]$/.test(trimmed) && !/[;{}()=<>\[\]]/.test(trimmed)) return true;
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  if (words.length >= 4 && /[.!?]$/.test(trimmed)) return true;
+  if (words.length >= 6 && /^[A-Z]/.test(trimmed) && !/[=()<>[\]]/.test(trimmed)) return true;
+  // Long English sentence wrapped across lines but starting with a code-ish token
+  // (e.g. "class CitiesService provides the concrete implementation..." or
+  // "context.Result, you can prevent the exception from propagating further...").
+  if (
+    words.length >= 8 &&
+    !/[;{}()=<>\[\]]/.test(trimmed) &&
+    !/\s:\s/.test(trimmed) &&
+    /\b(the|a|an|and|or|of|to|is|are|you|can|that|which|with|for|from|it|this|but|not|on|in)\b/i.test(trimmed)
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function isCodeLine(line, inCodeBlock, prevLine) {
   const trimmed = line.trim();
   if (!trimmed) return inCodeBlock;
 
   // Bullets and numbered list markers are never code
-  if (/^[•▪➢✓●○\*\-]\s+/.test(trimmed) || /^o\s+/.test(trimmed) || /^\d+[\.\)]\s+/.test(trimmed)) {
+  if (/^[\u2022\u25E6\u25AA\u25CF\u2023\u2043\u00B7*\-]\s+/.test(trimmed) || /^o\s+/.test(trimmed) || /^\d+[\.\)]\s+/.test(trimmed)) {
     return false;
   }
 
@@ -49,6 +84,8 @@ function isCodeLine(line, inCodeBlock, prevLine) {
   if (/:\s*(This\s+|The\s+|Here\s+|It\s+|You\s+|An\s+|A\s+|We\s+|In\s+this)/i.test(trimmed)) {
     return false;
   }
+
+  if (looksLikeProse(trimmed)) return false;
 
   if (trimmed === 'Code' || trimmed === 'C# Code:' || trimmed === 'Example:' || trimmed === 'Basic Example:') return false;
   if (/^(In this code|Explanation|How It Works|Detailed Explanation|Key Points to Remember|Note|Warning|Tip):/i.test(trimmed)) {
@@ -60,18 +97,21 @@ function isCodeLine(line, inCodeBlock, prevLine) {
     /^(using|namespace)\s+[A-Za-z0-9_.]+(\s*;|\s*\{)?$/,
     /^(public|private|protected|internal|static|async|void|class|interface|record|struct|enum|abstract|override|virtual|readonly|const|sealed)\s+/,
     /^\[(Route|HttpGet|HttpPost|HttpPut|HttpDelete|HttpPatch|FromBody|FromQuery|FromRoute|FromHeader|FromServices|ValidateAntiForgeryToken|Authorize|AllowAnonymous|ApiController|Controller|Required|StringLength|RegularExpression|Compare|Range|Bind|ActionName|NonAction)[\(\]]/,
+    /^\[[A-Z][A-Za-z0-9_.]*\s*[\(\]]/, // Any PascalCase attribute, e.g. [ServiceFilter(...)]
+    /^return\b[^;{}]*;/, // return statement with trailing comment
+    /=>\s*$/, // lambda / expression continuation
     /^(var|string|int|bool|double|decimal|float|char|byte|long|short|DateTime|Guid|object|IResult|IActionResult|Task|Task<[A-Za-z0-9_?,\s]+>|List<[A-Za-z0-9_?,\s]+>|IEnumerable<[A-Za-z0-9_?,\s]+>|Dictionary<[A-Za-z0-9_?,\s]+>|ClaimsIdentity)\s+[A-Za-z0-9_]+\s*=/,
-    /^(builder|app|services|options|context|endpoints|group)\.[A-Za-z0-9_]+/,
-    /^(Console\.WriteLine|throw\s+new|return\s+|await\s+)/,
+    /^(builder|app|services|options|context|endpoints|group)\.[A-Za-z0-9_]+\s*[\(=\[{;,.<>]/,
+    /^(Console\.WriteLine|throw\s+new|return\b.*[;{]\s*$|await\b.*[;{]\s*$|await\s+[A-Za-z_][A-Za-z0-9_.]*\s*\()/,
     /^(if|else\s+if|while|for|foreach|switch)\s*\(.*?\)/,
     /^(else|try|catch|finally)\b/,
     /^(case\s+[^:]+:|default:)/,
-    /^<\/?(div|span|p|h[1-6]|ul|ol|li|table|tr|th|td|form|input|button|a|img|label|select|option)\b/,
-    /^@(\{|model|inject|addTagHelper|section|if|foreach|for|switch|using|Html\.|Url\.)/,
+    /^<\/?[A-Za-z][A-Za-z0-9-]*(\s[^>]*)?>/, // HTML / Razor markup
+    /^@(\{|:|functions\b|model\b|inject\b|addTagHelper\b|removeTagHelper\b|tagHelperPrefix\b|section\b|if\b|else\b|foreach\b|for\b|while\b|switch\b|using\b|inherits\b|implements\b|namespace\b|page\b|layout\b|attribute\b|Html\.|Url\.|<text>)/,
     /^(\{|\}|\{|\}\s*;|=>|;\s*|\}\);|\},|\}\s*)$/,
     /^\/\//, // single line comment
     /^\/\*|\*\/|^\s*\*/,
-    /\b(AddControllers|UseRouting|MapControllers|Run|AddScoped|AddTransient|AddSingleton|AddDbContext|MapGet|MapPost|MapPut|MapDelete|MapGroup|UseEndpoints)\(/,
+    /^(app|builder|services|endpoints|group)\.[A-Za-z0-9_.]*(AddControllers|UseRouting|MapControllers|Run|AddScoped|AddTransient|AddSingleton|AddDbContext|MapGet|MapPost|MapPut|MapDelete|MapGroup|UseEndpoints)\(/,
     /^\s*"[A-Za-z0-9_]+":\s*/, // JSON property
     /^\s*(new\s+[A-Za-z0-9_<>]+)/,
     /^\s*\.[A-Za-z0-9_]+\(/, // Chained method call
@@ -101,7 +141,7 @@ function isCodeLine(line, inCodeBlock, prevLine) {
 
   // If we are already inside a code block, braces, method calls, assignments, semicolons sustain it
   if (inCodeBlock) {
-    if (trimmed.endsWith(';') || trimmed.endsWith('{') || trimmed.endsWith('}') || trimmed.endsWith('(') || trimmed.startsWith('}') || trimmed.endsWith('=>') || trimmed.endsWith(',') || trimmed.endsWith(':')) {
+    if (trimmed.endsWith(';') || trimmed.endsWith('{') || trimmed.endsWith('}') || trimmed.endsWith('(') || trimmed.startsWith('}') || trimmed.endsWith('=>') || trimmed.endsWith(',')) {
       return true;
     }
     if (/^[A-Za-z0-9_.]+\s*=/.test(trimmed)) return true;
@@ -114,7 +154,35 @@ function isCodeLine(line, inCodeBlock, prevLine) {
   return false;
 }
 
-function detectBlocks(linesWithMeta, pageNum) {
+function indentCodeLines(meta) {
+  const nonEmpty = meta.filter((l) => l.text.trim());
+  if (!nonEmpty.length) return meta.map((l) => l.text);
+  const base = Math.min(...nonEmpty.map((l) => l.startX));
+  const out = [];
+  let prevIndent = 0;
+  let prevText = '';
+  for (const line of meta) {
+    const text = line.text.replace(/\s+$/, '');
+    if (!text.trim()) {
+      out.push('');
+      prevText = '';
+      continue;
+    }
+    let level = Math.max(0, Math.round((line.startX - base) / 5));
+    const prevTrim = prevText.trim();
+    const contOp = /(&&|\|\||\+|=|=>|,|\(|\[|\.)\s*$/.test(prevTrim);
+    const startsStatement = /^(public|private|protected|internal|static|class|interface|record|struct|enum|if|else|for|foreach|while|switch|try|catch|finally|using|namespace|return|var|string|int|bool|double|decimal|await|new|throw)\b/.test(text.trim());
+    if (contOp && !startsStatement) {
+      level = prevIndent;
+    }
+    out.push('  '.repeat(level) + text.trimStart());
+    prevIndent = level;
+    prevText = text;
+  }
+  return out;
+}
+
+function detectBlocks(linesWithMeta, pageNum, isCheatsheet = false) {
   const blocks = [];
   let currentBlock = null;
   let codeBraceDepth = 0;
@@ -123,6 +191,10 @@ function detectBlocks(linesWithMeta, pageNum) {
     if (currentBlock && currentBlock.lines.length > 0) {
       if (currentBlock.type === 'prose') {
         currentBlock.text = currentBlock.lines.join(' ').replace(/\s+/g, ' ').trim();
+      } else if (currentBlock.type === 'code') {
+        currentBlock.lines = indentCodeLines(currentBlock.codeMeta);
+        currentBlock.text = currentBlock.lines.join('\n');
+        delete currentBlock.codeMeta;
       } else {
         currentBlock.text = currentBlock.lines.join('\n');
       }
@@ -143,6 +215,7 @@ function detectBlocks(linesWithMeta, pageNum) {
     if (!trimmed) {
       if (currentBlock && currentBlock.type === 'code') {
         currentBlock.lines.push('');
+        currentBlock.codeMeta.push({ text: '', startX: null });
       } else {
         flushBlock();
       }
@@ -151,10 +224,8 @@ function detectBlocks(linesWithMeta, pageNum) {
 
     // Ignore Page 1 title banner furniture
     if (
-      trimmed.includes('ASP.NET Core - True Ultimate Guide') ||
-      trimmed.includes('Asp .Net C ore – True Ultimate Guide') ||
-      trimmed.includes('Asp.Net Core – True Ultimate Guide') ||
-      /Section\s*\d+\s*[:–-].*-\s*(Notes|Cheat\s*Sheet)/i.test(trimmed)
+      /true\s+ultimate\s+guide/i.test(trimmed) ||
+      /Section\s*\d+\s*[:\-\u2013\u2014].*?[:\-\u2013\u2014]\s*(Notes|Cheat\s*Sheet)/i.test(trimmed)
     ) {
       flushBlock();
       blocks.push({
@@ -189,23 +260,46 @@ function detectBlocks(linesWithMeta, pageNum) {
 
     const isTransitionHeading = /^(Detailed Explanation of Code|Key Points to Remember|Basic Example|Example|Deep Dive & Internals|Architecture Overview|Summary|Best Practices):?$/i.test(trimmed);
 
+    const startsLikeHeading = /^[A-Z0-9\[]/.test(trimmed) ||
+      /^app\.[A-Za-z0-9_]+\s*\(/.test(trimmed) ||
+      /\bvs\.?\s/i.test(trimmed) ||
+      /^[a-z][A-Z]/.test(trimmed) ||
+      (/^<\/?[A-Za-z][A-Za-z0-9-]*>\s+[A-Za-z]/.test(trimmed) && !/<\//.test(trimmed));
+
     const isStandAloneBoldHeading = lineObj.isBold &&
-      trimmed.length < 80 &&
+      trimmed.length < 100 &&
+      startsLikeHeading &&
       !trimmed.endsWith('.') &&
       !trimmed.endsWith(';') &&
       !trimmed.endsWith(',') &&
-      !trimmed.endsWith(':') &&
-      !trimmed.startsWith('•') &&
+      !/^[\u2022\u25E6\u25AA\u25CF\u2023\u2043\u00B7*\-]\s+/.test(trimmed) &&
       !trimmed.startsWith('-') &&
       !trimmed.startsWith('//') &&
       !trimmed.startsWith('o ') &&
-      !/\b(to|your|the|a|an|of|in|for|with|and|or|that|which)$/i.test(trimmed) &&
-      !nextStartsLower &&
-      /^[a-zA-Z0-9_][A-Za-z0-9_\s,&/()\-.:#*]+$/.test(trimmed) &&
-      !isCodeLine(trimmed, false, null);
+      !/=>/.test(trimmed) &&
+      !/[{}]/.test(trimmed) &&
+      !/\b(to|your|the|a|an|of|in|for|with|and|or|that|which)$/i.test(trimmed);
 
-    const isHeading = (isNumberedHeading || isTransitionHeading || isStandAloneBoldHeading) &&
-      (!currentBlock || currentBlock.type !== 'code');
+    // Cheat sheets use an unbolded body font for many sub-headings, so detect
+    // short left-margin label lines that are followed by a bullet/heading.
+    const isCheatHeading = isCheatsheet &&
+      !lineObj.isBold &&
+      lineObj.startX <= 80 &&
+      trimmed.length <= 60 &&
+      startsLikeHeading &&
+      !/[.;{}]$/.test(trimmed) &&
+      !/,$/.test(trimmed) &&
+      !/^[\u2022\u25E6\u25AA\u25CF\u2023\u2043\u00B7*\-]\s+/.test(trimmed) &&
+      !/^(note|warning|important|tip|deep\s*dive):/i.test(trimmed) &&
+      !/^(eg|example|examples|output|result):/i.test(trimmed) &&
+      !/^-\s/.test(trimmed) &&
+      !/^(code|c#\s*code|html\s*code|razor\s*code)$/i.test(trimmed) &&
+      !looksLikeProse(trimmed) &&
+      !isCodeLine(trimmed, false, prevObj?.text) &&
+      (!nextObj || nextObj.startX > 82 || /^[\u2022\u25E6\u25AA\u25CF\u2023\u2043\u00B7*\-]\s+/.test(nextTrim) || nextObj.startX <= 80);
+
+    const isHeading = (isNumberedHeading || isTransitionHeading || isStandAloneBoldHeading || isCheatHeading) &&
+      (!currentBlock || currentBlock.type !== 'code' || codeBraceDepth === 0);
 
     if (isHeading) {
       flushBlock();
@@ -231,14 +325,14 @@ function detectBlocks(linesWithMeta, pageNum) {
     }
 
     // 3. Check for List Items
-    const isListItemStart = /^[•▪➢✓●○\*\-]\s+/.test(trimmed) || /^o\s+/.test(trimmed) || /^\d+[\.\)]\s+/.test(trimmed);
+    const isListItemStart = /^[\u2022\u25E6\u25AA\u25CF\u2023\u2043\u00B7*\-]\s+/.test(trimmed) || /^o\s+/.test(trimmed) || /^\d+[\.\)]\s+/.test(trimmed);
 
     // List item continuation
     if (currentBlock && currentBlock.type === 'list_item') {
       const isCode = isCodeLine(rawLine, false, prevObj?.text);
       if (!isListItemStart && !isCode && !trimmed.startsWith('//')) {
         const prevTrim = currentBlock.lines[currentBlock.lines.length - 1].trim();
-        const prevEndsUnfinished = !/[.?!:]$/.test(prevTrim) || /[,;\-–—]$/.test(prevTrim) || /\b(to|your|the|a|an|of|in|for|with|and|or|that|which|is|are|as|by|from|at)$/i.test(prevTrim);
+        const prevEndsUnfinished = !/[.?!:]$/.test(prevTrim) || /[,;\-â€“â€”]$/.test(prevTrim) || /\b(to|your|the|a|an|of|in|for|with|and|or|that|which|is|are|as|by|from|at)$/i.test(prevTrim);
         if (lineObj.startX > 85 || /^[a-z"']/.test(trimmed) || prevEndsUnfinished) {
           currentBlock.lines.push(rawLine);
           currentBlock.text += ' ' + trimmed;
@@ -260,6 +354,20 @@ function detectBlocks(linesWithMeta, pageNum) {
 
     // 4. Check for Code
     const inCode = currentBlock && currentBlock.type === 'code';
+
+    // Re-join a wrapped inline comment continuation (PDF line width split a
+    // single `// ...` comment across two visual lines).
+    if (inCode && !/[;{}]/.test(trimmed) && !/\(/.test(trimmed) && /^[a-z]/.test(trimmed)) {
+      const prevCode = currentBlock.lines[currentBlock.lines.length - 1] || '';
+      const isStatementStart = /^(return|if|else|for|foreach|while|switch|using|var|string|int|bool|double|decimal|await|new|throw|public|private|protected|internal|static|class|interface|app|builder|services|context|endpoints|group)\b/.test(trimmed);
+      if (/\/\//.test(prevCode) && !isStatementStart) {
+        currentBlock.lines[currentBlock.lines.length - 1] = prevCode.replace(/\s+$/, '') + ' ' + trimmed;
+        const lastMeta = currentBlock.codeMeta[currentBlock.codeMeta.length - 1];
+        if (lastMeta) lastMeta.text = lastMeta.text.replace(/\s+$/, '') + ' ' + trimmed;
+        continue;
+      }
+    }
+
     let isCode = isCodeLine(rawLine, inCode, prevObj?.text);
 
     if (inCode && codeBraceDepth > 0 && !isHeading && !isListItemStart && !trimmed.startsWith('Note:') && !trimmed.startsWith('Warning:') && !trimmed.startsWith('Tip:')) {
@@ -272,11 +380,13 @@ function detectBlocks(linesWithMeta, pageNum) {
         currentBlock = {
           type: 'code',
           page: pageNum,
-          lines: [rawLine]
+          lines: [rawLine],
+          codeMeta: [{ text: rawLine, startX: lineObj.startX }]
         };
         codeBraceDepth = 0;
       } else {
         currentBlock.lines.push(rawLine);
+        currentBlock.codeMeta.push({ text: rawLine, startX: lineObj.startX });
       }
       const openMatches = rawLine.match(/\{/g);
       const closeMatches = rawLine.match(/\}/g);
@@ -380,8 +490,8 @@ async function extractPdf(pdfPath, isCheatsheet, secNum) {
 
         // Font f5 / f4 with 'o' represents bullet symbol glyph in PDF
         if ((it.fontName.includes('f5') || it.fontName.includes('f4')) && it.str.trim() === 'o') {
-          lineStr += '• ';
-          rawLineStr += '• ';
+          lineStr += 'â€¢ ';
+          rawLineStr += 'â€¢ ';
         } else {
           lineStr += it.str;
           rawLineStr += it.str;
@@ -393,12 +503,14 @@ async function extractPdf(pdfPath, isCheatsheet, secNum) {
 
       if (!hasText) continue;
 
-      rawTextAcc += rawLineStr + '\n';
+      const safeRawLine = redactForbidden(rawLineStr);
+      rawTextAcc += safeRawLine + '\n';
 
-      const cleanedLine = redactForbidden(normalizeLigatures(lineStr));
+      const cleanedLine = stripPdfArtifacts(redactForbidden(normalizeLigatures(lineStr)));
+      if (!cleanedLine.trim()) continue;
       linesWithMeta.push({
         text: cleanedLine,
-        rawText: rawLineStr,
+        rawText: safeRawLine,
         startX: Math.round(startX),
         y: Math.round(y),
         isBold: isBoldLine
@@ -406,7 +518,7 @@ async function extractPdf(pdfPath, isCheatsheet, secNum) {
     }
 
     // Content blocks detection
-    const blocks = detectBlocks(linesWithMeta, pageNum);
+    const blocks = detectBlocks(linesWithMeta, pageNum, isCheatsheet);
 
     let rawChars = rawTextAcc.length;
     let repChars = linesWithMeta.map(l => l.text).join('\n').length;
@@ -548,15 +660,21 @@ async function runExtraction() {
   fs.writeFileSync('data/extraction-report.json', JSON.stringify(report, null, 2), 'utf8');
 
   console.log('---------------------------------------------------------');
-  console.log(`✓ Successfully extracted ${report.sections_extracted} sections & ${report.cheatsheets_extracted} cheatsheets.`);
-  console.log(`✓ Total Pages: ${report.total_pages_extracted}`);
-  console.log(`✓ Total Raw Chars: ${report.total_raw_chars.toLocaleString()}`);
-  console.log(`✓ Total Repaired Chars: ${report.total_repaired_chars.toLocaleString()}`);
-  console.log(`✓ Wrote data/extraction-report.json`);
-  console.log('✓ Phase B Gate PASSED.');
+  console.log(`âœ“ Successfully extracted ${report.sections_extracted} sections & ${report.cheatsheets_extracted} cheatsheets.`);
+  console.log(`âœ“ Total Pages: ${report.total_pages_extracted}`);
+  console.log(`âœ“ Total Raw Chars: ${report.total_raw_chars.toLocaleString()}`);
+  console.log(`âœ“ Total Repaired Chars: ${report.total_repaired_chars.toLocaleString()}`);
+  console.log(`âœ“ Wrote data/extraction-report.json`);
+  console.log('âœ“ Phase B Gate PASSED.');
 }
 
-runExtraction().catch(err => {
-  console.error('Fatal Extraction Error:', err);
-  process.exit(1);
-});
+const invokedDirectly = process.argv[1] && /extract_content\.js$/i.test(process.argv[1]);
+if (invokedDirectly) {
+  runExtraction().catch(err => {
+    console.error('Fatal Extraction Error:', err);
+    process.exit(1);
+  });
+}
+
+export { isCodeLine, looksLikeProse, detectBlocks, indentCodeLines };
+

@@ -419,50 +419,50 @@
 <p>Logging is an indispensable tool for monitoring, troubleshooting, and gaining insights into your ASP.NET Core application&#39;s behavior. It serves as a window into your application&#39;s runtime events, allowing you to track everything from routine operations to critical errors.</p>
 
 <h2 id="ilogger">ILogger</h2>
-<p>At the core of ASP.NET Core&#39;s logging infrastructure is the ILogger interface. It provides a standardized way to emit log messages, warnings, errors, and other diagnostic information from your application code. Let&#39;s explore its key aspects:</p>
+<p>At the core of ASP.NET Core&#39;s logging infrastructure is the <code>ILogger</code> interface. It provides a standardized way to emit log messages, warnings, errors, and other diagnostic information from your application code. Let&#39;s explore its key aspects:</p>
 
 <h3 id="1-abstraction">1. Abstraction</h3>
 <ul>
-  <li>Flexibility: ILogger is an interface, meaning you can plug in various logging providers (e.g.,
+  <li><strong>Flexibility:</strong> <code>ILogger</code> is an interface, meaning you can plug in various logging providers (e.g.,
 console, file, database, cloud-based services) without changing your application code.</li>
-  <li>Adaptability: This abstraction layer allows you to switch logging providers or modify their
+  <li><strong>Adaptability:</strong> This abstraction layer allows you to switch logging providers or modify their
 configurations seamlessly, adapting to different deployment environments or monitoring
 needs.</li>
 </ul>
 
 <h3 id="2-log-levels">2. Log Levels</h3>
 <ul>
-  <li>Severity Categories: ILogger supports a hierarchy of log levels, representing the severity of
+  <li><strong>Severity Categories:</strong> <code>ILogger</code> supports a hierarchy of log levels, representing the severity of
 log events:</li>
-  <li>Trace: Very fine-grained, detailed diagnostic events. Usually only enabled during
+  <li><strong>Trace:</strong> Very fine-grained, detailed diagnostic events. Usually only enabled during
 development or for in-depth troubleshooting.</li>
-  <li>Debug: Debugging information that&#39;s less verbose than trace-level logs.</li>
-  <li>Information: Informational messages about normal application behavior.</li>
-  <li>Warning: Events that might indicate potential issues but don&#39;t necessarily disrupt
+  <li><strong>Debug:</strong> Debugging information that&#39;s less verbose than trace-level logs.</li>
+  <li><strong>Information:</strong> Informational messages about normal application behavior.</li>
+  <li><strong>Warning:</strong> Events that might indicate potential issues but don&#39;t necessarily disrupt
 the application.</li>
-  <li>Error: Errors or exceptions that have occurred and might impact the user
+  <li><strong>Error:</strong> Errors or exceptions that have occurred and might impact the user
 experience.</li>
-  <li>Critical: Critical errors or failures that require immediate attention.</li>
-  <li>Filtering: You can configure logging providers to filter out log messages based on their level.
+  <li><strong>Critical:</strong> Critical errors or failures that require immediate attention.</li>
+  <li><strong>Filtering:</strong> You can configure logging providers to filter out log messages based on their level.
 This helps control the amount of log data generated, ensuring that only relevant information
 is recorded.</li>
 </ul>
 
 <h3 id="3-structured-logging">3. Structured Logging</h3>
 <ul>
-  <li>Beyond Plain Text: Structured logging goes beyond simple text messages by incorporating
+  <li><strong>Beyond Plain Text:</strong> Structured logging goes beyond simple text messages by incorporating
 key-value pairs (properties) into your log events.</li>
-  <li>Enhanced Analysis: This structure makes it significantly easier to filter, search, and analyze
+  <li><strong>Enhanced Analysis:</strong> This structure makes it significantly easier to filter, search, and analyze
 log data using tools like Seq or Elasticsearch.</li>
-  <li>Example: Instead of logging &quot;User &#39;JohnDoe&#39; logged in&quot;, you can log an event with
+  <li><strong>Example:</strong> Instead of logging &quot;User &#39;JohnDoe&#39; logged in&quot;, you can log an event with
 properties:</li>
-  <li>EventName: &quot;UserLogin&quot;</li>
-  <li>UserName: &quot;JohnDoe&quot;</li>
+  <li><strong>EventName:</strong> &quot;UserLogin&quot;</li>
+  <li><strong>UserName:</strong> &quot;JohnDoe&quot;</li>
 </ul>
 
 <h3 id="4-dependency-injection">4. Dependency Injection</h3>
 <ul>
-  <li>Seamless Access: You typically acquire an ILogger instance using dependency injection. This
+  <li><strong>Seamless Access:</strong> You typically acquire an <code>ILogger</code> instance using dependency injection. This
 allows the DI container to provide the correct implementation based on your configuration.</li>
   <li>Controller Example:</li>
 </ul>
@@ -477,15 +477,15 @@ allows the DI container to provide the correct implementation based on your conf
       </div>
       <pre><code class="language-csharp">public class PersonsController : Controller
 {
-private readonly ILogger&lt;PersonsController&gt; _logger; // Injected logger
-public PersonsController(ILogger&lt;PersonsController&gt; logger)
-{
-_logger = logger;
-}
+    private readonly ILogger&lt;PersonsController&gt; _logger; // Injected logger
+    public PersonsController(ILogger&lt;PersonsController&gt; logger)
+    {
+        _logger = logger;
+    }
 }</code></pre>
     </div>
   <ul>
-  <li>Generic Type Argument: The generic type parameter (e.g., ILogger&lt;PersonsController&gt;)
+  <li><strong>Generic Type Argument:</strong> The generic type parameter (e.g., <code>ILogger&lt;PersonsController&gt;</code>)
 specifies the category name for the logger, which is often the class name where the logger is
 being used. This allows you to configure logging levels and filtering rules for specific parts of
 your application.</li>
@@ -494,7 +494,7 @@ your application.</li>
 <h2 id="logging-configuration">Logging Configuration</h2>
 <ul>
   <li><code>appsettings.json</code>: The default configuration file where you specify your logging preferences.</li>
-  <li>LogLevel Section: Within the Logging section, you control the minimum log levels for
+  <li><strong>LogLevel Section:</strong> Within the Logging section, you control the minimum log levels for
 different categories and providers.</li>
 </ul>
 
@@ -508,30 +508,29 @@ different categories and providers.</li>
       </div>
       <pre><code class="language-csharp">// appsettings.json
 {
-&quot;Logging&quot;: {
-&quot;LogLevel&quot;: {
-&quot;Default&quot;: &quot;Information&quot;, // Default log level for most categories
-&quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot; // More specific setting for ASP.NET Core
-logs
-}
-}
+  &quot;Logging&quot;: {
+    &quot;LogLevel&quot;: {
+      &quot;Default&quot;: &quot;Information&quot;, // Default log level for most categories
+      &quot;Microsoft.AspNetCore&quot;: &quot;Warning&quot; // More specific setting for ASP.NET Core logs
+    }
+  }
 }</code></pre>
     </div>
   <ul>
-  <li>Filtering: Use the Filter section to define more granular rules for excluding or including
+  <li><strong>Filtering:</strong> Use the Filter section to define more granular rules for excluding or including
 specific categories or log levels.</li>
 </ul>
 
 <h2 id="logging-providers">Logging Providers</h2>
 <ul>
-  <li>Built-in Providers: ASP.NET Core includes several logging providers out of the box:</li>
-  <li>Console: Logs to the console.</li>
-  <li>Debug: Logs to the Visual Studio debugger output window.</li>
-  <li>EventSource: Logs structured events for consumption by Event Tracing for Windows
+  <li><strong>Built-in Providers:</strong> ASP.NET Core includes several logging providers out of the box:</li>
+  <li><strong>Console:</strong> Logs to the console.</li>
+  <li><strong>Debug:</strong> Logs to the Visual Studio debugger output window.</li>
+  <li><strong>EventSource:</strong> Logs structured events for consumption by Event Tracing for Windows
 (ETW).</li>
   <li>EventLog (Windows only): Logs to the Windows Event Log.</li>
   <li>Third-Party Providers:</li>
-  <li>Serilog: A highly recommended option for its powerful structured logging
+  <li><strong>Serilog:</strong> A highly recommended option for its powerful structured logging
 capabilities and extensive collection of sinks (output targets).</li>
   <li>NLog, log4net: Other well-established logging frameworks.</li>
 </ul>
@@ -539,22 +538,23 @@ capabilities and extensive collection of sinks (output targets).</li>
 <h2 id="http-logging">HTTP Logging</h2>
 <p>ASP.NET Core provides built-in middleware for logging HTTP requests and responses. This is useful for:</p>
 <ul>
-  <li>Troubleshooting: Tracking the flow of requests and responses.</li>
-  <li>Performance Analysis: Identifying slow requests or bottlenecks.</li>
-  <li>Security Audits: Logging request details for security analysis.</li>
+  <li><strong>Troubleshooting:</strong> Tracking the flow of requests and responses.</li>
+  <li><strong>Performance Analysis:</strong> Identifying slow requests or bottlenecks.</li>
+  <li><strong>Security Audits:</strong> Logging request details for security analysis.</li>
   <li>UseHttpLogging() Middleware:</li>
-  <li>Purpose: Adds middleware to the pipeline to log HTTP request and response
+  <li><strong>Purpose:</strong> Adds middleware to the pipeline to log HTTP request and response
 information.</li>
-  <li>Placement: Add this middleware early in your <code>Program.cs</code> to capture all subsequent
+  <li><strong>Placement:</strong> Add this middleware early in your <code>Program.cs</code> to capture all subsequent
 requests.</li>
   <li>HttpLoggingOptions:</li>
-  <li>Purpose: Allows you to customize what gets logged.</li>
+  <li><strong>Purpose:</strong> Allows you to customize what gets logged.</li>
   <li>Key Options:</li>
-  <li>LoggingFields: Control which fields are logged (e.g., request path, method,
+  <li><strong>LoggingFields:</strong> Control which fields are logged (e.g., request path, method,
 status code, headers).</li>
   <li>RequestHeaders, ResponseHeaders: Specify which headers to include.</li>
 </ul>
-<p>Code Example: <code>Program.cs</code></p>
+
+<h2 id="code-example-programcs">Code Example: Program.cs</h2>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -566,7 +566,7 @@ status code, headers).</li>
       </div>
       <pre><code class="language-csharp">if (builder.Environment.IsDevelopment())
 {
-app.UseDeveloperExceptionPage();
+    app.UseDeveloperExceptionPage();
 }
 app.UseHttpLogging(); // Enable HTTP logging
 // ... other middleware and routing ...</code></pre>
@@ -580,13 +580,10 @@ display a detailed error page when exceptions occur.</li>
 <h2 id="controller">Controller</h2>
 <p>In your PersonsController:</p>
 <ul>
-  <li>ILogger&lt;PersonsController&gt; _logger: The controller receives an ILogger instance through
+  <li><code>ILogger&lt;PersonsController&gt;</code> _logger: The controller receives an <code>ILogger</code> instance through
 constructor injection. The generic type PersonsController sets the category name for the
-logger, allowing you to configure logging behavior specifically for this controller.</li>
-</ul>
-
-<h2 id="appsettingsjson">appsettings.json</h2>
-<ul>
+logger, allowing you to configure logging behavior specifically for this controller.
+<code>appsettings.json</code></li>
   <li>LogLevel Configuration:</li>
   <li>&quot;Default&quot;: &quot;Information&quot;: Sets the default log level for most categories to
 Information.</li>
@@ -597,32 +594,32 @@ category).</li>
 
 <h2 id="notes">Notes</h2>
 <ul>
-  <li>ILogger Interface: The core of logging in ASP.NET Core.</li>
-  <li>Log Levels: Use appropriate levels to categorize the severity of events.</li>
-  <li>Structured Logging: Include key-value pairs for better analysis.</li>
-  <li>Configuration: Control log levels and filtering in <code>appsettings.json</code>.</li>
-  <li>Providers: Choose the right provider for your needs (e.g., Serilog for structured logging).</li>
-  <li>HTTP Logging: Use UseHttpLogging() to track requests and responses.</li>
-  <li>Dependency Injection: Obtain ILogger instances through DI.</li>
+  <li><strong>ILogger Interface:</strong> The core of logging in ASP.NET Core.</li>
+  <li><strong>Log Levels:</strong> Use appropriate levels to categorize the severity of events.</li>
+  <li><strong>Structured Logging:</strong> Include key-value pairs for better analysis.</li>
+  <li><strong>Configuration:</strong> Control log levels and filtering in <code>appsettings.json</code>.</li>
+  <li><strong>Providers:</strong> Choose the right provider for your needs (e.g., Serilog for structured logging).</li>
+  <li><strong>HTTP Logging:</strong> Use UseHttpLogging() to track requests and responses.</li>
+  <li><strong>Dependency Injection:</strong> Obtain <code>ILogger</code> instances through DI.</li>
 </ul>
 
 <h2 id="http-logging-1">HTTP Logging</h2>
 <p>ASP.NET Core offers built-in middleware to capture and record the intricacies of HTTP requests and responses. This treasure trove of information aids in:</p>
 <ul>
-  <li>Troubleshooting: Tracing the path of requests and responses, unraveling potential issues
+  <li><strong>Troubleshooting:</strong> Tracing the path of requests and responses, unraveling potential issues
 and bottlenecks.</li>
-  <li>Performance Analysis: Pinpointing sluggish requests or performance hurdles.</li>
-  <li>Security Scrutiny: Preserving request details for meticulous security audits and threat
+  <li><strong>Performance Analysis:</strong> Pinpointing sluggish requests or performance hurdles.</li>
+  <li><strong>Security Scrutiny:</strong> Preserving request details for meticulous security audits and threat
 detection.</li>
   <li>UseHttpLogging() Middleware:</li>
-  <li>Function: Injects middleware into the pipeline to capture and log HTTP request and
+  <li><strong>Function:</strong> Injects middleware into the pipeline to capture and log HTTP request and
 response specifics.</li>
-  <li>Strategic Placement: Incorporate this middleware early in your <code>Program.cs</code> to
+  <li><strong>Strategic Placement:</strong> Incorporate this middleware early in your <code>Program.cs</code> to
 comprehensively capture all incoming requests and their corresponding responses.</li>
   <li>HttpLoggingOptions:</li>
-  <li>Customization Power: A gateway to fine-tuning your HTTP logging experience.</li>
+  <li><strong>Customization Power:</strong> A gateway to fine-tuning your HTTP logging experience.</li>
   <li>Key Options:</li>
-  <li>LoggingFields: Precisely control which data points are logged (e.g., request
+  <li><strong>LoggingFields:</strong> Precisely control which data points are logged (e.g., request
 path, method, status code, headers).</li>
   <li>RequestHeaders, ResponseHeaders: Dictate which specific headers are
 included in the logs.</li>
@@ -642,11 +639,10 @@ included in the logs.</li>
 // ...
 builder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration
 loggerConfiguration) =&gt; {
-loggerConfiguration
-.ReadFrom.Configuration(context.Configuration) 1. github.com
-github.com
-// Extracts logging configuration from appsettings.json
-.ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog&#39;s context
+    loggerConfiguration
+    .ReadFrom.Configuration(context.Configuration)
+  // Extracts logging configuration from appsettings.json
+    .ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog&#39;s context
 for enriching logs
 } );
 // ...
@@ -654,7 +650,7 @@ var app = builder.Build();
 app.UseSerilogRequestLogging(); // Enable Serilog&#39;s request logging middleware
 if (builder.Environment.IsDevelopment())
 {
-app.UseDeveloperExceptionPage();
+    app.UseDeveloperExceptionPage();
 }
 app.UseHttpLogging(); // Enable basic HTTP logging
 // ...</code></pre>
@@ -672,13 +668,10 @@ presenting a detailed error page when exceptions arise, facilitating efficient d
 <h2 id="controller-leveraging-the-injected-logger">Controller: Leveraging the Injected Logger</h2>
 <p>In your PersonsController:</p>
 <ul>
-  <li>ILogger&lt;PersonsController&gt; _logger;: An instance of ILogger is gracefully injected into the
+  <li><code>ILogger&lt;PersonsController&gt;</code> _logger;: An instance of <code>ILogger</code> is gracefully injected into the
 controller via its constructor. The type parameter PersonsController designates the category
-for log messages emitted from this controller, enabling tailored configuration.</li>
-</ul>
-
-<h2 id="appsettingsjson-1">appsettings.json</h2>
-<ul>
+for log messages emitted from this controller, enabling tailored configuration.
+<code>appsettings.json</code></li>
   <li>LogLevel Configuration:</li>
   <li>&quot;Default&quot;: &quot;Information&quot;: Establishes the baseline log level as &quot;Information&quot; for the
 majority of categories.</li>
@@ -691,36 +684,36 @@ severity for this category.</li>
 
 <h2 id="logging-in-aspnet-core-1">Logging in ASP.NET Core</h2>
 <ul>
-  <li>ILogger Interface: The foundation for structured logging in ASP.NET Core. Provides methods
+  <li><strong>ILogger Interface:</strong> The foundation for structured logging in ASP.NET Core. Provides methods
 for logging messages at different levels (Trace, Debug, Information, Warning, Error, Critical).</li>
-  <li>Dependency Injection: Obtain ILogger instances through constructor injection in your
+  <li><strong>Dependency Injection:</strong> Obtain <code>ILogger</code> instances through constructor injection in your
 classes (controllers, services, etc.).</li>
-  <li>Configuration: Control log levels and filtering rules in <code>appsettings.json</code> (or other
+  <li><strong>Configuration:</strong> Control log levels and filtering rules in <code>appsettings.json</code> (or other
 configuration sources).</li>
   <li>Logging Providers:</li>
-  <li>Built-in: Console, Debug, EventSource, EventLog (Windows only).</li>
-  <li>Third-party: Serilog, NLog, log4net.</li>
+  <li><strong>Built-in:</strong> Console, Debug, EventSource, EventLog (Windows only).</li>
+  <li><strong>Third-party:</strong> Serilog, NLog, log4net.</li>
 </ul>
 
 <h2 id="serilog-structured-logging-powerhouse">Serilog: Structured Logging Powerhouse</h2>
 <ul>
   <li>Benefits:</li>
-  <li>Structured Logging: Log events as key-value pairs for easier searching and filtering.</li>
-  <li>Flexibility: Supports various sinks (output targets) and is highly extensible.</li>
+  <li><strong>Structured Logging:</strong> Log events as key-value pairs for easier searching and filtering.</li>
+  <li><strong>Flexibility:</strong> Supports various sinks (output targets) and is highly extensible.</li>
   <li>Key Concepts:</li>
-  <li>Sinks: Destinations for your logs (console, file, database, Seq, etc.).</li>
-  <li>Enrichers: Add context to your log events (e.g., user ID, machine name).</li>
-  <li>IDiagnosticContext: Attach temporary properties to log events (e.g., transaction
+  <li><strong>Sinks:</strong> Destinations for your logs (console, file, database, Seq, etc.).</li>
+  <li><strong>Enrichers:</strong> Add context to your log events (e.g., user ID, machine name).</li>
+  <li><code>IDiagnosticContext</code>: Attach temporary properties to log events (e.g., transaction
 IDs).</li>
-  <li>Serilog Timings: Measure and log the duration of operations.</li>
+  <li><strong>Serilog Timings:</strong> Measure and log the duration of operations.</li>
 </ul>
 
 <h2 id="important-serilog-components">Important Serilog Components</h2>
 <ul>
-  <li>File Sink: Writes logs to text files, supports rolling files.</li>
-  <li>Database Sink: Stores logs in a relational database.</li>
-  <li>Seq Sink: Sends logs to Seq, a centralized log management platform.</li>
-  <li>RequestId Enricher: Adds a unique request ID to each log event.</li>
+  <li><strong>File Sink:</strong> Writes logs to text files, supports rolling files.</li>
+  <li><strong>Database Sink:</strong> Stores logs in a relational database.</li>
+  <li><strong>Seq Sink:</strong> Sends logs to Seq, a centralized log management platform.</li>
+  <li><strong>RequestId Enricher:</strong> Adds a unique request ID to each log event.</li>
 </ul>
 
 <h2 id="code-snippets">Code Snippets</h2>
@@ -737,8 +730,8 @@ IDs).</li>
         </button>
       </div>
       <pre><code class="language-csharp">builder.Host.UseSerilog((ctx, services, config) =&gt; config
-.ReadFrom.Configuration(ctx.Configuration)
-.ReadFrom.Services(services));</code></pre>
+    .ReadFrom.Configuration(ctx.Configuration)
+    .ReadFrom.Services(services));</code></pre>
     </div>
   <ul>
   <li>Logging in a Controller:</li>
@@ -747,20 +740,20 @@ IDs).</li>
 
 <h3 id="best-practices">Best Practices</h3>
 <ul>
-  <li>Choose Wisely: Select the right logging provider(s) for your needs.</li>
-  <li>Configure Sensibly: Adjust log levels based on the environment.</li>
-  <li>Structured Logging: Embrace structured logging for powerful analysis.</li>
-  <li>Sensitive Data: Never log sensitive information directly.</li>
-  <li>Centralized Logging: Use a centralized log management system like Seq for better insights.</li>
-  <li>Performance: Be mindful of logging overhead, especially in production.</li>
+  <li><strong>Choose Wisely:</strong> Select the right logging provider(s) for your needs.</li>
+  <li><strong>Configure Sensibly:</strong> Adjust log levels based on the environment.</li>
+  <li><strong>Structured Logging:</strong> Embrace structured logging for powerful analysis.</li>
+  <li><strong>Sensitive Data:</strong> Never log sensitive information directly.</li>
+  <li><strong>Centralized Logging:</strong> Use a centralized log management system like Seq for better insights.</li>
+  <li><strong>Performance:</strong> Be mindful of logging overhead, especially in production.</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
 <ul>
-  <li>Explain the Why: Articulate the benefits of logging and the problems it solves.</li>
-  <li>Structured Logging: Highlight the advantages of structured logging over plain text logging.</li>
-  <li>Serilog: Showcase your knowledge of Serilog&#39;s features and sinks.</li>
-  <li>Best Practices: Discuss the importance of proper configuration, security considerations, and
+  <li><strong>Explain the Why:</strong> Articulate the benefits of logging and the problems it solves.</li>
+  <li><strong>Structured Logging:</strong> Highlight the advantages of structured logging over plain text logging.</li>
+  <li><strong>Serilog:</strong> Showcase your knowledge of Serilog&#39;s features and sinks.</li>
+  <li><strong>Best Practices:</strong> Discuss the importance of proper configuration, security considerations, and
 performance optimization in logging.</li>
 </ul>
 
@@ -772,16 +765,17 @@ performance optimization in logging.</li>
 <p>Logging is the process of recording run-time actions as they happen in real-time. Helps us to understand the failures and performance bottlenecks of the application.</p>
   <h3 id="ilogger-1">ILogger</h3>
   <h3 id="debug">Debug</h3>
-<p>ILogger.LogDebug(&quot;log_message&quot;); Logs that provide details &amp; values of variables for debugging purpose.</p>
+<p><code>ILogger</code>.LogDebug(&quot;log_message&quot;); Logs that provide details &amp; values of variables for debugging purpose.</p>
   <h3 id="information">Information</h3>
-<p>ILogger.LogInformation(&quot;log_message&quot;); Logs that track the general flow of the application execution.</p>
+<p><code>ILogger</code>.LogInformation(&quot;log_message&quot;); Logs that track the general flow of the application execution.</p>
   <h3 id="warning">Warning</h3>
-<p>ILogger.LogWarning(&quot;log_message&quot;); Logs that highlight an abnormal or unexpected event.</p>
+<p><code>ILogger</code>.LogWarning(&quot;log_message&quot;); Logs that highlight an abnormal or unexpected event.</p>
   <h3 id="error">Error</h3>
-<p>ILogger.LogError(&quot;log_message&quot;); Logs to indicate that flow of execution is stopped due to a failure.</p>
+<p><code>ILogger</code>.LogError(&quot;log_message&quot;); Logs to indicate that flow of execution is stopped due to a failure.</p>
   <h3 id="critical">Critical</h3>
-<p>ILogger.LogCritical(&quot;log_message&quot;); Logs to indicate an unrecoverable application crash. Logging Configuration</p>
-  <h3 id="appsettingsjson-2">appsettings.json</h3>
+<p><code>ILogger</code>.LogCritical(&quot;log_message&quot;); Logs to indicate an unrecoverable application crash.</p>
+  <h3 id="logging-configuration-1">Logging Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -792,15 +786,15 @@ performance optimization in logging.</li>
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Logging&quot;: {
-&quot;LogLevel&quot;: {
-&quot;Default&quot;: &quot;Debug | Information | Warning | Error| Critical&quot;
-&quot;Microsoft.AspNetCore&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;
-}
-}
+  &quot;Logging&quot;: {
+  &quot;LogLevel&quot;: {
+    &quot;Default&quot;: &quot;Debug | Information | Warning | Error| Critical&quot;
+    &quot;Microsoft.AspNetCore&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;
+  }
+  }
 }</code></pre>
     </div>
-  <p>Controller and other classes</p>
+    <h3 id="controller-and-other-classes">Controller and other classes</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -814,14 +808,15 @@ performance optimization in logging.</li>
 using Microsoft.Extensions.Logging;
 public class ControllerName : Controller
 {
-private readonly ILogger&lt;ClassName&gt; _logger;
-public ControllerName(ILogger&lt;ClassName&gt; logger)
-{
-_logger = logger;
-}
+  private readonly ILogger&lt;ClassName&gt; _logger;
+  public ControllerName(ILogger&lt;ClassName&gt; logger)
+  {
+  _logger = logger;
+  }
 }</code></pre>
     </div>
-  <p>Logging Providers Logging provider specifies where to store / display logs. The built-in logging providers in asp.net core doesn&#39;t support file / database logging providers. in <code>Program.cs</code>:</p>
+    <h3 id="logging-providers-1">Logging Providers</h3>
+<p>Logging provider specifies where to store / display logs. The built-in logging providers in asp.net core doesn&#39;t support file / database logging providers. in <code>Program.cs</code>:</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -833,10 +828,10 @@ _logger = logger;
       </div>
       <pre><code class="language-csharp">builder.Host.ConfigureLogging(logging =&gt;
 {
-logging.ClearProviders();
-logging.AddConsole();
-logging.AddDebug();
-logging.AddEventLog();
+  logging.ClearProviders();
+  logging.AddConsole();
+  logging.AddDebug();
+  logging.AddEventLog();
 });</code></pre>
     </div>
     <h3 id="http-logging-2">HTTP Logging</h3>
@@ -856,25 +851,26 @@ logging.AddEventLog();
   <h3 id="requestheaders">RequestHeaders</h3>
 <p>Headers of request. Eg: Connection: keep-alive</p>
   <h3 id="requestpropertiesandheaders">RequestPropertiesAndHeaders</h3>
-<p>Includes all of above (default)</p>
+  <h3 id="includes-all-of-above-default">Includes all of above (default)</h3>
   <h3 id="requestbody">RequestBody</h3>
 <p>Entire request body. [has performance drawbacks; not recommended]</p>
   <h3 id="request">Request</h3>
-<p>Includes all of above &quot;HttpLoggingFields&quot; enum</p>
+  <h3 id="includes-all-of-above">Includes all of above</h3>
+<p>&quot;HttpLoggingFields&quot; enum</p>
   <h3 id="responsestatuscode">ResponseStatusCode</h3>
 <p>Status code of response. Eg: 200</p>
   <h3 id="responseheaders">ResponseHeaders</h3>
 <p>Headers of response. Eg: Content-Length: 20</p>
   <h3 id="responsepropertiesandheaders">ResponsePropertiesAndHeaders</h3>
-<p>Includes all of above (default)</p>
+  <h3 id="includes-all-of-above-default-1">Includes all of above (default)</h3>
   <h3 id="responsebody">ResponseBody</h3>
 <p>Entire response body. [has performance drawbacks; not recommended]</p>
   <h3 id="response">Response</h3>
-<p>Includes all of above</p>
+  <h3 id="includes-all-of-above-1">Includes all of above</h3>
   <h3 id="all">All</h3>
 <p>Includes all from request and response</p>
   <h3 id="http-logging-options-1">HTTP Logging Options</h3>
-<p><code>Program.cs</code>:</p>
+  <h3 id="programcs">Program.cs</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -886,12 +882,13 @@ logging.AddEventLog();
       </div>
       <pre><code class="language-csharp">builder.Serices.AddHttpLogging(options =&gt;
 {
-options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourOption;
+  options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourOption;
 });</code></pre>
     </div>
-  <p>Serilog Serilog is a structured logging library for Asp.Net Core. Supports variety of logging destinations, referred as &quot;Sinks&quot; - starts with Console, Azure, DataDog, ElasticSearch, Amazon CloudWatch, Email and Seq.</p>
-<p>Serilog - Configuration</p>
-  <h3 id="appsettingsjson-3">appsettings.json</h3>
+    <h3 id="serilog">Serilog</h3>
+<p>Serilog is a structured logging library for Asp.Net Core. Supports variety of logging destinations, referred as &quot;Sinks&quot; - starts with Console, Azure, DataDog, ElasticSearch, Amazon CloudWatch, Email and Seq.</p>
+  <h3 id="serilog-configuration">Serilog - Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -902,22 +899,22 @@ options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourO
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Serilog&quot;: {
-&quot;Using&quot;: [
-&quot;Serilog.Sinks.YourSinkHere&quot;
-],
-&quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
-&quot;WriteTo&quot;: [
-{
-&quot;Name&quot;: &quot;YourSinkHere&quot;,
-&quot;Args&quot;: &quot;YourArguments&quot;
-}
-]
-}
+  &quot;Serilog&quot;: {
+  &quot;Using&quot;: [
+  &quot;Serilog.Sinks.YourSinkHere&quot;
+  ],
+  &quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
+  &quot;WriteTo&quot;: [
+  {
+    &quot;Name&quot;: &quot;YourSinkHere&quot;,
+    &quot;Args&quot;: &quot;YourArguments&quot;
+  }
+  ]
+  }
 }</code></pre>
     </div>
     <h3 id="serilog-options">Serilog - Options</h3>
-<p><code>Program.cs</code>:</p>
+  <h3 id="programcs-1">Program.cs</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -930,15 +927,16 @@ options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourO
       <pre><code class="language-csharp">builder.Host.UseSerilog(HostBuilderContext context,
 IServiceProvider services, LoggerConfiguration configuration) =&gt;
 {
-configuration
-.ReadFrom.Configuration(context.Configuration) //read configuration settings from built-in
+  configuration
+  .ReadFrom.Configuration(context.Configuration) //read configuration settings from built-in
 IConfiguration
-.ReadFrom.Services(services); //read services from built-in IServiceProvider
+  .ReadFrom.Services(services); //read services from built-in IServiceProvider
 });</code></pre>
     </div>
-  <p>Serilog - File Sink The &quot;Serilog.Sinks.File&quot; logs into a specified file. You can configure the filename, rolling interval, file size limit etc., using configuration settings.</p>
-<p>Serilog - &quot;File Sink&quot; Configuration</p>
-  <h3 id="appsettingsjson-4">appsettings.json</h3>
+    <h3 id="serilog-file-sink">Serilog - File Sink</h3>
+<p>The &quot;Serilog.Sinks.File&quot; logs into a specified file. You can configure the filename, rolling interval, file size limit etc., using configuration settings.</p>
+  <h3 id="serilog-file-sink-configuration">Serilog - &quot;File Sink&quot; Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -949,24 +947,25 @@ IConfiguration
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Serilog&quot;: {
-&quot;Using&quot;: [ &quot;Serilog.Sinks.File&quot; ],
-&quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
-&quot;WriteTo&quot;: [
-{
-&quot;Name&quot;: &quot;File&quot;,
-&quot;Args&quot;: [
-&quot;path&quot;: &quot;folder/filename.ext&quot;,
-&quot;rollingInterval&quot;: &quot;Minute | Hour | Day | Month | Year | Infinite&quot;,
-]
-}
-]
-}
+  &quot;Serilog&quot;: {
+    &quot;Using&quot;: [ &quot;Serilog.Sinks.File&quot; ],
+    &quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
+    &quot;WriteTo&quot;: [
+    {
+      &quot;Name&quot;: &quot;File&quot;,
+      &quot;Args&quot;: [
+      &quot;path&quot;: &quot;folder/filename.ext&quot;,
+      &quot;rollingInterval&quot;: &quot;Minute | Hour | Day | Month | Year | Infinite&quot;,
+      ]
+    }
+    ]
+  }
 }</code></pre>
     </div>
-  <p>Serilog - Database Sink The &quot;Serilog.Sinks.MSSqlServer&quot; logs into a specified SQL Server database. You can configure the connection string using configuration settings.</p>
-<p>Serilog - &#39;MSSqlServer&#39; Sink Configuration</p>
-  <h3 id="appsettingsjson-5">appsettings.json</h3>
+    <h3 id="serilog-database-sink">Serilog - Database Sink</h3>
+<p>The &quot;Serilog.Sinks.MSSqlServer&quot; logs into a specified SQL Server database. You can configure the connection string using configuration settings.</p>
+  <h3 id="serilog-mssqlserver-sink-configuration">Serilog - &#39;MSSqlServer&#39; Sink Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -977,24 +976,25 @@ IConfiguration
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Serilog&quot;: {
-&quot;Using&quot;: [ &quot;Serilog.Sinks.MSSqlServer&quot; ],
-&quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
-&quot;WriteTo&quot;: [
-{
-&quot;Name&quot;: &quot;MSSqlServer&quot;,
-&quot;Args&quot;: [
-&quot;connectionString&quot;: &quot;your_connection_string_here&quot;,
-&quot;tableName&quot;: &quot;table_name&quot;,
-]
-}
-]
-}
+  &quot;Serilog&quot;: {
+    &quot;Using&quot;: [ &quot;Serilog.Sinks.MSSqlServer&quot; ],
+    &quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
+    &quot;WriteTo&quot;: [
+    {
+      &quot;Name&quot;: &quot;MSSqlServer&quot;,
+      &quot;Args&quot;: [
+      &quot;connectionString&quot;: &quot;your_connection_string_here&quot;,
+      &quot;tableName&quot;: &quot;table_name&quot;,
+      ]
+    }
+    ]
+  }
 }</code></pre>
     </div>
-  <p>Serilog - Seq Sink The &quot;Serilog.Sinks.Seq&quot; is a real-time search and analysis server for structured application log data. Seq server can run on Windows, Linux or Docker.</p>
-<p>Serilog - &#39;Seq&#39; Sink - Configuration</p>
-  <h3 id="appsettingsjson-6">appsettings.json</h3>
+    <h3 id="serilog-seq-sink">Serilog - Seq Sink</h3>
+<p>The &quot;Serilog.Sinks.Seq&quot; is a real-time search and analysis server for structured application log data. Seq server can run on Windows, Linux or Docker.</p>
+  <h3 id="serilog-seq-sink-configuration">Serilog - &#39;Seq&#39; Sink - Configuration</h3>
+<p>Appsettings.json</p>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -1005,21 +1005,22 @@ IConfiguration
         </button>
       </div>
       <pre><code class="language-json">{
-&quot;Serilog&quot;: {
-&quot;Using&quot;: [ &quot;Serilog.Sinks.Seq&quot; ],
-&quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
-&quot;WriteTo&quot;: [
-{
-&quot;Name&quot;: &quot;Seq&quot;,
-&quot;Args&quot;: [
-&quot;serverUrl&quot;: &quot;http://localhost:5341&quot;
-]
-}
-]
-}
+  &quot;Serilog&quot;: {
+    &quot;Using&quot;: [ &quot;Serilog.Sinks.Seq&quot; ],
+    &quot;MinimumLevel&quot;: &quot;Debug | Information | Warning | Error | Critical&quot;,
+    &quot;WriteTo&quot;: [
+    {
+        &quot;Name&quot;: &quot;Seq&quot;,
+        &quot;Args&quot;: [
+        &quot;serverUrl&quot;: &quot;http://localhost:5341&quot;
+        ]
+      }
+    ]
+  }
 }</code></pre>
     </div>
-  <p>Serilog - RequestId &quot;RequestId&quot; is the unique number (guid) of each individual requests, used to identify to which request the log belongs to. RequestId is &quot;TraceIdentifier&quot; internally, that is generated by Asp.Net Core.</p>
+    <h3 id="serilog-requestid">Serilog - RequestId</h3>
+<p>&quot;RequestId&quot; is the unique number (guid) of each individual requests, used to identify to which request the log belongs to. RequestId is &quot;TraceIdentifier&quot; internally, that is generated by Asp.Net Core.</p>
   <h3 id="serilog-enrichers">Serilog - Enrichers</h3>
 <p>Enrichers are additional details that are added to LogContext; so they&#39;re stored in logs. Eg: MachineName[or]Custom Properties.</p>
   <h3 id="serilog-idiagnosticcontext">Serilog - IDiagnosticContext</h3>
@@ -1107,11 +1108,11 @@ IConfiguration
         </li>
       
         <li class="toc-item">
-          <a href="#controller" class="toc-link">Controller</a>
+          <a href="#code-example-programcs" class="toc-link">Code Example: Program.cs</a>
         </li>
       
         <li class="toc-item">
-          <a href="#appsettingsjson" class="toc-link">appsettings.json</a>
+          <a href="#controller" class="toc-link">Controller</a>
         </li>
       
         <li class="toc-item">
@@ -1128,10 +1129,6 @@ IConfiguration
       
         <li class="toc-item">
           <a href="#controller-leveraging-the-injected-logger" class="toc-link">Controller: Leveraging the Injected Logger</a>
-        </li>
-      
-        <li class="toc-item">
-          <a href="#appsettingsjson-1" class="toc-link">appsettings.json</a>
         </li>
       
         <li class="toc-item">

@@ -711,18 +711,18 @@
             "// GridViewComponent.cs (View Component)",
             "public class GridViewComponent : ViewComponent",
             "{",
-            "public async Task<IViewComponentResult> InvokeAsync()",
-            "{",
-            "// Data for the view component (could come from a database, service, etc.)",
-            "PersonGridModel model = new PersonGridModel()",
-            "{",
-            "GridTitle = \"Persons List\",",
-            "Persons = new List<Person>()",
-            "{",
-            "new Person() { PersonName = \"John\", JobTitle = \"Manager\" },",
-            "// more people"
+            "    public async Task<IViewComponentResult> InvokeAsync()",
+            "    {",
+            "        // Data for the view component (could come from a database, service, etc.)",
+            "        PersonGridModel model = new PersonGridModel()",
+            "        {",
+            "            GridTitle = \"Persons List\",",
+            "            Persons = new List<Person>()",
+            "            {",
+            "                new Person() { PersonName = \"John\", JobTitle = \"Manager\" },",
+            "                // more people"
           ],
-          "text": "// GridViewComponent.cs (View Component)\npublic class GridViewComponent : ViewComponent\n{\npublic async Task<IViewComponentResult> InvokeAsync()\n{\n// Data for the view component (could come from a database, service, etc.)\nPersonGridModel model = new PersonGridModel()\n{\nGridTitle = \"Persons List\",\nPersons = new List<Person>()\n{\nnew Person() { PersonName = \"John\", JobTitle = \"Manager\" },\n// more people"
+          "text": "// GridViewComponent.cs (View Component)\npublic class GridViewComponent : ViewComponent\n{\n    public async Task<IViewComponentResult> InvokeAsync()\n    {\n        // Data for the view component (could come from a database, service, etc.)\n        PersonGridModel model = new PersonGridModel()\n        {\n            GridTitle = \"Persons List\",\n            Persons = new List<Person>()\n            {\n                new Person() { PersonName = \"John\", JobTitle = \"Manager\" },\n                // more people"
         }
       ],
       "char_count_raw": 1306,
@@ -921,13 +921,13 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "}",
+            "    }",
             "};",
             "// ViewBag is not ideal; prefer using a strongly typed model",
             "ViewData[\"Grid\"] = model;",
             "return View(\"Sample\"); // This will look for the view in"
           ],
-          "text": "}\n};\n// ViewBag is not ideal; prefer using a strongly typed model\nViewData[\"Grid\"] = model;\nreturn View(\"Sample\"); // This will look for the view in"
+          "text": "    }\n};\n// ViewBag is not ideal; prefer using a strongly typed model\nViewData[\"Grid\"] = model;\nreturn View(\"Sample\"); // This will look for the view in"
         },
         {
           "type": "prose",
@@ -941,11 +941,11 @@
           "type": "code",
           "page": 3,
           "lines": [
-            "}",
+            "    }",
             "}",
             "// Views/Home/Index.cshtml (Main View)"
           ],
-          "text": "}\n}\n// Views/Home/Index.cshtml (Main View)"
+          "text": "    }\n}\n// Views/Home/Index.cshtml (Main View)"
         },
         {
           "type": "prose",
@@ -968,10 +968,17 @@
           "page": 3,
           "lines": [
             "@await Component.InvokeAsync(\"Grid\")",
-            "<vc:grid></vc:grid> // alternative syntax (not preferred, as it is not strongly typed)",
-            "Explanation:"
+            "<vc:grid></vc:grid> // alternative syntax (not preferred, as it is not strongly typed)"
           ],
-          "text": "@await Component.InvokeAsync(\"Grid\") <vc:grid></vc:grid> // alternative syntax (not preferred, as it is not strongly typed) Explanation:"
+          "text": "@await Component.InvokeAsync(\"Grid\") <vc:grid></vc:grid> // alternative syntax (not preferred, as it is not strongly typed)"
+        },
+        {
+          "type": "heading",
+          "page": 3,
+          "lines": [
+            "Explanation"
+          ],
+          "text": "Explanation"
         },
         {
           "type": "list_item",
@@ -1267,26 +1274,12 @@
           "type": "prose",
           "page": 4,
           "lines": [
-            "Just like strongly typed views, strongly typed view components are associated with a specific model"
-          ],
-          "text": "Just like strongly typed views, strongly typed view components are associated with a specific model"
-        },
-        {
-          "type": "code",
-          "page": 4,
-          "lines": [
-            "class using the @model directive. This model class, often referred to as a \"view model,\" provides a"
-          ],
-          "text": "class using the @model directive. This model class, often referred to as a \"view model,\" provides a"
-        },
-        {
-          "type": "prose",
-          "page": 4,
-          "lines": [
+            "Just like strongly typed views, strongly typed view components are associated with a specific model",
+            "class using the @model directive. This model class, often referred to as a \"view model,\" provides a",
             "structured way to pass data from the view component to its corresponding view. The primary",
             "benefit is enhanced type safety and improved code maintainability."
           ],
-          "text": "structured way to pass data from the view component to its corresponding view. The primary benefit is enhanced type safety and improved code maintainability."
+          "text": "Just like strongly typed views, strongly typed view components are associated with a specific model class using the @model directive. This model class, often referred to as a \"view model,\" provides a structured way to pass data from the view component to its corresponding view. The primary benefit is enhanced type safety and improved code maintainability."
         },
         {
           "type": "heading",
@@ -1374,10 +1367,17 @@
           "type": "prose",
           "page": 4,
           "lines": [
-            "Code",
+            "Code"
+          ],
+          "text": "Code"
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
             "PersonGridModel.cs (View Model)"
           ],
-          "text": "Code PersonGridModel.cs (View Model)"
+          "text": "PersonGridModel.cs (View Model)"
         },
         {
           "type": "code",
@@ -1385,9 +1385,9 @@
           "lines": [
             "public class PersonGridModel",
             "{",
-            "public string GridTitle { get; set; }"
+            "    public string GridTitle { get; set; }"
           ],
-          "text": "public class PersonGridModel\n{\npublic string GridTitle { get; set; }"
+          "text": "public class PersonGridModel\n{\n    public string GridTitle { get; set; }"
         }
       ],
       "char_count_raw": 1846,
@@ -1600,10 +1600,10 @@
           "type": "code",
           "page": 5,
           "lines": [
-            "public List<Person> Persons { get; set; }",
+            "    public List<Person> Persons { get; set; }",
             "}"
           ],
-          "text": "public List<Person> Persons { get; set; }\n}"
+          "text": "    public List<Person> Persons { get; set; }\n}"
         },
         {
           "type": "prose",
@@ -1628,22 +1628,22 @@
             "// ViewComponent",
             "public class GridViewComponent : ViewComponent",
             "{",
-            "public async Task<IViewComponentResult> InvokeAsync()",
-            "{",
-            "PersonGridModel personGridModel = new PersonGridModel()",
-            "{",
-            "GridTitle = \"Persons List\",",
-            "Persons = new List<Person>() {",
-            "new Person() { PersonName = \"John\", JobTitle = \"Manager\" },",
-            "new Person() { PersonName = \"Jones\", JobTitle = \"Asst. Manager\" },",
-            "new Person() { PersonName = \"William\", JobTitle = \"Clerk\" },",
-            "}",
-            "};",
-            "return View(\"Sample\", personGridModel);",
-            "}",
+            "    public async Task<IViewComponentResult> InvokeAsync()",
+            "    {",
+            "        PersonGridModel personGridModel = new PersonGridModel()",
+            "        {",
+            "            GridTitle = \"Persons List\",",
+            "            Persons = new List<Person>() {",
+            "                new Person() { PersonName = \"John\", JobTitle = \"Manager\" },",
+            "                new Person() { PersonName = \"Jones\", JobTitle = \"Asst. Manager\" },",
+            "                new Person() { PersonName = \"William\", JobTitle = \"Clerk\" },",
+            "                }",
+            "        };",
+            "        return View(\"Sample\", personGridModel);",
+            "    }",
             "}"
           ],
-          "text": "// ViewComponent\npublic class GridViewComponent : ViewComponent\n{\npublic async Task<IViewComponentResult> InvokeAsync()\n{\nPersonGridModel personGridModel = new PersonGridModel()\n{\nGridTitle = \"Persons List\",\nPersons = new List<Person>() {\nnew Person() { PersonName = \"John\", JobTitle = \"Manager\" },\nnew Person() { PersonName = \"Jones\", JobTitle = \"Asst. Manager\" },\nnew Person() { PersonName = \"William\", JobTitle = \"Clerk\" },\n}\n};\nreturn View(\"Sample\", personGridModel);\n}\n}"
+          "text": "// ViewComponent\npublic class GridViewComponent : ViewComponent\n{\n    public async Task<IViewComponentResult> InvokeAsync()\n    {\n        PersonGridModel personGridModel = new PersonGridModel()\n        {\n            GridTitle = \"Persons List\",\n            Persons = new List<Person>() {\n                new Person() { PersonName = \"John\", JobTitle = \"Manager\" },\n                new Person() { PersonName = \"Jones\", JobTitle = \"Asst. Manager\" },\n                new Person() { PersonName = \"William\", JobTitle = \"Clerk\" },\n                }\n        };\n        return View(\"Sample\", personGridModel);\n    }\n}"
         },
         {
           "type": "prose",
@@ -1668,10 +1668,10 @@
           "lines": [
             "@model PersonGridModel",
             "<div class=\"box\">",
-            "<h3>@Model.GridTitle</h3>",
-            "<table class=\"table w-100\">"
+            "    <h3>@Model.GridTitle</h3>",
+            "    <table class=\"table w-100\">"
           ],
-          "text": "@model PersonGridModel\n<div class=\"box\">\n<h3>@Model.GridTitle</h3>\n<table class=\"table w-100\">"
+          "text": "@model PersonGridModel\n<div class=\"box\">\n    <h3>@Model.GridTitle</h3>\n    <table class=\"table w-100\">"
         }
       ],
       "char_count_raw": 891,
@@ -1895,63 +1895,28 @@
       ],
       "blocks": [
         {
-          "type": "prose",
-          "page": 6,
-          "lines": [
-            "<thead>"
-          ],
-          "text": "<thead>"
-        },
-        {
           "type": "code",
           "page": 6,
           "lines": [
-            "<tr>",
-            "<th>Sl. No</th>",
-            "<th>Name</th>",
-            "</tr>"
-          ],
-          "text": "<tr>\n<th>Sl. No</th>\n<th>Name</th>\n</tr>"
-        },
-        {
-          "type": "prose",
-          "page": 6,
-          "lines": [
-            "</thead>",
-            "<tbody>"
-          ],
-          "text": "</thead> <tbody>"
-        },
-        {
-          "type": "code",
-          "page": 6,
-          "lines": [
-            "@foreach (Person person in Model.Persons)",
-            "{",
-            "<tr>",
-            "<td>@person.PersonName</td>",
-            "<td>@person.JobTitle</td>",
-            "</tr>",
-            "}"
-          ],
-          "text": "@foreach (Person person in Model.Persons)\n{\n<tr>\n<td>@person.PersonName</td>\n<td>@person.JobTitle</td>\n</tr>\n}"
-        },
-        {
-          "type": "prose",
-          "page": 6,
-          "lines": [
-            "</tbody>"
-          ],
-          "text": "</tbody>"
-        },
-        {
-          "type": "code",
-          "page": 6,
-          "lines": [
-            "</table>",
+            "        <thead>",
+            "            <tr>",
+            "                <th>Sl. No</th>",
+            "                <th>Name</th>",
+            "            </tr>",
+            "        </thead>",
+            "        <tbody>",
+            "            @foreach (Person person in Model.Persons)",
+            "            {",
+            "                <tr>",
+            "                    <td>@person.PersonName</td>",
+            "                    <td>@person.JobTitle</td>",
+            "                </tr>",
+            "            }",
+            "        </tbody>",
+            "    </table>",
             "</div>"
           ],
-          "text": "</table>\n</div>"
+          "text": "        <thead>\n            <tr>\n                <th>Sl. No</th>\n                <th>Name</th>\n            </tr>\n        </thead>\n        <tbody>\n            @foreach (Person person in Model.Persons)\n            {\n                <tr>\n                    <td>@person.PersonName</td>\n                    <td>@person.JobTitle</td>\n                </tr>\n            }\n        </tbody>\n    </table>\n</div>"
         },
         {
           "type": "list_item",
@@ -2274,10 +2239,17 @@
           "type": "prose",
           "page": 7,
           "lines": [
-            "Code",
+            "Code"
+          ],
+          "text": "Code"
+        },
+        {
+          "type": "heading",
+          "page": 7,
+          "lines": [
             "GridViewComponent.cs"
           ],
-          "text": "Code GridViewComponent.cs"
+          "text": "GridViewComponent.cs"
         },
         {
           "type": "code",
@@ -2285,13 +2257,13 @@
           "lines": [
             "public class GridViewComponent : ViewComponent",
             "{",
-            "public async Task<IViewComponentResult> InvokeAsync(PersonGridModel grid)",
-            "{",
-            "return View(\"Sample\", grid);",
-            "}",
+            "    public async Task<IViewComponentResult> InvokeAsync(PersonGridModel grid)",
+            "    {",
+            "        return View(\"Sample\", grid);",
+            "    }",
             "}"
           ],
-          "text": "public class GridViewComponent : ViewComponent\n{\npublic async Task<IViewComponentResult> InvokeAsync(PersonGridModel grid)\n{\nreturn View(\"Sample\", grid);\n}\n}"
+          "text": "public class GridViewComponent : ViewComponent\n{\n    public async Task<IViewComponentResult> InvokeAsync(PersonGridModel grid)\n    {\n        return View(\"Sample\", grid);\n    }\n}"
         },
         {
           "type": "prose",
@@ -2315,10 +2287,10 @@
           "page": 7,
           "lines": [
             "@{",
-            "PersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };",
+            "    PersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };",
             "}"
           ],
-          "text": "@{\nPersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };\n}"
+          "text": "@{\n    PersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };\n}"
         }
       ],
       "char_count_raw": 1480,
@@ -2512,11 +2484,11 @@
           "page": 8,
           "lines": [
             "@{",
-            "PersonGridModel personGridModel2 = new PersonGridModel() { /* ... (different data initialization)",
+            "    PersonGridModel personGridModel2 = new PersonGridModel() { /* ... (different data initialization)",
             "... */ };",
             "}"
           ],
-          "text": "@{\nPersonGridModel personGridModel2 = new PersonGridModel() { /* ... (different data initialization)\n... */ };\n}"
+          "text": "@{\n    PersonGridModel personGridModel2 = new PersonGridModel() { /* ... (different data initialization)\n... */ };\n}"
         },
         {
           "type": "prose",
@@ -2541,10 +2513,10 @@
           "page": 8,
           "lines": [
             "@{",
-            "PersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };",
+            "    PersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };",
             "}"
           ],
-          "text": "@{\nPersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };\n}"
+          "text": "@{\n    PersonGridModel personGridModel = new PersonGridModel() { /* ... (data initialization) ... */ };\n}"
         },
         {
           "type": "prose",
@@ -3178,18 +3150,18 @@
             "[Route(\"friends-list\")]",
             "public IActionResult LoadFriendsList()",
             "{",
-            "PersonGridModel personGridModel = new PersonGridModel()",
-            "{",
-            "GridTitle = \"Friends\",",
-            "Persons = new List<Person>()",
-            "{",
-            "// ... (list of friends) ...",
-            "}",
-            "};",
-            "return ViewComponent(\"Grid\", new { grid = personGridModel });",
+            "    PersonGridModel personGridModel = new PersonGridModel()",
+            "    {",
+            "        GridTitle = \"Friends\",",
+            "        Persons = new List<Person>()",
+            "        {",
+            "            // ... (list of friends) ...",
+            "            }",
+            "    };",
+            "    return ViewComponent(\"Grid\", new { grid = personGridModel });",
             "}"
           ],
-          "text": "// HomeController.cs (Controller)\n[Route(\"friends-list\")]\npublic IActionResult LoadFriendsList()\n{\nPersonGridModel personGridModel = new PersonGridModel()\n{\nGridTitle = \"Friends\",\nPersons = new List<Person>()\n{\n// ... (list of friends) ...\n}\n};\nreturn ViewComponent(\"Grid\", new { grid = personGridModel });\n}"
+          "text": "// HomeController.cs (Controller)\n[Route(\"friends-list\")]\npublic IActionResult LoadFriendsList()\n{\n    PersonGridModel personGridModel = new PersonGridModel()\n    {\n        GridTitle = \"Friends\",\n        Persons = new List<Person>()\n        {\n            // ... (list of friends) ...\n            }\n    };\n    return ViewComponent(\"Grid\", new { grid = personGridModel });\n}"
         },
         {
           "type": "prose",
@@ -3972,10 +3944,10 @@
             "// ViewComponent",
             "public async Task<IViewComponentResult> InvokeAsync(int categoryId)",
             "{",
-            "var products = _productService.GetProductsByCategory(categoryId);",
-            "return View(products);"
+            "    var products = _productService.GetProductsByCategory(categoryId);",
+            "    return View(products);"
           ],
-          "text": "// ViewComponent\npublic async Task<IViewComponentResult> InvokeAsync(int categoryId)\n{\nvar products = _productService.GetProductsByCategory(categoryId);\nreturn View(products);"
+          "text": "// ViewComponent\npublic async Task<IViewComponentResult> InvokeAsync(int categoryId)\n{\n    var products = _productService.GetProductsByCategory(categoryId);\n    return View(products);"
         }
       ],
       "char_count_raw": 1058,

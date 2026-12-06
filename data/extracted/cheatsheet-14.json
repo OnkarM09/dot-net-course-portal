@@ -136,7 +136,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 14 – Configuration – Cheat Sheet"
@@ -206,19 +206,26 @@
           "type": "list_item",
           "page": 1,
           "lines": [
-            "5. Secret Manager",
-            "Access Configuration",
-            "in Program.cs:"
+            "5. Secret Manager"
           ],
-          "text": "5. Secret Manager\nAccess Configuration\nin Program.cs:"
+          "text": "5. Secret Manager"
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 1,
           "lines": [
+            "Access Configuration"
+          ],
+          "text": "Access Configuration"
+        },
+        {
+          "type": "prose",
+          "page": 1,
+          "lines": [
+            "in Program.cs:",
             "app.Configuration"
           ],
-          "text": "app.Configuration"
+          "text": "in Program.cs: app.Configuration"
         }
       ],
       "char_count_raw": 595,
@@ -359,17 +366,52 @@
           "text": "IConfiguration"
         },
         {
+          "type": "heading",
+          "page": 2,
+          "lines": [
+            "[string key]"
+          ],
+          "text": "[string key]"
+        },
+        {
           "type": "prose",
           "page": 2,
           "lines": [
-            "[string key]",
-            "Gets or sets configuration value at the specified key.",
-            "GetValue<T>(string key, object defaultValue)",
-            "Gets the configuration value at the specified key; returns the default value if the key doesn't exists.",
-            "IConfiguration in Controller",
+            "Gets or sets configuration value at the specified key."
+          ],
+          "text": "Gets or sets configuration value at the specified key."
+        },
+        {
+          "type": "heading",
+          "page": 2,
+          "lines": [
+            "GetValue<T>(string key, object defaultValue)"
+          ],
+          "text": "GetValue<T>(string key, object defaultValue)"
+        },
+        {
+          "type": "prose",
+          "page": 2,
+          "lines": [
+            "Gets the configuration value at the specified key; returns the default value if the key doesn't exists."
+          ],
+          "text": "Gets the configuration value at the specified key; returns the default value if the key doesn't exists."
+        },
+        {
+          "type": "heading",
+          "page": 2,
+          "lines": [
+            "IConfiguration in Controller"
+          ],
+          "text": "IConfiguration in Controller"
+        },
+        {
+          "type": "prose",
+          "page": 2,
+          "lines": [
             "in Controller and other classes"
           ],
-          "text": "[string key] Gets or sets configuration value at the specified key. GetValue<T>(string key, object defaultValue) Gets the configuration value at the specified key; returns the default value if the key doesn't exists. IConfiguration in Controller in Controller and other classes"
+          "text": "in Controller and other classes"
         },
         {
           "type": "code",
@@ -379,14 +421,14 @@
             "using Microsoft.Extensions.Configuration;",
             "public class ControllerName : Controller",
             "{",
-            "private readonly IConfiguration _configuration;",
-            "public ControllerName(IConfiguration configuration)",
-            "{",
-            "_configuration = configuration;",
-            "}",
+            "  private readonly IConfiguration _configuration;",
+            "  public ControllerName(IConfiguration configuration)",
+            "  {",
+            "    _configuration = configuration;",
+            "  }",
             "}"
           ],
-          "text": "using Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.Configuration;\npublic class ControllerName : Controller\n{\nprivate readonly IConfiguration _configuration;\npublic ControllerName(IConfiguration configuration)\n{\n_configuration = configuration;\n}\n}"
+          "text": "using Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.Configuration;\npublic class ControllerName : Controller\n{\n  private readonly IConfiguration _configuration;\n  public ControllerName(IConfiguration configuration)\n  {\n    _configuration = configuration;\n  }\n}"
         }
       ],
       "char_count_raw": 548,
@@ -512,7 +554,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 3,
           "lines": [
             "Hierarchical Configuration"
@@ -520,7 +562,7 @@
           "text": "Hierarchical Configuration"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 3,
           "lines": [
             "in appsettings.json"
@@ -532,23 +574,30 @@
           "page": 3,
           "lines": [
             "{",
-            "\"MasterKey\":",
-            "{",
-            "\"Key1\": \"value\"",
-            "\"Key2\": \"value\"",
-            "}",
+            "  \"MasterKey\":",
+            "  {",
+            "  \"Key1\": \"value\"",
+            "  \"Key2\": \"value\"",
+            "  }",
             "}"
           ],
-          "text": "{\n\"MasterKey\":\n{\n\"Key1\": \"value\"\n\"Key2\": \"value\"\n}\n}"
+          "text": "{\n  \"MasterKey\":\n  {\n  \"Key1\": \"value\"\n  \"Key2\": \"value\"\n  }\n}"
         },
         {
           "type": "prose",
           "page": 3,
           "lines": [
-            "to read configuration",
+            "to read configuration"
+          ],
+          "text": "to read configuration"
+        },
+        {
+          "type": "heading",
+          "page": 3,
+          "lines": [
             "Configuration[\"MasterKey:Key1\"]"
           ],
-          "text": "to read configuration Configuration[\"MasterKey:Key1\"]"
+          "text": "Configuration[\"MasterKey:Key1\"]"
         },
         {
           "type": "heading",
@@ -708,11 +757,25 @@
           "type": "prose",
           "page": 4,
           "lines": [
-            "Returns an IConfigurationSection based on the specified key.",
-            "IConfiguration.Bind(object instance) and IConfiguration.Get<T>()",
+            "Returns an IConfigurationSection based on the specified key."
+          ],
+          "text": "Returns an IConfigurationSection based on the specified key."
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "IConfiguration.Bind(object instance) and IConfiguration.Get<T>()"
+          ],
+          "text": "IConfiguration.Bind(object instance) and IConfiguration.Get<T>()"
+        },
+        {
+          "type": "prose",
+          "page": 4,
+          "lines": [
             "Binds (loads) configuration key/value pairs into a new object of the specified type."
           ],
-          "text": "Returns an IConfigurationSection based on the specified key. IConfiguration.Bind(object instance) and IConfiguration.Get<T>() Binds (loads) configuration key/value pairs into a new object of the specified type."
+          "text": "Binds (loads) configuration key/value pairs into a new object of the specified type."
         },
         {
           "type": "heading",
@@ -731,13 +794,20 @@
           "text": "Inject Configuration as Service"
         },
         {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "Add Configuration as Service"
+          ],
+          "text": "Add Configuration as Service"
+        },
+        {
           "type": "prose",
           "page": 4,
           "lines": [
-            "Add Configuration as Service",
             "in Program.cs:"
           ],
-          "text": "Add Configuration as Service in Program.cs:"
+          "text": "in Program.cs:"
         },
         {
           "type": "code",
@@ -850,7 +920,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
             "Inject Configuration as Service in Controller in Controller and other classes"
@@ -865,23 +935,30 @@
             "using Microsoft.Extensions.Options;",
             "public class ControllerName : Controller",
             "{",
-            "private readonly Model _options;",
-            "public ControllerName(IOptions<Model> options)",
-            "{",
-            "_options = options.Value;",
-            "}",
+            "  private readonly Model _options;",
+            "  public ControllerName(IOptions<Model> options)",
+            "  {",
+            "    _options = options.Value;",
+            "  }",
             "}"
           ],
-          "text": "using Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.Options;\npublic class ControllerName : Controller\n{\nprivate readonly Model _options;\npublic ControllerName(IOptions<Model> options)\n{\n_options = options.Value;\n}\n}"
+          "text": "using Microsoft.AspNetCore.Mvc;\nusing Microsoft.Extensions.Options;\npublic class ControllerName : Controller\n{\n  private readonly Model _options;\n  public ControllerName(IOptions<Model> options)\n  {\n    _options = options.Value;\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "Environment Specific Configuration"
+          ],
+          "text": "Environment Specific Configuration"
         },
         {
           "type": "prose",
           "page": 5,
           "lines": [
-            "Environment Specific Configuration",
             "Order of Precedence of Configuration Sources"
           ],
-          "text": "Environment Specific Configuration Order of Precedence of Configuration Sources"
+          "text": "Order of Precedence of Configuration Sources"
         }
       ],
       "char_count_raw": 381,
@@ -956,10 +1033,17 @@
           "page": 6,
           "lines": [
             "The 'secrets manager ' stores the user secrets (sensitive configuration data) in a separate location on",
-            "the developer machine.",
+            "the developer machine."
+          ],
+          "text": "The 'secrets manager ' stores the user secrets (sensitive configuration data) in a separate location on the developer machine."
+        },
+        {
+          "type": "heading",
+          "page": 6,
+          "lines": [
             "Enable Secrets Manager in \"Windows PowerShell\" / \"Developer PowerShell in VS\""
           ],
-          "text": "The 'secrets manager ' stores the user secrets (sensitive configuration data) in a separate location on the developer machine. Enable Secrets Manager in \"Windows PowerShell\" / \"Developer PowerShell in VS\""
+          "text": "Enable Secrets Manager in \"Windows PowerShell\" / \"Developer PowerShell in VS\""
         },
         {
           "type": "code",
@@ -1050,12 +1134,26 @@
           "type": "prose",
           "page": 7,
           "lines": [
-            "You can set configuration values as in-process environment variables.",
-            "Set Configuration as Environment Variables",
+            "You can set configuration values as in-process environment variables."
+          ],
+          "text": "You can set configuration values as in-process environment variables."
+        },
+        {
+          "type": "heading",
+          "page": 7,
+          "lines": [
+            "Set Configuration as Environment Variables"
+          ],
+          "text": "Set Configuration as Environment Variables"
+        },
+        {
+          "type": "prose",
+          "page": 7,
+          "lines": [
             "in \"Windows PowerShell\" / \"Developer PowerShell in VS\":",
             "$Env:ParentKey__ChildKey=\"value\""
           ],
-          "text": "You can set configuration values as in-process environment variables. Set Configuration as Environment Variables in \"Windows PowerShell\" / \"Developer PowerShell in VS\": $Env:ParentKey__ChildKey=\"value\""
+          "text": "in \"Windows PowerShell\" / \"Developer PowerShell in VS\": $Env:ParentKey__ChildKey=\"value\""
         },
         {
           "type": "code",
@@ -1164,34 +1262,48 @@
           "text": "Custom Json Configuration"
         },
         {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "Add Custom Json file as Configuration Source"
+          ],
+          "text": "Add Custom Json file as Configuration Source"
+        },
+        {
           "type": "prose",
           "page": 8,
           "lines": [
-            "Add Custom Json file as Configuration Source",
             "in Program.cs:"
           ],
-          "text": "Add Custom Json file as Configuration Source in Program.cs:"
+          "text": "in Program.cs:"
         },
         {
           "type": "code",
           "page": 8,
           "lines": [
             "builder.Host.ConfigureAppConfiguration( (hostingContext, config) => {",
-            "config.AddJsonFile(\"filename.json\", optional: true, reloadOnChange: true);",
+            "    config.AddJsonFile(\"filename.json\", optional: true, reloadOnChange: true);",
             "});"
           ],
-          "text": "builder.Host.ConfigureAppConfiguration( (hostingContext, config) => {\nconfig.AddJsonFile(\"filename.json\", optional: true, reloadOnChange: true);\n});"
+          "text": "builder.Host.ConfigureAppConfiguration( (hostingContext, config) => {\n    config.AddJsonFile(\"filename.json\", optional: true, reloadOnChange: true);\n});"
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "Http Client"
+          ],
+          "text": "Http Client"
         },
         {
           "type": "prose",
           "page": 8,
           "lines": [
-            "Http Client",
             "HttpClient is a class for sending HTTP requests to a specific HTTP resource (using its URL) and",
             "receiving HTTP responses from the same.",
             "Examples: Making a request to a third-party weather API, ChatGPT etc."
           ],
-          "text": "Http Client HttpClient is a class for sending HTTP requests to a specific HTTP resource (using its URL) and receiving HTTP responses from the same. Examples: Making a request to a third-party weather API, ChatGPT etc."
+          "text": "HttpClient is a class for sending HTTP requests to a specific HTTP resource (using its URL) and receiving HTTP responses from the same. Examples: Making a request to a third-party weather API, ChatGPT etc."
         }
       ],
       "char_count_raw": 453,

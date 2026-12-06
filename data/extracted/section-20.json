@@ -6,7 +6,7 @@
   "is_cheatsheet": false,
   "total_pages": 9,
   "total_raw_chars": 11985,
-  "total_repaired_chars": 11976,
+  "total_repaired_chars": 11951,
   "pages": [
     {
       "page_number": 1,
@@ -657,14 +657,14 @@
           "lines": [
             "public class PersonsController : Controller",
             "{",
-            "private readonly ILogger<PersonsController> _logger; // Injected logger",
-            "public PersonsController(ILogger<PersonsController> logger)",
-            "{",
-            "_logger = logger;",
-            "}",
+            "    private readonly ILogger<PersonsController> _logger; // Injected logger",
+            "    public PersonsController(ILogger<PersonsController> logger)",
+            "    {",
+            "        _logger = logger;",
+            "    }",
             "}"
           ],
-          "text": "public class PersonsController : Controller\n{\nprivate readonly ILogger<PersonsController> _logger; // Injected logger\npublic PersonsController(ILogger<PersonsController> logger)\n{\n_logger = logger;\n}\n}"
+          "text": "public class PersonsController : Controller\n{\n    private readonly ILogger<PersonsController> _logger; // Injected logger\n    public PersonsController(ILogger<PersonsController> logger)\n    {\n        _logger = logger;\n    }\n}"
         },
         {
           "type": "list_item",
@@ -908,16 +908,15 @@
           "lines": [
             "// appsettings.json",
             "{",
-            "\"Logging\": {",
-            "\"LogLevel\": {",
-            "\"Default\": \"Information\", // Default log level for most categories",
-            "\"Microsoft.AspNetCore\": \"Warning\" // More specific setting for ASP.NET Core",
-            "logs",
-            "}",
-            "}",
+            "  \"Logging\": {",
+            "    \"LogLevel\": {",
+            "      \"Default\": \"Information\", // Default log level for most categories",
+            "      \"Microsoft.AspNetCore\": \"Warning\" // More specific setting for ASP.NET Core logs",
+            "    }",
+            "  }",
             "}"
           ],
-          "text": "// appsettings.json\n{\n\"Logging\": {\n\"LogLevel\": {\n\"Default\": \"Information\", // Default log level for most categories\n\"Microsoft.AspNetCore\": \"Warning\" // More specific setting for ASP.NET Core\nlogs\n}\n}\n}"
+          "text": "// appsettings.json\n{\n  \"Logging\": {\n    \"LogLevel\": {\n      \"Default\": \"Information\", // Default log level for most categories\n      \"Microsoft.AspNetCore\": \"Warning\" // More specific setting for ASP.NET Core logs\n    }\n  }\n}"
         },
         {
           "type": "list_item",
@@ -1311,7 +1310,7 @@
           "text": "▪ RequestHeaders, ResponseHeaders: Specify which headers to include."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "Code Example: Program.cs"
@@ -1324,12 +1323,12 @@
           "lines": [
             "if (builder.Environment.IsDevelopment())",
             "{",
-            "app.UseDeveloperExceptionPage();",
+            "    app.UseDeveloperExceptionPage();",
             "}",
             "app.UseHttpLogging(); // Enable HTTP logging",
             "// ... other middleware and routing ..."
           ],
-          "text": "if (builder.Environment.IsDevelopment())\n{\napp.UseDeveloperExceptionPage();\n}\napp.UseHttpLogging(); // Enable HTTP logging\n// ... other middleware and routing ..."
+          "text": "if (builder.Environment.IsDevelopment())\n{\n    app.UseDeveloperExceptionPage();\n}\napp.UseHttpLogging(); // Enable HTTP logging\n// ... other middleware and routing ..."
         },
         {
           "type": "list_item",
@@ -1577,17 +1576,10 @@
           "lines": [
             "• ILogger<PersonsController> _logger: The controller receives an ILogger instance through",
             "constructor injection. The generic type PersonsController sets the category name for the",
-            "logger, allowing you to configure logging behavior specifically for this controller."
-          ],
-          "text": "• ILogger<PersonsController> _logger: The controller receives an ILogger instance through\nconstructor injection. The generic type PersonsController sets the category name for the\nlogger, allowing you to configure logging behavior specifically for this controller."
-        },
-        {
-          "type": "heading",
-          "page": 5,
-          "lines": [
+            "logger, allowing you to configure logging behavior specifically for this controller.",
             "appsettings.json"
           ],
-          "text": "appsettings.json"
+          "text": "• ILogger<PersonsController> _logger: The controller receives an ILogger instance through\nconstructor injection. The generic type PersonsController sets the category name for the\nlogger, allowing you to configure logging behavior specifically for this controller.\nappsettings.json"
         },
         {
           "type": "list_item",
@@ -1730,7 +1722,7 @@
     {
       "page_number": 6,
       "raw_text": "• UseHttpLogging() Middleware:\no Function: Injects middleware into the pipeline to capture and log HTTP request and\nresponse specifics.\no Strategic Placement: Incorporate this middleware early in your Program.cs to\ncomprehensively capture all incoming requests and their corresponding responses.\n• HttpLoggingOptions:\no Customization Power: A gateway to fine-tuning your HTTP logging experience.\no Key Options:\n▪ LoggingFields: Precisely control which data points are logged (e.g., request\npath, method, status code, headers).\n▪ RequestHeaders, ResponseHeaders: Dictate which specific headers are\nincluded in the logs.\nCode Walkthrough: Program.cs\n// Program.cs\n// ...\nbuilder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration\nloggerConfiguration) => {\nloggerConfiguration\n.ReadFrom.Configuration(context.Configuration) 1. github.com\ngithub.com\n// Extracts logging configuration from appsettings.json\n.ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog's context\nfor enriching logs\n} );\n// ...\nvar app = builder.Build();\n",
-      "repaired_text": "• UseHttpLogging() Middleware:\no Function: Injects middleware into the pipeline to capture and log HTTP request and\nresponse specifics.\no Strategic Placement: Incorporate this middleware early in your Program.cs to\ncomprehensively capture all incoming requests and their corresponding responses.\n• HttpLoggingOptions:\no Customization Power: A gateway to fine-tuning your HTTP logging experience.\no Key Options:\n▪ LoggingFields: Precisely control which data points are logged (e.g., request\npath, method, status code, headers).\n▪ RequestHeaders, ResponseHeaders: Dictate which specific headers are\nincluded in the logs.\nCode Walkthrough: Program.cs\n// Program.cs\n// ...\nbuilder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration\nloggerConfiguration) => {\nloggerConfiguration\n.ReadFrom.Configuration(context.Configuration) 1. github.com\ngithub.com\n// Extracts logging configuration from appsettings.json\n.ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog's context\nfor enriching logs\n} );\n// ...\nvar app = builder.Build();",
+      "repaired_text": "• UseHttpLogging() Middleware:\no Function: Injects middleware into the pipeline to capture and log HTTP request and\nresponse specifics.\no Strategic Placement: Incorporate this middleware early in your Program.cs to\ncomprehensively capture all incoming requests and their corresponding responses.\n• HttpLoggingOptions:\no Customization Power: A gateway to fine-tuning your HTTP logging experience.\no Key Options:\n▪ LoggingFields: Precisely control which data points are logged (e.g., request\npath, method, status code, headers).\n▪ RequestHeaders, ResponseHeaders: Dictate which specific headers are\nincluded in the logs.\nCode Walkthrough: Program.cs\n// Program.cs\n// ...\nbuilder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration\nloggerConfiguration) => {\nloggerConfiguration\n.ReadFrom.Configuration(context.Configuration)\n// Extracts logging configuration from appsettings.json\n.ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog's context\nfor enriching logs\n} );\n// ...\nvar app = builder.Build();",
       "lines": [
         {
           "text": "• UseHttpLogging() Middleware:",
@@ -1859,17 +1851,10 @@
           "isBold": false
         },
         {
-          "text": ".ReadFrom.Configuration(context.Configuration) 1. github.com",
+          "text": ".ReadFrom.Configuration(context.Configuration)",
           "rawText": ".ReadFrom.Configuration(context.Configuration) 1. github.com",
           "startX": 82,
           "y": 305,
-          "isBold": false
-        },
-        {
-          "text": "github.com",
-          "rawText": "github.com",
-          "startX": 72,
-          "y": 282,
           "isBold": false
         },
         {
@@ -2000,21 +1985,20 @@
             "// ...",
             "builder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration",
             "loggerConfiguration) => {",
-            "loggerConfiguration",
-            ".ReadFrom.Configuration(context.Configuration) 1. github.com",
-            "github.com",
-            "// Extracts logging configuration from appsettings.json",
-            ".ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog's context",
+            "    loggerConfiguration",
+            "    .ReadFrom.Configuration(context.Configuration)",
+            "  // Extracts logging configuration from appsettings.json",
+            "    .ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog's context",
             "for enriching logs",
             "} );",
             "// ...",
             "var app = builder.Build();"
           ],
-          "text": "// Program.cs\n// ...\nbuilder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration\nloggerConfiguration) => {\nloggerConfiguration\n.ReadFrom.Configuration(context.Configuration) 1. github.com\ngithub.com\n// Extracts logging configuration from appsettings.json\n.ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog's context\nfor enriching logs\n} );\n// ...\nvar app = builder.Build();"
+          "text": "// Program.cs\n// ...\nbuilder.Host.UseSerilog((HostBuilderContext context, IServiceProvider services, LoggerConfiguration\nloggerConfiguration) => {\n    loggerConfiguration\n    .ReadFrom.Configuration(context.Configuration)\n  // Extracts logging configuration from appsettings.json\n    .ReadFrom.Services(services); // Injects services (like IWebHostEnvironment) into Serilog's context\nfor enriching logs\n} );\n// ...\nvar app = builder.Build();"
         }
       ],
       "char_count_raw": 1101,
-      "char_count_repaired": 1100
+      "char_count_repaired": 1075
     },
     {
       "page_number": 7,
@@ -2212,12 +2196,12 @@
             "app.UseSerilogRequestLogging(); // Enable Serilog's request logging middleware",
             "if (builder.Environment.IsDevelopment())",
             "{",
-            "app.UseDeveloperExceptionPage();",
+            "    app.UseDeveloperExceptionPage();",
             "}",
             "app.UseHttpLogging(); // Enable basic HTTP logging",
             "// ..."
           ],
-          "text": "app.UseSerilogRequestLogging(); // Enable Serilog's request logging middleware\nif (builder.Environment.IsDevelopment())\n{\napp.UseDeveloperExceptionPage();\n}\napp.UseHttpLogging(); // Enable basic HTTP logging\n// ..."
+          "text": "app.UseSerilogRequestLogging(); // Enable Serilog's request logging middleware\nif (builder.Environment.IsDevelopment())\n{\n    app.UseDeveloperExceptionPage();\n}\napp.UseHttpLogging(); // Enable basic HTTP logging\n// ..."
         },
         {
           "type": "list_item",
@@ -2276,17 +2260,10 @@
           "lines": [
             "• ILogger<PersonsController> _logger;: An instance of ILogger is gracefully injected into the",
             "controller via its constructor. The type parameter PersonsController designates the category",
-            "for log messages emitted from this controller, enabling tailored configuration."
-          ],
-          "text": "• ILogger<PersonsController> _logger;: An instance of ILogger is gracefully injected into the\ncontroller via its constructor. The type parameter PersonsController designates the category\nfor log messages emitted from this controller, enabling tailored configuration."
-        },
-        {
-          "type": "heading",
-          "page": 7,
-          "lines": [
+            "for log messages emitted from this controller, enabling tailored configuration.",
             "appsettings.json"
           ],
-          "text": "appsettings.json"
+          "text": "• ILogger<PersonsController> _logger;: An instance of ILogger is gracefully injected into the\ncontroller via its constructor. The type parameter PersonsController designates the category\nfor log messages emitted from this controller, enabling tailored configuration.\nappsettings.json"
         },
         {
           "type": "list_item",
@@ -2860,10 +2837,10 @@
           "page": 9,
           "lines": [
             "builder.Host.UseSerilog((ctx, services, config) => config",
-            ".ReadFrom.Configuration(ctx.Configuration)",
-            ".ReadFrom.Services(services));"
+            "    .ReadFrom.Configuration(ctx.Configuration)",
+            "    .ReadFrom.Services(services));"
           ],
-          "text": "builder.Host.UseSerilog((ctx, services, config) => config\n.ReadFrom.Configuration(ctx.Configuration)\n.ReadFrom.Services(services));"
+          "text": "builder.Host.UseSerilog((ctx, services, config) => config\n    .ReadFrom.Configuration(ctx.Configuration)\n    .ReadFrom.Services(services));"
         },
         {
           "type": "list_item",

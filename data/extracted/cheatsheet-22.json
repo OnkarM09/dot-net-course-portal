@@ -59,7 +59,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 22 – Error Handling – Cheat Sheet"
@@ -235,7 +235,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "Custom Exception Handling Middleware"
@@ -248,25 +248,25 @@
           "lines": [
             "public class ExceptionHandlingMiddleware",
             "{",
-            "private readonly RequestDelegate _next; //Stores reference of subsequent middleware",
-            "public ExceptionHandlingMiddleware(RequestDelegate next)",
-            "{",
-            "_next = next;",
-            "}",
-            "public async Task InvokeAsync(HttpContext context)",
-            "{",
-            "try",
-            "{",
-            "await _next(context);",
-            "}",
-            "catch(Exception ex)",
-            "{",
-            "…",
-            "}",
-            "}",
+            "  private readonly RequestDelegate _next; //Stores reference of subsequent middleware",
+            "  public ExceptionHandlingMiddleware(RequestDelegate next)",
+            "  {",
+            "    _next = next;",
+            "  }",
+            "  public async Task InvokeAsync(HttpContext context)",
+            "  {",
+            "    try",
+            "    {",
+            "      await _next(context);",
+            "    }",
+            "    catch(Exception ex)",
+            "    {",
+            "      …",
+            "    }",
+            "  }",
             "}"
           ],
-          "text": "public class ExceptionHandlingMiddleware\n{\nprivate readonly RequestDelegate _next; //Stores reference of subsequent middleware\npublic ExceptionHandlingMiddleware(RequestDelegate next)\n{\n_next = next;\n}\npublic async Task InvokeAsync(HttpContext context)\n{\ntry\n{\nawait _next(context);\n}\ncatch(Exception ex)\n{\n…\n}\n}\n}"
+          "text": "public class ExceptionHandlingMiddleware\n{\n  private readonly RequestDelegate _next; //Stores reference of subsequent middleware\n  public ExceptionHandlingMiddleware(RequestDelegate next)\n  {\n    _next = next;\n  }\n  public async Task InvokeAsync(HttpContext context)\n  {\n    try\n    {\n      await _next(context);\n    }\n    catch(Exception ex)\n    {\n      …\n    }\n  }\n}"
         }
       ],
       "char_count_raw": 352,
@@ -419,10 +419,17 @@
           "lines": [
             "A custom exception class is an exception class that inherits from System.Exception class &",
             "represents a domain-specific exception",
-            "Used to represent the domain-specific errors stand-out of system-related (.NET) related exceptions.",
+            "Used to represent the domain-specific errors stand-out of system-related (.NET) related exceptions."
+          ],
+          "text": "A custom exception class is an exception class that inherits from System.Exception class & represents a domain-specific exception Used to represent the domain-specific errors stand-out of system-related (.NET) related exceptions."
+        },
+        {
+          "type": "heading",
+          "page": 3,
+          "lines": [
             "Custom Exception class"
           ],
-          "text": "A custom exception class is an exception class that inherits from System.Exception class & represents a domain-specific exception Used to represent the domain-specific errors stand-out of system-related (.NET) related exceptions. Custom Exception class"
+          "text": "Custom Exception class"
         },
         {
           "type": "code",
@@ -430,19 +437,19 @@
           "lines": [
             "public class CustomException : Exception",
             "{",
-            "public CustomException() : base()",
-            "{",
-            "}",
-            "public CustomException(string? message) : base(message)",
-            "{",
-            "}",
-            "public CustomException(string? message, Exception? innerException) : base(message,",
-            "innerException)",
-            "{",
-            "}",
+            "  public CustomException() : base()",
+            "  {",
+            "  }",
+            "  public CustomException(string? message) : base(message)",
+            "  {",
+            "  }",
+            "  public CustomException(string? message, Exception? innerException) : base(message,",
+            "  innerException)",
+            "  {",
+            "  }",
             "}"
           ],
-          "text": "public class CustomException : Exception\n{\npublic CustomException() : base()\n{\n}\npublic CustomException(string? message) : base(message)\n{\n}\npublic CustomException(string? message, Exception? innerException) : base(message,\ninnerException)\n{\n}\n}"
+          "text": "public class CustomException : Exception\n{\n  public CustomException() : base()\n  {\n  }\n  public CustomException(string? message) : base(message)\n  {\n  }\n  public CustomException(string? message, Exception? innerException) : base(message,\n  innerException)\n  {\n  }\n}"
         }
       ],
       "char_count_raw": 517,

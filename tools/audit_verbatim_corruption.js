@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { countCodeBraces } from './code_balancer.js';
 
 const SECTIONS_DIR = 'sections';
 const DISALLOWED_NAMES = ['Harsha', 'Vardhan', 'Harsha Vardhan', 'WEB ACADEMY BY'];
@@ -50,9 +49,21 @@ for (let i = 1; i <= 30; i++) {
     fileErrors.push(`Raw literal bullet inside <li>: ${JSON.stringify(literalBullets.slice(0, 3))}`);
   }
 
-  // E. Check for unbalanced braces inside <pre><code> using real C# parser
+  // E. Every rendered code block must appear verbatim in the extracted PDF
+  // code. Partial snippets are expected to have unbalanced braces, so brace
+  // counting is not a valid corruption signal; comparing to the source is.
   const codeMatches = html.match(/<pre><code[\s\S]*?<\/code><\/pre>/g) || [];
-  let braceErrors = 0;
+  const squash = (s) => s.replace(/\s+/g, ' ').trim();
+  const sourceCode = [];
+  for (const dataFile of [`data/extracted/section-${secStr}.json`, `data/extracted/cheatsheet-${secStr}.json`]) {
+    if (!fs.existsSync(dataFile)) continue;
+    const data = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
+    data.pages.forEach((p) => p.blocks.forEach((b) => {
+      if (b.type === 'code') sourceCode.push(b.text);
+    }));
+  }
+  const sourceSquashed = squash(sourceCode.join('\n'));
+  let codeErrors = 0;
   for (const block of codeMatches) {
     const raw = block.replace(/<[^>]+>/g, '')
       .replace(/&lt;/g, '<')
@@ -60,14 +71,10 @@ for (let i = 1; i <= 30; i++) {
       .replace(/&amp;/g, '&')
       .replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'");
-
-    const counts = countCodeBraces(raw);
-    if (counts.opens !== counts.closes) {
-      braceErrors++;
-    }
+    if (!sourceSquashed.includes(squash(raw))) codeErrors++;
   }
-  if (braceErrors > 0) {
-    fileErrors.push(`Unbalanced code braces in ${braceErrors} code block(s)`);
+  if (codeErrors > 0) {
+    fileErrors.push(`Code blocks not verbatim against PDF extraction: ${codeErrors} block(s)`);
   }
 
   // F. Check for instructor names

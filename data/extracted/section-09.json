@@ -227,10 +227,17 @@
           "lines": [
             "In ASP.NET Core MVC, a layout view is a master template that defines the common structure and",
             "elements that you want to share across multiple pages within your application. This could include",
-            "headers, navigation bars, footers, sidebars, and other common UI components.",
+            "headers, navigation bars, footers, sidebars, and other common UI components."
+          ],
+          "text": "In ASP.NET Core MVC, a layout view is a master template that defines the common structure and elements that you want to share across multiple pages within your application. This could include headers, navigation bars, footers, sidebars, and other common UI components."
+        },
+        {
+          "type": "heading",
+          "page": 1,
+          "lines": [
             "Why Use Layout Views?"
           ],
-          "text": "In ASP.NET Core MVC, a layout view is a master template that defines the common structure and elements that you want to share across multiple pages within your application. This could include headers, navigation bars, footers, sidebars, and other common UI components. Why Use Layout Views?"
+          "text": "Why Use Layout Views?"
         },
         {
           "type": "list_item",
@@ -544,41 +551,34 @@
           "text": "Code Example"
         },
         {
-          "type": "heading",
-          "page": 2,
-          "lines": [
-            "_Layout.cshtml (Layout View)"
-          ],
-          "text": "_Layout.cshtml (Layout View)"
-        },
-        {
           "type": "prose",
           "page": 2,
           "lines": [
-            "<!DOCTYPE html>",
-            "<html>",
-            "<head>",
-            "<title>@ViewData[\"Title\"]</title>",
-            "<link href=\"~/StyleSheet.css\" rel=\"stylesheet\" />",
-            "</head>",
-            "<body>"
+            "_Layout.cshtml (Layout View)",
+            "<!DOCTYPE html>"
           ],
-          "text": "<!DOCTYPE html> <html> <head> <title>@ViewData[\"Title\"]</title> <link href=\"~/StyleSheet.css\" rel=\"stylesheet\" /> </head> <body>"
+          "text": "_Layout.cshtml (Layout View) <!DOCTYPE html>"
         },
         {
           "type": "code",
           "page": 2,
           "lines": [
-            "<div class=\"container\">",
-            "<div class=\"navbar\">",
-            "<div class=\"navbar-brand\">AspNet Core App</div>",
-            "<ul>",
-            "<li><a href=\"/\">Home</a></li>",
-            "</ul>",
-            "</div>",
-            "<div class=\"page-content\">"
+            "<html>",
+            "<head>",
+            "    <title>@ViewData[\"Title\"]</title>",
+            "    <link href=\"~/StyleSheet.css\" rel=\"stylesheet\" />",
+            "</head>",
+            "<body>",
+            "    <div class=\"container\">",
+            "        <div class=\"navbar\">",
+            "            <div class=\"navbar-brand\">AspNet Core App</div>",
+            "            <ul>",
+            "                <li><a href=\"/\">Home</a></li>",
+            "                </ul>",
+            "        </div>",
+            "        <div class=\"page-content\">"
           ],
-          "text": "<div class=\"container\">\n<div class=\"navbar\">\n<div class=\"navbar-brand\">AspNet Core App</div>\n<ul>\n<li><a href=\"/\">Home</a></li>\n</ul>\n</div>\n<div class=\"page-content\">"
+          "text": "<html>\n<head>\n    <title>@ViewData[\"Title\"]</title>\n    <link href=\"~/StyleSheet.css\" rel=\"stylesheet\" />\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"navbar\">\n            <div class=\"navbar-brand\">AspNet Core App</div>\n            <ul>\n                <li><a href=\"/\">Home</a></li>\n                </ul>\n        </div>\n        <div class=\"page-content\">"
         },
         {
           "type": "prose",
@@ -592,19 +592,12 @@
           "type": "code",
           "page": 2,
           "lines": [
-            "</div>",
-            "</div>"
-          ],
-          "text": "</div>\n</div>"
-        },
-        {
-          "type": "prose",
-          "page": 2,
-          "lines": [
+            "        </div>",
+            "    </div>",
             "</body>",
             "</html>"
           ],
-          "text": "</body> </html>"
+          "text": "        </div>\n    </div>\n</body>\n</html>"
         },
         {
           "type": "list_item",
@@ -795,13 +788,13 @@
           "page": 3,
           "lines": [
             "@{",
-            "Layout = \"~/Views/Shared/_Layout.cshtml\"; // Explicitly specifies the layout",
-            "ViewData[\"Title\"] = \"Home\";",
+            "    Layout = \"~/Views/Shared/_Layout.cshtml\"; // Explicitly specifies the layout",
+            "    ViewData[\"Title\"] = \"Home\";",
             "}",
             "<h1>Home</h1>",
             "<p>Welcome to home page</p>"
           ],
-          "text": "@{\nLayout = \"~/Views/Shared/_Layout.cshtml\"; // Explicitly specifies the layout\nViewData[\"Title\"] = \"Home\";\n}\n<h1>Home</h1>\n<p>Welcome to home page</p>"
+          "text": "@{\n    Layout = \"~/Views/Shared/_Layout.cshtml\"; // Explicitly specifies the layout\n    ViewData[\"Title\"] = \"Home\";\n}\n<h1>Home</h1>\n<p>Welcome to home page</p>"
         },
         {
           "type": "list_item",
@@ -833,13 +826,13 @@
           "page": 3,
           "lines": [
             "@{",
-            "Layout = \"~/Views/Shared/_Layout.cshtml\";",
-            "ViewData[\"Title\"] = \"About\";",
+            "    Layout = \"~/Views/Shared/_Layout.cshtml\";",
+            "    ViewData[\"Title\"] = \"About\";",
             "}",
             "<h1>About</h1>",
             "<p>About company</p>"
           ],
-          "text": "@{\nLayout = \"~/Views/Shared/_Layout.cshtml\";\nViewData[\"Title\"] = \"About\";\n}\n<h1>About</h1>\n<p>About company</p>"
+          "text": "@{\n    Layout = \"~/Views/Shared/_Layout.cshtml\";\n    ViewData[\"Title\"] = \"About\";\n}\n<h1>About</h1>\n<p>About company</p>"
         },
         {
           "type": "prose",
@@ -1135,26 +1128,33 @@
           "text": "• Sections: The RenderSection method allows you to define placeholders in the layout view\nand have individual views provide content for them."
         },
         {
+          "type": "prose",
+          "page": 4,
+          "lines": [
+            "_ViewStart.cshtml",
+            "The _ViewStart.cshtml file is a special file in ASP.NET Core MVC that allows you to configure",
+            "common settings that apply to all views within a specific directory and its subdirectories. This file",
+            "typically resides in the same folder as your views, but its effects cascade down to child folders."
+          ],
+          "text": "_ViewStart.cshtml The _ViewStart.cshtml file is a special file in ASP.NET Core MVC that allows you to configure common settings that apply to all views within a specific directory and its subdirectories. This file typically resides in the same folder as your views, but its effects cascade down to child folders."
+        },
+        {
           "type": "heading",
           "page": 4,
           "lines": [
-            "_ViewStart.cshtml"
+            "What Can You Put in _ViewStart.cshtml?"
           ],
-          "text": "_ViewStart.cshtml"
+          "text": "What Can You Put in _ViewStart.cshtml?"
         },
         {
           "type": "prose",
           "page": 4,
           "lines": [
-            "The _ViewStart.cshtml file is a special file in ASP.NET Core MVC that allows you to configure",
-            "common settings that apply to all views within a specific directory and its subdirectories. This file",
-            "typically resides in the same folder as your views, but its effects cascade down to child folders.",
-            "What Can You Put in _ViewStart.cshtml?",
             "The primary purpose of _ViewStart.cshtml is to specify the default layout for your views. You can",
             "also use it to set other common properties for your views, but using it for the layout is the most",
             "common practice."
           ],
-          "text": "The _ViewStart.cshtml file is a special file in ASP.NET Core MVC that allows you to configure common settings that apply to all views within a specific directory and its subdirectories. This file typically resides in the same folder as your views, but its effects cascade down to child folders. What Can You Put in _ViewStart.cshtml? The primary purpose of _ViewStart.cshtml is to specify the default layout for your views. You can also use it to set other common properties for your views, but using it for the layout is the most common practice."
+          "text": "The primary purpose of _ViewStart.cshtml is to specify the default layout for your views. You can also use it to set other common properties for your views, but using it for the layout is the most common practice."
         },
         {
           "type": "list_item",
@@ -1480,10 +1480,17 @@
           "text": "3. Root Views folder: Finally, it checks the _ViewStart.cshtml file in the root Views folder. If a\nlayout is specified there, it will be used as the default for any view that hasn't had a layout\nexplicitly set."
         },
         {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "Code Example"
+          ],
+          "text": "Code Example"
+        },
+        {
           "type": "prose",
           "page": 5,
           "lines": [
-            "Code Example:",
             "Imagine you have the following file structure:",
             "Views/",
             "_ViewStart.cshtml (Layout = \"_Layout\")",
@@ -1495,7 +1502,7 @@
             "Index.cshtml",
             "Details.cshtml"
           ],
-          "text": "Code Example: Imagine you have the following file structure: Views/ _ViewStart.cshtml (Layout = \"_Layout\") Home/ Index.cshtml About.cshtml Products/ _ViewStart.cshtml (Layout = \"_ProductLayout\") Index.cshtml Details.cshtml"
+          "text": "Imagine you have the following file structure: Views/ _ViewStart.cshtml (Layout = \"_Layout\") Home/ Index.cshtml About.cshtml Products/ _ViewStart.cshtml (Layout = \"_ProductLayout\") Index.cshtml Details.cshtml"
         },
         {
           "type": "list_item",
@@ -1992,19 +1999,19 @@
           "lines": [
             "// Views/Products/Search.cshtml",
             "@{",
-            "ViewData[\"Title\"] = \"Search Products\";",
-            "if (ViewBag.ProductID != null)",
-            "{",
-            "Layout = \"~/Views/Shared/_ProductsLayout.cshtml\";",
-            "}",
+            "    ViewData[\"Title\"] = \"Search Products\";",
+            "    if (ViewBag.ProductID != null)",
+            "    {",
+            "        Layout = \"~/Views/Shared/_ProductsLayout.cshtml\";",
+            "    }",
             "}",
             "<h1>Search Products</h1>",
             "<p>search details here</p>"
           ],
-          "text": "// Views/Products/Search.cshtml\n@{\nViewData[\"Title\"] = \"Search Products\";\nif (ViewBag.ProductID != null)\n{\nLayout = \"~/Views/Shared/_ProductsLayout.cshtml\";\n}\n}\n<h1>Search Products</h1>\n<p>search details here</p>"
+          "text": "// Views/Products/Search.cshtml\n@{\n    ViewData[\"Title\"] = \"Search Products\";\n    if (ViewBag.ProductID != null)\n    {\n        Layout = \"~/Views/Shared/_ProductsLayout.cshtml\";\n    }\n}\n<h1>Search Products</h1>\n<p>search details here</p>"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 7,
           "lines": [
             "Explanation"
@@ -2292,7 +2299,7 @@
           "text": "• Error Handling: Handle the case where ViewBag.ProductID might not be set correctly or\ncould be null when you expect it to have a value. This could help avoid unexpected runtime\nerrors."
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 8,
           "lines": [
             "Example Usage in Controller (ProductsController.cs)"
@@ -2305,12 +2312,12 @@
           "lines": [
             "public IActionResult Search(int? productId)",
             "{",
-            "// ... (retrieve search results and potentially set ViewBag.ProductID)...",
-            "ViewBag.ProductID = productId;",
-            "return View();",
+            "    // ... (retrieve search results and potentially set ViewBag.ProductID)...",
+            "    ViewBag.ProductID = productId;",
+            "    return View();",
             "}"
           ],
-          "text": "public IActionResult Search(int? productId)\n{\n// ... (retrieve search results and potentially set ViewBag.ProductID)...\nViewBag.ProductID = productId;\nreturn View();\n}"
+          "text": "public IActionResult Search(int? productId)\n{\n    // ... (retrieve search results and potentially set ViewBag.ProductID)...\n    ViewBag.ProductID = productId;\n    return View();\n}"
         },
         {
           "type": "prose",
@@ -2657,7 +2664,7 @@
           "text": "Code Example"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 9,
           "lines": [
             "_Layout.cshtml (Layout View)"
@@ -2898,10 +2905,10 @@
           "lines": [
             "@section footer_section",
             "{",
-            "<p>Contact support: 98348734873984734</p>",
+            "    <p>Contact support: 98348734873984734</p>",
             "}"
           ],
-          "text": "@section footer_section\n{\n<p>Contact support: 98348734873984734</p>\n}"
+          "text": "@section footer_section\n{\n    <p>Contact support: 98348734873984734</p>\n}"
         },
         {
           "type": "prose",
@@ -3243,10 +3250,17 @@
             "In ASP.NET Core MVC, nested layout views allow you to create hierarchical layouts where one layout",
             "view inherits from another. This creates a structure where a child layout can define additional",
             "content or override specific sections of its parent layout, while still inheriting the overall structure",
-            "and common elements.",
+            "and common elements."
+          ],
+          "text": "In ASP.NET Core MVC, nested layout views allow you to create hierarchical layouts where one layout view inherits from another. This creates a structure where a child layout can define additional content or override specific sections of its parent layout, while still inheriting the overall structure and common elements."
+        },
+        {
+          "type": "heading",
+          "page": 11,
+          "lines": [
             "Why Use Nested Layouts?"
           ],
-          "text": "In ASP.NET Core MVC, nested layout views allow you to create hierarchical layouts where one layout view inherits from another. This creates a structure where a child layout can define additional content or override specific sections of its parent layout, while still inheriting the overall structure and common elements. Why Use Nested Layouts?"
+          "text": "Why Use Nested Layouts?"
         },
         {
           "type": "list_item",
@@ -3345,24 +3359,24 @@
           "text": "Code Example: In-Depth"
         },
         {
-          "type": "heading",
-          "page": 11,
-          "lines": [
-            "_MasterLayout.cshtml (Parent Layout)"
-          ],
-          "text": "_MasterLayout.cshtml (Parent Layout)"
-        },
-        {
           "type": "prose",
           "page": 11,
           "lines": [
-            "<!DOCTYPE html>",
+            "_MasterLayout.cshtml (Parent Layout)",
+            "<!DOCTYPE html>"
+          ],
+          "text": "_MasterLayout.cshtml (Parent Layout) <!DOCTYPE html>"
+        },
+        {
+          "type": "code",
+          "page": 11,
+          "lines": [
             "<html>",
             "<head>",
             "</head>",
             "<body>"
           ],
-          "text": "<!DOCTYPE html> <html> <head> </head> <body>"
+          "text": "<html>\n<head>\n</head>\n<body>"
         }
       ],
       "char_count_raw": 1775,
@@ -3562,9 +3576,9 @@
           "page": 12,
           "lines": [
             "<div class=\"container\">",
-            "<div class=\"header\">"
+            "    <div class=\"header\">"
           ],
-          "text": "<div class=\"container\">\n<div class=\"header\">"
+          "text": "<div class=\"container\">\n    <div class=\"header\">"
         },
         {
           "type": "prose",
@@ -3578,11 +3592,11 @@
           "type": "code",
           "page": 12,
           "lines": [
-            "</div>",
+            "    </div>",
             "</div>",
             "<div>"
           ],
-          "text": "</div>\n</div>\n<div>"
+          "text": "    </div>\n</div>\n<div>"
         },
         {
           "type": "prose",
@@ -3596,60 +3610,53 @@
           "type": "code",
           "page": 12,
           "lines": [
-            "</div>"
+            "    </div>",
+            "</body>",
+            "</html>"
           ],
-          "text": "</div>"
+          "text": "    </div>\n</body>\n</html>"
         },
         {
           "type": "prose",
           "page": 12,
           "lines": [
-            "</body>",
-            "</html>",
-            "RenderBody(): The key placeholder where the child layout's content will be inserted."
-          ],
-          "text": "</body> </html> RenderBody(): The key placeholder where the child layout's content will be inserted."
-        },
-        {
-          "type": "heading",
-          "page": 12,
-          "lines": [
+            "RenderBody(): The key placeholder where the child layout's content will be inserted.",
             "_Layout.cshtml (Child Layout)"
           ],
-          "text": "_Layout.cshtml (Child Layout)"
+          "text": "RenderBody(): The key placeholder where the child layout's content will be inserted. _Layout.cshtml (Child Layout)"
         },
         {
           "type": "code",
           "page": 12,
           "lines": [
             "@{",
-            "Layout = \"~/Views/Shared/_MasterLayout.cshtml\"; // Inherit from _MasterLayout.cshtml",
+            "    Layout = \"~/Views/Shared/_MasterLayout.cshtml\"; // Inherit from _MasterLayout.cshtml",
             "}"
           ],
-          "text": "@{\nLayout = \"~/Views/Shared/_MasterLayout.cshtml\"; // Inherit from _MasterLayout.cshtml\n}"
+          "text": "@{\n    Layout = \"~/Views/Shared/_MasterLayout.cshtml\"; // Inherit from _MasterLayout.cshtml\n}"
         },
         {
           "type": "prose",
           "page": 12,
           "lines": [
-            "<!DOCTYPE html>",
-            "<html>",
-            "<head>",
-            "</head>",
-            "<body>"
+            "<!DOCTYPE html>"
           ],
-          "text": "<!DOCTYPE html> <html> <head> </head> <body>"
+          "text": "<!DOCTYPE html>"
         },
         {
           "type": "code",
           "page": 12,
           "lines": [
-            "<div class=\"container\">",
-            "<div class=\"navbar\">",
-            "</div>",
-            "<div class=\"page-content\">"
+            "<html>",
+            "<head>",
+            "</head>",
+            "<body>",
+            "    <div class=\"container\">",
+            "        <div class=\"navbar\">",
+            "            </div>",
+            "        <div class=\"page-content\">"
           ],
-          "text": "<div class=\"container\">\n<div class=\"navbar\">\n</div>\n<div class=\"page-content\">"
+          "text": "<html>\n<head>\n</head>\n<body>\n    <div class=\"container\">\n        <div class=\"navbar\">\n            </div>\n        <div class=\"page-content\">"
         },
         {
           "type": "prose",
@@ -3880,19 +3887,12 @@
           "type": "code",
           "page": 13,
           "lines": [
-            "</div>",
-            "</div>"
-          ],
-          "text": "</div>\n</div>"
-        },
-        {
-          "type": "prose",
-          "page": 13,
-          "lines": [
+            "        </div>",
+            "    </div>",
             "</body>",
             "</html>"
           ],
-          "text": "</body> </html>"
+          "text": "        </div>\n    </div>\n</body>\n</html>"
         },
         {
           "type": "list_item",
@@ -3920,7 +3920,7 @@
           "text": "• RenderBody(): Inherits this placeholder from the parent layout, so the content view's\ncontent will ultimately be rendered here."
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 13,
           "lines": [
             "_ViewStart.cshtml"
@@ -3932,10 +3932,10 @@
           "page": 13,
           "lines": [
             "@{",
-            "Layout = \"~/Views/Shared/_Layout.cshtml\";",
+            "    Layout = \"~/Views/Shared/_Layout.cshtml\";",
             "}"
           ],
-          "text": "@{\nLayout = \"~/Views/Shared/_Layout.cshtml\";\n}"
+          "text": "@{\n    Layout = \"~/Views/Shared/_Layout.cshtml\";\n}"
         },
         {
           "type": "prose",
@@ -4574,7 +4574,7 @@
       ],
       "blocks": [
         {
-          "type": "heading",
+          "type": "prose",
           "page": 15,
           "lines": [
             "_ViewStart.cshtml"

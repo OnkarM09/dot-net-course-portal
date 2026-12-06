@@ -87,7 +87,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 20 – Logging and Serilog – Cheat Sheet"
@@ -386,13 +386,20 @@
           "page": 2,
           "lines": [
             "ILogger.LogCritical(\"log_message\");",
-            "Logs to indicate an unrecoverable application crash.",
-            "Logging Configuration"
+            "Logs to indicate an unrecoverable application crash."
           ],
-          "text": "ILogger.LogCritical(\"log_message\"); Logs to indicate an unrecoverable application crash. Logging Configuration"
+          "text": "ILogger.LogCritical(\"log_message\"); Logs to indicate an unrecoverable application crash."
         },
         {
           "type": "heading",
+          "page": 2,
+          "lines": [
+            "Logging Configuration"
+          ],
+          "text": "Logging Configuration"
+        },
+        {
+          "type": "prose",
           "page": 2,
           "lines": [
             "appsettings.json"
@@ -404,18 +411,18 @@
           "page": 2,
           "lines": [
             "{",
-            "\"Logging\": {",
-            "\"LogLevel\": {",
-            "\"Default\": \"Debug | Information | Warning | Error| Critical\"",
-            "\"Microsoft.AspNetCore\": \"Debug | Information | Warning | Error | Critical\"",
-            "}",
-            "}",
+            "  \"Logging\": {",
+            "  \"LogLevel\": {",
+            "    \"Default\": \"Debug | Information | Warning | Error| Critical\"",
+            "    \"Microsoft.AspNetCore\": \"Debug | Information | Warning | Error | Critical\"",
+            "  }",
+            "  }",
             "}"
           ],
-          "text": "{\n\"Logging\": {\n\"LogLevel\": {\n\"Default\": \"Debug | Information | Warning | Error| Critical\"\n\"Microsoft.AspNetCore\": \"Debug | Information | Warning | Error | Critical\"\n}\n}\n}"
+          "text": "{\n  \"Logging\": {\n  \"LogLevel\": {\n    \"Default\": \"Debug | Information | Warning | Error| Critical\"\n    \"Microsoft.AspNetCore\": \"Debug | Information | Warning | Error | Critical\"\n  }\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 2,
           "lines": [
             "Controller and other classes"
@@ -581,25 +588,32 @@
           "lines": [
             "public class ControllerName : Controller",
             "{",
-            "private readonly ILogger<ClassName> _logger;",
-            "public ControllerName(ILogger<ClassName> logger)",
-            "{",
-            "_logger = logger;",
-            "}",
+            "  private readonly ILogger<ClassName> _logger;",
+            "  public ControllerName(ILogger<ClassName> logger)",
+            "  {",
+            "  _logger = logger;",
+            "  }",
             "}"
           ],
-          "text": "public class ControllerName : Controller\n{\nprivate readonly ILogger<ClassName> _logger;\npublic ControllerName(ILogger<ClassName> logger)\n{\n_logger = logger;\n}\n}"
+          "text": "public class ControllerName : Controller\n{\n  private readonly ILogger<ClassName> _logger;\n  public ControllerName(ILogger<ClassName> logger)\n  {\n  _logger = logger;\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 3,
+          "lines": [
+            "Logging Providers"
+          ],
+          "text": "Logging Providers"
         },
         {
           "type": "prose",
           "page": 3,
           "lines": [
-            "Logging Providers",
             "Logging provider specifies where to store / display logs.",
             "The built-in logging providers in asp.net core doesn't support file / database logging providers.",
             "in Program.cs:"
           ],
-          "text": "Logging Providers Logging provider specifies where to store / display logs. The built-in logging providers in asp.net core doesn't support file / database logging providers. in Program.cs:"
+          "text": "Logging provider specifies where to store / display logs. The built-in logging providers in asp.net core doesn't support file / database logging providers. in Program.cs:"
         },
         {
           "type": "code",
@@ -607,13 +621,13 @@
           "lines": [
             "builder.Host.ConfigureLogging(logging =>",
             "{",
-            "logging.ClearProviders();",
-            "logging.AddConsole();",
-            "logging.AddDebug();",
-            "logging.AddEventLog();",
+            "  logging.ClearProviders();",
+            "  logging.AddConsole();",
+            "  logging.AddDebug();",
+            "  logging.AddEventLog();",
             "});"
           ],
-          "text": "builder.Host.ConfigureLogging(logging =>\n{\nlogging.ClearProviders();\nlogging.AddConsole();\nlogging.AddDebug();\nlogging.AddEventLog();\n});"
+          "text": "builder.Host.ConfigureLogging(logging =>\n{\n  logging.ClearProviders();\n  logging.AddConsole();\n  logging.AddDebug();\n  logging.AddEventLog();\n});"
         }
       ],
       "char_count_raw": 488,
@@ -925,7 +939,7 @@
           "text": "RequestPropertiesAndHeaders"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "Includes all of above (default)"
@@ -957,7 +971,7 @@
           "text": "Request"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "Includes all of above"
@@ -1185,7 +1199,7 @@
           "text": "ResponsePropertiesAndHeaders"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
             "Includes all of above (default)"
@@ -1217,7 +1231,7 @@
           "text": "Response"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
             "Includes all of above"
@@ -1249,12 +1263,12 @@
           "text": "HTTP Logging Options"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
-            "Program.cs:"
+            "Program.cs"
           ],
-          "text": "Program.cs:"
+          "text": "Program.cs"
         },
         {
           "type": "code",
@@ -1262,21 +1276,28 @@
           "lines": [
             "builder.Serices.AddHttpLogging(options =>",
             "{",
-            "options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourOption;",
+            "  options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourOption;",
             "});"
           ],
-          "text": "builder.Serices.AddHttpLogging(options =>\n{\noptions.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourOption;\n});"
+          "text": "builder.Serices.AddHttpLogging(options =>\n{\n  options.LoggingFields = Microsoft.AspNetCore.HttpLogging.HttpLoggingFields.YourOption;\n});"
+        },
+        {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "Serilog"
+          ],
+          "text": "Serilog"
         },
         {
           "type": "prose",
           "page": 5,
           "lines": [
-            "Serilog",
             "Serilog is a structured logging library for Asp.Net Core.",
             "Supports variety of logging destinations, referred as \"Sinks\" - starts with Console, Azure, DataDog,",
             "ElasticSearch, Amazon CloudWatch, Email and Seq."
           ],
-          "text": "Serilog Serilog is a structured logging library for Asp.Net Core. Supports variety of logging destinations, referred as \"Sinks\" - starts with Console, Azure, DataDog, ElasticSearch, Amazon CloudWatch, Email and Seq."
+          "text": "Serilog is a structured logging library for Asp.Net Core. Supports variety of logging destinations, referred as \"Sinks\" - starts with Console, Azure, DataDog, ElasticSearch, Amazon CloudWatch, Email and Seq."
         }
       ],
       "char_count_raw": 736,
@@ -1402,7 +1423,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 6,
           "lines": [
             "Serilog - Configuration"
@@ -1410,7 +1431,7 @@
           "text": "Serilog - Configuration"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 6,
           "lines": [
             "appsettings.json"
@@ -1422,21 +1443,21 @@
           "page": 6,
           "lines": [
             "{",
-            "\"Serilog\": {",
-            "\"Using\": [",
-            "\"Serilog.Sinks.YourSinkHere\"",
-            "],",
-            "\"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",",
-            "\"WriteTo\": [",
-            "{",
-            "\"Name\": \"YourSinkHere\",",
-            "\"Args\": \"YourArguments\"",
-            "}",
-            "]",
-            "}",
+            "  \"Serilog\": {",
+            "  \"Using\": [",
+            "  \"Serilog.Sinks.YourSinkHere\"",
+            "  ],",
+            "  \"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",",
+            "  \"WriteTo\": [",
+            "  {",
+            "    \"Name\": \"YourSinkHere\",",
+            "    \"Args\": \"YourArguments\"",
+            "  }",
+            "  ]",
+            "  }",
             "}"
           ],
-          "text": "{\n\"Serilog\": {\n\"Using\": [\n\"Serilog.Sinks.YourSinkHere\"\n],\n\"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",\n\"WriteTo\": [\n{\n\"Name\": \"YourSinkHere\",\n\"Args\": \"YourArguments\"\n}\n]\n}\n}"
+          "text": "{\n  \"Serilog\": {\n  \"Using\": [\n  \"Serilog.Sinks.YourSinkHere\"\n  ],\n  \"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",\n  \"WriteTo\": [\n  {\n    \"Name\": \"YourSinkHere\",\n    \"Args\": \"YourArguments\"\n  }\n  ]\n  }\n}"
         }
       ],
       "char_count_raw": 238,
@@ -1549,12 +1570,12 @@
           "text": "Serilog - Options"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 7,
           "lines": [
-            "Program.cs:"
+            "Program.cs"
           ],
-          "text": "Program.cs:"
+          "text": "Program.cs"
         },
         {
           "type": "code",
@@ -1563,23 +1584,30 @@
             "builder.Host.UseSerilog(HostBuilderContext context,",
             "IServiceProvider services, LoggerConfiguration configuration) =>",
             "{",
-            "configuration",
-            ".ReadFrom.Configuration(context.Configuration) //read configuration settings from built-in",
+            "  configuration",
+            "  .ReadFrom.Configuration(context.Configuration) //read configuration settings from built-in",
             "IConfiguration",
-            ".ReadFrom.Services(services); //read services from built-in IServiceProvider",
+            "  .ReadFrom.Services(services); //read services from built-in IServiceProvider",
             "});"
           ],
-          "text": "builder.Host.UseSerilog(HostBuilderContext context,\nIServiceProvider services, LoggerConfiguration configuration) =>\n{\nconfiguration\n.ReadFrom.Configuration(context.Configuration) //read configuration settings from built-in\nIConfiguration\n.ReadFrom.Services(services); //read services from built-in IServiceProvider\n});"
+          "text": "builder.Host.UseSerilog(HostBuilderContext context,\nIServiceProvider services, LoggerConfiguration configuration) =>\n{\n  configuration\n  .ReadFrom.Configuration(context.Configuration) //read configuration settings from built-in\nIConfiguration\n  .ReadFrom.Services(services); //read services from built-in IServiceProvider\n});"
+        },
+        {
+          "type": "heading",
+          "page": 7,
+          "lines": [
+            "Serilog - File Sink"
+          ],
+          "text": "Serilog - File Sink"
         },
         {
           "type": "prose",
           "page": 7,
           "lines": [
-            "Serilog - File Sink",
             "The \"Serilog.Sinks.File\" logs into a specified file.",
             "You can configure the filename, rolling interval, file size limit etc., using configuration settings."
           ],
-          "text": "Serilog - File Sink The \"Serilog.Sinks.File\" logs into a specified file. You can configure the filename, rolling interval, file size limit etc., using configuration settings."
+          "text": "The \"Serilog.Sinks.File\" logs into a specified file. You can configure the filename, rolling interval, file size limit etc., using configuration settings."
         }
       ],
       "char_count_raw": 525,
@@ -1733,7 +1761,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 8,
           "lines": [
             "Serilog - \"File Sink\" Configuration"
@@ -1741,7 +1769,7 @@
           "text": "Serilog - \"File Sink\" Configuration"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 8,
           "lines": [
             "appsettings.json"
@@ -1753,32 +1781,39 @@
           "page": 8,
           "lines": [
             "{",
-            "\"Serilog\": {",
-            "\"Using\": [ \"Serilog.Sinks.File\" ],",
-            "\"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",",
-            "\"WriteTo\": [",
-            "{",
-            "\"Name\": \"File\",",
-            "\"Args\": [",
-            "\"path\": \"folder/filename.ext\",",
-            "\"rollingInterval\": \"Minute | Hour | Day | Month | Year | Infinite\",",
-            "]",
-            "}",
-            "]",
-            "}",
+            "  \"Serilog\": {",
+            "    \"Using\": [ \"Serilog.Sinks.File\" ],",
+            "    \"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",",
+            "    \"WriteTo\": [",
+            "    {",
+            "      \"Name\": \"File\",",
+            "      \"Args\": [",
+            "      \"path\": \"folder/filename.ext\",",
+            "      \"rollingInterval\": \"Minute | Hour | Day | Month | Year | Infinite\",",
+            "      ]",
+            "    }",
+            "    ]",
+            "  }",
             "}"
           ],
-          "text": "{\n\"Serilog\": {\n\"Using\": [ \"Serilog.Sinks.File\" ],\n\"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",\n\"WriteTo\": [\n{\n\"Name\": \"File\",\n\"Args\": [\n\"path\": \"folder/filename.ext\",\n\"rollingInterval\": \"Minute | Hour | Day | Month | Year | Infinite\",\n]\n}\n]\n}\n}"
+          "text": "{\n  \"Serilog\": {\n    \"Using\": [ \"Serilog.Sinks.File\" ],\n    \"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",\n    \"WriteTo\": [\n    {\n      \"Name\": \"File\",\n      \"Args\": [\n      \"path\": \"folder/filename.ext\",\n      \"rollingInterval\": \"Minute | Hour | Day | Month | Year | Infinite\",\n      ]\n    }\n    ]\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "Serilog - Database Sink"
+          ],
+          "text": "Serilog - Database Sink"
         },
         {
           "type": "prose",
           "page": 8,
           "lines": [
-            "Serilog - Database Sink",
             "The \"Serilog.Sinks.MSSqlServer\" logs into a specified SQL Server database.",
             "You can configure the connection string using configuration settings."
           ],
-          "text": "Serilog - Database Sink The \"Serilog.Sinks.MSSqlServer\" logs into a specified SQL Server database. You can configure the connection string using configuration settings."
+          "text": "The \"Serilog.Sinks.MSSqlServer\" logs into a specified SQL Server database. You can configure the connection string using configuration settings."
         }
       ],
       "char_count_raw": 490,
@@ -1932,7 +1967,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "Serilog - 'MSSqlServer' Sink Configuration"
@@ -1940,7 +1975,7 @@
           "text": "Serilog - 'MSSqlServer' Sink Configuration"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 9,
           "lines": [
             "appsettings.json"
@@ -1952,32 +1987,39 @@
           "page": 9,
           "lines": [
             "{",
-            "\"Serilog\": {",
-            "\"Using\": [ \"Serilog.Sinks.MSSqlServer\" ],",
-            "\"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",",
-            "\"WriteTo\": [",
-            "{",
-            "\"Name\": \"MSSqlServer\",",
-            "\"Args\": [",
-            "\"connectionString\": \"your_connection_string_here\",",
-            "\"tableName\": \"table_name\",",
-            "]",
-            "}",
-            "]",
-            "}",
+            "  \"Serilog\": {",
+            "    \"Using\": [ \"Serilog.Sinks.MSSqlServer\" ],",
+            "    \"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",",
+            "    \"WriteTo\": [",
+            "    {",
+            "      \"Name\": \"MSSqlServer\",",
+            "      \"Args\": [",
+            "      \"connectionString\": \"your_connection_string_here\",",
+            "      \"tableName\": \"table_name\",",
+            "      ]",
+            "    }",
+            "    ]",
+            "  }",
             "}"
           ],
-          "text": "{\n\"Serilog\": {\n\"Using\": [ \"Serilog.Sinks.MSSqlServer\" ],\n\"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",\n\"WriteTo\": [\n{\n\"Name\": \"MSSqlServer\",\n\"Args\": [\n\"connectionString\": \"your_connection_string_here\",\n\"tableName\": \"table_name\",\n]\n}\n]\n}\n}"
+          "text": "{\n  \"Serilog\": {\n    \"Using\": [ \"Serilog.Sinks.MSSqlServer\" ],\n    \"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",\n    \"WriteTo\": [\n    {\n      \"Name\": \"MSSqlServer\",\n      \"Args\": [\n      \"connectionString\": \"your_connection_string_here\",\n      \"tableName\": \"table_name\",\n      ]\n    }\n    ]\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 9,
+          "lines": [
+            "Serilog - Seq Sink"
+          ],
+          "text": "Serilog - Seq Sink"
         },
         {
           "type": "prose",
           "page": 9,
           "lines": [
-            "Serilog - Seq Sink",
             "The \"Serilog.Sinks.Seq\" is a real-time search and analysis server for structured application log data.",
             "Seq server can run on Windows, Linux or Docker."
           ],
-          "text": "Serilog - Seq Sink The \"Serilog.Sinks.Seq\" is a real-time search and analysis server for structured application log data. Seq server can run on Windows, Linux or Docker."
+          "text": "The \"Serilog.Sinks.Seq\" is a real-time search and analysis server for structured application log data. Seq server can run on Windows, Linux or Docker."
         }
       ],
       "char_count_raw": 491,
@@ -2131,7 +2173,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 10,
           "lines": [
             "Serilog - 'Seq' Sink - Configuration"
@@ -2139,7 +2181,7 @@
           "text": "Serilog - 'Seq' Sink - Configuration"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 10,
           "lines": [
             "appsettings.json"
@@ -2151,32 +2193,39 @@
           "page": 10,
           "lines": [
             "{",
-            "\"Serilog\": {",
-            "\"Using\": [ \"Serilog.Sinks.Seq\" ],",
-            "\"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",",
-            "\"WriteTo\": [",
-            "{",
-            "\"Name\": \"Seq\",",
-            "\"Args\": [",
-            "\"serverUrl\": \"http://localhost:5341\"",
-            "]",
-            "}",
-            "]",
-            "}",
+            "  \"Serilog\": {",
+            "    \"Using\": [ \"Serilog.Sinks.Seq\" ],",
+            "    \"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",",
+            "    \"WriteTo\": [",
+            "    {",
+            "        \"Name\": \"Seq\",",
+            "        \"Args\": [",
+            "        \"serverUrl\": \"http://localhost:5341\"",
+            "        ]",
+            "      }",
+            "    ]",
+            "  }",
             "}"
           ],
-          "text": "{\n\"Serilog\": {\n\"Using\": [ \"Serilog.Sinks.Seq\" ],\n\"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",\n\"WriteTo\": [\n{\n\"Name\": \"Seq\",\n\"Args\": [\n\"serverUrl\": \"http://localhost:5341\"\n]\n}\n]\n}\n}"
+          "text": "{\n  \"Serilog\": {\n    \"Using\": [ \"Serilog.Sinks.Seq\" ],\n    \"MinimumLevel\": \"Debug | Information | Warning | Error | Critical\",\n    \"WriteTo\": [\n    {\n        \"Name\": \"Seq\",\n        \"Args\": [\n        \"serverUrl\": \"http://localhost:5341\"\n        ]\n      }\n    ]\n  }\n}"
+        },
+        {
+          "type": "heading",
+          "page": 10,
+          "lines": [
+            "Serilog - RequestId"
+          ],
+          "text": "Serilog - RequestId"
         },
         {
           "type": "prose",
           "page": 10,
           "lines": [
-            "Serilog - RequestId",
             "\"RequestId\" is the unique number (guid) of each individual requests, used to identify to which",
             "request the log belongs to.",
             "RequestId is \"TraceIdentifier\" internally, that is generated by Asp.Net Core."
           ],
-          "text": "Serilog - RequestId \"RequestId\" is the unique number (guid) of each individual requests, used to identify to which request the log belongs to. RequestId is \"TraceIdentifier\" internally, that is generated by Asp.Net Core."
+          "text": "\"RequestId\" is the unique number (guid) of each individual requests, used to identify to which request the log belongs to. RequestId is \"TraceIdentifier\" internally, that is generated by Asp.Net Core."
         }
       ],
       "char_count_raw": 479,

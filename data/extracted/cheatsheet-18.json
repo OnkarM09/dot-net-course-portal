@@ -129,7 +129,7 @@
           "text": "Asp.Net Core – True Ultimate Guide"
         },
         {
-          "type": "prose",
+          "type": "banner_header",
           "page": 1,
           "lines": [
             "Section 18 – EntityFrameworkCore – Cheat Sheet"
@@ -548,21 +548,28 @@
           "type": "prose",
           "page": 3,
           "lines": [
-            "Represents a single database table; each column is represented as a model property.",
-            "Add DbContext as Service in Program.cs:"
+            "Represents a single database table; each column is represented as a model property."
           ],
-          "text": "Represents a single database table; each column is represented as a model property. Add DbContext as Service in Program.cs:"
+          "text": "Represents a single database table; each column is represented as a model property."
+        },
+        {
+          "type": "heading",
+          "page": 3,
+          "lines": [
+            "Add DbContext as Service in Program.cs"
+          ],
+          "text": "Add DbContext as Service in Program.cs"
         },
         {
           "type": "code",
           "page": 3,
           "lines": [
             "builder.Services.AddDbContext<DbContextClassName>( options => {",
-            "options.UseSqlServer();",
+            "  options.UseSqlServer();",
             "}",
             ");"
           ],
-          "text": "builder.Services.AddDbContext<DbContextClassName>( options => {\noptions.UseSqlServer();\n}\n);"
+          "text": "builder.Services.AddDbContext<DbContextClassName>( options => {\n  options.UseSqlServer();\n}\n);"
         }
       ],
       "char_count_raw": 666,
@@ -715,10 +722,17 @@
           "page": 4,
           "lines": [
             "Creates or updates database based on the changes made in the model.",
-            "in Package Manager Console (PMC):",
+            "in Package Manager Console (PMC):"
+          ],
+          "text": "Creates or updates database based on the changes made in the model. in Package Manager Console (PMC):"
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
             "Add-Migration MigrationName"
           ],
-          "text": "Creates or updates database based on the changes made in the model. in Package Manager Console (PMC): Add-Migration MigrationName"
+          "text": "Add-Migration MigrationName"
         },
         {
           "type": "code",
@@ -729,7 +743,7 @@
           "text": "//Adds a migration file that contains C# code to update the database"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
             "Update-Database -Verbose"
@@ -740,20 +754,27 @@
           "type": "code",
           "page": 4,
           "lines": [
-            "//Executes the migration; the database will be created or table schema gets updated as a result.",
-            "Seed Data",
-            "in DbContext:",
-            "modelBuilder.Entity<ModelClass>().HasData(entityObject);"
+            "//Executes the migration; the database will be created or table schema gets updated as a result."
           ],
-          "text": "//Executes the migration; the database will be created or table schema gets updated as a result.\nSeed Data\nin DbContext:\nmodelBuilder.Entity<ModelClass>().HasData(entityObject);"
+          "text": "//Executes the migration; the database will be created or table schema gets updated as a result."
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "Seed Data"
+          ],
+          "text": "Seed Data"
         },
         {
           "type": "prose",
           "page": 4,
           "lines": [
+            "in DbContext:",
+            "modelBuilder.Entity<ModelClass>().HasData(entityObject);",
             "It adds initial data (initial rows) in tables, when the database is newly created."
           ],
-          "text": "It adds initial data (initial rows) in tables, when the database is newly created."
+          "text": "in DbContext: modelBuilder.Entity<ModelClass>().HasData(entityObject); It adds initial data (initial rows) in tables, when the database is newly created."
         },
         {
           "type": "heading",
@@ -772,14 +793,28 @@
           "text": "SELECT - SQL"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 4,
           "lines": [
-            "SELECT Column1, Column2 FROM TableName",
-            "WHERE Column = value",
+            "SELECT Column1, Column2 FROM TableName"
+          ],
+          "text": "SELECT Column1, Column2 FROM TableName"
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
+            "WHERE Column = value"
+          ],
+          "text": "WHERE Column = value"
+        },
+        {
+          "type": "heading",
+          "page": 4,
+          "lines": [
             "ORDER BY Column"
           ],
-          "text": "SELECT Column1, Column2 FROM TableName WHERE Column = value ORDER BY Column"
+          "text": "ORDER BY Column"
         }
       ],
       "char_count_raw": 634,
@@ -940,29 +975,36 @@
       ],
       "blocks": [
         {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "LINQ Query"
+          ],
+          "text": "LINQ Query"
+        },
+        {
           "type": "prose",
           "page": 5,
           "lines": [
-            "LINQ Query:",
             "_dbContext.DbSetName"
           ],
-          "text": "LINQ Query: _dbContext.DbSetName"
+          "text": "_dbContext.DbSetName"
         },
         {
           "type": "code",
           "page": 5,
           "lines": [
-            ".Where(item => item.Property == value)",
-            ".OrderBy(item => item.Property)",
-            ".Select(item => item);",
+            "  .Where(item => item.Property == value)",
+            "  .OrderBy(item => item.Property)",
+            "  .Select(item => item);",
             "//Specifies condition for where clause",
             "//Specifies condition for 'order by' clause",
             "//Expression to be executed for each row"
           ],
-          "text": ".Where(item => item.Property == value)\n.OrderBy(item => item.Property)\n.Select(item => item);\n//Specifies condition for where clause\n//Specifies condition for 'order by' clause\n//Expression to be executed for each row"
+          "text": "  .Where(item => item.Property == value)\n  .OrderBy(item => item.Property)\n  .Select(item => item);\n//Specifies condition for where clause\n//Specifies condition for 'order by' clause\n//Expression to be executed for each row"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
             "EF CRUD Operations - Insert"
@@ -981,30 +1023,57 @@
           "type": "prose",
           "page": 5,
           "lines": [
-            "INSERT INTO TableName(Column1, Column2) VALUES (Value1, Value2)",
-            "Add:",
-            "_dbContext.DbSetName.Add(entityObject);"
+            "INSERT INTO TableName(Column1, Column2) VALUES (Value1, Value2)"
           ],
-          "text": "INSERT INTO TableName(Column1, Column2) VALUES (Value1, Value2) Add: _dbContext.DbSetName.Add(entityObject);"
+          "text": "INSERT INTO TableName(Column1, Column2) VALUES (Value1, Value2)"
         },
         {
-          "type": "code",
+          "type": "heading",
           "page": 5,
           "lines": [
-            "//Adds the given model object (entity object) to the DbSet.",
-            "SaveChanges()",
-            "_dbContext.SaveChanges();",
-            "//Generates the SQL INSERT statement based on the model object data and executes the same at"
+            "Add"
           ],
-          "text": "//Adds the given model object (entity object) to the DbSet.\nSaveChanges()\n_dbContext.SaveChanges();\n//Generates the SQL INSERT statement based on the model object data and executes the same at"
+          "text": "Add"
         },
         {
           "type": "prose",
           "page": 5,
           "lines": [
-            "database server."
+            "_dbContext.DbSetName.Add(entityObject);"
           ],
-          "text": "database server."
+          "text": "_dbContext.DbSetName.Add(entityObject);"
+        },
+        {
+          "type": "code",
+          "page": 5,
+          "lines": [
+            "//Adds the given model object (entity object) to the DbSet."
+          ],
+          "text": "//Adds the given model object (entity object) to the DbSet."
+        },
+        {
+          "type": "heading",
+          "page": 5,
+          "lines": [
+            "SaveChanges()"
+          ],
+          "text": "SaveChanges()"
+        },
+        {
+          "type": "prose",
+          "page": 5,
+          "lines": [
+            "_dbContext.SaveChanges();"
+          ],
+          "text": "_dbContext.SaveChanges();"
+        },
+        {
+          "type": "code",
+          "page": 5,
+          "lines": [
+            "//Generates the SQL INSERT statement based on the model object data and executes the same at database server."
+          ],
+          "text": "//Generates the SQL INSERT statement based on the model object data and executes the same at database server."
         },
         {
           "type": "heading",
@@ -1023,7 +1092,7 @@
           "text": "DELETE - SQL"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 5,
           "lines": [
             "DELETE FROM TableName WHERE Condition"
@@ -1168,32 +1237,52 @@
       ],
       "blocks": [
         {
+          "type": "heading",
+          "page": 6,
+          "lines": [
+            "Remove"
+          ],
+          "text": "Remove"
+        },
+        {
           "type": "prose",
           "page": 6,
           "lines": [
-            "Remove:",
             "_dbContext.DbSetName.Remove(entityObject);"
           ],
-          "text": "Remove: _dbContext.DbSetName.Remove(entityObject);"
+          "text": "_dbContext.DbSetName.Remove(entityObject);"
         },
         {
           "type": "code",
           "page": 6,
           "lines": [
-            "//Removes the specified model object (entity object) to the DbSet.",
-            "SaveChanges()",
-            "_dbContext.SaveChanges();",
-            "//Generates the SQL DELETE statement based on the model object data and executes the same at"
+            "//Removes the specified model object (entity object) to the DbSet."
           ],
-          "text": "//Removes the specified model object (entity object) to the DbSet.\nSaveChanges()\n_dbContext.SaveChanges();\n//Generates the SQL DELETE statement based on the model object data and executes the same at"
+          "text": "//Removes the specified model object (entity object) to the DbSet."
+        },
+        {
+          "type": "heading",
+          "page": 6,
+          "lines": [
+            "SaveChanges()"
+          ],
+          "text": "SaveChanges()"
         },
         {
           "type": "prose",
           "page": 6,
           "lines": [
-            "database server."
+            "_dbContext.SaveChanges();"
           ],
-          "text": "database server."
+          "text": "_dbContext.SaveChanges();"
+        },
+        {
+          "type": "code",
+          "page": 6,
+          "lines": [
+            "//Generates the SQL DELETE statement based on the model object data and executes the same at database server."
+          ],
+          "text": "//Generates the SQL DELETE statement based on the model object data and executes the same at database server."
         },
         {
           "type": "heading",
@@ -1215,11 +1304,25 @@
           "type": "prose",
           "page": 6,
           "lines": [
-            "UPDATE TableName SET Column1 = Value1, Column2 = Value2 WHERE PrimaryKey = Value",
-            "Update:",
+            "UPDATE TableName SET Column1 = Value1, Column2 = Value2 WHERE PrimaryKey = Value"
+          ],
+          "text": "UPDATE TableName SET Column1 = Value1, Column2 = Value2 WHERE PrimaryKey = Value"
+        },
+        {
+          "type": "heading",
+          "page": 6,
+          "lines": [
+            "Update"
+          ],
+          "text": "Update"
+        },
+        {
+          "type": "prose",
+          "page": 6,
+          "lines": [
             "entityObject.Property = value;"
           ],
-          "text": "UPDATE TableName SET Column1 = Value1, Column2 = Value2 WHERE PrimaryKey = Value Update: entityObject.Property = value;"
+          "text": "entityObject.Property = value;"
         },
         {
           "type": "code",
@@ -1257,17 +1360,9 @@
           "type": "code",
           "page": 6,
           "lines": [
-            "//Generates the SQL UPDATE statement based on the model object data and executes the same at"
+            "//Generates the SQL UPDATE statement based on the model object data and executes the same at database server."
           ],
-          "text": "//Generates the SQL UPDATE statement based on the model object data and executes the same at"
-        },
-        {
-          "type": "prose",
-          "page": 6,
-          "lines": [
-            "database server."
-          ],
-          "text": "database server."
+          "text": "//Generates the SQL UPDATE statement based on the model object data and executes the same at database server."
         }
       ],
       "char_count_raw": 684,
@@ -1386,7 +1481,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 7,
           "lines": [
             "How EF Query Works?"
@@ -1410,30 +1505,65 @@
           "text": "EF - Calling Stored Procedures"
         },
         {
+          "type": "heading",
+          "page": 7,
+          "lines": [
+            "Stored Procedure for CUD (INSERT | UPDATE | DELETE)"
+          ],
+          "text": "Stored Procedure for CUD (INSERT | UPDATE | DELETE)"
+        },
+        {
           "type": "prose",
           "page": 7,
           "lines": [
-            "Stored Procedure for CUD (INSERT | UPDATE | DELETE):",
             "int DbContext.Database.ExecuteSqlRaw(",
             "string sql,",
             "params object[] parameters)"
           ],
-          "text": "Stored Procedure for CUD (INSERT | UPDATE | DELETE): int DbContext.Database.ExecuteSqlRaw( string sql, params object[] parameters)"
+          "text": "int DbContext.Database.ExecuteSqlRaw( string sql, params object[] parameters)"
         },
         {
           "type": "code",
           "page": 7,
           "lines": [
             "//Eg: \"EXECUTE [dbo].[StoredProcName] @Param1 @Parm2",
-            "//A list of objects of SqlParameter type",
-            "Stored Procedure for Retrieving (Select):",
-            "IQueryable<Model> DbSetName.FromSqlRaw(",
+            "//A list of objects of SqlParameter type"
+          ],
+          "text": "//Eg: \"EXECUTE [dbo].[StoredProcName] @Param1 @Parm2\n//A list of objects of SqlParameter type"
+        },
+        {
+          "type": "heading",
+          "page": 7,
+          "lines": [
+            "Stored Procedure for Retrieving (Select)"
+          ],
+          "text": "Stored Procedure for Retrieving (Select)"
+        },
+        {
+          "type": "heading",
+          "page": 7,
+          "lines": [
+            "IQueryable<Model> DbSetName.FromSqlRaw("
+          ],
+          "text": "IQueryable<Model> DbSetName.FromSqlRaw("
+        },
+        {
+          "type": "prose",
+          "page": 7,
+          "lines": [
             "string sql,",
-            "paramsobject[] parameters)",
+            "paramsobject[] parameters)"
+          ],
+          "text": "string sql, paramsobject[] parameters)"
+        },
+        {
+          "type": "code",
+          "page": 7,
+          "lines": [
             "//Eg: \"EXECUTE [dbo].[StoredProcName] @Param1 @Parm2\"",
             "//A list of objects of SqlParameter type"
           ],
-          "text": "//Eg: \"EXECUTE [dbo].[StoredProcName] @Param1 @Parm2\n//A list of objects of SqlParameter type\nStored Procedure for Retrieving (Select):\nIQueryable<Model> DbSetName.FromSqlRaw(\nstring sql,\nparamsobject[] parameters)\n//Eg: \"EXECUTE [dbo].[StoredProcName] @Param1 @Parm2\"\n//A list of objects of SqlParameter type"
+          "text": "//Eg: \"EXECUTE [dbo].[StoredProcName] @Param1 @Parm2\"\n//A list of objects of SqlParameter type"
         }
       ],
       "char_count_raw": 527,
@@ -1630,16 +1760,44 @@
           "text": "Creating Stored Procedure (SQL Server)"
         },
         {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "CREATE PROCEDURE [schema].[procedure_name]"
+          ],
+          "text": "CREATE PROCEDURE [schema].[procedure_name]"
+        },
+        {
           "type": "prose",
           "page": 8,
           "lines": [
-            "CREATE PROCEDURE [schema].[procedure_name]",
-            "(@parameter_name data_type, @parameter_name data_type)",
-            "AS BEGIN",
-            "statements",
+            "(@parameter_name data_type, @parameter_name data_type)"
+          ],
+          "text": "(@parameter_name data_type, @parameter_name data_type)"
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "AS BEGIN"
+          ],
+          "text": "AS BEGIN"
+        },
+        {
+          "type": "prose",
+          "page": 8,
+          "lines": [
+            "statements"
+          ],
+          "text": "statements"
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
             "END"
           ],
-          "text": "CREATE PROCEDURE [schema].[procedure_name] (@parameter_name data_type, @parameter_name data_type) AS BEGIN statements END"
+          "text": "END"
         },
         {
           "type": "heading",
@@ -1661,10 +1819,17 @@
           "type": "prose",
           "page": 8,
           "lines": [
-            "You can execute multiple / complex SQL statements with a single database call.",
-            "As a result, you'll get:"
+            "You can execute multiple / complex SQL statements with a single database call."
           ],
-          "text": "You can execute multiple / complex SQL statements with a single database call. As a result, you'll get:"
+          "text": "You can execute multiple / complex SQL statements with a single database call."
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "As a result, you'll get"
+          ],
+          "text": "As a result, you'll get"
         },
         {
           "type": "list_item",
@@ -1695,11 +1860,25 @@
           "page": 8,
           "lines": [
             "The SQL statements can be changed easily WITHOUT modifying anything in the application source",
-            "code (as long as inputs and outputs doesn't change)",
-            "[Column] Attribute",
+            "code (as long as inputs and outputs doesn't change)"
+          ],
+          "text": "The SQL statements can be changed easily WITHOUT modifying anything in the application source code (as long as inputs and outputs doesn't change)"
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
+            "[Column] Attribute"
+          ],
+          "text": "[Column] Attribute"
+        },
+        {
+          "type": "heading",
+          "page": 8,
+          "lines": [
             "Model class"
           ],
-          "text": "The SQL statements can be changed easily WITHOUT modifying anything in the application source code (as long as inputs and outputs doesn't change) [Column] Attribute Model class"
+          "text": "Model class"
         },
         {
           "type": "code",
@@ -1707,13 +1886,13 @@
           "lines": [
             "public class ModelClass",
             "{",
-            "[Column(\"ColumnName\", TypeName = \"datatype\")]",
-            "public DataType PropertyName { get; set; }",
-            "[Column(\"ColumnName\", TypeName = \"datatype\")]",
-            "publicDataTypePropertyName { get; set; }",
+            "  [Column(\"ColumnName\", TypeName = \"datatype\")]",
+            "  public DataType PropertyName { get; set; }",
+            "  [Column(\"ColumnName\", TypeName = \"datatype\")]",
+            "  publicDataTypePropertyName { get; set; }",
             "}"
           ],
-          "text": "public class ModelClass\n{\n[Column(\"ColumnName\", TypeName = \"datatype\")]\npublic DataType PropertyName { get; set; }\n[Column(\"ColumnName\", TypeName = \"datatype\")]\npublicDataTypePropertyName { get; set; }\n}"
+          "text": "public class ModelClass\n{\n  [Column(\"ColumnName\", TypeName = \"datatype\")]\n  public DataType PropertyName { get; set; }\n  [Column(\"ColumnName\", TypeName = \"datatype\")]\n  publicDataTypePropertyName { get; set; }\n}"
         },
         {
           "type": "prose",
@@ -1918,7 +2097,7 @@
           "text": "EF - Fluent API"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 9,
           "lines": [
             "DbContext class"
@@ -1931,29 +2110,29 @@
           "lines": [
             "public class CustomDbContext : DbContext",
             "{",
-            "protected override void OnModelCreating(ModelBuilder modelBuilder)",
-            "{",
-            "//Specify table name (and schema name optionally) to be mapped to the model class",
-            "modelBuilder.Entity<ModelClass>( ).ToTable(\"table_name\", schema: \"schema_name\");",
-            "//Specify view name (and schema name optionally) to be mapped to the model class",
-            "modelBuilder.Entity<ModelClass>( ).ToView(\"view_name\", schema: \"schema_name\");",
-            "//Specify default schema name applicable for all tables in the DbContext",
-            "modelBuilder.HasDefaultSchema(\"schema_name\");",
-            "}",
+            "  protected override void OnModelCreating(ModelBuilder modelBuilder)",
+            "  {",
+            "    //Specify table name (and schema name optionally) to be mapped to the model class",
+            "    modelBuilder.Entity<ModelClass>( ).ToTable(\"table_name\", schema: \"schema_name\");",
+            "    //Specify view name (and schema name optionally) to be mapped to the model class",
+            "    modelBuilder.Entity<ModelClass>( ).ToView(\"view_name\", schema: \"schema_name\");",
+            "    //Specify default schema name applicable for all tables in the DbContext",
+            "    modelBuilder.HasDefaultSchema(\"schema_name\");",
+            "  }",
             "}",
             "public class CustomDbContext : DbContext",
             "{",
-            "protected override void OnModelCreating(ModelBuilder modelBuilder)",
-            "{",
-            "modelBuilder.Entity<ModelClass>( ).Property(temp => temp.PropertyName)",
-            ".HasColumnName(\"column_name\") //Specifies column name in table",
-            ".HasColumnType(\"data_type\") //Specifies column data type in table",
-            ".HasDefaultValue(\"default_value\") //Specifies default value of the column",
-            "}",
+            "  protected override void OnModelCreating(ModelBuilder modelBuilder)",
+            "  {",
+            "    modelBuilder.Entity<ModelClass>( ).Property(temp => temp.PropertyName)",
+            "      .HasColumnName(\"column_name\") //Specifies column name in table",
+            "      .HasColumnType(\"data_type\") //Specifies column data type in table",
+            "      .HasDefaultValue(\"default_value\") //Specifies default value of the column",
+            "  }",
             "}",
             "public class CustomDbContext : DbContext"
           ],
-          "text": "public class CustomDbContext : DbContext\n{\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n//Specify table name (and schema name optionally) to be mapped to the model class\nmodelBuilder.Entity<ModelClass>( ).ToTable(\"table_name\", schema: \"schema_name\");\n//Specify view name (and schema name optionally) to be mapped to the model class\nmodelBuilder.Entity<ModelClass>( ).ToView(\"view_name\", schema: \"schema_name\");\n//Specify default schema name applicable for all tables in the DbContext\nmodelBuilder.HasDefaultSchema(\"schema_name\");\n}\n}\npublic class CustomDbContext : DbContext\n{\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\nmodelBuilder.Entity<ModelClass>( ).Property(temp => temp.PropertyName)\n.HasColumnName(\"column_name\") //Specifies column name in table\n.HasColumnType(\"data_type\") //Specifies column data type in table\n.HasDefaultValue(\"default_value\") //Specifies default value of the column\n}\n}\npublic class CustomDbContext : DbContext"
+          "text": "public class CustomDbContext : DbContext\n{\n  protected override void OnModelCreating(ModelBuilder modelBuilder)\n  {\n    //Specify table name (and schema name optionally) to be mapped to the model class\n    modelBuilder.Entity<ModelClass>( ).ToTable(\"table_name\", schema: \"schema_name\");\n    //Specify view name (and schema name optionally) to be mapped to the model class\n    modelBuilder.Entity<ModelClass>( ).ToView(\"view_name\", schema: \"schema_name\");\n    //Specify default schema name applicable for all tables in the DbContext\n    modelBuilder.HasDefaultSchema(\"schema_name\");\n  }\n}\npublic class CustomDbContext : DbContext\n{\n  protected override void OnModelCreating(ModelBuilder modelBuilder)\n  {\n    modelBuilder.Entity<ModelClass>( ).Property(temp => temp.PropertyName)\n      .HasColumnName(\"column_name\") //Specifies column name in table\n      .HasColumnType(\"data_type\") //Specifies column data type in table\n      .HasDefaultValue(\"default_value\") //Specifies default value of the column\n  }\n}\npublic class CustomDbContext : DbContext"
         }
       ],
       "char_count_raw": 1021,
@@ -2048,19 +2227,19 @@
           "page": 10,
           "lines": [
             "{",
-            "protected override void OnModelCreating(ModelBuilder modelBuilder)",
-            "{",
-            "//Adds database index for the specified column for faster searches",
-            "modelBuilder.Entity<ModelClass>( ).HasIndex(\"column_name\").IsUnique();",
-            "//Adds check constraint for the specified column - that executes for insert & update",
-            "modelBuilder.Entity<ModelClass>( ).HasCheckConstraint(\"constraint_name\", \"condition\");",
-            "}",
+            "  protected override void OnModelCreating(ModelBuilder modelBuilder)",
+            "  {",
+            "    //Adds database index for the specified column for faster searches",
+            "    modelBuilder.Entity<ModelClass>( ).HasIndex(\"column_name\").IsUnique();",
+            "    //Adds check constraint for the specified column - that executes for insert & update",
+            "    modelBuilder.Entity<ModelClass>( ).HasCheckConstraint(\"constraint_name\", \"condition\");",
+            "  }",
             "}"
           ],
-          "text": "{\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n//Adds database index for the specified column for faster searches\nmodelBuilder.Entity<ModelClass>( ).HasIndex(\"column_name\").IsUnique();\n//Adds check constraint for the specified column - that executes for insert & update\nmodelBuilder.Entity<ModelClass>( ).HasCheckConstraint(\"constraint_name\", \"condition\");\n}\n}"
+          "text": "{\n  protected override void OnModelCreating(ModelBuilder modelBuilder)\n  {\n    //Adds database index for the specified column for faster searches\n    modelBuilder.Entity<ModelClass>( ).HasIndex(\"column_name\").IsUnique();\n    //Adds check constraint for the specified column - that executes for insert & update\n    modelBuilder.Entity<ModelClass>( ).HasCheckConstraint(\"constraint_name\", \"condition\");\n  }\n}"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 10,
           "lines": [
             "EF - Table Relations with Fluent API"
@@ -2201,7 +2380,7 @@
           "text": "EF - Table Relations with Fluent API"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 11,
           "lines": [
             "DbContext class"
@@ -2214,17 +2393,17 @@
           "lines": [
             "public class CustomDbContext : DbContext",
             "{",
-            "protected override void OnModelCreating(ModelBuilder modelBuilder)",
-            "{",
-            "//Specifies relation between primary key and foreign key among two tables",
-            "modelBuilder.Entity<ChildModel>( )",
-            ".HasOne<ParentModel>(parent => parent.ParentReferencePropertyInChildModel)",
-            ".WithMany(child => child.ChildReferencePropertyInParentModel) //optional",
-            ".HasForeignKey(child => child.ForeignKeyPropertyInChildModel)",
-            "}",
+            "  protected override void OnModelCreating(ModelBuilder modelBuilder)",
+            "  {",
+            "    //Specifies relation between primary key and foreign key among two tables",
+            "    modelBuilder.Entity<ChildModel>( )",
+            "      .HasOne<ParentModel>(parent => parent.ParentReferencePropertyInChildModel)",
+            "      .WithMany(child => child.ChildReferencePropertyInParentModel) //optional",
+            "      .HasForeignKey(child => child.ForeignKeyPropertyInChildModel)",
+            "  }",
             "}"
           ],
-          "text": "public class CustomDbContext : DbContext\n{\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n//Specifies relation between primary key and foreign key among two tables\nmodelBuilder.Entity<ChildModel>( )\n.HasOne<ParentModel>(parent => parent.ParentReferencePropertyInChildModel)\n.WithMany(child => child.ChildReferencePropertyInParentModel) //optional\n.HasForeignKey(child => child.ForeignKeyPropertyInChildModel)\n}\n}"
+          "text": "public class CustomDbContext : DbContext\n{\n  protected override void OnModelCreating(ModelBuilder modelBuilder)\n  {\n    //Specifies relation between primary key and foreign key among two tables\n    modelBuilder.Entity<ChildModel>( )\n      .HasOne<ParentModel>(parent => parent.ParentReferencePropertyInChildModel)\n      .WithMany(child => child.ChildReferencePropertyInParentModel) //optional\n      .HasForeignKey(child => child.ForeignKeyPropertyInChildModel)\n  }\n}"
         }
       ],
       "char_count_raw": 536,
@@ -2350,7 +2529,7 @@
       ],
       "blocks": [
         {
-          "type": "prose",
+          "type": "heading",
           "page": 12,
           "lines": [
             "EF - Async Operations"
@@ -2358,7 +2537,7 @@
           "text": "EF - Async Operations"
         },
         {
-          "type": "heading",
+          "type": "prose",
           "page": 12,
           "lines": [
             "async"
@@ -2377,17 +2556,10 @@
           "type": "list_item",
           "page": 12,
           "lines": [
-            "• Can execute I/O bound code or CPU-bound code"
-          ],
-          "text": "• Can execute I/O bound code or CPU-bound code"
-        },
-        {
-          "type": "heading",
-          "page": 12,
-          "lines": [
+            "• Can execute I/O bound code or CPU-bound code",
             "await"
           ],
-          "text": "await"
+          "text": "• Can execute I/O bound code or CPU-bound code\nawait"
         },
         {
           "type": "list_item",
@@ -2414,26 +2586,40 @@
           "text": "Generate PDF Files"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 12,
           "lines": [
-            "Rotativa.AspNetCore:"
+            "Rotativa.AspNetCore"
           ],
-          "text": "Rotativa.AspNetCore:"
+          "text": "Rotativa.AspNetCore"
         },
         {
           "type": "code",
           "page": 12,
           "lines": [
             "using Rotativa.AspNetCore;",
-            "using Rotativa.AspNetCore.Options;",
-            "return new ViewAsPdf(\"ViewName\", ModelObject, ViewData)",
+            "using Rotativa.AspNetCore.Options;"
+          ],
+          "text": "using Rotativa.AspNetCore;\nusing Rotativa.AspNetCore.Options;"
+        },
+        {
+          "type": "prose",
+          "page": 12,
+          "lines": [
+            "return new ViewAsPdf(\"ViewName\", ModelObject, ViewData)"
+          ],
+          "text": "return new ViewAsPdf(\"ViewName\", ModelObject, ViewData)"
+        },
+        {
+          "type": "code",
+          "page": 12,
+          "lines": [
             "{",
-            "PageMargins = new Margins() { Top = 1, Right = 2, Bottom = 3, Left = 4 },",
-            "PageOrientation = Orientation.Landscape",
+            "  PageMargins = new Margins() { Top = 1, Right = 2, Bottom = 3, Left = 4 },",
+            "  PageOrientation = Orientation.Landscape",
             "}"
           ],
-          "text": "using Rotativa.AspNetCore;\nusing Rotativa.AspNetCore.Options;\nreturn new ViewAsPdf(\"ViewName\", ModelObject, ViewData)\n{\nPageMargins = new Margins() { Top = 1, Right = 2, Bottom = 3, Left = 4 },\nPageOrientation = Orientation.Landscape\n}"
+          "text": "{\n  PageMargins = new Margins() { Top = 1, Right = 2, Bottom = 3, Left = 4 },\n  PageOrientation = Orientation.Landscape\n}"
         }
       ],
       "char_count_raw": 503,
@@ -2588,12 +2774,12 @@
           "text": "Generate CSV Files (CSVHelper)"
         },
         {
-          "type": "prose",
+          "type": "heading",
           "page": 13,
           "lines": [
-            "CsvWriter:"
+            "CsvWriter"
           ],
-          "text": "CsvWriter:"
+          "text": "CsvWriter"
         },
         {
           "type": "heading",
@@ -2608,15 +2794,50 @@
           "page": 13,
           "lines": [
             "Writes all objects in the given collection.",
-            "Eg:",
-            "1,abc",
-            "2,def",
-            "WriteHeader<ModelClass>( )",
+            "Eg:"
+          ],
+          "text": "Writes all objects in the given collection. Eg:"
+        },
+        {
+          "type": "heading",
+          "page": 13,
+          "lines": [
+            "1,abc"
+          ],
+          "text": "1,abc"
+        },
+        {
+          "type": "heading",
+          "page": 13,
+          "lines": [
+            "2,def"
+          ],
+          "text": "2,def"
+        },
+        {
+          "type": "heading",
+          "page": 13,
+          "lines": [
+            "WriteHeader<ModelClass>( )"
+          ],
+          "text": "WriteHeader<ModelClass>( )"
+        },
+        {
+          "type": "prose",
+          "page": 13,
+          "lines": [
             "Writes all property names as headings.",
-            "Eg:",
+            "Eg:"
+          ],
+          "text": "Writes all property names as headings. Eg:"
+        },
+        {
+          "type": "heading",
+          "page": 13,
+          "lines": [
             "Id, Name"
           ],
-          "text": "Writes all objects in the given collection. Eg: 1,abc 2,def WriteHeader<ModelClass>( ) Writes all property names as headings. Eg: Id, Name"
+          "text": "Id, Name"
         },
         {
           "type": "heading",
@@ -2631,10 +2852,17 @@
           "page": 13,
           "lines": [
             "Writes the given object as a row.",
-            "Eg:",
+            "Eg:"
+          ],
+          "text": "Writes the given object as a row. Eg:"
+        },
+        {
+          "type": "heading",
+          "page": 13,
+          "lines": [
             "1, abc"
           ],
-          "text": "Writes the given object as a row. Eg: 1, abc"
+          "text": "1, abc"
         },
         {
           "type": "heading",
@@ -2768,15 +2996,36 @@
           "text": "ExcelWorksheet"
         },
         {
+          "type": "heading",
+          "page": 14,
+          "lines": [
+            "[\"cell_address\"].Value"
+          ],
+          "text": "[\"cell_address\"].Value"
+        },
+        {
           "type": "prose",
           "page": 14,
           "lines": [
-            "[\"cell_address\"].Value",
-            "Sets or gets value at the specified cell.",
-            "[\"cell_address\"].Style",
+            "Sets or gets value at the specified cell."
+          ],
+          "text": "Sets or gets value at the specified cell."
+        },
+        {
+          "type": "heading",
+          "page": 14,
+          "lines": [
+            "[\"cell_address\"].Style"
+          ],
+          "text": "[\"cell_address\"].Style"
+        },
+        {
+          "type": "prose",
+          "page": 14,
+          "lines": [
             "Sets or gets formatting style of the specific cell."
           ],
-          "text": "[\"cell_address\"].Value Sets or gets value at the specified cell. [\"cell_address\"].Style Sets or gets formatting style of the specific cell."
+          "text": "Sets or gets formatting style of the specific cell."
         }
       ],
       "char_count_raw": 233,

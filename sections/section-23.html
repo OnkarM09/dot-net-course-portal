@@ -417,45 +417,45 @@
         
 <h2 id="solid-principles">SOLID Principles</h2>
 <p>SOLID is an acronym representing five key principles of object-oriented design:</p>
-<ul>
-  <li>1. Single Responsibility Principle (SRP)</li>
-  <li>A class should have only one reason to change.</li>
-  <li>Promotes focused and maintainable classes.</li>
-  <li>2. Open/Closed Principle (OCP)</li>
-  <li>Software entities should be open for extension but closed for modification.</li>
-  <li>Encourage adding new features without changing existing code.</li>
-  <li>3. Liskov Substitution Principle (LSP)</li>
-  <li>Objects of a derived class should be substitutable for objects of the base class
-without affecting the correctness of the program.</li>
-  <li>Ensures that inheritance relationships are used appropriately.</li>
-  <li>4. Interface Segregation Principle (ISP)</li>
-  <li>Clients should not be forced to depend on interfaces they do not use.</li>
-  <li>Promotes smaller, more focused interfaces.</li>
-  <li>5. Dependency Inversion Principle (DIP)</li>
-  <li>High-level modules should not depend on low-level modules. Both should depend
-on abstractions.</li>
-  <li>Abstractions should not depend on details. Details should depend on abstractions.</li>
-  <li>Encourages loose coupling and flexibility.</li>
-</ul>
+<ol>
+  <li>Single Responsibility Principle (SRP)
+â€¢  A class should have only one reason to change.
+â€¢  Promotes focused and maintainable classes.</li>
+  <li>Open/Closed Principle (OCP)
+â€¢  Software entities should be open for extension but closed for modification.
+â€¢  Encourage adding new features without changing existing code.</li>
+  <li>Liskov Substitution Principle (LSP)
+â€¢  Objects of a derived class should be substitutable for objects of the base class
+without affecting the correctness of the program.
+â€¢  Ensures that inheritance relationships are used appropriately.</li>
+  <li>Interface Segregation Principle (ISP)
+â€¢  Clients should not be forced to depend on interfaces they do not use.
+â€¢  Promotes smaller, more focused interfaces.</li>
+  <li>Dependency Inversion Principle (DIP)
+â€¢  High-level modules should not depend on low-level modules. Both should depend
+on abstractions.
+â€¢  Abstractions should not depend on details. Details should depend on abstractions.
+â€¢  Encourages loose coupling and flexibility.</li>
+</ol>
 
 <h2 id="benefits-of-solid-principles">Benefits of SOLID Principles</h2>
 <ul>
-  <li>Maintainability: Makes your code easier to understand, modify, and extend.</li>
-  <li>Testability: Promotes writing unit tests by encouraging loose coupling and dependency
+  <li><strong>Maintainability:</strong> Makes your code easier to understand, modify, and extend.</li>
+  <li><strong>Testability:</strong> Promotes writing unit tests by encouraging loose coupling and dependency
 injection.</li>
-  <li>Flexibility: Makes your code adaptable to changes in requirements.</li>
-  <li>Reusability: Encourages the creation of reusable components.</li>
+  <li><strong>Flexibility:</strong> Makes your code adaptable to changes in requirements.</li>
+  <li><strong>Reusability:</strong> Encourages the creation of reusable components.</li>
 </ul>
 
 <h2 id="interview-tips">Interview Tips</h2>
 <ul>
-  <li>Understanding: Be able to explain each principle clearly and concisely.</li>
-  <li>Examples: Provide real-world or code examples that demonstrate how to apply each
+  <li><strong>Understanding:</strong> Be able to explain each principle clearly and concisely.</li>
+  <li><strong>Examples:</strong> Provide real-world or code examples that demonstrate how to apply each
 principle.</li>
-  <li>Benefits: Articulate the advantages of adhering to SOLID principles.</li>
-  <li>Trade-offs: Acknowledge that there might be trade-offs and complexities in applying these
+  <li><strong>Benefits:</strong> Articulate the advantages of adhering to SOLID principles.</li>
+  <li><strong>Trade-offs:</strong> Acknowledge that there might be trade-offs and complexities in applying these
 principles in certain situations.</li>
-  <li>Practical Application: Discuss how you have used or would use SOLID principles in your own
+  <li><strong>Practical Application:</strong> Discuss how you have used or would use SOLID principles in your own
 projects.</li>
 </ul>
 
@@ -469,76 +469,71 @@ projects.</li>
           <span class="copy-feedback">Copy</span>
         </button>
       </div>
-      <pre><code class="language-csharp">// SRP (Single Responsibility Principle
-)
+      <pre><code class="language-csharp">// SRP (Single Responsibility Principle)
 public class ProductService
 {
-// Handles product-related logic, like adding or retrieving products.
-}
+    // Handles product-related logic, like adding or retrieving products.
+    }
 public class OrderService
 {
-// Handles order-related logic, like creating or processing orders.
-}
-// OCP (Open/Closed Principle
-)
+    // Handles order-related logic, like creating or processing orders.
+    }
+// OCP (Open/Closed Principle)
 public interface IPaymentProcessor
 {
-void ProcessPayment(PaymentDetails details);
+    void ProcessPayment(PaymentDetails details);
 }
 public class CreditCardPaymentProcessor : IPaymentProcessor { /* ... */ }
 public class PayPalPaymentProcessor : IPaymentProcessor { /* ... */ }
-// LSP (Liskov Substitution Principle
-)
+// LSP (Liskov Substitution Principle)
 public class Rectangle
 {
-public virtual int Width { get; set; }
-public virtual int Height { get; set; }
-// ...
-}
+    public virtual int Width { get; set; }
+    public virtual int Height { get; set; }
+    // ...
+    }
 public class Square : Rectangle
 // Violates LSP
 {
-public override int Width
-{
-get =&gt; base.Width;
-set
-{
-base.Width = value;
-base.Height = value; // Setting width also sets height
+    public override int Width
+    {
+        get =&gt; base.Width;
+        set
+        {
+            base.Width = value;
+            base.Height = value; // Setting width also sets height
+        }
+    }
+    public override int Height
+    {
+        get =&gt; base.Height;
+        set
+        {
+            base.Height = value;
+            base.Width = value; // Setting height also sets width
+        }
+    }
 }
-}
-public override int Height
-{
-get =&gt; base.Height;
-set
-{
-base.Height = value;
-base.Width = value; // Setting height also sets width
-}
-}
-}
-// ISP (Interface Segregation Principle
-)
+// ISP (Interface Segregation Principle)
 public interface IPrinter
 {
-void Print();
+    void Print();
 }
 public interface IScanner
 {
-void Scan();
+    void Scan();
 }
 public class PrintScanMachine : IPrinter, IScanner { /* ... */ }
-// DIP (Dependency Inversion Principle
-)
+// DIP (Dependency Inversion Principle)
 public class OrderProcessor
 {
-private readonly IPaymentProcessor _paymentProcessor;
-public OrderProcessor(IPaymentProcessor paymentProcessor)
-{
-_paymentProcessor = paymentProcessor;
-}
-// ...
-}</code></pre>
+    private readonly IPaymentProcessor _paymentProcessor;
+    public OrderProcessor(IPaymentProcessor paymentProcessor)
+    {
+        _paymentProcessor = paymentProcessor;
+    }
+    // ...
+    }</code></pre>
     </div>
   
 <hr style="margin: 3rem 0 2rem 0; border: none; border-top: 1px solid var(--border-subtle);" />
@@ -559,7 +554,7 @@ _paymentProcessor = paymentProcessor;
 <p>High-level modules should not depend on low-level modules. Both should depend upon abstractions.</p>
   <h3 id="dependency-inversion-principle-dip-1">Dependency Inversion Principle (DIP)</h3>
   <h3 id="direct-dependency">Direct Dependency</h3>
-<p>Controller (Client)</p>
+  <h3 id="controller-client">Controller (Client)</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -571,18 +566,18 @@ _paymentProcessor = paymentProcessor;
       </div>
       <pre><code class="language-csharp">public class MyController : Controller
 {
-private readonly MyService _service;
-public MyController()
-{
-_service = new MyService(); //direct
-}
-public IActionResult ActionMethod()
-{
-_service.ServiceMethod();
-}
+  private readonly MyService _service;
+  public MyController()
+  {
+    _service = new MyService(); //direct
+  }
+  public IActionResult ActionMethod()
+  {
+    _service.ServiceMethod();
+  }
 }</code></pre>
     </div>
-  <p>Service (Dependency)</p>
+    <h3 id="service-dependency">Service (Dependency)</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -594,10 +589,10 @@ _service.ServiceMethod();
       </div>
       <pre><code class="language-csharp">public class MyService
 {
-public void ServiceMethod()
-{
-…
-}
+  public void ServiceMethod()
+  {
+    …
+  }
 }</code></pre>
     </div>
     <h3 id="dependency-problem">Dependency Problem</h3>
@@ -621,14 +616,14 @@ the dependency problem.</li>
   <li>Details (both client and dependency) should depend on abstractions.&quot;</li>
 </ul>
   <h3 id="dependency-injection">Dependency Injection</h3>
-<p>Constructor Injection</p>
+  <h3 id="constructor-injection">Constructor Injection</h3>
   <h3 id="method-injection">Method Injection</h3>
   <h3 id="single-responsibility-principle-srp-1">Single Responsibility Principle (SRP)</h3>
 <ul>
   <li>A class should have one-and-only reason to change.</li>
   <li>A class should implement only one functionality.</li>
   <li>Avoid multiple / tightly coupled functionalities in a single class.</li>
-  <li>Eg: A class that performs validation should only involve in validation.</li>
+  <li><strong>Eg:</strong> A class that performs validation should only involve in validation.</li>
   <li>But it should not read configuration settings from a configuration file.</li>
   <li>But instead, it call a method of another class that reads configuration settings.</li>
 </ul>
@@ -639,10 +634,11 @@ the dependency problem.</li>
   <li>No client class should be forced to depend on methods it doesn&#39;t use.</li>
   <li>We should prefer to make many smaller interfaces rather than one single big interface.</li>
   <li>The client classes may choose one or more interfaces to implement.</li>
-  <li>Benefit: Makes it easy to create alternative implementation for a specific functionality,
+  <li><strong>Benefit:</strong> Makes it easy to create alternative implementation for a specific functionality,
 rather than recreating entire class.</li>
 </ul>
-<p>Eg: Assume, a class has two methods: GetPersons() and AddPerson(). Instead of creating both methods in a single interface, create them as two different interfaces: IPersonGetter, IPersonAdder</p>
+<p>Eg: Assume, a class has two methods: GetPersons() and AddPerson(). Instead of creating both methods in a single interface, create them as two different interfaces:</p>
+  <h3 id="ipersongetter-ipersonadder">IPersonGetter, IPersonAdder</h3>
 <ol>
   <li>interface IPersonsGetter (methods to get persons data)</li>
   <li>interface IPersonsAdder(methods to create person)</li>
@@ -662,11 +658,12 @@ rather than recreating entire class.</li>
       <pre><code class="language-csharp">class PersonGetter : IPersonGetter (GetPersons() method retrieves list of persons)
 class SortedPersonGetter : IPersonGetter (GetPersons() method retrieves sorted list of persons)</code></pre>
     </div>
-  <p>Interfaces Create alternative implementation of the class by implementing the same interface.</p>
+    <h3 id="interfaces-1">Interfaces</h3>
+<p>Create alternative implementation of the class by implementing the same interface.</p>
   <h3 id="inheritance">Inheritance</h3>
 <p>Create a child class of the existing class and override the required methods that needs changes.</p>
   <h3 id="liskov-substitution-principle-lsp-1">Liskov Substitution Principle (LSP)</h3>
-<p>Parent Class</p>
+  <h3 id="parent-class">Parent Class</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -678,14 +675,14 @@ class SortedPersonGetter : IPersonGetter (GetPersons() method retrieves sorted l
       </div>
       <pre><code class="language-csharp">public class ParentClass
 {
-public virtual int Calculate(int? a, int? b)
-{
-//if &#39;a&#39; or &#39;b&#39; is null, throw ArgumentNullException
-//return sum of &#39;a&#39; and &#39;b&#39;
-}
+  public virtual int Calculate(int? a, int? b)
+  {
+    //if &#39;a&#39; or &#39;b&#39; is null, throw ArgumentNullException
+    //return sum of &#39;a&#39; and &#39;b&#39;
+  }
 }</code></pre>
     </div>
-  <p>Child Class</p>
+    <h3 id="child-class">Child Class</h3>
 
     <div class="code-block">
       <div class="code-toolbar">
@@ -697,19 +694,22 @@ public virtual int Calculate(int? a, int? b)
       </div>
       <pre><code class="language-csharp">public class ChildClass : ParentClass
 {
-public override int Calculate(int? a, int b)
-{
-//if &#39;a&#39; or &#39;b&#39; is null, throw ArgumentNullException
-//if &#39;a&#39; or &#39;b&#39; is negative, throw ArgumentException
-//return product of &#39;a&#39; and &#39;b&#39;
-}
+  public override int Calculate(int? a, int b)
+  {
+    //if &#39;a&#39; or &#39;b&#39; is null, throw ArgumentNullException
+    //if &#39;a&#39; or &#39;b&#39; is negative, throw ArgumentException
+    //return product of &#39;a&#39; and &#39;b&#39;
+  }
 }</code></pre>
     </div>
-  <p>[Violates LSP] Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior.</p>
+    <h3 id="violates-lsp">[Violates LSP]</h3>
+<p>Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior.</p>
   <h3 id="using-object-of-parent-class">Using object of parent class</h3>
 <p>ParentClass variable = new ParentClass(); variable.Method(); //executes ParentClass.Method</p>
   <h3 id="using-object-of-child-class">Using object of child class</h3>
-<p>ParentClass variable = new ChildClass(); variable.Method(); //executes ChildClass.Method [Both methods should offer same functionality] Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior. If a derived class overrides a method of base class; then the method of derived class should provide same behavior: With same input, it should provide same output (return value).</p>
+<p>ParentClass variable = new ChildClass(); variable.Method(); //executes ChildClass.Method</p>
+  <h3 id="both-methods-should-offer-same-functionality">[Both methods should offer same functionality]</h3>
+<p>Functions that use references of base classes must be able to use objects of derived classes without breaking / changing its functionality. The child classes that override methods of base class, should provide same behavior. If a derived class overrides a method of base class; then the method of derived class should provide same behavior: With same input, it should provide same output (return value).</p>
 <p>The child class&#39;s method should not introduce (throw) any new exceptions than what were thrown in the base implementation. The child class&#39;s method should not implement stricter rules than base class&#39;s implementation. Benefit: Prevents code to break - if by mistake or wantedly, someone has replaced the derived class with its base class (or even vice versa), as its behavior doesn&#39;t change.</p>
 </section>
 
