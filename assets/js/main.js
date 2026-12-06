@@ -671,13 +671,62 @@
       });
     }
 
-    // Table of Contents ScrollSpy
+    // Populate numbered section outline sub-index inside active left sidebar item
+    const activeSidebarLink = document.querySelector('.docs-sidebar .sidebar-link.active');
+    const subIndexLinks = [];
+    const h2Headings = Array.from(document.querySelectorAll('.docs-content h2[id]'));
+    const outlineHeadings = h2Headings.length >= 2 ? h2Headings : Array.from(document.querySelectorAll('.docs-content h3[id]'));
+    if (activeSidebarLink && outlineHeadings.length > 0) {
+      const parentItem = activeSidebarLink.closest('.sidebar-nav-item');
+      if (parentItem && !parentItem.querySelector('.sidebar-subindex')) {
+        const subList = document.createElement('ul');
+        subList.className = 'sidebar-subindex';
+        subList.setAttribute('aria-label', 'Current section topics');
+        outlineHeadings.forEach((h, idx) => {
+          const id = h.getAttribute('id');
+          if (!id) return;
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#${id}`;
+          a.className = 'sidebar-subindex-link';
+          const numSpan = document.createElement('span');
+          numSpan.className = 'sidebar-subindex-num';
+          numSpan.textContent = `${idx + 1}.`;
+          const textSpan = document.createElement('span');
+          textSpan.textContent = h.textContent.trim();
+          a.appendChild(numSpan);
+          a.appendChild(textSpan);
+          li.appendChild(a);
+          subList.appendChild(li);
+          subIndexLinks.push(a);
+        });
+        parentItem.appendChild(subList);
+        activeSidebarLink.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    // Reading Progress Bar docked under top-header
+    let progressBar = document.querySelector('.reading-progress-bar');
+    const topHeaderEl = document.querySelector('.top-header');
+    if (!progressBar && topHeaderEl && document.querySelector('.docs-content')) {
+      progressBar = document.createElement('div');
+      progressBar.className = 'reading-progress-bar';
+      topHeaderEl.appendChild(progressBar);
+    }
+
+    // Table of Contents ScrollSpy + Left Subindex Sync
     const tocLinks = document.querySelectorAll('.toc-link');
     const headings = Array.from(document.querySelectorAll('.docs-content h2[id], .docs-content h3[id]'));
 
-    if (tocLinks.length > 0 && headings.length > 0) {
+    if ((tocLinks.length > 0 || subIndexLinks.length > 0) && headings.length > 0) {
       const observerCallback = () => {
         const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar) {
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+          progressBar.style.width = `${pct}%`;
+        }
+
         let activeHeading = null;
 
         for (let i = 0; i < headings.length; i++) {
@@ -698,6 +747,27 @@
           const id = activeHeading.getAttribute('id');
           tocLinks.forEach(link => {
             if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.classList.remove('active');
+              link.removeAttribute('aria-current');
+            }
+          });
+
+          // Highlight closest active H2/outline item in left sidebar sub-index
+          let activeSubId = id;
+          if (activeHeading.tagName === 'H3' && h2Headings.length >= 2) {
+            const idx = headings.indexOf(activeHeading);
+            for (let j = idx; j >= 0; j--) {
+              if (headings[j].tagName === 'H2') {
+                activeSubId = headings[j].getAttribute('id');
+                break;
+              }
+            }
+          }
+          subIndexLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${activeSubId}`) {
               link.classList.add('active');
               link.setAttribute('aria-current', 'true');
             } else {
